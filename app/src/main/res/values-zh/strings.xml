@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="never">从未</string>
+    <string name="just_now">刚刚</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="saved">已保存</string>
+    <string name="delete">删除</string>
+    <string name="got_it">知道了</string>
+    <string name="loading">正在读取…</string>
+    <string name="list_sep">，</string>
+    <string name="time">时间</string>
+    <string name="welcome_update">规则怎么更新？</string>
+    <string name="welcome_update_text">平台有时会改链接格式，更新规则才跟得上。以后随时能改。</string>
+    <string name="manual">我点了才更新</string>
+    <string name="auto_daily">每天自动更新</string>
+    <string name="mode_local">仅本机</string>
+    <string name="mode_offline">已完全离线</string>
+    <string name="net_idle">未联网</string>
+    <string name="net_busy">正在联网</string>
+    <string name="net_done">已联网一次</string>
+    <string name="net_updating">正在更新规则…</string>
+    <string name="setup_title">还差一步</string>
+    <string name="setup_no_shizuku">Shizuku 没有运行。LinkScrub 要靠它才能知道你复制了链接。先启动 Shizuku，再回到这里。</string>
+    <string name="setup_shizuku">允许使用 Shizuku，LinkScrub 才能知道你复制了链接。</string>
+    <string name="allow_shizuku">允许 Shizuku</string>
+    <string name="setup_connecting">正在启动复制监听…</string>
+    <string name="setup_overlay">允许显示在其他应用上层，复制后才能弹出卡片。</string>
+    <string name="allow_overlay">允许悬浮显示</string>
+    <string name="stats_today">今天去掉的追踪项</string>
+    <string name="stats_empty">复制一条带追踪的链接，就会从这里开始计数</string>
+    <string name="stats_total">累计 %1$,d 项，清理了 %2$,d 条链接</string>
+    <string name="stats_top">最多的平台：%s</string>
+    <string name="group_identity">分享者和设备标识</string>
+    <string name="group_source">来源统计</string>
+    <string name="group_affiliate">推广返利</string>
+    <string name="group_other">其他</string>
+    <string name="history">清理记录</string>
+    <string name="see_all">查看全部</string>
+    <string name="history_empty">还没有记录。这里只会保存清理后的链接，只存在这台手机。</string>
+    <string name="history_text">只保存清理后的链接，只存在这台手机。点一条就能再复制。</string>
+    <string name="entry">%1$s，去掉 %2$d 项，%3$s</string>
+    <string name="entry_partial">%1$s，部分清理，%3$s</string>
+    <string name="delete_all">全部删除</string>
+    <string name="delete_all_ask">删除全部清理记录？删除后无法恢复。</string>
+    <string name="keep_history">保存清理记录</string>
+    <string name="auto_delete">自动删除</string>
+    <string name="local_mode">本地模式</string>
+    <string name="local_on_text">已完全离线，本机功能照常可用。规则无法更新，平台改了链接格式后，部分链接可能清理不干净，短链接也不能展开。要更新规则，请先关闭本地模式。</string>
+    <string name="local_off_text">只有你点了更新或展开，或到了你设定的更新时间，才会联网。</string>
+    <string name="try_link">试一条链接</string>
+    <string name="try_text">粘贴一条链接或分享文案，看看会去掉什么。</string>
+    <string name="check">检查</string>
+    <string name="try_nothing">没有发现追踪</string>
+    <string name="settings">设置</string>
+    <string name="style">界面风格</string>
+    <string name="night">深浅模式</string>
+    <string name="sources">规则源</string>
+    <string name="custom">自己加的规则</string>
+    <string name="excluded">不检查的 App</string>
+    <string name="show_stats">显示清理统计</string>
+    <string name="reset_stats">清零统计</string>
+    <string name="reset_stats_ask">把所有统计清零？</string>
+    <string name="privacy">隐私说明</string>
+    <string name="last_network">上次联网</string>
+    <string name="advanced">进阶设置</string>
+    <string name="expand">展开</string>
+    <string name="collapse">收起</string>
+    <string name="about">关于</string>
+    <string name="developer">开发者</string>
+    <string name="license">许可证</string>
+    <string name="adapted">%s，有改编</string>
+    <string name="about_links">链接会在浏览器里打开。</string>
+    <string name="no_browser">没有找到浏览器</string>
+    <string name="update_center">更新中心</string>
+    <string name="app_version">App 版本</string>
+    <string name="builtin_rules">内置平台规则</string>
+    <string name="with_app">随 App 更新</string>
+    <string name="update_now">立即更新</string>
+    <string name="auto_update">自动更新</string>
+    <string name="auto_time">更新时间</string>
+    <string name="auto_notify">更新后通知我</string>
+    <string name="auto_next">下次大约在 %s，省电机制可能让它晚一点。</string>
+    <string name="paused_local">本地模式下已暂停</string>
+    <string name="auto_channel">规则更新</string>
+    <string name="update_ok">规则更新成功</string>
+    <string name="update_ok_detail">点开看更新了什么</string>
+    <string name="update_failed">规则更新失败</string>
+    <string name="run_auto">自动更新</string>
+    <string name="run_manual">手动更新</string>
+    <string name="run_failed">%1$s 更新失败：%2$s。继续使用原来的规则。</string>
+    <string name="run_same">已是最新，规则没有变化</string>
+    <string name="added_n">新增 %d 条</string>
+    <string name="removed_n">删除 %d 条</string>
+    <string name="general">通用</string>
+    <string name="updated_at">%s 更新成功</string>
+    <string name="failed_at">%s 更新失败</string>
+    <string name="bundled">%s，App 自带</string>
+    <string name="from_source">来源</string>
+    <string name="entry_name">规则文件里的名称</string>
+    <string name="address">网址</string>
+    <string name="updated">更新时间</string>
+    <string name="no_file">还没有下载</string>
+    <string name="rule_param">去掉这个参数：%s</string>
+    <string name="rule_exception">例外：符合的链接不处理</string>
+    <string name="rule_redirect">从跳转链接里取出真正的地址</string>
+    <string name="rule_raw">去掉网址里的这一段</string>
+    <string name="rule_site">这组规则管哪些链接</string>
+    <string name="hash_verified">与官方公布的一致</string>
+    <string name="hash_local">本机计算</string>
+    <string name="hash_verified_text">ClearURLs 会公布规则文件的 SHA-256。每次更新都会自动比对，不一致就拒绝更新。</string>
+    <string name="hash_local_text">这个值由手机里的文件算出，没有和官方公布的值比对过。</string>
+    <string name="err_hash">SHA-256 与官方公布的不一致</string>
+    <string name="sources_text">可以添加 ClearURLs 格式的规则集，像添加软件源一样。</string>
+    <string name="sites_n">%d 个网站</string>
+    <string name="source_add">添加规则源</string>
+    <string name="source_warn">只添加信得过的来源。添加的规则只能去掉参数，不能把链接换成别的网站。</string>
+    <string name="source_offline">关闭本地模式后才能添加。</string>
+    <string name="source_https">网址必须以 https:// 开头</string>
+    <string name="source_exists">已经添加过了</string>
+    <string name="source_bad">添加失败：连不上，或不是 ClearURLs 格式</string>
+    <string name="source_delete_ask">删除这个规则源和它的规则？</string>
+    <string name="custom_text">每行一条，优先于内置规则。\nexample.com: a, b*\u0020 去掉这些参数\nexample.com: keep id\u0020 只保留 id，其余去掉</string>
+    <string name="excluded_text">在这些 App 里复制的内容不会读取。被 App 标为敏感的内容，一律跳过。</string>
+    <string name="pop_link_of">%s链接</string>
+    <string name="pop_short">%s短链接</string>
+    <string name="pop_short_sub">追踪信息藏在链接背后</string>
+    <string name="pop_code_taobao">淘口令</string>
+    <string name="pop_code_douyin">抖音口令</string>
+    <string name="pop_code_sub">这段文字里没有链接</string>
+    <string name="pop_code_text">口令只有平台自己能还原成链接，所以没有改动。</string>
+    <string name="pop_after">清理后</string>
+    <string name="pop_seen">识别到的链接</string>
+    <string name="pop_partial">保留了 xsec_token，去掉它笔记可能打不开。它仍可能被用来识别这次分享。</string>
+    <string name="only_link">只要链接</string>
+    <string name="whole_text">保留整段文字</string>
+    <string name="pop_short_text">要清理它，需要向%s查询一次链接的去向。对方会看到你的 IP 和访问时间，但收不到其他文字。</string>
+    <string name="pop_short_offline">本地模式已打开，短链接不能展开。</string>
+    <string name="leave">不处理</string>
+    <string name="expand_once">联网展开一次</string>
+    <string name="expanding">正在展开…</string>
+    <string name="expand_failed">展开失败，链接可能已失效，或当前没有网络。</string>
+    <string name="copy_clean">复制干净链接</string>
+    <string name="copy_clean_many">复制干净链接</string>
+    <string name="copied">已复制</string>
+    <string name="pop_foot">你点按钮之前，剪贴板不会改动</string>
+    <string name="pop_foot_net">你点按钮之前，不会联网，剪贴板也不会改动</string>
+    <string name="kind_sharer">分享者标识</string>
+    <string name="kind_device">设备信息</string>
+    <string name="kind_session">这次分享的编号</string>
+    <string name="kind_click">广告点击编号</string>
+    <string name="kind_source">分享来源</string>
+    <string name="kind_affiliate">推广返利</string>
+    <string name="kind_other">其他附加参数</string>
+    <plurals name="pop_found">
+        <item quantity="other">发现 %d 项追踪</item>
+    </plurals>
+    <string-array name="styles">
+        <item>液态玻璃</item>
+        <item>原生安卓</item>
+        <item>极简</item>
+    </string-array>
+    <string-array name="nights">
+        <item>跟随系统</item>
+        <item>浅色</item>
+        <item>深色</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>手动</item>
+        <item>每天</item>
+        <item>每周</item>
+        <item>每月</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>1 天后</item>
+        <item>7 天后</item>
+        <item>30 天后</item>
+        <item>不自动删除</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>你复制的文字只在这台手机上检查，不会上传。</item>
+        <item>清理记录只保存清理后的链接，不保存原链接和其他文字。</item>
+        <item>复制监听通过 Shizuku 以 shell 权限运行，只把含有链接或口令的文字交给 App。</item>
+        <item>只有三种情况会联网：你点了更新或添加规则源；你点了展开短链接；你开了自动更新并且到了时间。打开本地模式后，三种都不会发生。</item>
+        <item>展开短链接时，平台会看到你的 IP 和访问时间。</item>
+        <item>统计只在本机计数。系统备份对这个 App 是关闭的。</item>
+        <item>每个参数的含义是按名称判断的，不一定完全准确。</item>
+    </string-array>
+    <string-array name="platform_names">
+        <item>抖音</item>
+        <item>快手</item>
+        <item>B站</item>
+        <item>小红书</item>
+        <item>微博</item>
+        <item>知乎</item>
+        <item>淘宝</item>
+        <item>京东</item>
+        <item>拼多多</item>
+        <item>网易云音乐</item>
+        <item>豆瓣</item>
+        <item>什么值得买</item>
+    </string-array>
+    <string name="consent_title">使用前请了解</string>
+    <string name="agree">同意并开启</string>
+    <string name="not_now">暂不开启</string>
+    <string name="consent">知情同意</string>
+    <string name="consent_off">链接检查没有开启</string>
+    <string name="consent_off_text">在你同意之前，LinkScrub 不会读取剪贴板。</string>
+    <string name="consent_review">查看并开启</string>
+    <string name="withdraw">撤回同意</string>
+    <string name="withdraw_ask">要撤回同意吗？LinkScrub 会停止读取剪贴板，并暂停定时更新。清理记录会保留，可以另外删除。</string>
+    <string name="paused_consent">没有开启，已暂停</string>
+    <string name="disclaimer">免责声明</string>
+    <string-array name="consent_points">
+        <item>LinkScrub 会读取你复制的内容（包括在后台时），用来找出链接和里面的追踪信息。检查只在这台设备上进行，复制的内容不会上传。</item>
+        <item>只在本机保存清理后的链接和计数。记录可以关闭，两者都可以清空。</item>
+        <item>只在更新规则，或你点了展开短链接时联网。</item>
+        <item>部分追踪可能清理不完全，清理后的链接也可能打不开。</item>
+        <item>本软件按现状提供。请遵守适用于你的法律，并自行承担使用风险。</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>本项目是独立的开源工具，帮助你去掉所复制链接中的追踪信息。本声明是对 GNU 通用公共许可证第 3 版（GPL-3.0）的补充说明，不取代也不限制它授予的权利。两者冲突时，以许可证为准。</item>
+        <item>不作担保。本软件按“现状”和“现有”提供，不作任何明示或默示的担保，包括适销性、特定用途适用性、准确性和不侵权。清理后的链接可能失效，部分追踪信息可能仍然存在。</item>
+        <item>责任限制。在适用法律允许的最大范围内，作者和贡献者不对因本软件或其使用产生的任何索赔、损害、数据丢失、账号受限或其他责任负责。</item>
+        <item>你的责任。如何使用由你决定。你需要遵守适用于你的法律，以及你所用服务的条款。</item>
+        <item>隐私。链接清理在你的设备上进行。软件只在更新规则或展开短链接时联网，具体见 App 内说明。被访问的网站可能看到你的 IP 地址。</item>
+        <item>第三方规则。你添加的规则源由他人维护，使用前请自行查看。</item>
+        <item>商标。产品名称和标志归各自所有者所有。本项目与它们没有隶属、赞助或认可关系。</item>
+        <item>非法律意见。本项目中的任何内容都不是法律意见。</item>
+        <item>强制性权利。本声明不排除适用法律规定不得排除的责任或消费者权利。任何部分无法执行时，其余部分仍然有效。</item>
+        <item>以英文版为准。</item>
+    </string-array>
+    <string name="language">语言</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="changelog">更新日志</string>
+    <string name="first_version">第一版</string>
+    <string-array name="changes_0_1_0">
+        <item>复制链接后弹出卡片：列出追踪信息，一键复制干净链接。</item>
+        <item>短链接展开、本地模式，记录和统计只存在本机。</item>
+        <item>更新中心：SHA-256 校验和定时更新规则。</item>
+        <item>自定义规则、规则源、三种风格和四种语言。</item>
+    </string-array>
+</resources>

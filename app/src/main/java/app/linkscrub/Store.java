@@ -1,0 +1,238 @@
+package app.linkscrub;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import app.linkscrub.core.Kind;
+import app.linkscrub.core.LinkResult;
+import app.linkscrub.core.Removed;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** Everything the app remembers. All of it stays in private app storage, and backup is off. */
+final class Store {
+    static final String OFFICIAL_URL = "https://rules2.clearurls.xyz/data.minify.json";
+    static final String OFFICIAL_HASH = "https://rules2.clearurls.xyz/rules.minify.hash";
+    private static final int MAX_HISTORY = 500;
+    /** Password managers are left alone from the start. */
+    private static final Set<String> DEFAULT_EXCLUDED = Set.of("com.x8bit.bitwarden", "com.artemchep.keyguard", "com.onepassword.android",
+            "com.agilebits.onepassword", "com.lastpass.lpandroid", "com.dashlane", "org.keepassxc", "keepass2android.keepass2android",
+            "com.kunzisoft.keepass.libre", "com.kunzisoft.keepass.free", "proton.android.pass", "com.google.android.apps.authenticator2",
+            "com.beemdevelopment.aegis", "com.azure.authenticator");
+
+    record Entry(long time, String url, String host, String platform, int count, boolean partial) { }
+    record Source(String url, boolean enabled, long updated, int sites) { }
+
+    /** What this app last put on the clipboard, so it does not react to itself. Memory only. */
+    volatile String lastWritten;
+    private final SharedPreferences p;
+    private final File dir;
+
+    Store(Context c) {
+        p = c.getSharedPreferences("settings", Context.MODE_PRIVATE);
+        dir = c.getFilesDir();
+    }
+
+    // Settings
+    String style() { return p.getString("style", "glass"); }
+    void style(String v) { put("style", v); }
+    String night() { return p.getString("night", "system"); }
+    void night(String v) { put("night", v); }
+    /** Raise when the disclosure changes in a way that matters, so users are asked again. */
+    static final int CONSENT = 1;
+    boolean asked() { return p.getInt("asked", 0) >= CONSENT; }
+    boolean consented() { return p.getInt("consent", 0) >= CONSENT; }
+    long consentTime() { return p.getLong("consentTime", 0); }
+    void consent(boolean yes) {
+        p.edit().putInt("asked", CONSENT).putInt("consent", yes ? CONSENT : 0).putLong("consentTime", yes ? System.currentTimeMillis() : 0).apply();
+    }
+    boolean localMode() { return p.getBoolean("local", false); }
+    void localMode(boolean v) { put("local", v); }
+    boolean keepHistory() { return p.getBoolean("history", true); }
+    void keepHistory(boolean v) { put("history", v); }
+    boolean showStats() { return p.getBoolean("stats", true); }
+    void showStats(boolean v) { put("stats", v); }
+    boolean keepText() { return p.getBoolean("keepText", false); }
+    void keepText(boolean v) { put("keepText", v); }
+    int historyDays() { return p.getInt("days", 7); }
+    void historyDays(int v) { p.edit().putInt("days", v).apply(); }
+    Set<String> excluded() { return p.getStringSet("excluded", DEFAULT_EXCLUDED); }
+    void excluded(Set<String> v) { p.edit().putStringSet("excluded", v).apply(); }
+    String customRules() { return p.getString("custom", ""); }
+    void customRules(String v) { put("custom", v); }
+
+    // Scheduled rule updates: "off", "day", "week" or "month", at a minute of the day
+    String autoUpdate() { return p.getString("auto", "off"); }
+    void autoUpdate(String v) { put("auto", v); }
+    int autoMinute() { return p.getInt("autoMinute", 8 * 60); }
+    void autoMinute(int v) { p.edit().putInt("autoMinute", v).apply(); }
+    boolean autoNotify() { return p.getBoolean("autoNotify", true); }
+    void autoNotify(boolean v) { put("autoNotify", v); }
+    long autoNext() { return p.getLong("autoNext", 0); }
+    void autoNext(long v) { p.edit().putLong("autoNext", v).apply(); }
+
+    // Network log: the last time and the reason, so the claim on screen can be checked
+    long netTime() { return p.getLong("netTime", 0); }
+    String netHost() { return p.getString("netHost", ""); }
+    void networkUsed(String host) { p.edit().putLong("netTime", System.currentTimeMillis()).putString("netHost", host).apply(); }
+
+    // Rules
+    String officialRules() { return read("official.json"); }
+    long officialTime() { return p.getLong("officialTime", 0); }
+    void officialRules(String json) throws Exception { write("official.json", json); p.edit().putLong("officialTime", System.currentTimeMillis()).apply(); }
+
+    List<Source> sources() {
+        List<Source> out = new ArrayList<>();
+        try {
+            JSONArray a = new JSONArray(p.getString("sources", "[]"));
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.getJSONObject(i);
+                out.add(new Source(o.getString("url"), o.getBoolean("on"), o.getLong("t"), o.getInt("n")));
+            }
+        } catch (JSONException ignored) { /* treated as empty */ }
+        return out;
+    }
+
+    void sources(List<Source> list) {
+        JSONArray a = new JSONArray();
+        try {
+            for (Source s : list) a.put(new JSONObject().put("url", s.url).put("on", s.enabled).put("t", s.updated).put("n", s.sites));
+        } catch (JSONException ignored) { return; }
+        put("sources", a.toString());
+    }
+
+    void sourceRules(String url, String json) throws Exception { write(name(url), json); }
+    String sourceRules(String url) { return read(name(url)); }
+    String updateLog() { return read("updates.json"); }
+    void updateLog(String json) throws Exception { write("updates.json", json); }
+    boolean updateSeen() { return p.getBoolean("updateSeen", true); }
+    void updateSeen(boolean v) { put("updateSeen", v); }
+    void deleteSourceRules(String url) { new File(dir, name(url)).delete(); }
+
+    List<String> extraRules() {
+        List<String> out = new ArrayList<>();
+        for (Source s : sources()) {
+            String json = s.enabled ? read(name(s.url)) : null;
+            if (json != null) out.add(json);
+        }
+        return out;
+    }
+
+    private static String name(String url) { return "source-" + Integer.toHexString(url.hashCode()) + ".json"; }
+
+    // Statistics: counted only when the user takes a cleaned link
+    void record(List<LinkResult> links) {
+        SharedPreferences.Editor e = p.edit();
+        int items = 0, cleaned = 0;
+        int[] groups = new int[Kind.Group.values().length];
+        Map<String, Integer> platforms = new LinkedHashMap<>();
+        List<Entry> entries = new ArrayList<>();
+        for (LinkResult l : links) {
+            if (l.status() != LinkResult.Status.CLEANED) continue;
+            cleaned++;
+            items += l.removed().size();
+            for (Removed r : l.removed()) groups[r.kind().group.ordinal()]++;
+            String name = l.platform() == null ? l.host() : l.platform();
+            platforms.merge(name, l.removed().size(), Integer::sum);
+            entries.add(new Entry(System.currentTimeMillis(), l.cleaned(), l.host(), name, l.removed().size(), !l.keptIds().isEmpty()));
+        }
+        String today = LocalDate.now().toString();
+        e.putInt("total", total() + items).putInt("links", links() + cleaned)
+                .putInt("today", today() + items).putString("day", today);
+        for (int i = 0; i < groups.length; i++) e.putInt("g" + i, group(i) + groups[i]);
+        try {
+            JSONObject o = new JSONObject(p.getString("platforms", "{}"));
+            for (Map.Entry<String, Integer> m : platforms.entrySet()) o.put(m.getKey(), o.optInt(m.getKey()) + m.getValue());
+            e.putString("platforms", o.toString());
+            // Counts per day and platform, so charts can be added later. One year at most.
+            JSONObject days = new JSONObject(p.getString("days_by_platform", "{}"));
+            JSONObject day = days.optJSONObject(today);
+            if (day == null) days.put(today, day = new JSONObject());
+            for (Map.Entry<String, Integer> m : platforms.entrySet()) day.put(m.getKey(), day.optInt(m.getKey()) + m.getValue());
+            String oldest = LocalDate.now().minusYears(1).toString();
+            for (java.util.Iterator<String> it = days.keys(); it.hasNext(); ) if (it.next().compareTo(oldest) < 0) it.remove();
+            e.putString("days_by_platform", days.toString());
+        } catch (JSONException ignored) { /* keep the other counters */ }
+        e.apply();
+        if (keepHistory()) {
+            List<Entry> all = history();
+            all.addAll(0, entries);
+            saveHistory(all);
+        }
+    }
+
+    int total() { return p.getInt("total", 0); }
+    int links() { return p.getInt("links", 0); }
+    int today() { return LocalDate.now().toString().equals(p.getString("day", "")) ? p.getInt("today", 0) : 0; }
+    int group(int i) { return p.getInt("g" + i, 0); }
+
+    List<Map.Entry<String, Integer>> topPlatforms() {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        try {
+            JSONObject o = new JSONObject(p.getString("platforms", "{}"));
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) { String k = it.next(); m.put(k, o.getInt(k)); }
+        } catch (JSONException ignored) { /* empty */ }
+        List<Map.Entry<String, Integer>> l = new ArrayList<>(m.entrySet());
+        l.sort((a, b) -> b.getValue() - a.getValue());
+        return l;
+    }
+
+    void clearStats() {
+        SharedPreferences.Editor e = p.edit().remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform");
+        for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
+        e.apply();
+    }
+
+    // History: cleaned links only
+    synchronized List<Entry> history() {
+        List<Entry> out = new ArrayList<>();
+        String json = read("history.json");
+        if (json != null) try {
+            JSONArray a = new JSONArray(json);
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.getJSONObject(i);
+                out.add(new Entry(o.getLong("t"), o.getString("u"), o.getString("h"), o.getString("p"), o.getInt("n"), o.optBoolean("k")));
+            }
+        } catch (JSONException ignored) { /* treated as empty */ }
+        return out;
+    }
+
+    synchronized void saveHistory(List<Entry> list) {
+        long oldest = historyDays() == 0 ? 0 : System.currentTimeMillis() - historyDays() * 86_400_000L;
+        JSONArray a = new JSONArray();
+        try {
+            for (Entry e : list) if (e.time >= oldest && a.length() < MAX_HISTORY) {
+                a.put(new JSONObject().put("t", e.time).put("u", e.url).put("h", e.host).put("p", e.platform).put("n", e.count).put("k", e.partial));
+            }
+            if (a.length() == 0) new File(dir, "history.json").delete();
+            else write("history.json", a.toString());
+        } catch (Exception ignored) { /* nothing else depends on it */ }
+    }
+
+    void pruneHistory() { saveHistory(history()); }
+    void clearHistory() { saveHistory(Collections.emptyList()); }
+
+    private void put(String k, String v) { p.edit().putString(k, v).apply(); }
+    private void put(String k, boolean v) { p.edit().putBoolean(k, v).apply(); }
+
+    private String read(String name) {
+        try { return new String(Files.readAllBytes(new File(dir, name).toPath()), StandardCharsets.UTF_8); } catch (Exception e) { return null; }
+    }
+
+    private void write(String name, String text) throws Exception {
+        File tmp = new File(dir, name + ".tmp");
+        try (FileOutputStream out = new FileOutputStream(tmp)) { out.write(text.getBytes(StandardCharsets.UTF_8)); }
+        if (!tmp.renameTo(new File(dir, name))) throw new java.io.IOException("rename");
+    }
+}

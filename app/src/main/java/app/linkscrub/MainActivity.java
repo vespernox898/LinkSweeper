@@ -1,0 +1,757 @@
+package app.linkscrub;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.text.InputType;
+import android.text.TextUtils;
+import android.text.format.DateUtils;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.NumberPicker;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import app.linkscrub.core.Hash;
+import app.linkscrub.core.Kind;
+import app.linkscrub.core.RuleDiff;
+import app.linkscrub.core.Rules;
+import app.linkscrub.core.ScanResult;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.IntConsumer;
+import rikka.shizuku.Shizuku;
+
+/** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
+public final class MainActivity extends Activity {
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL}, NIGHTS = {"system", "light", "dark"}, FREQS = {"off", "day", "week", "month"};
+
+    private App app;
+    private Store store;
+    private Theme t;
+    private Ui ui;
+    private LinearLayout page;
+    private final Deque<Runnable> stack = new ArrayDeque<>();
+    private boolean updating, advanced;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        app = App.get;
+        store = app.store;
+        stack.push(store.asked() ? this::home : this::welcome);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        app.onStatus = this::render;
+        app.connect();
+        render();
+    }
+
+    @Override protected void onPause() { super.onPause(); app.onStatus = () -> { }; }
+
+    @Override public void onBackPressed() {
+        if (stack.size() > 1) { stack.pop(); render(); } else super.onBackPressed();
+    }
+
+    private void go(Runnable screen) { stack.push(screen); render(); }
+
+    private void render() {
+        if (isDestroyed()) return;
+        int y = page != null && page.getParent() instanceof ScrollView old && old.getTag() == stack.peek() ? old.getScrollY() : 0;
+        t = Theme.of(this, store);
+        ui = new Ui(this, t);
+        page = ui.column();
+        page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(24));
+        ScrollView scroll = new ScrollView(this);
+        scroll.setTag(stack.peek());
+        scroll.setBackground(t.screen());
+        scroll.setClipToPadding(false);
+        scroll.addView(page);
+        scroll.setOnApplyWindowInsetsListener((v, in) -> {
+            android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, i.top, i.right, i.bottom);
+            return in;
+        });
+        stack.peek().run();
+        setContentView(scroll);
+        int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        getWindow().getInsetsController().setSystemBarsAppearance(t.dark ? 0 : light, light);
+        if (y > 0) scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    // Building blocks
+
+    private void title(String s) {
+        LinearLayout l = ui.line();
+        l.setMinimumHeight(t.dp(52));
+        if (stack.size() > 1) l.addView(iconButton(R.drawable.ic_back, getString(R.string.back), this::onBackPressed));
+        TextView v = ui.bold(s, 25);
+        v.setPadding(t.dp(6), 0, 0, 0);
+        l.addView(v, Ui.weight(1));
+        page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
+    }
+
+    private View iconButton(int res, String label, Runnable click) {
+        FrameLayout f = new FrameLayout(this);
+        f.addView(ui.icon(res, t.fg, 22), new FrameLayout.LayoutParams(t.dp(22), t.dp(22), Gravity.CENTER));
+        f.setLayoutParams(new LinearLayout.LayoutParams(t.dp(44), t.dp(44)));
+        f.setContentDescription(label);
+        f.setBackground(ui.press(null));
+        f.setOnClickListener(v -> click.run());
+        return f;
+    }
+
+    private void para(LinearLayout into, String s, int color) {
+        TextView v = ui.text(s, 14, color);
+        v.setPadding(0, t.dp(3), 0, t.dp(5));
+        into.addView(v);
+    }
+
+    private LinearLayout addCard(boolean list) { LinearLayout l = list ? ui.listCard() : ui.card(); page.addView(l); return l; }
+
+    private String when(long time) {
+        if (time == 0) return getString(R.string.never);
+        long age = System.currentTimeMillis() - time;
+        if (age >= 0 && age < 60_000) return getString(R.string.just_now);
+        return DateUtils.formatDateTime(this, time, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_ALL);
+    }
+
+    private String onOff(boolean v) { return getString(v ? R.string.on : R.string.off); }
+
+    private void toast(int res) { Toast.makeText(this, res, Toast.LENGTH_SHORT).show(); }
+
+    private AlertDialog.Builder dialog() {
+        return new AlertDialog.Builder(this, t.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert);
+    }
+
+    private void choose(int title, String[] names, int now, IntConsumer pick) {
+        dialog().setTitle(title).setSingleChoiceItems(names, now, (d, i) -> { d.dismiss(); pick.accept(i); render(); }).show();
+    }
+
+    private void confirm(int message, int yes, Runnable action) {
+        dialog().setMessage(message).setNegativeButton(R.string.cancel, null).setPositiveButton(yes, (d, i) -> { action.run(); render(); }).show();
+    }
+
+    private static int index(String[] a, String v) { for (int i = 0; i < a.length; i++) if (a[i].equals(v)) return i; return 0; }
+
+    // Screens
+
+    /** Android keeps the choice, so the same setting also appears in the system's app info. Needs Android 13. */
+    private void languageRow() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return;
+        android.app.LocaleManager lm = getSystemService(android.app.LocaleManager.class);
+        String[] tags = getResources().getStringArray(R.array.language_tags), names = getResources().getStringArray(R.array.language_names);
+        names[0] = getString(R.string.follow_system);
+        int now = index(tags, lm.getApplicationLocales().toLanguageTags());
+        LinearLayout l = addCard(true);
+        ui.row(l, getString(R.string.language), names[now], () -> choose(R.string.language, names, now,
+                i -> lm.setApplicationLocales(android.os.LocaleList.forLanguageTags(tags[i]))));
+    }
+
+    /** Asked before any permission. Declining still opens the app, with the listener and scheduled updates off. */
+    private void welcome() {
+        title(getString(R.string.consent_title));
+        languageRow();
+        LinearLayout c = addCard(false);
+        for (String s : getResources().getStringArray(R.array.consent_points)) para(c, s, t.fg);
+        LinearLayout more = addCard(true);
+        ui.row(more, getString(R.string.disclaimer), "", () -> go(this::disclaimer));
+        ui.row(more, getString(R.string.privacy), "", () -> go(this::privacy));
+        LinearLayout u = addCard(false);
+        u.addView(ui.bold(getString(R.string.welcome_update), 16));
+        para(u, getString(R.string.welcome_update_text), t.muted);
+        String[] names = {getString(R.string.manual), getString(R.string.auto_daily)};
+        u.addView(ui.segments(names, store.autoUpdate().equals("off") ? 0 : 1, i -> {
+            if ((i == 0) != store.autoUpdate().equals("off")) store.autoUpdate(i == 0 ? "off" : "day");
+            AutoUpdate.reschedule(this, store);
+            render();
+        }), ui.margins(-1, -2, 0, 8, 0, 0));
+        page.addView(ui.button(getString(R.string.agree), true, () -> decide(true)), ui.margins(-1, -2, 0, 4, 0, 10));
+        page.addView(ui.button(getString(R.string.not_now), false, () -> decide(false)), ui.margins(-1, -2, 0, 0, 0, 0));
+    }
+
+    private void decide(boolean yes) {
+        store.consent(yes);
+        AutoUpdate.arm(this, store);
+        if (yes) {
+            if (!store.autoUpdate().equals("off")) askNotify();
+            app.connect();
+        } else app.stopListening();
+        stack.clear();
+        go(this::home);
+    }
+
+    private void disclaimer() {
+        title(getString(R.string.disclaimer));
+        LinearLayout c = addCard(false);
+        for (String s : getResources().getStringArray(R.array.disclaimer_points)) para(c, s, t.fg);
+    }
+
+    private void home() {
+        LinearLayout head = ui.line();
+        head.setMinimumHeight(t.dp(52));
+        TextView name = ui.bold(getString(R.string.app_name), 25);
+        name.setPadding(t.dp(6), 0, t.dp(10), 0);
+        TextView chip = ui.chip(getString(updating ? R.string.net_updating : store.localMode() ? R.string.mode_offline : R.string.mode_local));
+        chip.setOnClickListener(v -> go(this::privacy));
+        head.addView(name);
+        head.addView(chip);
+        head.addView(new View(this), Ui.weight(1));
+        FrameLayout up = (FrameLayout) iconButton(R.drawable.ic_update, getString(R.string.update_center), () -> go(this::updates));
+        if (!store.updateSeen()) {
+            View dot = new View(this);
+            dot.setBackground(t.shape(t.badge, 0, 5));
+            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(t.dp(9), t.dp(9), Gravity.TOP | Gravity.END);
+            p.setMargins(0, t.dp(8), t.dp(8), 0);
+            up.addView(dot, p);
+        }
+        head.addView(up);
+        page.addView(head, ui.margins(-1, -2, 0, 0, 0, 10));
+
+        setup();
+        if (store.showStats()) stats();
+
+        List<Store.Entry> history = store.history();
+        if (!history.isEmpty()) {
+            LinearLayout h = addCard(true);
+            for (Store.Entry e : history.subList(0, Math.min(3, history.size()))) entry(h, e, null);
+            ui.row(h, getString(R.string.history), getString(R.string.see_all), () -> go(this::historyScreen));
+        }
+
+        LinearLayout l = addCard(true);
+        ui.toggle(l, getString(R.string.local_mode), store.localMode(), v -> {
+            store.localMode(v);
+            AutoUpdate.arm(this, store);
+            render();
+        });
+        para(l, getString(store.localMode() ? R.string.local_on_text : R.string.local_off_text), store.localMode() ? t.danger : t.muted);
+        ui.row(l, getString(R.string.try_link), "", () -> go(this::tryLink));
+        ui.row(l, getString(R.string.settings), "", () -> go(this::settings));
+    }
+
+    /** Shown only while something is missing. */
+    private void setup() {
+        if (!store.consented()) {
+            LinearLayout off = addCard(false);
+            off.addView(ui.bold(getString(R.string.consent_off), 17));
+            para(off, getString(R.string.consent_off_text), t.muted);
+            off.addView(ui.smallButton(getString(R.string.consent_review), () -> go(this::welcome)), ui.margins(-1, -2, 0, 4, 0, 0));
+            return;
+        }
+        boolean overlay = Settings.canDrawOverlays(this), running = App.shizukuRunning(), granted = App.shizukuGranted();
+        if (overlay && granted && app.listening) return;
+        LinearLayout c = addCard(false);
+        c.addView(ui.bold(getString(R.string.setup_title), 17));
+        if (!running) {
+            para(c, getString(R.string.setup_no_shizuku), t.muted);
+        } else if (!granted) {
+            para(c, getString(R.string.setup_shizuku), t.muted);
+            c.addView(ui.smallButton(getString(R.string.allow_shizuku), () -> Shizuku.requestPermission(1)), ui.margins(-1, -2, 0, 4, 0, 6));
+        } else if (!app.listening) para(c, getString(R.string.setup_connecting), t.muted);
+        if (!overlay) {
+            para(c, getString(R.string.setup_overlay), t.muted);
+            c.addView(ui.smallButton(getString(R.string.allow_overlay), () ->
+                    startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())))), ui.margins(-1, -2, 0, 4, 0, 0));
+        }
+    }
+
+    private void stats() {
+        LinearLayout c = addCard(false);
+        c.addView(ui.text(getString(R.string.stats_today), 13, t.muted));
+        TextView big = ui.bold(String.format(Locale.getDefault(), "%,d", store.today()), 46);
+        big.setIncludeFontPadding(false);
+        c.addView(big);
+        c.addView(ui.text(store.total() == 0 ? getString(R.string.stats_empty) : getString(R.string.stats_total, store.total(), store.links()), 13.5f, t.muted));
+        if (store.total() == 0) return;
+        int[] names = {R.string.group_identity, R.string.group_source, R.string.group_affiliate, R.string.group_other}, values = new int[4], colors = t.groupColors();
+        for (int i = 0; i < 4; i++) values[i] = store.group(i);
+        c.addView(new Ui.Bar(this, values, colors, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 14, 0, 8));
+        for (int i = 0; i < 4; i += 2) {
+            LinearLayout l = ui.line();
+            for (int k = i; k < i + 2; k++) {
+                View dot = new View(this);
+                dot.setBackground(t.shape(colors[k], 0, 3));
+                l.addView(dot, ui.margins(9, 9, k > i ? 18 : 0, 0, 7, 0));
+                l.addView(ui.text(getString(names[k]), 13, t.muted), Ui.weight(k == i ? 1.3f : 1));
+                l.addView(ui.bold(String.valueOf(values[k]), 13));
+            }
+            c.addView(l, ui.margins(-1, -2, 0, 3, 0, 0));
+        }
+        List<Map.Entry<String, Integer>> top = store.topPlatforms();
+        if (!top.isEmpty()) {
+            List<String> parts = new ArrayList<>();
+            for (Map.Entry<String, Integer> e : top.subList(0, Math.min(3, top.size()))) parts.add(ui.platformName(e.getKey()) + " " + e.getValue());
+            TextView v = ui.text(getString(R.string.stats_top, String.join(getString(R.string.list_sep), parts)), 13, t.muted);
+            v.setPadding(0, t.dp(8), 0, 0);
+            c.addView(v);
+        }
+    }
+
+    private void entry(LinearLayout into, Store.Entry e, Runnable delete) {
+        ui.divider(into);
+        LinearLayout l = ui.line();
+        l.setPadding(0, t.dp(9), 0, t.dp(9));
+        l.addView(ui.platformIcon(e.platform(), 38));
+        LinearLayout mid = ui.column();
+        TextView url = ui.mono(e.url().replaceFirst("^https?://(www\\.)?", ""), 13);
+        url.setSingleLine();
+        url.setEllipsize(TextUtils.TruncateAt.END);
+        Ui.add(mid, url, ui.text(getString(e.partial() ? R.string.entry_partial : R.string.entry, ui.platformName(e.platform()), e.count(), when(e.time())), 12, t.muted));
+        LinearLayout.LayoutParams p = Ui.weight(1);
+        p.setMargins(t.dp(12), 0, t.dp(6), 0);
+        l.addView(mid, p);
+        l.addView(delete == null ? ui.icon(R.drawable.ic_copy, t.muted, 19) : iconButton(R.drawable.ic_close, getString(R.string.delete), delete));
+        l.setBackground(ui.press(null));
+        l.setOnClickListener(v -> { Popup.write(app, e.url()); toast(R.string.copied); });
+        into.addView(l);
+    }
+
+    private void historyScreen() {
+        title(getString(R.string.history));
+        List<Store.Entry> all = store.history();
+        para(page, getString(all.isEmpty() ? R.string.history_empty : R.string.history_text), t.muted);
+        if (!all.isEmpty()) {
+            LinearLayout h = addCard(true);
+            for (Store.Entry e : all) entry(h, e, () -> { List<Store.Entry> now = store.history(); now.remove(e); store.saveHistory(now); render(); });
+            page.addView(ui.button(getString(R.string.delete_all), false, () -> confirm(R.string.delete_all_ask, R.string.delete_all, store::clearHistory)), ui.margins(-1, -2, 0, 0, 0, 12));
+        }
+        LinearLayout c = addCard(true);
+        historyOptions(c);
+    }
+
+    private void historyOptions(LinearLayout c) {
+        ui.toggle(c, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);
+        autoDelete(c);
+    }
+
+    private void autoDelete(LinearLayout c) {
+        int[] days = {1, 7, 30, 0};
+        String[] names = getResources().getStringArray(R.array.history_days);
+        int now = 1;
+        for (int i = 0; i < days.length; i++) if (days[i] == store.historyDays()) now = i;
+        int at = now;
+        ui.row(c, getString(R.string.auto_delete), names[at], () -> choose(R.string.auto_delete, names, at, i -> { store.historyDays(days[i]); store.pruneHistory(); }));
+    }
+
+    private void tryLink() {
+        title(getString(R.string.try_link));
+        LinearLayout c = addCard(false);
+        para(c, getString(R.string.try_text), t.muted);
+        EditText in = field(c, "https://", "", 3);
+        c.addView(ui.button(getString(R.string.check), true, () -> {
+            String text = in.getText().toString();
+            app.work.execute(() -> {
+                ScanResult r;
+                try { r = app.scrubber().scan(text); } catch (Exception e) { return; }
+                app.main.post(() -> { if (r.isInteresting()) app.popup.show(r); else toast(R.string.try_nothing); });
+            });
+        }), ui.margins(-1, -2, 0, 10, 0, 0));
+    }
+
+    private EditText field(LinearLayout into, String hint, String value, int lines) {
+        EditText e = new EditText(this);
+        e.setHint(hint);
+        e.setText(value);
+        e.setTextColor(t.fg);
+        e.setHintTextColor(Theme.faded(t.muted, .7f));
+        e.setTextSize(14);
+        e.setTypeface(android.graphics.Typeface.MONOSPACE);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        e.setMinLines(lines);
+        e.setGravity(Gravity.TOP);
+        e.setBackground(t.shape(t.inset, t.insetLine, t.radiusInset));
+        e.setPadding(t.dp(13), t.dp(11), t.dp(13), t.dp(11));
+        into.addView(e, ui.margins(-1, -2, 0, 6, 0, 0));
+        return e;
+    }
+
+    private void settings() {
+        title(getString(R.string.settings));
+        languageRow();
+        LinearLayout c = addCard(false);
+        c.addView(ui.text(getString(R.string.style), 13, t.muted));
+        c.addView(ui.segments(getResources().getStringArray(R.array.styles), index(STYLES, store.style()), i -> { store.style(STYLES[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
+        c.addView(ui.text(getString(R.string.night), 13, t.muted));
+        c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+
+        LinearLayout r = addCard(true);
+        ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
+        ui.toggle(r, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);
+        ui.toggle(r, getString(R.string.show_stats), store.showStats(), store::showStats);
+
+        LinearLayout a = addCard(true);
+        ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); });
+        if (advanced) {
+            ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size()), () -> go(this::custom));
+            ui.row(a, getString(R.string.sources), String.valueOf(store.sources().size()), () -> go(this::sources));
+            ui.row(a, getString(R.string.excluded), String.valueOf(installedExcluded()), () -> go(this::excluded));
+            autoDelete(a);
+            ui.row(a, getString(R.string.reset_stats), "", () -> confirm(R.string.reset_stats_ask, R.string.reset_stats, store::clearStats));
+        }
+
+        LinearLayout p = addCard(true);
+        ui.row(p, getString(R.string.consent), store.consented() ? when(store.consentTime()) : getString(R.string.off), () -> {
+            if (store.consented()) confirm(R.string.withdraw_ask, R.string.withdraw, () -> { store.consent(false); app.stopListening(); AutoUpdate.arm(this, store); });
+            else go(this::welcome);
+        });
+        ui.row(p, getString(R.string.privacy), "", () -> go(this::privacy));
+        ui.row(p, getString(R.string.disclaimer), "", () -> go(this::disclaimer));
+        ui.row(p, getString(R.string.about), BuildConfig.VERSION_NAME, () -> go(this::about));
+    }
+
+    private void about() {
+        title(getString(R.string.about));
+        LinearLayout c = addCard(false);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(R.mipmap.ic_launcher);
+        c.addView(icon, ui.margins(76, 76, 0, 8, 0, 10));
+        c.addView(ui.bold(getString(R.string.app_name), 21));
+        c.addView(ui.text(BuildConfig.VERSION_NAME, 14, t.muted));
+        LinearLayout l = addCard(true);
+        ui.row(l, getString(R.string.changelog), "", () -> go(this::changelog));
+        ui.row(l, getString(R.string.developer), "vespernox898", () -> open("https://github.com/vespernox898"));
+        ui.row(l, getString(R.string.license), "GPL-3.0", () -> open("https://www.gnu.org/licenses/gpl-3.0.html"));
+        LinearLayout o = addCard(true);
+        ui.row(o, "ClearURLs Rules", "LGPL-3.0", () -> open("https://github.com/ClearURLs/Rules"));
+        ui.row(o, "Untracker", getString(R.string.adapted, "Apache-2.0"), () -> open("https://github.com/zhanghai/Untracker"));
+        ui.row(o, "Shizuku API", "MIT", () -> open("https://github.com/RikkaApps/Shizuku-API"));
+        para(page, getString(R.string.about_links), t.muted);
+    }
+
+    /** Ships with the app, so it also works offline. Newest version first; keep in step with CHANGELOG.md. */
+    private void changelog() {
+        title(getString(R.string.changelog));
+        LinearLayout c = addCard(false);
+        c.addView(ui.bold("0.1.0", 17));
+        c.addView(ui.text(getString(R.string.first_version), 13, t.muted));
+        for (String s : getResources().getStringArray(R.array.changes_0_1_0)) para(c, s, t.fg);
+    }
+
+    /** Opens the browser; the app itself does not connect. */
+    private void open(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (android.content.ActivityNotFoundException e) { toast(R.string.no_browser); }
+    }
+
+    private void privacy() {
+        title(getString(R.string.privacy));
+        LinearLayout c = addCard(false);
+        for (String s : getResources().getStringArray(R.array.privacy_points)) para(c, s, t.fg);
+        LinearLayout n = addCard(true);
+        ui.row(n, getString(R.string.last_network), store.netTime() == 0 ? getString(R.string.never) : when(store.netTime()) + "\n" + store.netHost(), null);
+    }
+
+    // Updates
+
+    private String autoSummary() {
+        if (store.localMode()) return getString(R.string.paused_local);
+        if (!store.consented() && !store.autoUpdate().equals("off")) return getString(R.string.paused_consent);
+        String f = getResources().getStringArray(R.array.freqs)[index(FREQS, store.autoUpdate())];
+        return store.autoUpdate().equals("off") ? f : f + " " + clock(store.autoMinute());
+    }
+
+    private static String clock(int m) { return String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60); }
+
+    private void updates() {
+        store.updateSeen(true);
+        title(getString(R.string.update_center));
+        List<UpdateLog.Run> runs = UpdateLog.load(store);
+        LinearLayout c = addCard(true);
+        ui.row(c, getString(R.string.app_version), BuildConfig.VERSION_NAME, null);
+        ui.row(c, getString(R.string.builtin_rules), getString(R.string.with_app), () -> go(() -> source(getString(R.string.builtin_rules), null, 0)));
+        ui.row(c, "ClearURLs", status(runs, Store.OFFICIAL_URL, store.officialTime()), () -> go(() -> source("ClearURLs", Store.OFFICIAL_URL, store.officialTime())));
+        for (Store.Source s : store.sources()) {
+            ui.row(c, Net.host(s.url()), s.enabled() ? status(runs, s.url(), s.updated()) : getString(R.string.off), () -> go(() -> source(Net.host(s.url()), s.url(), s.updated())));
+        }
+        TextView b = ui.button(getString(updating ? R.string.net_updating : R.string.update_now), true, this::updateNow);
+        boolean can = !updating && !store.localMode();
+        b.setEnabled(can);
+        if (!can) b.setAlpha(.5f);
+        page.addView(b, ui.margins(-1, -2, 0, 0, 0, 12));
+        if (store.localMode()) para(page, getString(R.string.local_on_text), t.danger);
+
+        LinearLayout a = addCard(true);
+        String[] freqs = getResources().getStringArray(R.array.freqs);
+        int now = index(FREQS, store.autoUpdate());
+        ui.row(a, getString(R.string.auto_update), freqs[now], () -> choose(R.string.auto_update, freqs, now, i -> {
+            store.autoUpdate(FREQS[i]);
+            AutoUpdate.reschedule(this, store);
+            if (i > 0) askNotify();
+        }));
+        if (now > 0) {
+            ui.row(a, getString(R.string.auto_time), clock(store.autoMinute()), this::pickTime);
+            ui.toggle(a, getString(R.string.auto_notify), store.autoNotify(), v -> { store.autoNotify(v); if (v) askNotify(); });
+            para(a, store.localMode() ? getString(R.string.paused_local) : !store.consented() ? getString(R.string.paused_consent) : getString(R.string.auto_next, when(store.autoNext())), t.muted);
+        }
+
+        for (UpdateLog.Run run : runs) {
+            LinearLayout l = addCard(true);
+            ui.row(l, when(run.time()), getString(run.auto() ? R.string.run_auto : R.string.run_manual), null);
+            for (UpdateLog.Result r : run.results()) if (r.error() != null) {
+                ui.divider(l);
+                para(l, getString(R.string.run_failed, r.name(), r.error()), t.danger);
+            }
+            Map<String, List<Object[]>> byPlatform = byPlatform(run);
+            for (Map.Entry<String, List<Object[]>> e : byPlatform.entrySet()) {
+                int add = 0, del = 0;
+                for (Object[] o : e.getValue()) { add += ((RuleDiff.Change) o[1]).added().size(); del += ((RuleDiff.Change) o[1]).removed().size(); }
+                ui.row(l, e.getKey(), counts(add, del), () -> go(() -> change(e.getKey(), e.getValue(), run.time())));
+            }
+            if (byPlatform.isEmpty() && run.failed().size() < run.results().size()) { ui.divider(l); para(l, getString(R.string.run_same), t.muted); }
+        }
+    }
+
+    private String counts(int add, int del) {
+        List<String> p = new ArrayList<>();
+        if (add > 0) p.add(getString(R.string.added_n, add));
+        if (del > 0) p.add(getString(R.string.removed_n, del));
+        return String.join(getString(R.string.list_sep), p);
+    }
+
+    private Map<String, List<Object[]>> byPlatform(UpdateLog.Run run) {
+        Map<String, List<Object[]>> m = new TreeMap<>();
+        Rules names;
+        try { names = Rules.load("{\"providers\":{\"a\":{\"urlPattern\":\"a\"}}}", List.of(), null); } catch (Exception e) { return m; }
+        for (UpdateLog.Result r : run.results()) for (RuleDiff.Change c : r.changes()) {
+            String p = names.platformOf(c.site());
+            m.computeIfAbsent(p == null ? getString(R.string.general) : ui.platformName(p), k -> new ArrayList<>()).add(new Object[]{r, c});
+        }
+        return m;
+    }
+
+    private String status(List<UpdateLog.Run> runs, String url, long updated) {
+        for (UpdateLog.Run run : runs) for (UpdateLog.Result r : run.results()) {
+            if (r.url().equals(url)) return r.error() == null ? getString(R.string.updated_at, when(run.time())) : getString(R.string.failed_at, when(run.time()));
+        }
+        return updated == 0 ? getString(R.string.bundled, Rules.BUNDLED_DATE) : when(updated);
+    }
+
+    /** Every rule that changed for one platform, and where it came from. */
+    private void change(String platform, List<Object[]> items, long time) {
+        title(platform);
+        for (Object[] o : items) {
+            UpdateLog.Result r = (UpdateLog.Result) o[0];
+            RuleDiff.Change c = (RuleDiff.Change) o[1];
+            LinearLayout l = addCard(false);
+            for (RuleDiff.Line x : c.added()) rule(l, x, true);
+            for (RuleDiff.Line x : c.removed()) rule(l, x, false);
+            LinearLayout s = addCard(true);
+            ui.row(s, getString(R.string.from_source), r.name(), null);
+            ui.row(s, getString(R.string.entry_name), c.site(), null);
+            ui.row(s, getString(R.string.time), when(time), null);
+            hash(s, r.url(), r.sha(), r.verified());
+        }
+    }
+
+    private void rule(LinearLayout l, RuleDiff.Line x, boolean added) {
+        ui.divider(l);
+        TextView name = ui.mono((added ? "+ " : "- ") + (x.type().equals("rules") || x.type().equals("referralMarketing") ? x.readable() : x.pattern()), 13.5f);
+        name.setTextColor(added ? t.fg : t.danger);
+        name.setTextIsSelectable(true);
+        name.setPadding(0, t.dp(8), 0, 0);
+        l.addView(name);
+        String what = switch (x.type()) {
+            case "rules", "referralMarketing" -> getString(R.string.rule_param, getString(Popup.meaning(Kind.of(x.readable()))));
+            case "exceptions" -> getString(R.string.rule_exception);
+            case "redirections" -> getString(R.string.rule_redirect);
+            case "rawRules" -> getString(R.string.rule_raw);
+            default -> getString(R.string.rule_site);
+        };
+        TextView v = ui.text(what, 12.5f, t.muted);
+        v.setPadding(0, 0, 0, t.dp(8));
+        l.addView(v);
+    }
+
+    private void hash(LinearLayout into, String url, String sha, boolean verified) {
+        if (url != null) ui.row(into, getString(R.string.address), url, () -> { Popup.write(app, url); toast(R.string.copied); });
+        ui.row(into, "SHA-256", getString(verified ? R.string.hash_verified : R.string.hash_local), () -> { Popup.write(app, sha); toast(R.string.copied); });
+        TextView v = ui.mono(sha, 12);
+        v.setTextIsSelectable(true);
+        v.setPadding(0, 0, 0, t.dp(12));
+        into.addView(v);
+    }
+
+    /** One rule file as it is on the device right now. */
+    private void source(String name, String url, long updated) {
+        title(name);
+        String json = null;
+        boolean official = Store.OFFICIAL_URL.equals(url);
+        try {
+            json = url == null ? Rules.bundledSites() : official ? store.officialRules() : store.sourceRules(url);
+            if (json == null && official) json = Rules.bundledClearUrls();
+        } catch (Exception ignored) { /* shown as missing */ }
+        LinearLayout c = addCard(true);
+        ui.row(c, getString(R.string.updated), url == null ? getString(R.string.with_app) : updated == 0 ? getString(R.string.bundled, Rules.BUNDLED_DATE) : when(updated), null);
+        if (json == null) { ui.row(c, getString(R.string.no_file), "", null); return; }
+        String sha = Hash.sha256(json);
+        boolean verified = false;
+        if (official && updated > 0) for (UpdateLog.Run run : UpdateLog.load(store)) for (UpdateLog.Result r : run.results()) verified |= r.verified() && r.sha().equals(sha);
+        hash(c, url, sha, verified);
+        para(page, getString(verified ? R.string.hash_verified_text : R.string.hash_local_text), t.muted);
+    }
+
+    private void updateNow() {
+        updating = true;
+        render();
+        app.work.execute(() -> {
+            UpdateLog.Run run = Net.updateRules(store, false);
+            app.rulesChanged();
+            app.main.post(() -> {
+                updating = false;
+                toast(run.failed().isEmpty() ? R.string.update_ok : R.string.update_failed);
+                if (!isDestroyed()) render();
+            });
+        });
+    }
+
+    private void askNotify() {
+        if (store.autoNotify() && android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
+        }
+    }
+
+    /** Two wheels, like an alarm clock. */
+    private void pickTime() {
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER);
+        NumberPicker h = wheel(23, store.autoMinute() / 60), m = wheel(59, store.autoMinute() % 60);
+        TextView colon = ui.bold(":", 22);
+        colon.setPadding(t.dp(12), 0, t.dp(12), 0);
+        Ui.add(l, h, colon, m);
+        dialog().setTitle(R.string.auto_time).setView(l).setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.save, (d, i) -> {
+            h.clearFocus();
+            m.clearFocus();
+            store.autoMinute(h.getValue() * 60 + m.getValue());
+            AutoUpdate.reschedule(this, store);
+            render();
+        }).show();
+    }
+
+    private NumberPicker wheel(int max, int value) {
+        NumberPicker n = new NumberPicker(this);
+        n.setMinValue(0);
+        n.setMaxValue(max);
+        n.setFormatter(v -> String.format(Locale.ROOT, "%02d", v));
+        n.setValue(value);
+        n.setTextColor(t.fg);
+        n.setTextSize(t.dp(22));
+        n.setDescendantFocusability(NumberPicker.FOCUS_BLOCK_DESCENDANTS); // wheel only, so no keyboard covers the buttons
+        return n;
+    }
+
+    // Rules the user controls
+
+    private void sources() {
+        title(getString(R.string.sources));
+        para(page, getString(R.string.sources_text), t.muted);
+        for (Store.Source s : store.sources()) {
+            LinearLayout c = addCard(true);
+            ui.toggle(c, Net.host(s.url()), s.enabled(), v -> { editSource(s.url(), v); app.rulesChanged(); });
+            ui.row(c, getString(R.string.updated), when(s.updated()) + getString(R.string.list_sep) + getString(R.string.sites_n, s.sites()), () -> go(() -> source(Net.host(s.url()), s.url(), s.updated())));
+            ui.row(c, getString(R.string.delete), "", () -> confirm(R.string.source_delete_ask, R.string.delete, () -> { editSource(s.url(), null); store.deleteSourceRules(s.url()); app.rulesChanged(); }));
+        }
+        LinearLayout c = addCard(false);
+        c.addView(ui.bold(getString(R.string.source_add), 16));
+        para(c, getString(R.string.source_warn), t.muted);
+        EditText in = field(c, "https://example.com/rules.json", "", 1);
+        TextView b = ui.button(getString(R.string.source_add), true, () -> addSource(in.getText().toString().trim()));
+        if (store.localMode()) { b.setEnabled(false); b.setAlpha(.5f); }
+        c.addView(b, ui.margins(-1, -2, 0, 10, 0, 0));
+        if (store.localMode()) para(c, getString(R.string.source_offline), t.danger);
+    }
+
+    /** enabled = null removes the source. */
+    private void editSource(String url, Boolean enabled) {
+        List<Store.Source> l = store.sources();
+        if (enabled == null) l.removeIf(s -> s.url().equals(url));
+        else l.replaceAll(s -> s.url().equals(url) ? new Store.Source(url, enabled, s.updated(), s.sites()) : s);
+        store.sources(l);
+    }
+
+    private void addSource(String url) {
+        if (!url.startsWith("https://")) { toast(R.string.source_https); return; }
+        for (Store.Source s : store.sources()) if (s.url().equals(url)) { toast(R.string.source_exists); return; }
+        toast(R.string.net_updating);
+        app.work.execute(() -> {
+            try {
+                Store.Source s = Net.fetchSource(url, store);
+                List<Store.Source> l = store.sources();
+                l.add(s);
+                store.sources(l);
+                app.rulesChanged();
+                app.main.post(this::render);
+            } catch (Exception e) { app.main.post(() -> toast(R.string.source_bad)); }
+        });
+    }
+
+    private void custom() {
+        title(getString(R.string.custom));
+        LinearLayout c = addCard(false);
+        para(c, getString(R.string.custom_text), t.muted);
+        EditText in = field(c, "example.com: ref, share_*\nexample.org: keep id", store.customRules(), 8);
+        c.addView(ui.button(getString(R.string.save), true, () -> { store.customRules(in.getText().toString()); app.rulesChanged(); toast(R.string.saved); }), ui.margins(-1, -2, 0, 10, 0, 0));
+    }
+
+    private List<ResolveInfo> launchers() {
+        return getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
+    }
+
+    private int installedExcluded() {
+        Set<String> found = new HashSet<>(), ex = store.excluded();
+        for (ResolveInfo r : launchers()) if (ex.contains(r.activityInfo.packageName)) found.add(r.activityInfo.packageName);
+        return found.size();
+    }
+
+    private void excluded() {
+        title(getString(R.string.excluded));
+        para(page, getString(R.string.excluded_text), t.muted);
+        LinearLayout c = addCard(true);
+        c.addView(ui.text(getString(R.string.loading), 14, t.muted));
+        Runnable screen = stack.peek();
+        app.work.execute(() -> {
+            PackageManager pm = getPackageManager();
+            Map<String, String> apps = new TreeMap<>(java.text.Collator.getInstance());
+            Set<String> ex = store.excluded();
+            for (ResolveInfo r : launchers()) {
+                String pkg = r.activityInfo.packageName;
+                if (!pkg.equals(getPackageName())) apps.put((ex.contains(pkg) ? "\u0000" : "") + r.activityInfo.applicationInfo.loadLabel(pm) + "\n" + pkg, pkg);
+            }
+            app.main.post(() -> {
+                if (stack.peek() != screen) return;
+                c.removeAllViews();
+                List<Map.Entry<String, String>> sorted = new ArrayList<>(apps.entrySet());
+                sorted.sort((a, b) -> Boolean.compare(ex.contains(b.getValue()), ex.contains(a.getValue())));
+                for (Map.Entry<String, String> e : sorted) {
+                    String label = e.getKey().replace("\u0000", "");
+                    ui.toggle(c, label.substring(0, label.lastIndexOf('\n')), ex.contains(e.getValue()), v -> {
+                        Set<String> now = new HashSet<>(store.excluded());
+                        if (v) now.add(e.getValue()); else now.remove(e.getValue());
+                        store.excluded(now);
+                        app.pushExclusions();
+                    });
+                }
+            });
+        });
+    }
+}

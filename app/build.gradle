@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def keys = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace 'app.linkscrub'
+    compileSdk 37
+    buildToolsVersion '37.0.0'
+    defaultConfig {
+        applicationId 'app.linkscrub'
+        minSdk 31
+        targetSdk 36
+        versionCode 13
+        versionName '0.1.0'
+    }
+    buildFeatures { aidl true; buildConfig true }
+    signingConfigs {
+        if (keyFile.exists()) release {
+            storeFile file(keys['storeFile']); storePassword keys['storePassword']
+            keyAlias keys['keyAlias']; keyPassword keys['keyPassword']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    dependenciesInfo { includeInApk false; includeInBundle false }
+    packaging { resources { excludes += ['META-INF/*.version', 'META-INF/**/LICENSE*'] } }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}

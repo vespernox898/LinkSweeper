@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LinkScrub</string>
+    <string name="back">Back</string>
+    <string name="never">Never</string>
+    <string name="just_now">Just now</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="delete">Delete</string>
+    <string name="got_it">Got it</string>
+    <string name="loading">Loading…</string>
+    <string name="list_sep">", "</string>
+    <string name="time">Time</string>
+    <string name="welcome_update">How should rules be updated?</string>
+    <string name="welcome_update_text">Platforms change their links from time to time. You can change this later.</string>
+    <string name="manual">Only when I tap</string>
+    <string name="auto_daily">Every day</string>
+    <string name="mode_local">On device</string>
+    <string name="mode_offline">Fully offline</string>
+    <string name="net_idle">Not connected</string>
+    <string name="net_busy">Connecting</string>
+    <string name="net_done">Connected once</string>
+    <string name="net_updating">Updating rules…</string>
+    <string name="setup_title">Finish setup</string>
+    <string name="setup_no_shizuku">Shizuku is not running. LinkScrub needs it to notice when you copy something. Start Shizuku, then come back.</string>
+    <string name="setup_shizuku">Allow Shizuku access so LinkScrub can notice when you copy a link.</string>
+    <string name="allow_shizuku">Allow Shizuku</string>
+    <string name="setup_connecting">Starting the clipboard listener…</string>
+    <string name="setup_overlay">Allow display over other apps so the card can appear after you copy.</string>
+    <string name="allow_overlay">Allow display over apps</string>
+    <string name="stats_today">Tracking items removed today</string>
+    <string name="stats_empty">Copy a link with tracking and the count starts here</string>
+    <string name="stats_total">%1$,d in total from %2$,d links</string>
+    <string name="stats_top">Most from: %s</string>
+    <string name="group_identity">Sharer and device IDs</string>
+    <string name="group_source">Source tracking</string>
+    <string name="group_affiliate">Affiliate</string>
+    <string name="group_other">Other</string>
+    <string name="history">History</string>
+    <string name="see_all">See all</string>
+    <string name="history_empty">No cleaned links yet. Only cleaned links will be kept here, on this phone.</string>
+    <string name="history_text">Only cleaned links are kept, on this phone only. Tap one to copy it.</string>
+    <string name="entry">%1$s, %2$d removed, %3$s</string>
+    <string name="entry_partial">%1$s, partly cleaned, %3$s</string>
+    <string name="delete_all">Delete all</string>
+    <string name="delete_all_ask">Delete the whole history? This cannot be undone.</string>
+    <string name="keep_history">Keep history</string>
+    <string name="auto_delete">Delete automatically</string>
+    <string name="local_mode">Local mode</string>
+    <string name="local_on_text">Fully offline. Everything that works on this phone keeps working. Rules cannot be updated, so if a platform changes its links, some may not be cleaned completely. Short links cannot be expanded. Turn local mode off to update.</string>
+    <string name="local_off_text">Connects only when you tap Update or Expand, or at the update time you set.</string>
+    <string name="try_link">Try a link</string>
+    <string name="try_text">Paste a link or a share message to see what would be removed.</string>
+    <string name="check">Check</string>
+    <string name="try_nothing">No tracking found</string>
+    <string name="settings">Settings</string>
+    <string name="style">Style</string>
+    <string name="night">Light or dark</string>
+    <string name="sources">Rule sources</string>
+    <string name="custom">My rules</string>
+    <string name="excluded">Apps not checked</string>
+    <string name="show_stats">Show statistics</string>
+    <string name="reset_stats">Reset statistics</string>
+    <string name="reset_stats_ask">Set all counters back to zero?</string>
+    <string name="privacy">Privacy</string>
+    <string name="last_network">Last connection</string>
+    <string name="advanced">Advanced</string>
+    <string name="expand">Show</string>
+    <string name="collapse">Hide</string>
+    <string name="about">About</string>
+    <string name="developer">Developer</string>
+    <string name="license">License</string>
+    <string name="adapted">%s, adapted</string>
+    <string name="about_links">Links open in your browser.</string>
+    <string name="no_browser">No browser found</string>
+    <string name="update_center">Update center</string>
+    <string name="app_version">App version</string>
+    <string name="builtin_rules">Built-in site rules</string>
+    <string name="with_app">Updated with the app</string>
+    <string name="update_now">Update now</string>
+    <string name="auto_update">Automatic updates</string>
+    <string name="auto_time">Time</string>
+    <string name="auto_notify">Notify me of the result</string>
+    <string name="auto_next">Next: around %s. Battery saving may delay it a little.</string>
+    <string name="paused_local">Paused in local mode</string>
+    <string name="auto_channel">Rule updates</string>
+    <string name="update_ok">Rules updated</string>
+    <string name="update_ok_detail">Tap to see what changed</string>
+    <string name="update_failed">Rule update failed</string>
+    <string name="run_auto">Automatic</string>
+    <string name="run_manual">Manual</string>
+    <string name="run_failed">%1$s failed: %2$s. The previous rules are still in use.</string>
+    <string name="run_same">Already up to date, nothing changed</string>
+    <string name="added_n">%d added</string>
+    <string name="removed_n">%d removed</string>
+    <string name="general">All sites</string>
+    <string name="updated_at">Updated %s</string>
+    <string name="failed_at">Failed %s</string>
+    <string name="bundled">%s, came with the app</string>
+    <string name="from_source">Source</string>
+    <string name="entry_name">Entry in the rule file</string>
+    <string name="address">Address</string>
+    <string name="updated">Updated</string>
+    <string name="no_file">Not downloaded yet</string>
+    <string name="rule_param">Removes this parameter: %s</string>
+    <string name="rule_exception">Exception: links like this are left alone</string>
+    <string name="rule_redirect">Takes the real address out of a redirect link</string>
+    <string name="rule_raw">Removes this part of the address</string>
+    <string name="rule_site">Which links this entry applies to</string>
+    <string name="hash_verified">Matches the published value</string>
+    <string name="hash_local">Computed on this phone</string>
+    <string name="hash_verified_text">ClearURLs publishes the SHA-256 of its rule file. It is compared on every update; a file that does not match is refused.</string>
+    <string name="hash_local_text">This value was computed from the file on this phone. It has not been compared with a published value.</string>
+    <string name="err_hash">the SHA-256 does not match the published value</string>
+    <string name="sources_text">Add rule sets in ClearURLs format, much like software sources.</string>
+    <string name="sites_n">%d sites</string>
+    <string name="source_add">Add source</string>
+    <string name="source_warn">Add only sources you trust. Added rules can remove parameters, but cannot send a link to another site.</string>
+    <string name="source_offline">Turn local mode off to add a source.</string>
+    <string name="source_https">The address must start with https://</string>
+    <string name="source_exists">Already added</string>
+    <string name="source_bad">Could not add it: no connection, or not a ClearURLs rule set</string>
+    <string name="source_delete_ask">Remove this source and its rules?</string>
+    <string name="custom_text">One rule per line. Your rules come before the built-in ones.\nexample.com: a, b*\u0020 removes these parameters\nexample.com: keep id\u0020 removes everything except id</string>
+    <string name="excluded_text">Text copied in these apps is not read. Text that an app marks as sensitive is always skipped.</string>
+    <string name="pop_link_of">%s link</string>
+    <string name="pop_short">%s short link</string>
+    <string name="pop_short_sub">The tracking is hidden behind the link</string>
+    <string name="pop_code_taobao">Taobao passphrase</string>
+    <string name="pop_code_douyin">Douyin passphrase</string>
+    <string name="pop_code_sub">No link in this text</string>
+    <string name="pop_code_text">Only the platform itself can turn a passphrase into a link, so it was left as it is.</string>
+    <string name="pop_after">Cleaned</string>
+    <string name="pop_seen">Link found</string>
+    <string name="pop_partial">xsec_token was kept, because the note may not open without it. It may still identify the share.</string>
+    <string name="only_link">Link only</string>
+    <string name="whole_text">Keep all text</string>
+    <string name="pop_short_text">Cleaning it means asking %s once where the link leads. It will see your IP address and the time, but none of the other text you copied.</string>
+    <string name="pop_short_offline">Local mode is on, so short links cannot be expanded.</string>
+    <string name="leave">Leave it</string>
+    <string name="expand_once">Connect and expand once</string>
+    <string name="expanding">Expanding…</string>
+    <string name="expand_failed">Could not expand it. The link may have expired, or there is no connection.</string>
+    <string name="copy_clean">Copy clean link</string>
+    <string name="copy_clean_many">Copy clean links</string>
+    <string name="copied">Copied</string>
+    <string name="pop_foot">The clipboard does not change until you tap a button</string>
+    <string name="pop_foot_net">No connection and no clipboard change until you tap a button</string>
+    <string name="kind_sharer">sharer ID</string>
+    <string name="kind_device">device details</string>
+    <string name="kind_session">ID of this share</string>
+    <string name="kind_click">ad click ID</string>
+    <string name="kind_source">where it was shared</string>
+    <string name="kind_affiliate">affiliate</string>
+    <string name="kind_other">extra parameter</string>
+    <plurals name="pop_found">
+        <item quantity="one">%d tracking item found</item>
+        <item quantity="other">%d tracking items found</item>
+    </plurals>
+    <string-array name="styles">
+        <item>Liquid glass</item>
+        <item>Native</item>
+        <item>Minimal</item>
+    </string-array>
+    <string-array name="nights">
+        <item>System</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>Off</item>
+        <item>Every day</item>
+        <item>Every week</item>
+        <item>Every month</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>After 1 day</item>
+        <item>After 7 days</item>
+        <item>After 30 days</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>The text you copy is checked on this phone and never uploaded.</item>
+        <item>Only cleaned links are kept in the history. The original link and all other text are not saved.</item>
+        <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
+        <item>LinkScrub connects in three cases: you tap Update or add a source, you tap Expand, or automatic updates are on and the time has come. Local mode blocks all three.</item>
+        <item>Expanding a short link shows the platform your IP address and the time.</item>
+        <item>Statistics are counted on this phone. System backup is off for this app.</item>
+        <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
+    </string-array>
+    <string-array name="platform_keys" translatable="false">
+        <item>Douyin</item>
+        <item>Kuaishou</item>
+        <item>Bilibili</item>
+        <item>Xiaohongshu</item>
+        <item>Weibo</item>
+        <item>Zhihu</item>
+        <item>Taobao</item>
+        <item>JD</item>
+        <item>Pinduoduo</item>
+        <item>NetEase Music</item>
+        <item>Douban</item>
+        <item>SMZDM</item>
+    </string-array>
+    <string-array name="platform_names">
+        <item>Douyin</item>
+        <item>Kuaishou</item>
+        <item>Bilibili</item>
+        <item>Xiaohongshu</item>
+        <item>Weibo</item>
+        <item>Zhihu</item>
+        <item>Taobao</item>
+        <item>JD</item>
+        <item>Pinduoduo</item>
+        <item>NetEase Music</item>
+        <item>Douban</item>
+        <item>SMZDM</item>
+    </string-array>
+    <string name="consent_title">Before you start</string>
+    <string name="agree">Agree and turn on</string>
+    <string name="not_now">Not now</string>
+    <string name="consent">Consent</string>
+    <string name="consent_off">Link checking is off</string>
+    <string name="consent_off_text">LinkScrub does not read the clipboard until you agree.</string>
+    <string name="consent_review">Review and turn on</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="withdraw_ask">Withdraw consent? LinkScrub stops reading the clipboard and pauses scheduled updates. Your history stays until you delete it.</string>
+    <string name="paused_consent">Paused: not turned on</string>
+    <string name="disclaimer">Disclaimer</string>
+    <string-array name="consent_points">
+        <item>LinkScrub reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
+        <item>Only cleaned links and counts are kept, on this device. You can turn the history off and clear both.</item>
+        <item>It connects to the internet only to update rules, or when you tap to look up a short link.</item>
+        <item>Some tracking may remain, and a cleaned link may not open.</item>
+        <item>The software is provided as is. Follow the laws that apply to you; you use it at your own risk.</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>This project is an independent, open-source tool that helps you remove tracking information from links you copy. This notice supplements, and does not replace or restrict, the rights granted by the GNU General Public License v3.0 (GPL-3.0). If they conflict, the license prevails.</item>
+        <item>No warranty. The software is provided \"as is\" and \"as available\", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy and non-infringement. Cleaned links may stop working, and some tracking information may remain.</item>
+        <item>Limitation of liability. To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claim, damages, data loss, account restriction or other liability arising from the software or its use.</item>
+        <item>Your responsibility. You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.</item>
+        <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules or expand short links, as described in the app. The sites contacted may see your IP address.</item>
+        <item>Third-party rules. Rule sources you add are maintained by others. Review them before use.</item>
+        <item>Trademarks. Product names and logos belong to their respective owners. This project is not affiliated with, sponsored by or endorsed by them.</item>
+        <item>Not legal advice. Nothing in this project is legal advice.</item>
+        <item>Mandatory rights. Nothing here excludes liability or consumer rights that cannot be excluded under applicable law. If any part is unenforceable, the rest remains in effect.</item>
+    </string-array>
+    <string name="language">Language</string>
+    <string name="follow_system">Follow system</string>
+    <!-- Each language is shown in its own script, so it can be found from any language. -->
+    <string-array name="language_tags" translatable="false">
+        <item></item>
+        <item>en</item>
+        <item>zh-Hans</item>
+        <item>zh-Hant</item>
+        <item>ja</item>
+    </string-array>
+    <string-array name="language_names" translatable="false">
+        <item></item>
+        <item>English</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>日本語</item>
+    </string-array>
+    <string name="changelog">What is new</string>
+    <string name="first_version">First version</string>
+    <string-array name="changes_0_1_0">
+        <item>A card after you copy a link: what tracks you, and a clean copy in one tap.</item>
+        <item>Short link lookup, local mode, history and statistics on this device.</item>
+        <item>Update center with SHA-256 checks and scheduled rule updates.</item>
+        <item>Custom rules, rule sources, three looks and four languages.</item>
+    </string-array>
+</resources>

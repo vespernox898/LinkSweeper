@@ -1,0 +1,15 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] - Unreleased
+
+### Added
+
+- A card after you copy a link: what tracks you, and a clean copy in one tap.
+- Short link lookup, once per tap.
+- Local mode, history, and statistics kept on the device.
+- Update center with SHA-256 checks and scheduled rule updates.
+- Custom rules, extra rule sources, and apps that are never checked.
+- Three looks, light and dark, and four languages.
+- A consent page that can be declined or withdrawn.

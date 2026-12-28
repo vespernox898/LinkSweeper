@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="never">從未</string>
+    <string name="just_now">剛剛</string>
+    <string name="on">開</string>
+    <string name="off">關</string>
+    <string name="cancel">取消</string>
+    <string name="save">儲存</string>
+    <string name="saved">已儲存</string>
+    <string name="delete">刪除</string>
+    <string name="got_it">知道了</string>
+    <string name="loading">正在讀取…</string>
+    <string name="list_sep">，</string>
+    <string name="time">時間</string>
+    <string name="welcome_update">規則怎麼更新？</string>
+    <string name="welcome_update_text">平台有時會改連結格式，更新規則才跟得上。以後隨時能改。</string>
+    <string name="manual">我點了才更新</string>
+    <string name="auto_daily">每天自動更新</string>
+    <string name="mode_local">僅本機</string>
+    <string name="mode_offline">已完全離線</string>
+    <string name="net_idle">未連網</string>
+    <string name="net_busy">正在連網</string>
+    <string name="net_done">已連網一次</string>
+    <string name="net_updating">正在更新規則…</string>
+    <string name="setup_title">還差一步</string>
+    <string name="setup_no_shizuku">Shizuku 沒有執行。LinkScrub 要靠它才能知道你複製了連結。先啟動 Shizuku，再回到這裡。</string>
+    <string name="setup_shizuku">允許使用 Shizuku，LinkScrub 才能知道你複製了連結。</string>
+    <string name="allow_shizuku">允許 Shizuku</string>
+    <string name="setup_connecting">正在啟動複製監聽…</string>
+    <string name="setup_overlay">允許顯示在其他應用上層，複製後才能彈出卡片。</string>
+    <string name="allow_overlay">允許懸浮顯示</string>
+    <string name="stats_today">今天去掉的追蹤項</string>
+    <string name="stats_empty">複製一條帶追蹤的連結，就會從這裡開始計數</string>
+    <string name="stats_total">累計 %1$,d 項，清理了 %2$,d 條連結</string>
+    <string name="stats_top">最多的平台：%s</string>
+    <string name="group_identity">分享者和裝置標識</string>
+    <string name="group_source">來源統計</string>
+    <string name="group_affiliate">推廣返利</string>
+    <string name="group_other">其他</string>
+    <string name="history">清理記錄</string>
+    <string name="see_all">查看全部</string>
+    <string name="history_empty">還沒有記錄。這裡只會儲存清理後的連結，只存在這台手機。</string>
+    <string name="history_text">只儲存清理後的連結，只存在這台手機。點一條就能再複製。</string>
+    <string name="entry">%1$s，去掉 %2$d 項，%3$s</string>
+    <string name="entry_partial">%1$s，部分清理，%3$s</string>
+    <string name="delete_all">全部刪除</string>
+    <string name="delete_all_ask">刪除全部清理記錄？刪除後無法恢復。</string>
+    <string name="keep_history">儲存清理記錄</string>
+    <string name="auto_delete">自動刪除</string>
+    <string name="local_mode">本地模式</string>
+    <string name="local_on_text">已完全離線，本機功能照常可用。規則無法更新，平台改了連結格式後，部分連結可能清理不乾淨，短連結也不能展開。要更新規則，請先關閉本地模式。</string>
+    <string name="local_off_text">只有你點了更新或展開，或到了你設定的更新時間，才會連網。</string>
+    <string name="try_link">試一條連結</string>
+    <string name="try_text">貼上一條連結或分享文案，看看會去掉什麼。</string>
+    <string name="check">檢查</string>
+    <string name="try_nothing">沒有發現追蹤</string>
+    <string name="settings">設定</string>
+    <string name="style">介面風格</string>
+    <string name="night">深淺模式</string>
+    <string name="sources">規則源</string>
+    <string name="custom">自己加的規則</string>
+    <string name="excluded">不檢查的 App</string>
+    <string name="show_stats">顯示清理統計</string>
+    <string name="reset_stats">清零統計</string>
+    <string name="reset_stats_ask">把所有統計清零？</string>
+    <string name="privacy">隱私說明</string>
+    <string name="last_network">上次連網</string>
+    <string name="advanced">進階設定</string>
+    <string name="expand">展開</string>
+    <string name="collapse">收起</string>
+    <string name="about">關於</string>
+    <string name="developer">開發者</string>
+    <string name="license">許可證</string>
+    <string name="adapted">%s，有改編</string>
+    <string name="about_links">連結會在瀏覽器裡開啟。</string>
+    <string name="no_browser">沒有找到瀏覽器</string>
+    <string name="update_center">更新中心</string>
+    <string name="app_version">App 版本</string>
+    <string name="builtin_rules">內建平台規則</string>
+    <string name="with_app">隨 App 更新</string>
+    <string name="update_now">立即更新</string>
+    <string name="auto_update">自動更新</string>
+    <string name="auto_time">更新時間</string>
+    <string name="auto_notify">更新後通知我</string>
+    <string name="auto_next">下次大約在 %s，省電機制可能讓它晚一點。</string>
+    <string name="paused_local">本地模式下已暫停</string>
+    <string name="auto_channel">規則更新</string>
+    <string name="update_ok">規則更新成功</string>
+    <string name="update_ok_detail">點開看更新了什麼</string>
+    <string name="update_failed">規則更新失敗</string>
+    <string name="run_auto">自動更新</string>
+    <string name="run_manual">手動更新</string>
+    <string name="run_failed">%1$s 更新失敗：%2$s。繼續使用原來的規則。</string>
+    <string name="run_same">已是最新，規則沒有變化</string>
+    <string name="added_n">新增 %d 條</string>
+    <string name="removed_n">刪除 %d 條</string>
+    <string name="general">通用</string>
+    <string name="updated_at">%s 更新成功</string>
+    <string name="failed_at">%s 更新失敗</string>
+    <string name="bundled">%s，App 自帶</string>
+    <string name="from_source">來源</string>
+    <string name="entry_name">規則檔案裡的名稱</string>
+    <string name="address">網址</string>
+    <string name="updated">更新時間</string>
+    <string name="no_file">還沒有下載</string>
+    <string name="rule_param">去掉這個參數：%s</string>
+    <string name="rule_exception">例外：符合的連結不處理</string>
+    <string name="rule_redirect">從跳轉連結裡取出真正的地址</string>
+    <string name="rule_raw">去掉網址裡的這一段</string>
+    <string name="rule_site">這組規則管哪些連結</string>
+    <string name="hash_verified">與官方公佈的一致</string>
+    <string name="hash_local">本機計算</string>
+    <string name="hash_verified_text">ClearURLs 會公佈規則檔案的 SHA-256。每次更新都會自動比對，不一致就拒絕更新。</string>
+    <string name="hash_local_text">這個值由手機裡的檔案算出，沒有和官方公佈的值比對過。</string>
+    <string name="err_hash">SHA-256 與官方公佈的不一致</string>
+    <string name="sources_text">可以新增 ClearURLs 格式的規則集，像新增軟體源一樣。</string>
+    <string name="sites_n">%d 個網站</string>
+    <string name="source_add">新增規則源</string>
+    <string name="source_warn">只新增信得過的來源。新增的規則只能去掉參數，不能把連結換成別的網站。</string>
+    <string name="source_offline">關閉本地模式後才能新增。</string>
+    <string name="source_https">網址必須以 https:// 開頭</string>
+    <string name="source_exists">已經新增過了</string>
+    <string name="source_bad">新增失敗：連不上，或不是 ClearURLs 格式</string>
+    <string name="source_delete_ask">刪除這個規則源和它的規則？</string>
+    <string name="custom_text">每行一條，優先於內建規則。\nexample.com: a, b*\u0020 去掉這些參數\nexample.com: keep id\u0020 只保留 id，其餘去掉</string>
+    <string name="excluded_text">在這些 App 裡複製的內容不會讀取。被 App 標為敏感的內容，一律跳過。</string>
+    <string name="pop_link_of">%s連結</string>
+    <string name="pop_short">%s短連結</string>
+    <string name="pop_short_sub">追蹤資訊藏在連結背後</string>
+    <string name="pop_code_taobao">淘口令</string>
+    <string name="pop_code_douyin">抖音口令</string>
+    <string name="pop_code_sub">這段文字裡沒有連結</string>
+    <string name="pop_code_text">口令只有平台自己能還原成連結，所以沒有改動。</string>
+    <string name="pop_after">清理後</string>
+    <string name="pop_seen">識別到的連結</string>
+    <string name="pop_partial">保留了 xsec_token，去掉它筆記可能打不開。它仍可能被用來識別這次分享。</string>
+    <string name="only_link">只要連結</string>
+    <string name="whole_text">保留整段文字</string>
+    <string name="pop_short_text">要清理它，需要向%s查詢一次連結的去向。對方會看到你的 IP 和訪問時間，但收不到其他文字。</string>
+    <string name="pop_short_offline">本地模式已開啟，短連結不能展開。</string>
+    <string name="leave">不處理</string>
+    <string name="expand_once">連網展開一次</string>
+    <string name="expanding">正在展開…</string>
+    <string name="expand_failed">展開失敗，連結可能已失效，或當前沒有網路。</string>
+    <string name="copy_clean">複製乾淨連結</string>
+    <string name="copy_clean_many">複製乾淨連結</string>
+    <string name="copied">已複製</string>
+    <string name="pop_foot">你點按鈕之前，剪貼簿不會改動</string>
+    <string name="pop_foot_net">你點按鈕之前，不會連網，剪貼簿也不會改動</string>
+    <string name="kind_sharer">分享者標識</string>
+    <string name="kind_device">裝置資訊</string>
+    <string name="kind_session">這次分享的編號</string>
+    <string name="kind_click">廣告點擊編號</string>
+    <string name="kind_source">分享來源</string>
+    <string name="kind_affiliate">推廣返利</string>
+    <string name="kind_other">其他附加參數</string>
+    <plurals name="pop_found">
+        <item quantity="other">發現 %d 項追蹤</item>
+    </plurals>
+    <string-array name="styles">
+        <item>液態玻璃</item>
+        <item>原生安卓</item>
+        <item>極簡</item>
+    </string-array>
+    <string-array name="nights">
+        <item>跟隨系統</item>
+        <item>淺色</item>
+        <item>深色</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>手動</item>
+        <item>每天</item>
+        <item>每週</item>
+        <item>每月</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>1 天後</item>
+        <item>7 天後</item>
+        <item>30 天後</item>
+        <item>不自動刪除</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>你複製的文字只在這台手機上檢查，不會上傳。</item>
+        <item>清理記錄只儲存清理後的連結，不儲存原連結和其他文字。</item>
+        <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
+        <item>只有三種情況會連網：你點了更新或新增規則源；你點了展開短連結；你開了自動更新並且到了時間。開啟本地模式後，三種都不會發生。</item>
+        <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
+        <item>統計只在本機計數。系統備份對這個 App 是關閉的。</item>
+        <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
+    </string-array>
+    <string-array name="platform_names">
+        <item>抖音</item>
+        <item>快手</item>
+        <item>B站</item>
+        <item>小紅書</item>
+        <item>微博</item>
+        <item>知乎</item>
+        <item>淘寶</item>
+        <item>京東</item>
+        <item>拼多多</item>
+        <item>網易雲音樂</item>
+        <item>豆瓣</item>
+        <item>什麼值得買</item>
+    </string-array>
+    <string name="consent_title">使用前請了解</string>
+    <string name="agree">同意並開啟</string>
+    <string name="not_now">暫不開啟</string>
+    <string name="consent">知情同意</string>
+    <string name="consent_off">連結檢查沒有開啟</string>
+    <string name="consent_off_text">在你同意之前，LinkScrub 不會讀取剪貼簿。</string>
+    <string name="consent_review">查看並開啟</string>
+    <string name="withdraw">撤回同意</string>
+    <string name="withdraw_ask">要撤回同意嗎？LinkScrub 會停止讀取剪貼簿，並暫停定時更新。清理記錄會保留，可以另外刪除。</string>
+    <string name="paused_consent">沒有開啟，已暫停</string>
+    <string name="disclaimer">免責聲明</string>
+    <string-array name="consent_points">
+        <item>LinkScrub 會讀取你複製的內容（包括在背景時），用來找出連結和裡面的追蹤資訊。檢查只在這台裝置上進行，複製的內容不會上傳。</item>
+        <item>只在本機儲存清理後的連結和計數。記錄可以關閉，兩者都可以清空。</item>
+        <item>只在更新規則，或你點了展開短連結時連網。</item>
+        <item>部分追蹤可能清理不完全，清理後的連結也可能打不開。</item>
+        <item>本軟體按現狀提供。請遵守適用於你的法律，並自行承擔使用風險。</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>本專案是獨立的開源工具，幫助你去掉所複製連結中的追蹤資訊。本聲明是對 GNU 通用公共授權條款第 3 版（GPL-3.0）的補充說明，不取代也不限制它授予的權利。兩者衝突時，以授權條款為準。</item>
+        <item>不作擔保。本軟體按「現狀」和「現有」提供，不作任何明示或默示的擔保，包括適銷性、特定用途適用性、準確性和不侵權。清理後的連結可能失效，部分追蹤資訊可能仍然存在。</item>
+        <item>責任限制。在適用法律允許的最大範圍內，作者和貢獻者不對因本軟體或其使用產生的任何索賠、損害、資料遺失、帳號受限或其他責任負責。</item>
+        <item>你的責任。如何使用由你決定。你需要遵守適用於你的法律，以及你所用服務的條款。</item>
+        <item>隱私。連結清理在你的裝置上進行。軟體只在更新規則或展開短連結時連網，具體見 App 內說明。被造訪的網站可能看到你的 IP 位址。</item>
+        <item>第三方規則。你加入的規則源由他人維護，使用前請自行查看。</item>
+        <item>商標。產品名稱和標誌歸各自所有者所有。本專案與它們沒有隸屬、贊助或認可關係。</item>
+        <item>非法律意見。本專案中的任何內容都不是法律意見。</item>
+        <item>強制性權利。本聲明不排除適用法律規定不得排除的責任或消費者權利。任何部分無法執行時，其餘部分仍然有效。</item>
+        <item>以英文版為準。</item>
+    </string-array>
+    <string name="language">語言</string>
+    <string name="follow_system">跟隨系統</string>
+    <string name="changelog">更新日誌</string>
+    <string name="first_version">第一版</string>
+    <string-array name="changes_0_1_0">
+        <item>複製連結後彈出卡片：列出追蹤資訊，一鍵複製乾淨連結。</item>
+        <item>短連結展開、本地模式，記錄和統計只存在本機。</item>
+        <item>更新中心：SHA-256 校驗和定時更新規則。</item>
+        <item>自訂規則、規則源、三種風格和四種語言。</item>
+    </string-array>
+</resources>

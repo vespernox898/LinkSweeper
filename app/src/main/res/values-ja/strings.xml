@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translated. Corrections by native speakers are welcome. -->
+<resources>
+    <string name="back">戻る</string>
+    <string name="never">なし</string>
+    <string name="just_now">たった今</string>
+    <string name="on">オン</string>
+    <string name="off">オフ</string>
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="saved">保存しました</string>
+    <string name="delete">削除</string>
+    <string name="got_it">OK</string>
+    <string name="loading">読み込み中…</string>
+    <string name="list_sep">、</string>
+    <string name="time">日時</string>
+    <string name="welcome_update">ルールの更新方法</string>
+    <string name="welcome_update_text">リンクの形式は変わることがあります。この設定は後で変更できます。</string>
+    <string name="manual">タップしたときだけ</string>
+    <string name="auto_daily">毎日</string>
+    <string name="mode_local">端末内のみ</string>
+    <string name="mode_offline">完全オフライン</string>
+    <string name="net_idle">未接続</string>
+    <string name="net_busy">接続中</string>
+    <string name="net_done">1回接続しました</string>
+    <string name="net_updating">ルールを更新中…</string>
+    <string name="setup_title">設定を完了</string>
+    <string name="setup_no_shizuku">Shizuku が動作していません。コピーを検知するために必要です。Shizuku を起動してから戻ってください。</string>
+    <string name="setup_shizuku">リンクのコピーを検知できるように、Shizuku の使用を許可してください。</string>
+    <string name="allow_shizuku">Shizuku を許可</string>
+    <string name="setup_connecting">クリップボードの監視を開始しています…</string>
+    <string name="setup_overlay">コピー後にカードを表示できるように、他のアプリの上への表示を許可してください。</string>
+    <string name="allow_overlay">上に重ねて表示を許可</string>
+    <string name="stats_today">今日取り除いた追跡項目</string>
+    <string name="stats_empty">追跡付きのリンクをコピーすると、ここで数え始めます</string>
+    <string name="stats_total">合計 %1$,d 件、リンク %2$,d 本</string>
+    <string name="stats_top">多い順：%s</string>
+    <string name="group_identity">共有者と端末のID</string>
+    <string name="group_source">流入元の計測</string>
+    <string name="group_affiliate">アフィリエイト</string>
+    <string name="group_other">その他</string>
+    <string name="history">履歴</string>
+    <string name="see_all">すべて表示</string>
+    <string name="history_empty">まだ履歴はありません。処理後のリンクだけがこの端末に保存されます。</string>
+    <string name="history_text">処理後のリンクだけを、この端末にのみ保存します。タップするとコピーできます。</string>
+    <string name="entry">%1$s、%2$d 件削除、%3$s</string>
+    <string name="entry_partial">%1$s、一部のみ削除、%3$s</string>
+    <string name="delete_all">すべて削除</string>
+    <string name="delete_all_ask">履歴をすべて削除しますか？元に戻せません。</string>
+    <string name="keep_history">履歴を保存</string>
+    <string name="auto_delete">自動削除</string>
+    <string name="local_mode">ローカルモード</string>
+    <string name="local_on_text">完全オフラインです。端末内の機能はそのまま使えます。ルールは更新できないため、リンクの形式が変わると一部を取り除けないことがあります。短縮リンクも展開できません。更新するにはローカルモードをオフにしてください。</string>
+    <string name="local_off_text">更新か展開をタップしたとき、または設定した更新時刻にだけ接続します。</string>
+    <string name="try_link">リンクを試す</string>
+    <string name="try_text">リンクや共有メッセージを貼り付けると、何が取り除かれるか確認できます。</string>
+    <string name="check">確認</string>
+    <string name="try_nothing">追跡は見つかりませんでした</string>
+    <string name="settings">設定</string>
+    <string name="style">スタイル</string>
+    <string name="night">明るさ</string>
+    <string name="sources">ルールの配信元</string>
+    <string name="custom">自分のルール</string>
+    <string name="excluded">確認しないアプリ</string>
+    <string name="show_stats">統計を表示</string>
+    <string name="reset_stats">統計をリセット</string>
+    <string name="reset_stats_ask">すべての数を 0 に戻しますか？</string>
+    <string name="privacy">プライバシー</string>
+    <string name="last_network">最後の接続</string>
+    <string name="advanced">詳細設定</string>
+    <string name="expand">表示</string>
+    <string name="collapse">隠す</string>
+    <string name="about">このアプリについて</string>
+    <string name="developer">開発者</string>
+    <string name="license">ライセンス</string>
+    <string name="adapted">%s、改変あり</string>
+    <string name="about_links">リンクはブラウザで開きます。</string>
+    <string name="no_browser">ブラウザが見つかりません</string>
+    <string name="update_center">更新センター</string>
+    <string name="app_version">アプリのバージョン</string>
+    <string name="builtin_rules">内蔵サイトルール</string>
+    <string name="with_app">アプリと一緒に更新</string>
+    <string name="update_now">今すぐ更新</string>
+    <string name="auto_update">自動更新</string>
+    <string name="auto_time">時刻</string>
+    <string name="auto_notify">結果を通知</string>
+    <string name="auto_next">次回：%s ごろ。省電力機能により少し遅れることがあります。</string>
+    <string name="paused_local">ローカルモードのため停止中</string>
+    <string name="auto_channel">ルールの更新</string>
+    <string name="update_ok">ルールを更新しました</string>
+    <string name="update_ok_detail">タップして変更内容を見る</string>
+    <string name="update_failed">ルールを更新できませんでした</string>
+    <string name="run_auto">自動</string>
+    <string name="run_manual">手動</string>
+    <string name="run_failed">%1$s を更新できませんでした：%2$s。以前のルールを引き続き使います。</string>
+    <string name="run_same">最新です。変更はありません</string>
+    <string name="added_n">%d 件追加</string>
+    <string name="removed_n">%d 件削除</string>
+    <string name="general">すべてのサイト</string>
+    <string name="updated_at">%s に更新</string>
+    <string name="failed_at">%s に失敗</string>
+    <string name="bundled">%s、アプリに同梱</string>
+    <string name="from_source">配信元</string>
+    <string name="entry_name">ルールファイル内の項目</string>
+    <string name="address">アドレス</string>
+    <string name="updated">更新日時</string>
+    <string name="no_file">未ダウンロード</string>
+    <string name="rule_param">次のパラメータを削除：%s</string>
+    <string name="rule_exception">例外：この形式のリンクは変更しません</string>
+    <string name="rule_redirect">転送リンクから本来のアドレスを取り出します</string>
+    <string name="rule_raw">アドレスのこの部分を削除します</string>
+    <string name="rule_site">この項目が対象とするリンク</string>
+    <string name="hash_verified">公開値と一致</string>
+    <string name="hash_local">この端末で計算</string>
+    <string name="hash_verified_text">ClearURLs はルールファイルの SHA-256 を公開しています。更新のたびに照合し、一致しないファイルは拒否します。</string>
+    <string name="hash_local_text">この値は端末内のファイルから計算したもので、公開値とは照合していません。</string>
+    <string name="err_hash">SHA-256 が公開値と一致しません</string>
+    <string name="sources_text">ClearURLs 形式のルールセットを追加できます。</string>
+    <string name="sites_n">%d サイト</string>
+    <string name="source_add">配信元を追加</string>
+    <string name="source_warn">信頼できる配信元だけを追加してください。追加したルールはパラメータを削除できますが、リンクを別のサイトに変えることはできません。</string>
+    <string name="source_offline">配信元を追加するには、ローカルモードをオフにしてください。</string>
+    <string name="source_https">アドレスは https:// で始まる必要があります</string>
+    <string name="source_exists">追加済みです</string>
+    <string name="source_bad">追加できませんでした。接続がないか、ClearURLs 形式ではありません</string>
+    <string name="source_delete_ask">この配信元とルールを削除しますか？</string>
+    <string name="custom_text">1行に1つのルールを書きます。内蔵ルールより優先されます。\nexample.com: a, b*\u0020 これらのパラメータを削除\nexample.com: keep id\u0020 id 以外をすべて削除</string>
+    <string name="excluded_text">これらのアプリでコピーした内容は読み取りません。アプリが機密と指定した内容は常に無視します。</string>
+    <string name="pop_link_of">%s のリンク</string>
+    <string name="pop_short">%s の短縮リンク</string>
+    <string name="pop_short_sub">追跡情報はリンクの先に隠れています</string>
+    <string name="pop_code_taobao">Taobao の合言葉</string>
+    <string name="pop_code_douyin">Douyin の合言葉</string>
+    <string name="pop_code_sub">この文章にリンクはありません</string>
+    <string name="pop_code_text">合言葉をリンクに変換できるのは提供元だけなので、そのままにしました。</string>
+    <string name="pop_after">処理後</string>
+    <string name="pop_seen">見つかったリンク</string>
+    <string name="pop_partial">xsec_token がないと投稿を開けないことがあるため残しました。共有の特定に使われる可能性があります。</string>
+    <string name="only_link">リンクのみ</string>
+    <string name="whole_text">文章も残す</string>
+    <string name="pop_short_text">処理するには、リンク先を %s に1回問い合わせる必要があります。相手には IP アドレスと時刻が伝わりますが、コピーした他の文章は伝わりません。</string>
+    <string name="pop_short_offline">ローカルモードのため、短縮リンクは展開できません。</string>
+    <string name="leave">何もしない</string>
+    <string name="expand_once">接続して1回展開</string>
+    <string name="expanding">展開中…</string>
+    <string name="expand_failed">展開できませんでした。リンクの期限切れか、接続がありません。</string>
+    <string name="copy_clean">処理後のリンクをコピー</string>
+    <string name="copy_clean_many">処理後のリンクをコピー</string>
+    <string name="copied">コピーしました</string>
+    <string name="pop_foot">ボタンを押すまでクリップボードは変わりません</string>
+    <string name="pop_foot_net">ボタンを押すまで接続もクリップボードの変更もしません</string>
+    <string name="kind_sharer">共有者のID</string>
+    <string name="kind_device">端末情報</string>
+    <string name="kind_session">今回の共有のID</string>
+    <string name="kind_click">広告クリックのID</string>
+    <string name="kind_source">共有元</string>
+    <string name="kind_affiliate">アフィリエイト</string>
+    <string name="kind_other">不要なパラメータ</string>
+    <string name="consent_title">はじめにご確認ください</string>
+    <string name="agree">同意してオンにする</string>
+    <string name="not_now">今はしない</string>
+    <string name="consent">同意</string>
+    <string name="consent_off">リンクの確認はオフです</string>
+    <string name="consent_off_text">同意するまで、LinkScrub はクリップボードを読み取りません。</string>
+    <string name="consent_review">内容を見てオンにする</string>
+    <string name="withdraw">同意を撤回</string>
+    <string name="withdraw_ask">同意を撤回しますか？クリップボードの読み取りを止め、自動更新を停止します。履歴は削除するまで残ります。</string>
+    <string name="paused_consent">オフのため停止中</string>
+    <string name="disclaimer">免責事項</string>
+    <string name="language">言語</string>
+    <string name="follow_system">システムに合わせる</string>
+    <plurals name="pop_found">
+        <item quantity="other">追跡項目が %d 件見つかりました</item>
+    </plurals>
+    <string-array name="styles">
+        <item>リキッドガラス</item>
+        <item>標準</item>
+        <item>ミニマル</item>
+    </string-array>
+    <string-array name="nights">
+        <item>システム</item>
+        <item>ライト</item>
+        <item>ダーク</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>オフ</item>
+        <item>毎日</item>
+        <item>毎週</item>
+        <item>毎月</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>1日後</item>
+        <item>7日後</item>
+        <item>30日後</item>
+        <item>しない</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>コピーした文章は端末内で確認し、アップロードしません。</item>
+        <item>履歴には処理後のリンクだけを保存します。元のリンクや他の文章は保存しません。</item>
+        <item>監視機能は Shizuku を通じて shell 権限で動作し、リンクか合言葉を含む文章だけをアプリに渡します。</item>
+        <item>接続するのは次の3つの場合だけです。更新をタップするか配信元を追加したとき、展開をタップしたとき、自動更新がオンで時刻になったとき。ローカルモードではすべて止まります。</item>
+        <item>短縮リンクを展開すると、相手に IP アドレスと時刻が伝わります。</item>
+        <item>統計は端末内で数えます。このアプリはシステムバックアップの対象外です。</item>
+        <item>パラメータの意味は名前から判断しているため、説明が正確でない場合があります。</item>
+    </string-array>
+    <string-array name="platform_names">
+        <item>Douyin</item>
+        <item>Kuaishou</item>
+        <item>Bilibili</item>
+        <item>Xiaohongshu</item>
+        <item>Weibo</item>
+        <item>Zhihu</item>
+        <item>Taobao</item>
+        <item>JD</item>
+        <item>Pinduoduo</item>
+        <item>NetEase Music</item>
+        <item>Douban</item>
+        <item>SMZDM</item>
+    </string-array>
+    <string-array name="consent_points">
+        <item>LinkScrub は、リンクとその中の追跡情報を見つけるために、コピーした内容を読み取ります（バックグラウンドでも）。確認は端末内で行い、コピーした内容はアップロードしません。</item>
+        <item>処理後のリンクと件数だけを端末内に保存します。履歴はオフにでき、どちらも消去できます。</item>
+        <item>接続するのは、ルールの更新時と、短縮リンクの展開をタップしたときだけです。</item>
+        <item>追跡情報が残ることや、処理後のリンクが開けないことがあります。</item>
+        <item>本ソフトウェアは現状のまま提供されます。適用される法律を守り、ご自身の責任でお使いください。</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>本プロジェクトは、コピーしたリンクから追跡情報を取り除くための独立したオープンソースツールです。本書は GNU General Public License v3.0（GPL-3.0）が与える権利を補足するもので、置き換えたり制限したりするものではありません。矛盾する場合はライセンスが優先します。</item>
+        <item>無保証。本ソフトウェアは「現状のまま」「提供可能な限り」で提供され、商品性、特定目的への適合性、正確性、非侵害を含め、明示・黙示を問わず一切保証しません。処理後のリンクが使えなくなることや、追跡情報が残ることがあります。</item>
+        <item>責任の制限。適用法が認める最大限の範囲で、作者と貢献者は、本ソフトウェアまたはその使用から生じる請求、損害、データの損失、アカウントの制限、その他の責任を負いません。</item>
+        <item>利用者の責任。使い方は利用者が決めます。適用される法律と、利用するサービスの規約を守る責任は利用者にあります。</item>
+        <item>プライバシー。リンクの処理は端末内で行います。接続するのは、アプリ内の説明のとおり、ルールの更新と短縮リンクの展開のときだけです。接続先に IP アドレスが伝わることがあります。</item>
+        <item>第三者のルール。追加した配信元は他者が管理しています。使う前に確認してください。</item>
+        <item>商標。製品名とロゴは各所有者に帰属します。本プロジェクトは各所有者と提携しておらず、後援や承認も受けていません。</item>
+        <item>法的助言ではありません。本プロジェクトの内容は法的助言ではありません。</item>
+        <item>強行規定。適用法で除外できない責任や消費者の権利は除外しません。一部が無効でも、残りの部分は有効です。</item>
+        <item>英語版が正文です。</item>
+    </string-array>
+    <string name="changelog">更新履歴</string>
+    <string name="first_version">最初のバージョン</string>
+    <string-array name="changes_0_1_0">
+        <item>リンクをコピーするとカードを表示し、追跡情報の一覧と処理後のリンクを1タップで提供。</item>
+        <item>短縮リンクの展開、ローカルモード、端末内だけの履歴と統計。</item>
+        <item>更新センター：SHA-256 の照合とルールの自動更新。</item>
+        <item>自分のルール、ルールの配信元、3つのスタイル、4つの言語。</item>
+    </string-array>
+</resources>

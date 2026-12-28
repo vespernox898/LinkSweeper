@@ -1,0 +1,50 @@
+{
+  "short": [
+    "(163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|3\\.cn|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|t\\.co|(vm|vt)\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)|([a-z]\\.)?tb\\.cn|p\\.pinduoduo\\.com|fb\\.watch|redd\\.it|spotify\\.link|bit\\.ly|tinyurl\\.com) /.+",
+    "(m|www)\\.facebook\\.com /share/.+",
+    "m\\.gifshow\\.com /s/.+",
+    "www\\.instagram\\.com /share/.+",
+    "lnkd\\.in /.+",
+    "www\\.tiktok\\.com /t/.+",
+    "www\\.reddit\\.com /r/[^/]+/s/.+",
+    "search\\.app /.+"
+  ],
+  "redirect": [
+    ["www\\.douban\\.com", "/link2", "url"],
+    ["link\\.zhihu\\.com", "/", "target"],
+    ["search\\.app", "/", "link"],
+    ["(www\\.)?youtube\\.com", "/redirect", "q"],
+    ["(www\\.)?google\\.[a-z.]+", "/url", "url|q"]
+  ],
+  "sites": [
+    ["Douyin", "(.+\\.)?(douyin|iesdouyin|amemv)\\.com", "/(share/)?(video|note|slides|user|mix|collection)/", "", null],
+    ["Kuaishou", "(.+\\.)?(chenzhongtech|gifshow|kuaishou)\\.com", "/(fw|short-video|profile|f)/", "photoId", null],
+    ["Bilibili", "(.+\\.)?bilibili\\.com", "/(video|bangumi|read|opus|audio|cheese|blackboard|\\d+)", "business_id|business_type|itemsId|lottery_id|p|start_progress|t", null],
+    ["Xiaohongshu", "(.+\\.)?xiaohongshu\\.com", "/(explore|discovery|user|goods-detail)", "xsec_token", null],
+    ["Weibo", "(.+\\.)?weibo\\.(com|cn)", null, null, "from|wm|sourceType|featurecode|oid|s_trans|s_channel|launchid|luicode|lfid|isappinstalled|weiboauthoruid|share_from|dt_dapp"],
+    ["Zhihu", "(.+\\.)?zhihu\\.com", null, null, "utm_.*|share_code|s_r|s_s_i|session_id"],
+    ["Taobao", "(.+\\.)?(taobao|tmall)\\.com", "/(item|detail|core/detail)", "id|skuId", null],
+    ["JD", "item(\\.m)?\\.jd\\.(com|hk)", null, "wareId|skuId", null],
+    ["Pinduoduo", "(.+\\.)?(yangkeduo|pinduoduo)\\.com", "/goods", "goods_id", null],
+    ["NetEase Music", "(.+\\.)?music\\.163\\.com", null, null, "userid|uct2?|fx-.*|app_version|sct|dlt|ud|PlayerStyles_.*"],
+    ["Douban", "(.+\\.)?douban\\.com", "/(subject|note|group/topic|people|review|doubanapp)", "", null],
+    ["SMZDM", "(.+\\.)?smzdm\\.com", "/p/", "", null],
+    ["X", "(.+\\.)?(twitter|x)\\.com", "/[^/]+/(status|article)/", "", null],
+    ["X", "(.+\\.)?(twitter|x)\\.com", null, null, "s|t|ref_src|ref_url|cxt|twclid"],
+    ["TikTok", "(.+\\.)?tiktok\\.com", "/(@|v/|embed)", "", null],
+    ["Instagram", "(.+\\.)?instagram\\.com", null, "img_index|next", null],
+    ["Threads", "(.+\\.)?threads\\.(com|net)", null, null, "slof|xmt|igsh(id)?"],
+    ["Facebook", "(.+\\.)?facebook\\.com", "/(reel|[^/]+/(posts|videos))/", "", null],
+    ["Facebook", "(.+\\.)?facebook\\.com", null, null, "rdid|share_url|mibextid|fbclid|__tn__|__cft__.*|__xts__.*"],
+    ["YouTube", "(youtu\\.be|(.+\\.)?youtube\\.com)", null, "index|list|t|v|start|end|search_query|q|sp|lc", null],
+    ["Reddit", "(.+\\.)?reddit\\.com", "/(r/[^/]+/|user/[^/]+/)?comments/", "context", null],
+    ["Reddit", "(.+\\.)?reddit\\.com", null, null, "share_id|ref|ref_source|rdt"],
+    ["Pinterest", "(.+\\.)?pinterest\\.[a-z.]+", "/pin/", "", null],
+    ["LinkedIn", "(.+\\.)?linkedin\\.com", "/(posts|in|feed)/", "", null],
+    ["Spotify", "open\\.spotify\\.com", null, "t", null],
+    ["Netflix", "www\\.netflix\\.com", "/(title|watch|[a-z]{2}/title)/", "", null],
+    ["Amazon", "(.+\\.)?amazon\\.[a-z.]+", "/(.+/)?(dp|gp/product)/", "", null],
+    ["AliExpress", "(.+\\.)?aliexpress\\.(com|ru|us)", "/item/", "", null],
+    ["Google", "www\\.google\\.[a-z.]+", "/search", "q|tbm|udm|tbs|start", null]
+  ]
+}
