@@ -26,6 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A searchable list of supported platforms with icons, made from the rules in use.
 - Update center with SHA-256 checks and scheduled rule updates. Its button on the home page lights up when the rules are old, an update failed or there are changes to read.
 - Backup and restore of settings, rules and statistics in a file you keep, with a look inside before restoring and a day to undo it.
+- Sharing of custom rules as a text file or message. Rules from others are shown one by one before use, kept apart by author, and can only remove parameters.
 - Custom rules, extra rule sources, and apps that are never checked.
 - Eight looks, light and dark, and four languages.
 - A consent page that can be declined or withdrawn.

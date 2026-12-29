@@ -1,0 +1,47 @@
+# LinkScrub
+
+[English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文 | [日本語](README.ja.md)
+
+**複製連結的同時，追蹤資訊已經找出來了。點一下，換成乾淨的連結。**
+
+分享出去的連結裡，往往帶有一串編號，平台可以藉此知道是誰分享的、又是誰點開的。無論你在哪個 App 裡複製連結，LinkScrub 都會當場檢查：螢幕頂端落下一張小卡片，列出連結裡藏了什麼，並給你一條乾淨的。
+
+```
+清理前  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared
+清理後  https://www.youtube.com/watch?v=aaaaaaaaaaa
+```
+
+## 為什麼值得裝
+
+- **不用打開任何 App。** 許多清理工具要從分享選單進入，或者把連結貼進去、清理後再複製出來。使用 LinkScrub 時，照常複製即可，卡片會自己出現。
+- **平時不打擾。** 沒有連結，或者連結裡沒有追蹤參數，就不會跳出任何內容。唯一的例外是複製到了看起來有危險的網址。
+- **去掉了什麼，一目瞭然。** 每個參數都寫明用途，例如分享者編號、裝置資訊、廣告點擊編號。只有你點了按鈕，剪貼簿才會改變。
+- **整段分享文字也能處理。** 連結夾在文字中間，或者省略了 `https://`，同樣可以辨識，還可以保留前後的文字。
+- **內容不離開手機。** 複製的文字不會上傳，沒有廣告、帳號和統計程式碼。打開本機模式後，所有連網功能都會關閉。
+
+26 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
+
+## 使用條件
+
+- Android 12 或以上。
+- [Shizuku](https://shizuku.rikka.app/) 或相容的服務。Android 不允許一般 App 在背景讀取剪貼簿，因此需要它的協助。Shizuku 免費，不需要 root；沒有 root 的手機，每次重新開機後需要重新啟動 Shizuku。
+- 你的同意，以及「顯示在其他應用程式上層」權限。
+
+## 其他功能
+
+- 短連結只在你點按按鈕後查詢一次。
+- 辨識 QR 碼，提示仿冒網站和 IP 記錄連結，均在手機上完成。沒有提示不代表連結安全。
+- 可以編寫自己的規則並分享給他人，也可以逐條查看後匯入他人的規則。
+- 八套外觀，支援淺色和深色。
+
+詳細說明目前有[英文](docs/FEATURES.md)和[簡體中文](docs/FEATURES.zh-CN.md)兩種。App 本身支援繁體中文。
+
+## 安裝和核對
+
+請只從本儲存庫安裝，並以 `apksigner verify --print-certs` 核對簽章。正版憑證的 SHA-256 是：
+
+```
+f061a8320dbebfbdb7d85bb310b8006aee6ec3f76ffbf768ff0621298bf6ff1e
+```
+
+本軟體按現狀提供，不附帶任何保證，詳見 [DISCLAIMER.md](DISCLAIMER.md)。授權條款為 GPL-3.0-only，見 [LICENSE](LICENSE)。

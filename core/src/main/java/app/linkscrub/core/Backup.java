@@ -53,6 +53,7 @@ public final class Backup {
         KEYS.put("days", number(3650));
         KEYS.put("autoMinute", number(1439));
         KEYS.put("custom", text(Pattern.compile("(?s).{0,200000}")));
+        KEYS.put("shared", raw -> RuleShare.store(RuleShare.load(((JSONArray) raw).toString())));
         KEYS.put("excluded", names(PACKAGE));
         KEYS.put("trusted", names(HOST));
         KEYS.put("sources", Backup::sources);
@@ -68,7 +69,7 @@ public final class Backup {
         KEYS.put("hours", raw -> numbers(raw, 24).toString());
     }
     /** Kept as JSON text in the preferences, but written into the file as what they are. */
-    private static final Set<String> NESTED = Set.of("sources", "platforms", "links_today", "colours", "days_by_platform", "days_by_group", "hours");
+    private static final Set<String> NESTED = Set.of("sources", "shared", "platforms", "links_today", "colours", "days_by_platform", "days_by_group", "hours");
 
     private Backup() { }
 

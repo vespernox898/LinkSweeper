@@ -138,6 +138,11 @@ public final class Scrubber {
         if (custom != null && custom.keep() != null) site = custom;
         else if (custom != null) apply(u, custom, removed);
         if (site != null) apply(u, site, removed);
+        if (custom == null) for (SiteRule s : rules.shared) if (s.matches(u)) {
+            Pattern needed = site == null ? null : site.keep();
+            if (s.keep() == null) u.removeQuery(n -> s.remove().matcher(n).matches() && (needed == null || !needed.matcher(n).matches()), removed);
+            else if (site == null) apply(u, s, removed);
+        }
         return site == null ? null : site.keep();
     }
 

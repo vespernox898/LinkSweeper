@@ -1,20 +1,37 @@
 # LinkScrub
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-LinkScrub notices when you copy a link on Android, shows which tracking parameters it carries, and copies a clean version with one tap.
+**Copy a link. The tracking is already found. One tap, and it is gone.**
 
-- Works automatically after a copy, also when the link sits inside share text or has no `https://`.
-- Lists every parameter it would remove and what it is for.
-- Never changes the clipboard on its own. Text without a link is ignored.
-- Short links can be looked up once, only when you tap the button.
-- Local mode turns off every network feature.
-- Reads QR codes from the camera or a picture, and points out risky addresses, all on the device. The camera permission is optional.
-- Eight looks (glass, Material, minimal, Xiaomi-like, code storm, gravity box, the Sweeper, Christmas), light and dark.
-- English, Simplified and Traditional Chinese, and Japanese. Follows the system language, or pick one in the settings (Android 13 or later). The Japanese text is machine translated and has not been reviewed by a native speaker.
-- Custom rules, extra rule sources, and a list of apps that are never checked.
+The links you share often carry a code that tells the platform who sent them and who opened them. LinkScrub catches it at the moment you copy, in whatever app you are using. A small card drops from the top of the screen, shows what was hiding in the link, and hands you a clean one.
 
-Every feature is explained in [What LinkScrub does, and why it works that way](docs/FEATURES.md). The sites it knows are in [Supported platforms](docs/PLATFORMS.md).
+```
+Before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared
+After   https://www.youtube.com/watch?v=aaaaaaaaaaa
+```
+
+## Why you will keep it
+
+- **Nothing to open.** Many link cleaners wait in the share menu, or ask you to paste the link in and copy it out again. Here you copy as you always do, and the card comes to you.
+- **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. The one exception is a copied address that looks dangerous.
+- **You see what goes.** Each parameter is named and explained: who shared it, which device, which ad. Your clipboard changes only when you tap.
+- **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
+- **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
+
+26 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
+
+**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it has to be started again after the phone restarts.
+
+## Also inside
+
+- Look up a short link once, only when you ask.
+- Read QR codes, and get a warning for imitated sites and IP loggers, all on the device.
+- Write your own rules, share them, and add rules from others after seeing what each one does.
+- Eight looks, from liquid glass to a cleaner who hangs from the camera hole on a rope. Light and dark.
+- English, Simplified and Traditional Chinese, and Japanese. The Japanese text is machine translated and has not been reviewed by a native speaker.
+
+Every feature is explained in [What LinkScrub does, and why it works that way](docs/FEATURES.md).
 
 ## Requirements
 
@@ -65,6 +82,14 @@ To report a weakness, use "Report a vulnerability" on the Security tab instead o
 ## Disclaimer
 
 Provided as is, without warranty. See [DISCLAIMER.md](DISCLAIMER.md).
+
+## About this project
+
+LinkScrub is a personal project, made in spare time. It started with a simple wish: sharing a link should not mean sharing information about yourself.
+
+It is free and open source, with no ads, and every feature is open to everyone. If tips are opened one day, they will unlock a few commemorative icons and nothing else.
+
+If it helps you, a star, a new rule, a bug report or telling a friend is a great support.
 
 ## Build
 

@@ -26,17 +26,22 @@ public final class Rules {
     final List<SiteRule> sites = new ArrayList<>();
     final List<Provider> providers = new ArrayList<>();
     final List<SiteRule> custom = new ArrayList<>();
+    /** Taken over from other people, see {@link RuleShare}. */
+    final List<SiteRule> shared = new ArrayList<>();
     int skippedPatterns;
 
     /** Loads the bundled rules. Pass null to use the bundled ClearURLs copy. */
-    public static Rules load(String clearUrlsJson, List<String> extraSources, String customRules) throws JSONException, IOException {
+    public static Rules load(String clearUrlsJson, List<String> extraSources, String customRules) throws JSONException, IOException { return load(clearUrlsJson, extraSources, customRules, List.of()); }
+
+    public static Rules load(String clearUrlsJson, List<String> extraSources, String customRules, List<String> sharedRules) throws JSONException, IOException {
         Rules r = new Rules();
         r.loadSites(new JSONObject(resource("/site-rules.json")));
         r.loadClearUrls(new JSONObject(clearUrlsJson == null ? resource("/clearurls.json") : clearUrlsJson), true);
         for (String extra : extraSources) {
             try { r.loadClearUrls(new JSONObject(extra), false); } catch (JSONException ignored) { /* skip a broken source */ }
         }
-        r.loadCustom(customRules == null ? "" : customRules);
+        loadCustom(customRules == null ? "" : customRules, r.custom);
+        for (String s : sharedRules) loadCustom(s, r.shared);
         return r;
     }
 
@@ -98,7 +103,7 @@ public final class Rules {
     }
 
     /** One rule per line: "example.com: a, b*" removes; "example.com: keep id" keeps only those. */
-    private void loadCustom(String text) {
+    private static void loadCustom(String text, List<SiteRule> into) {
         for (String line : text.split("\\R")) {
             int colon = line.indexOf(':');
             if (line.startsWith("#") || colon <= 0) continue;
@@ -109,7 +114,7 @@ public final class Rules {
             for (String n : spec.split("[,\\s]+")) if (!n.isEmpty()) names.add(Pattern.quote(n).replace("*", "\\E.*\\Q"));
             if (host.isEmpty() || names.isEmpty()) continue;
             String joined = String.join("|", names);
-            custom.add(SiteRule.of(host, "(.+\\.)?" + Pattern.quote(host), null, keep ? joined : null, keep ? null : joined));
+            into.add(SiteRule.of(host, "(.+\\.)?" + Pattern.quote(host), null, keep ? joined : null, keep ? null : joined));
         }
     }
 

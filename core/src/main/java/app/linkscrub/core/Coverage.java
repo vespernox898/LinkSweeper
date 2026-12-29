@@ -30,7 +30,9 @@ public final class Coverage {
             if (p.official()) s.official += n; else s.added += n;
             s.redirects |= !p.redirects().isEmpty();
         }
-        for (SiteRule c : rules.custom) {
+        List<SiteRule> mine = new ArrayList<>(rules.custom);
+        mine.addAll(rules.shared);
+        for (SiteRule c : mine) {
             String name = name(rules, c.platform());
             if (name != null) (own.containsKey(name) ? own.get(name) : other.computeIfAbsent(name, k -> new Sum())).custom = true;
         }

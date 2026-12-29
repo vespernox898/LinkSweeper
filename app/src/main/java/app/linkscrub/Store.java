@@ -2,6 +2,7 @@ package app.linkscrub;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import app.linkscrub.core.RuleShare;
 import app.linkscrub.core.Backup;
 import app.linkscrub.core.Kind;
 import app.linkscrub.core.LinkResult;
@@ -95,6 +96,26 @@ final class Store {
     void trusted(Set<String> v) { p.edit().putStringSet("trusted", v).apply(); }
     String customRules() { return p.getString("custom", ""); }
     void customRules(String v) { put("custom", v); }
+
+    /** Rules taken over from other people, one group for each of them. */
+    List<RuleShare.Group> shared() {
+        try { return new ArrayList<>(RuleShare.load(p.getString("shared", "[]"))); } catch (JSONException e) { return new ArrayList<>(); }
+    }
+    void shared(List<RuleShare.Group> v) { put("shared", RuleShare.store(v)); }
+    /** Replaces what this person shared before; null rules remove the group. */
+    void shared(String by, boolean on, List<RuleShare.Rule> rules) {
+        List<RuleShare.Group> l = shared();
+        long time = System.currentTimeMillis();
+        for (RuleShare.Group g : l) if (g.by().equals(by) && g.rules().equals(rules)) time = g.time();
+        l.removeIf(g -> g.by().equals(by));
+        if (rules != null) l.add(0, new RuleShare.Group(by, on, time, rules));
+        shared(l);
+    }
+    List<String> sharedRules() {
+        List<String> out = new ArrayList<>();
+        for (RuleShare.Group g : shared()) if (g.on()) out.add(g.text());
+        return out;
+    }
 
     // Scheduled rule updates: "off", "day", "week" or "month", at a minute of the day
     String autoUpdate() { return p.getString("auto", "off"); }

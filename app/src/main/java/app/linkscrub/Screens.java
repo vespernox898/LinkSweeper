@@ -31,6 +31,7 @@ import app.linkscrub.core.Coverage;
 import app.linkscrub.core.Hash;
 import app.linkscrub.core.Kind;
 import app.linkscrub.core.RuleDiff;
+import app.linkscrub.core.RuleShare;
 import app.linkscrub.core.Rules;
 import app.linkscrub.core.ScanResult;
 import java.util.ArrayDeque;
@@ -576,7 +577,8 @@ public final class Screens extends Activity {
         }), ui.margins(-1, -2, 0, 10, 0, 0));
     }
 
-    private static final int SCAN = 1, ALBUM = 2, SAVE = 3, OPEN = 4;
+    private static final int SCAN = 1, ALBUM = 2, SAVE = 3, OPEN = 4, RULES_SAVE = 5, RULES_OPEN = 6;
+    private String outgoing = "", signature = "";
 
     /** The system picker hands over one picture, so no storage permission is needed. */
     private void album() {
@@ -594,6 +596,26 @@ public final class Screens extends Activity {
             writeBackup(data.getData());
         } else if (code == OPEN && result == RESULT_OK && data != null && data.getData() != null) {
             readBackup(data.getData());
+        } else if (code == RULES_SAVE && result == RESULT_OK && data != null && data.getData() != null) {
+            Uri to = data.getData();
+            String text = outgoing;
+            app.work.execute(() -> {
+                boolean ok = false;
+                try {
+                    try (java.io.OutputStream out = getContentResolver().openOutputStream(to, "wt")) { out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
+                    ok = text.equals(readAll(to));
+                } catch (Exception ignored) { /* reported below */ }
+                boolean done = ok;
+                app.main.post(() -> toast(done ? R.string.share_saved : R.string.backup_failed));
+            });
+        } else if (code == RULES_OPEN && result == RESULT_OK && data != null && data.getData() != null) {
+            Uri from = data.getData();
+            app.work.execute(() -> {
+                String text = "";
+                try { text = readAll(from); } catch (Exception | OutOfMemoryError ignored) { /* no rules found */ }
+                String found = text;
+                app.main.post(() -> { if (!isDestroyed()) incoming(found); });
+            });
         } else if (code == ALBUM && result == RESULT_OK && data != null && data.getData() != null) {
             Uri picture = data.getData();
             app.work.execute(() -> {
@@ -744,7 +766,7 @@ public final class Screens extends Activity {
         LinearLayout a = addCard(true);
         ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); }, R.drawable.ic_back, advanced ? 90 : 270);
         if (advanced) {
-            ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size()), () -> go(this::custom));
+            ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size() + store.shared().stream().filter(RuleShare.Group::on).mapToInt(g -> g.rules().size()).sum()), () -> go(this::custom));
             ui.row(a, getString(R.string.sources), String.valueOf(store.sources().size()), () -> go(this::sources));
             ui.row(a, getString(R.string.excluded), String.valueOf(installedExcluded()), () -> go(this::excluded));
             if (!store.trusted().isEmpty()) ui.row(a, getString(R.string.trusted), String.valueOf(store.trusted().size()), () -> confirm(R.string.trusted_ask, R.string.trusted_reset, () -> store.trusted(Set.of())));
@@ -1319,6 +1341,9 @@ public final class Screens extends Activity {
         StringBuilder s = new StringBuilder(getString(R.string.backup_from, when(d.time()))).append("\n");
         String gap = getString(R.string.colon);
         s.append("\n").append(getString(R.string.custom)).append(gap).append(App.lines((String) v.getOrDefault("custom", "")).size());
+        try {
+            for (RuleShare.Group g : RuleShare.load((String) v.getOrDefault("shared", "[]"))) s.append("\n    ").append(getString(R.string.share_from, by(g.by()))).append(gap).append(g.rules().size());
+        } catch (org.json.JSONException ignored) { /* checked when it was read */ }
         s.append("\n").append(getString(R.string.sources)).append(gap).append(d.size("sources"));
         try {
             org.json.JSONArray a = new org.json.JSONArray((String) v.getOrDefault("sources", "[]"));
@@ -1351,7 +1376,7 @@ public final class Screens extends Activity {
             List<Coverage.Site> all;
             Set<String> fresh = new HashSet<>();
             try {
-                Rules rules = Rules.load(store.officialRules(), store.extraRules(), store.customRules());
+                Rules rules = Rules.load(store.officialRules(), store.extraRules(), store.customRules(), store.sharedRules());
                 all = Coverage.of(rules);
                 for (UpdateLog.Run run : UpdateLog.load(store)) {
                     for (UpdateLog.Result r : run.results()) for (RuleDiff.Change c : r.changes()) { String n = Coverage.name(rules, c.site()); if (n != null) fresh.add(n); }
@@ -1460,6 +1485,111 @@ public final class Screens extends Activity {
         para(c, getString(R.string.custom_text), t.muted);
         EditText in = field(c, "example.com: ref, share_*\nexample.org: keep id", store.customRules(), 8);
         c.addView(ui.button(getString(R.string.save), true, () -> { store.customRules(in.getText().toString()); app.rulesChanged(); toast(R.string.saved); }), ui.margins(-1, -2, 0, 10, 0, 0));
+        LinearLayout s = addCard(true);
+        ui.row(s, getString(R.string.share_out), "", () -> { store.customRules(in.getText().toString()); app.rulesChanged(); go(sharing()); });
+        ui.row(s, getString(R.string.share_in), "", () -> { store.customRules(in.getText().toString()); app.rulesChanged(); go(this::taking); });
+        for (RuleShare.Group g : store.shared()) {
+            LinearLayout o = addCard(true);
+            ui.toggle(o, getString(R.string.share_from, by(g.by())), g.on(), v -> { store.shared(g.by(), v, g.rules()); app.rulesChanged(); });
+            ui.row(o, getString(R.string.share_n, g.rules().size()), when(g.time()), () -> go(() -> {
+                title(getString(R.string.share_from, by(g.by())));
+                para(page, getString(R.string.share_unchecked), t.muted);
+                LinearLayout all = addCard(false);
+                for (RuleShare.Rule r : g.rules()) Ui.add(all, ui.bold(r.host(), 15), ui.text(meaning(r), 13, t.muted));
+            }));
+            ui.row(o, getString(R.string.delete), "", () -> confirm(R.string.share_delete, R.string.delete, () -> { store.shared(g.by(), false, null); app.rulesChanged(); }));
+        }
+    }
+
+    private String by(String name) { return name.isEmpty() ? getString(R.string.share_nobody) : name; }
+
+    /** The rule in words, so that nobody has to know the notation to judge it. */
+    private String meaning(RuleShare.Rule r) {
+        String names = String.join(", ", r.names());
+        return r.all() ? getString(R.string.share_all) : getString(r.keep() ? R.string.share_keep : R.string.share_remove, names);
+    }
+
+    private void pick(LinearLayout into, List<RuleShare.Rule> rules, Set<RuleShare.Rule> chosen) {
+        for (RuleShare.Rule r : rules) {
+            android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder(r.host()).append("\n").append(meaning(r));
+            s.setSpan(new android.text.style.RelativeSizeSpan(.85f), r.host().length(), s.length(), 0);
+            s.setSpan(new android.text.style.ForegroundColorSpan(r.all() ? t.danger : t.muted), r.host().length(), s.length(), 0);
+            View v = ui.toggle(into, s, chosen.contains(r), on -> { if (on) chosen.add(r); else chosen.remove(r); });
+            v.setPadding(0, t.dp(6), 0, t.dp(6));
+        }
+    }
+
+    private Runnable sharing() {
+        RuleShare.File mine = RuleShare.parse(store.customRules());
+        Set<RuleShare.Rule> chosen = new java.util.LinkedHashSet<>(mine.rules());
+        return () -> {
+            title(getString(R.string.share_out));
+            LinearLayout c = addCard(false);
+            if (mine.rules().isEmpty()) { para(c, getString(R.string.share_empty), t.muted); return; }
+            para(c, getString(R.string.share_out_text), t.muted);
+            EditText name = field(c, getString(R.string.share_name), signature, 1);
+            name.setSingleLine();
+            LinearLayout l = addCard(true);
+            pick(l, mine.rules(), chosen);
+            if (mine.skipped() > 0) para(page, getString(R.string.share_left, mine.skipped()), t.muted);
+            LinearLayout b = addCard(false);
+            java.util.function.Consumer<Runnable> ready = then -> {
+                if (chosen.isEmpty()) { toast(R.string.share_none); return; }
+                signature = RuleShare.name(name.getText().toString());
+                outgoing = RuleShare.write(signature, mine.rules().stream().filter(chosen::contains).toList());
+                then.run();
+            };
+            b.addView(ui.button(getString(R.string.share_file), true, () -> ready.accept(() -> {
+                try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain").putExtra(Intent.EXTRA_TITLE, "linkscrub-rules.txt"), RULES_SAVE); }
+                catch (android.content.ActivityNotFoundException e) { toast(R.string.backup_failed); }
+            })), ui.margins(-1, -2, 0, 0, 0, 0));
+            b.addView(ui.button(getString(R.string.share_send), false, () -> ready.accept(() ->
+                    startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, outgoing), null)))), ui.margins(-1, -2, 0, 10, 0, 0));
+        };
+    }
+
+    private void taking() {
+        title(getString(R.string.share_in));
+        LinearLayout c = addCard(false);
+        para(c, getString(R.string.share_in_text), t.muted);
+        c.addView(ui.button(getString(R.string.backup_pick), true, () -> {
+            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), RULES_OPEN); }
+            catch (android.content.ActivityNotFoundException e) { toast(R.string.backup_unreadable); }
+        }), ui.margins(-1, -2, 0, 10, 0, 0));
+        LinearLayout p = addCard(false);
+        p.addView(ui.bold(getString(R.string.share_paste), 16));
+        EditText in = field(p, "# by: Ann\nexample.com: ref, share_*", "", 5);
+        p.addView(ui.button(getString(R.string.share_look), false, () -> incoming(in.getText().toString())), ui.margins(-1, -2, 0, 10, 0, 0));
+        para(page, getString(R.string.share_unchecked), t.muted);
+    }
+
+    /** Shows every rule before any of them counts. */
+    private void incoming(String text) {
+        RuleShare.File f = RuleShare.parse(text);
+        if (f.rules().isEmpty()) { dialog().setMessage(R.string.share_nothing).setPositiveButton(R.string.got_it, null).show(); return; }
+        Set<RuleShare.Rule> chosen = new java.util.LinkedHashSet<>();
+        for (RuleShare.Rule r : f.rules()) if (!r.all()) chosen.add(r);
+        go(() -> {
+            title(getString(R.string.share_from, by(f.by())));
+            LinearLayout w = addCard(false);
+            w.addView(ui.bold(getString(R.string.share_found, f.rules().size()), 16));
+            para(w, getString(R.string.share_unchecked), t.muted);
+            if (f.skipped() > 0) para(w, getString(R.string.share_left, f.skipped()), t.danger);
+            boolean again = store.shared().stream().anyMatch(g -> g.by().equals(f.by()));
+            if (again) para(w, getString(R.string.share_again, by(f.by())), t.danger);
+            pick(addCard(true), f.rules(), chosen);
+            LinearLayout b = addCard(false);
+            b.addView(ui.button(getString(R.string.share_take), true, () -> {
+                if (chosen.isEmpty()) { toast(R.string.share_none); return; }
+                if (!again && store.shared().size() >= RuleShare.MOST_GROUPS) { toast(R.string.share_full); return; }
+                store.shared(f.by(), true, f.rules().stream().filter(chosen::contains).toList());
+                app.rulesChanged();
+                toast(R.string.share_taken);
+                stack.pop(); // this page
+                if (stack.size() > 2) stack.pop(); // the page before, so that the new rules are in view
+                render();
+            }), ui.margins(-1, -2, 0, 0, 0, 0));
+        });
     }
 
     private List<ResolveInfo> launchers() {

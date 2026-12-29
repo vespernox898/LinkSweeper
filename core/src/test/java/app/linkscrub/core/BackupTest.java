@@ -18,6 +18,7 @@ public class BackupTest {
         m.put("vivid", true); m.put("history", false); m.put("stats", true); m.put("keepText", false); m.put("autoNotify", false); m.put("local", true);
         m.put("glow", 2); m.put("haptics", 0); m.put("clearAfter", 5); m.put("days", 30);
         m.put("custom", "example.com: ref, share_*\n# 中文 \"quoted\"");
+        m.put("shared", "[{\"by\":\"Ann\",\"on\":true,\"t\":1700000000000,\"rules\":\"example.net: a\"}]");
         m.put("excluded", Set.of("com.example.one", "com.example.two")); m.put("trusted", Set.of("example.org"));
         m.put("sources", "[{\"url\":\"https://example.com/rules.json\",\"on\":true,\"t\":1700000000000,\"n\":12}]");
         m.put("total", 40); m.put("links", 9); m.put("today", 3); m.put("g0", 10); m.put("g1", 20); m.put("g2", 5); m.put("g3", 5);

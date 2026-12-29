@@ -47,7 +47,7 @@ public final class App extends Application {
     /** Built on first use and after every rule change. Call from {@link #work}. */
     Scrubber scrubber() throws Exception {
         Scrubber s = scrubber;
-        if (s == null) scrubber = s = new Scrubber(Rules.load(store.officialRules(), store.extraRules(), store.customRules()));
+        if (s == null) scrubber = s = new Scrubber(Rules.load(store.officialRules(), store.extraRules(), store.customRules(), store.sharedRules()));
         return s;
     }
 

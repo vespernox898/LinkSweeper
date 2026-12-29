@@ -82,6 +82,7 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 - **What changed:** each update lists the rules added and removed, not just a version number.
 - **Schedule:** off, daily, weekly or monthly, at a time you choose, with a notification if you want one.
 - **Your own rules:** one line each, such as `example.com: a, b*` to remove, or `example.com: keep id` to remove everything else. They come before the built-in rules.
+- **Rules from others:** pass your rules on as a text file or a message, and add what others share. Every rule is shown in words before you use it, you choose which ones to take, and each author's rules can be switched off or deleted. Shared rules are not reviewed. They can only remove parameters: they cannot send a link elsewhere, protect a tracker, or remove what a built-in rule knows a page needs.
 - **More sources:** add any rule set in ClearURLs format. Added rules can remove parameters but cannot send a link to another site.
 - **Apps not checked:** text from the apps you list is skipped. Text that an app marks as sensitive, as password managers do, is always skipped.
 
