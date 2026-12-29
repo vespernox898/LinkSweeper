@@ -136,7 +136,12 @@ final class Ui {
     }
 
     /** "Label ........ value", tappable when click is given. */
+    /** A row that can be tapped ends in an arrow; one that only shows a value does not. */
     TextView row(LinearLayout into, CharSequence label, CharSequence value, Runnable click) {
+        return row(into, label, value, click, R.drawable.ic_back, 180);
+    }
+
+    TextView row(LinearLayout into, CharSequence label, CharSequence value, Runnable click, int mark, float turn) {
         divider(into);
         LinearLayout l = line();
         l.setMinimumHeight(t.dp(50));
@@ -149,7 +154,14 @@ final class Ui {
         LinearLayout.LayoutParams p = weight(1);
         p.setMarginStart(t.dp(16));
         l.addView(val, p);
-        if (click != null) { l.setBackground(press(null)); l.setOnClickListener(x -> click.run()); }
+        if (click != null) {
+            View end = icon(mark, t.muted, 16);
+            end.setRotation(turn);
+            l.addView(end);
+            ((LinearLayout.LayoutParams) end.getLayoutParams()).setMarginStart(t.dp(6));
+            l.setBackground(press(null));
+            l.setOnClickListener(x -> click.run());
+        }
         into.addView(l);
         return val;
     }

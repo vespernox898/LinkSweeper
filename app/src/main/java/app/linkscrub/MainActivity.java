@@ -400,7 +400,7 @@ public final class MainActivity extends Activity {
         ui.toggle(r, getString(R.string.show_stats), store.showStats(), store::showStats);
 
         LinearLayout a = addCard(true);
-        ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); });
+        ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); }, R.drawable.ic_back, advanced ? 90 : 270);
         if (advanced) {
             ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size()), () -> go(this::custom));
             ui.row(a, getString(R.string.sources), String.valueOf(store.sources().size()), () -> go(this::sources));
@@ -583,8 +583,8 @@ public final class MainActivity extends Activity {
     }
 
     private void hash(LinearLayout into, String url, String sha, boolean verified) {
-        if (url != null) ui.row(into, getString(R.string.address), url, () -> { Popup.write(app, url); toast(R.string.copied); });
-        ui.row(into, "SHA-256", getString(verified ? R.string.hash_verified : R.string.hash_local), () -> { Popup.write(app, sha); toast(R.string.copied); });
+        if (url != null) ui.row(into, getString(R.string.address), url, () -> { Popup.write(app, url); toast(R.string.copied); }, R.drawable.ic_copy, 0);
+        ui.row(into, "SHA-256", getString(verified ? R.string.hash_verified : R.string.hash_local), () -> { Popup.write(app, sha); toast(R.string.copied); }, R.drawable.ic_copy, 0);
         TextView v = ui.mono(sha, 12);
         v.setTextIsSelectable(true);
         v.setPadding(0, 0, 0, t.dp(12));
