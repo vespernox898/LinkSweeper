@@ -343,6 +343,12 @@ final class Ui {
             paint.setTextAlign(Paint.Align.CENTER);
             paint.setTextSize(11 * c.getResources().getDisplayMetrics().scaledDensity);
         }
+        /** A line that comes down to a point, or leaves it upwards, would cross the number above it. */
+        private float aside(int i, boolean line) {
+            boolean before = i > 0 && values[i - 1] > values[i], after = i < values.length - 1 && values[i + 1] > values[i];
+            return !line || before == after ? 0 : (before ? 1 : -1) * (paint.measureText(String.valueOf(values[i])) / 2 + t.dp(5));
+        }
+
         @Override protected void onDraw(Canvas canvas) {
             int n = values.length, top = 0;
             for (int i = 0; i < n; i++) if (values[i] > values[top]) top = i;
@@ -357,7 +363,7 @@ final class Ui {
                     if (n <= 7 || i == top && values[i] > 0) canvas.drawCircle(x, y - h, t.dp(4), paint);
                 } else canvas.drawRoundRect(x - w / 2, y - h, x + w / 2, y, Math.min(r, h / 2), Math.min(r, h / 2), paint);
                 paint.setColor(t.muted);
-                if (values[i] > 0 && (n <= 7 || i == top)) canvas.drawText(String.valueOf(values[i]), x, y - h - t.dp(5), paint);
+                if (values[i] > 0 && (n <= 7 || i == top)) canvas.drawText(String.valueOf(values[i]), x + aside(i, look > 0), y - h - t.dp(5), paint);
                 if (labels[i] != null) canvas.drawText(labels[i], Math.max(paint.measureText(labels[i]) / 2, Math.min(getWidth() - paint.measureText(labels[i]) / 2, x)), getHeight() - t.dp(4), paint);
             }
         }

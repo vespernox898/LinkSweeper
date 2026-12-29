@@ -19,7 +19,9 @@ Many share buttons add an ID to the link. Whoever runs the site can use it to te
 
 **It explains itself.** Each parameter is listed with what it is for: sharer ID, device details, ad click ID, affiliate and so on. You also see the cleaned link before you take it, and the app the text came from.
 
-**It never acts alone.** The clipboard changes only when you tap a button. Cleaning silently would be easier, but then you could not know what was changed.
+**It asks first.** The clipboard changes only when you tap a button, so you always know what was changed.
+
+**It can stop asking, if you say so.** Platforms you pick can be cleaned without asking. The clean link then replaces the copied one at once, and a short note says so and lets you undo it. The words around the link stay as they are. You are still asked when a link looks dangerous, is a short link, or can only be cleaned in part. Every platform starts switched off.
 
 **It stays quiet otherwise.** Text without a link is ignored, and so is a link with nothing to remove, unless the address itself is dangerous.
 
@@ -31,7 +33,7 @@ The card can open from an island at the camera, as a capsule at the top, or at t
 
 ## Platforms
 
-Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taobao, JD.com, Pinduoduo, NetEase Music, Douban, SMZDM, X (Twitter), TikTok, Instagram, Threads, Facebook, YouTube, Reddit, Pinterest, LinkedIn, Spotify, Netflix, Amazon, AliExpress and Google. General rules from [ClearURLs](https://github.com/ClearURLs/Rules) cover many other sites. Links that hide the real address inside a redirect are unwrapped.
+Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taobao, JD.com, Pinduoduo, NetEase Music, Douban, SMZDM, Amap, X (Twitter), TikTok, Instagram, Threads, Facebook, YouTube, Reddit, Pornhub, Pinterest, LinkedIn, Spotify, Netflix, Amazon, AliExpress and Google. General rules from [ClearURLs](https://github.com/ClearURLs/Rules) cover many other sites. Links that hide the real address inside a redirect are unwrapped.
 
 The app lists every supported platform with its icon and a search field. The list is made from the rules in use, so it changes with each update, and what the last update touched is marked. Installed apps show their own icon; the others can be downloaded with one tap and are kept on the device. No brand icons ship with the app. Tap any platform to see which parameters its rules remove and keep, its short links, what was removed from links you copied, and how its rules changed.
 
@@ -63,8 +65,9 @@ Takes a text apart into words, or single characters, so that you can pick the pi
 
 ## Statistics and history
 
-- Items removed today, in 7 days, in 30 days, or in total, with a chart over time, the kinds of tracking, and a ring with the share of each platform. Tap a platform to change its colour.
+- Items removed today, in 7 days, in 30 days, or in total, with a chart over time, the kinds of tracking, and the share of each platform. The chart over time can be bars, a line or an area, and the shares a ring or bars. Tap a platform to change its colour.
 - Platforms ranked by the average number of items hidden in each link. The numbers can be turned into a picture to save or share. It shows counts only, never a link, and any platform can be left out.
+- The history can be searched and filtered by platform. A tile in the quick settings opens your last five clean links on top of any app, ready to copy again.
 - The history keeps cleaned links and the names of the removed parameters. Their values, the original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
 - Both stay on the device, and system backup is off for this app.
 
@@ -76,7 +79,7 @@ Takes a text apart into words, or single characters, so that you can pick the pi
 
 ## Local mode
 
-One switch blocks every connection. All cleaning keeps working; what stops is updating rules, looking up short links and loading the wish list, and the app says what that costs.
+One switch blocks every connection. All cleaning keeps working; what stops is updating rules, looking up short links, loading the wish list or icons, and checking for a new version, and the app says what that costs.
 
 ## Rules you can check
 
@@ -89,7 +92,7 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 - **More sources:** add any rule set in ClearURLs format. Added rules can remove parameters but cannot send a link to another site.
 - **Apps not checked:** text from the apps you list is skipped. Text that an app marks as sensitive, as password managers do, is always skipped.
 
-## Eight looks
+## Ten looks
 
 | Look | What makes it different |
 | --- | --- |
@@ -97,10 +100,14 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 | Native | Material shapes in the colours of your wallpaper |
 | Minimal | Black, white and one accent |
 | Xiaomi look | The calm cards and spacing known from Xiaomi phones |
+| Samsung look | Large titles set low, within reach of the thumb, and very round cards |
+| Microsoft look | Thin borders, small corners, and a line under the open tab |
 | Code storm | A terminal: a prompt that types itself, a status bar, and removed parameters shown as a diff. The history reads like a log, the falling words are names of real tracking parameters, and the screen glows green, amber or cool white |
 | Gravity box | One block falls for each link cleaned today, with the icon of its app. The blocks pile up, roll when you tilt or shake the phone, and hop when you press the button below them |
 | The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. After a copy he hangs from the camera hole on a rope, swings as you tilt the phone, and speaks in a bubble that moves to the roomier side. The wording is livelier too, except in warnings and privacy texts |
 | Christmas | Santa flies in with sleigh and reindeer and collects the blocks in his sack. After a copy the camera hole becomes a chimney: he climbs out boots first and swings on a string of lights beside his speech bubble. Available all year |
+
+**Your own character:** a zip file with a few pictures, a name and two short lines adds a character of your own, which collects the blocks and hangs from the camera hole. A pack cannot run anything, connect to anything or change buttons and warnings. [How to make one](characters.md), with an example.
 
 All but Code storm come in light and dark. Moving backgrounds stop when they are out of sight, in battery saver, and when system animations are off.
 
@@ -114,7 +121,7 @@ LinkScrub reads the clipboard in the background, which is a lot to ask. On first
 
 Background apps get stopped for many reasons, and the usual result is that nothing happens and nobody knows why. One page lists what LinkScrub needs, such as Shizuku and permission to show the card, and what may get in the way: background limits, battery optimisation, and how often it was stopped by force in the last seven days. Each line says what it means in practice. The page only looks. Buttons lead to the system settings, where you decide.
 
-The page also explains the notice Android may show after each copy, saying that something was pasted to “Shell”: that is LinkScrub checking for links through Shizuku.
+The page also explains the notice Android may show after each copy, saying that something was pasted to “Shell”: that is the listener of LinkScrub checking for links.
 
 ## Wish list
 
@@ -123,5 +130,7 @@ The app shows which features people want most, ranked by votes. The ranking is l
 ## How it works
 
 Android does not let ordinary apps read the clipboard in the background. A small listener therefore runs with shell rights through [Shizuku](https://shizuku.rikka.app/). It passes on only text that contains a link or a passphrase; everything else is dropped there and never reaches the app. Root is not needed.
+
+On a phone that is already rooted, root can start the listener instead of Shizuku. This is off by default and explained before you turn it on. The listener gives root up at once and keeps the same shell rights as with Shizuku.
 
 The cleaning itself is a plain Java module without Android code, in `core`, with its own tests. So are the word splitter, the link hints and the physics of the blocks.

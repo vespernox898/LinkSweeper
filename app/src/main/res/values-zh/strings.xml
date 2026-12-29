@@ -48,7 +48,7 @@
     <string name="auto_delete">自动删除</string>
     <string name="local_mode">本地模式</string>
     <string name="local_on_text">已完全离线，本机功能照常可用。规则无法更新，平台改了链接格式后，部分链接可能清理不干净，短链接也不能展开。要更新规则，请先关闭本地模式。</string>
-    <string name="local_off_text">只有你点了更新、展开、加载许愿排行或平台图标，或到了你设定的更新时间，才会联网。</string>
+    <string name="local_off_text">只有你点了更新、展开、加载许愿排行、平台图标或检查新版本，或到了你设定的更新时间，才会联网。</string>
     <string name="try_link">试一条链接</string>
     <string name="try_text">粘贴一条链接或分享文案，看看会去掉什么。</string>
     <string name="check">检查</string>
@@ -188,8 +188,9 @@
     <string-array name="privacy_points">
         <item>你复制的文字只在这台手机上检查，不会上传。</item>
         <item>清理记录只保存清理后的链接和去掉的参数名，不保存参数内容、原链接和其他文字。</item>
-        <item>复制监听通过 Shizuku 以 shell 权限运行，只把含有链接或口令的文字交给 App。</item>
-        <item>只有五种情况会联网：你点了更新或添加规则源；你点了展开短链接；你点了加载许愿排行；你点了加载平台图标；你开了自动更新并且到了时间。更新规则时会顺带取平台图标，每次都按整份公开列表取，与你复制的链接无关，可以关掉。打开本地模式后，五种都不会发生。</item>
+        <item>复制监听以 shell 权限运行，由 Shizuku 启动；你选了 root 时由 root 管理器启动。它只把含有链接或口令的文字交给 App。</item>
+        <item>只有你点了按钮，或者是你设为自动清理的平台，剪贴板才会改动。</item>
+        <item>只有六种情况会联网：你点了更新或添加规则源；你点了检查新版本；你点了展开短链接；你点了加载许愿排行；你点了加载平台图标；你开了自动更新并且到了时间。更新规则时会顺带取平台图标，每次都按整份公开列表取，与你复制的链接无关，可以关掉。打开本地模式后，六种都不会发生。</item>
         <item>展开短链接时，平台会看到你的 IP 和访问时间。</item>
         <item>统计只在本机计数。系统备份对这个 App 是关闭的；只有你自己保存备份时，才会产生备份文件。</item>
         <item>每个参数的含义是按名称判断的，不一定完全准确。</item>
@@ -225,7 +226,7 @@
     <string-array name="consent_points">
         <item>LinkScrub 会读取你复制的内容（包括在后台时），用来找出链接和里面的追踪信息。检查只在这台设备上进行，复制的内容不会上传。</item>
         <item>只在本机保存清理后的链接和计数。记录可以关闭，两者都可以清空。</item>
-        <item>只在更新规则，或你点了展开短链接、加载许愿排行或平台图标时联网。</item>
+        <item>只在更新规则，或你点了展开短链接、加载许愿排行、平台图标或检查新版本时联网。</item>
         <item>部分追踪可能清理不完全，清理后的链接也可能打不开。</item>
         <item>本软件按现状提供。请遵守适用于你的法律，并自行承担使用风险。</item>
     </string-array>
@@ -235,7 +236,7 @@
         <item>安全提醒。对风险链接的提醒只根据网址判断，可能有误。没有提醒，不代表链接一定安全。</item>
         <item>责任限制。在适用法律允许的最大范围内，作者和贡献者不对因本软件或其使用产生的任何索赔、损害、数据丢失、账号受限或其他责任负责。</item>
         <item>你的责任。如何使用由你决定。你需要遵守适用于你的法律，以及你所用服务的条款。</item>
-        <item>隐私。链接清理在你的设备上进行。软件只在更新规则、展开短链接或加载许愿排行时联网，具体见 App 内说明。被访问的网站可能看到你的 IP 地址。</item>
+        <item>隐私。链接清理在你的设备上进行。软件只在更新规则、展开短链接、加载许愿排行或平台图标，或检查新版本时联网，具体见 App 内说明。被访问的网站可能看到你的 IP 地址。</item>
         <item>第三方规则。你添加的规则源由他人维护，使用前请自行查看。</item>
         <item>商标。产品名称和标志归各自所有者所有。本项目与它们没有隶属、赞助或认可关系。</item>
         <item>非法律意见。本项目中的任何内容都不是法律意见。</item>
@@ -247,11 +248,13 @@
     <string name="changelog">更新日志</string>
     <string name="first_version">第一版</string>
     <string-array name="changes_0_1_0">
-        <item>复制链接后弹出卡片：列出追踪信息，一键复制干净链接。</item>
-        <item>短链接展开、本地模式，记录和统计只存在本机。</item>
-        <item>更新中心：SHA-256 校验和定时更新规则。</item>
-        <item>自定义规则、规则源、三种风格和四种语言。</item>
-        <item>用相机或相册识别二维码，并在本机提示有风险的链接。</item>
+        <item>复制链接后弹出卡片：列出追踪信息，一键复制干净链接。也可以指定平台自动清理，能当场还原。</item>
+        <item>提示仿冒网站和会记录访客的链接，只在本机判断。</item>
+        <item>短链接展开、二维码识别、文字大爆炸，以及显示最近干净链接的快速设置按钮。</item>
+        <item>多种图表样式的统计、可搜索的记录和分享图，数据都只存在本机。</item>
+        <item>更新中心带 SHA-256 校验和定时更新，支持自定义规则、导入别人的规则，并列出支持的平台。</item>
+        <item>十种风格、可以自己画的角色和六种语言。</item>
+        <item>备份和恢复、本地模式，监听可由 Shizuku 或 root 启动。</item>
     </string-array>
     <string name="tab_home">首页</string>
     <string name="tab_stats">统计</string>
@@ -610,7 +613,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="other">%d 条链接</item></plurals>
     <string name="shell_title">每次复制后的系统提示</string>
-    <string name="shell_text">有 App 读取剪贴板时，安卓会提示你。LinkScrub 通过 Shizuku 读取剪贴板，所以复制之后，系统可能会提示内容已粘贴到「Shell」。这是本 App 在检查链接，内容不会离开手机。\n\n可以在系统的隐私控制项里关闭剪贴板访问通知。但它对所有 App 一起生效，关闭后，其他 App 读取剪贴板时你也不会知道。建议保留。</string>
+    <string name="shell_text">有 App 读取剪贴板时，安卓会提示你。LinkScrub 的监听程序以 shell 身份读取剪贴板，所以复制之后，系统可能会提示内容已粘贴到「Shell」。这是本 App 在检查链接，内容不会离开手机。\n\n可以在系统的隐私控制项里关闭剪贴板访问通知。但它对所有 App 一起生效，关闭后，其他 App 读取剪贴板时你也不会知道。建议保留。</string>
     <string name="item_short">短链接</string>
     <string name="item_redirect">跳转地址</string>
     <string name="item_path">网址中的一段</string>

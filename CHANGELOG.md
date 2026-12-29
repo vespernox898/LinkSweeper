@@ -29,5 +29,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Backup and restore of settings, rules and statistics in a file you keep, with a look inside before restoring and a day to undo it.
 - Sharing of custom rules as a text file or message. Rules from others are shown one by one before use, kept apart by author, and can only remove parameters.
 - Custom rules, extra rule sources, and apps that are never checked.
-- Eight looks, light and dark, and four languages.
+- Cleaning without asking for the platforms you choose, with a note that lets you undo it. Off by default.
+- A quick settings tile with the last five clean links.
+- Bars, a line or an area for the chart over time, and a ring or bars for the shares.
+- Search and a platform filter in the history.
+- Characters of your own, imported as a zip file, with a guide and an example.
+- Root as an alternative to Shizuku for phones that already have it. Off by default.
+- A check for a new version of the app, only when you tap.
+- Ten looks and six languages.
 - A consent page that can be declined or withdrawn.

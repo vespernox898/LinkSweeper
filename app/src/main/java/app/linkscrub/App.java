@@ -169,7 +169,7 @@ public final class App extends Application {
         lastTime = now;
         store.checkedNow();
         scan(text, r -> {
-            if (r != null && !text.equals(store.lastWritten)) {
+            if (r != null && !store.justWrote(text)) {
                 boolean risky = !Popup.alarms(this, r).isEmpty();
                 if (!risky && r.mayClean(store.automatic())) popup.clean(r);
                 else if (risky || r.isInteresting()) popup.show(r, source);

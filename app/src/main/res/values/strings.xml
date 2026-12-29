@@ -49,7 +49,7 @@
     <string name="auto_delete">Delete automatically</string>
     <string name="local_mode">Local mode</string>
     <string name="local_on_text">Fully offline. Everything that works on this phone keeps working. Rules cannot be updated, so if a platform changes its links, some may not be cleaned completely. Short links cannot be expanded. Turn local mode off to update.</string>
-    <string name="local_off_text">Connects only when you tap Update, Expand, the wish list ranking or platform icons, or at the update time you set.</string>
+    <string name="local_off_text">Connects only when you tap Update, Expand, the wish list ranking, platform icons or the version check, or at the update time you set.</string>
     <string name="try_link">Try a link</string>
     <string name="try_text">Paste a link or a share message to see what would be removed.</string>
     <string name="check">Check</string>
@@ -190,8 +190,9 @@
     <string-array name="privacy_points">
         <item>The text you copy is checked on this phone and never uploaded.</item>
         <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
-        <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
-        <item>LinkScrub connects in five cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. A rule update also fetches platform icons, always for the whole public list and never because of a link you copied; you can switch that off. Local mode blocks all five.</item>
+        <item>The listener runs with shell rights, started by Shizuku or, if you choose so, by your root manager, and passes on only text that contains a link or a passphrase.</item>
+        <item>The clipboard changes only when you tap, or for the platforms you set to be cleaned without asking.</item>
+        <item>LinkScrub connects in six cases: you tap Update or add a source, you check for a new version of the app, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. A rule update also fetches platform icons, always for the whole public list and never because of a link you copied; you can switch that off. Local mode blocks all six.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app; a backup file exists only if you save one yourself.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
@@ -242,7 +243,7 @@
     <string-array name="consent_points">
         <item>LinkScrub reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
         <item>Only cleaned links and counts are kept, on this device. You can turn the history off and clear both.</item>
-        <item>It connects to the internet only to update rules, or when you tap to look up a short link, load the wish list or load platform icons.</item>
+        <item>It connects to the internet only to update rules, or when you tap to look up a short link, load the wish list, load platform icons or check for a new version.</item>
         <item>Some tracking may remain, and a cleaned link may not open.</item>
         <item>The software is provided as is. Follow the laws that apply to you; you use it at your own risk.</item>
     </string-array>
@@ -252,7 +253,7 @@
         <item>Safety warnings. Warnings about risky links are based on the address alone. They can be wrong, and a link without a warning is not necessarily safe.</item>
         <item>Limitation of liability. To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claim, damages, data loss, account restriction or other liability arising from the software or its use.</item>
         <item>Your responsibility. You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.</item>
-        <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules, expand short links or load the wish list, as described in the app. The sites contacted may see your IP address.</item>
+        <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules, expand short links, load the wish list or platform icons, or check for a new version, as described in the app. The sites contacted may see your IP address.</item>
         <item>Third-party rules. Rule sources you add are maintained by others. Review them before use.</item>
         <item>Trademarks. Product names and logos belong to their respective owners. This project is not affiliated with, sponsored by or endorsed by them.</item>
         <item>Not legal advice. Nothing in this project is legal advice.</item>
@@ -267,6 +268,8 @@
         <item>zh-Hans</item>
         <item>zh-Hant</item>
         <item>ja</item>
+        <item>ko</item>
+        <item>es</item>
     </string-array>
     <string-array name="language_names" translatable="false">
         <item></item>
@@ -274,15 +277,19 @@
         <item>简体中文</item>
         <item>繁體中文</item>
         <item>日本語</item>
+        <item>한국어</item>
+        <item>Español</item>
     </string-array>
     <string name="changelog">What is new</string>
     <string name="first_version">First version</string>
     <string-array name="changes_0_1_0">
-        <item>A card after you copy a link: what tracks you, and a clean copy in one tap.</item>
-        <item>Short link lookup, local mode, history and statistics on this device.</item>
-        <item>Update center with SHA-256 checks and scheduled rule updates.</item>
-        <item>Custom rules, rule sources, three looks and four languages.</item>
-        <item>QR codes from the camera or a picture, and on-device hints about risky links.</item>
+        <item>A card after you copy a link: what tracks you, and a clean copy in one tap. Platforms you choose can be cleaned without asking, with an undo.</item>
+        <item>Warnings about links that look like another site or record who opens them, judged on this device.</item>
+        <item>Short link lookup, QR codes, picking words from text, and a quick settings tile for recent clean links.</item>
+        <item>Statistics with several chart styles, a searchable history, and a picture to share. All of it stays on this device.</item>
+        <item>Update center with SHA-256 checks and scheduled updates, own rules, rules from others, and a list of supported platforms.</item>
+        <item>Ten looks, characters you can draw yourself, and six languages.</item>
+        <item>Backup and restore, local mode, and a listener started by Shizuku or root.</item>
     </string-array>
     <string name="tab_home">Home</string>
     <string name="tab_stats">Stats</string>
@@ -648,7 +655,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="one">%d link</item><item quantity="other">%d links</item></plurals>
     <string name="shell_title">The notice after each copy</string>
-    <string name="shell_text">Android tells you when an app reads the clipboard. LinkScrub reads it through Shizuku, so after a copy the system may say that something was pasted to “Shell”. That is this app checking for links, and nothing leaves your phone.\n\nThe notice can be turned off under the system privacy controls (“Show clipboard access” on stock Android). That hides it for every app, so you would no longer see when another app reads your clipboard. We suggest leaving it on.</string>
+    <string name="shell_text">Android tells you when an app reads the clipboard. The listener of LinkScrub reads it with shell rights, so after a copy the system may say that something was pasted to “Shell”. That is this app checking for links, and nothing leaves your phone.\n\nThe notice can be turned off under the system privacy controls (“Show clipboard access” on stock Android). That hides it for every app, so you would no longer see when another app reads your clipboard. We suggest leaving it on.</string>
     <string name="item_short">Short link</string>
     <string name="item_redirect">Redirect</string>
     <string name="item_path">Part of the address</string>

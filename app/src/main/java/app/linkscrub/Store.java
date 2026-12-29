@@ -37,7 +37,14 @@ final class Store {
     record Source(String url, boolean enabled, long updated, int sites) { }
 
     /** What this app last put on the clipboard, so it does not react to itself. Memory only. */
-    volatile String lastWritten;
+    private volatile String lastWritten;
+    private volatile long writtenAt;
+
+    void wrote(String text) { writtenAt = android.os.SystemClock.elapsedRealtime(); lastWritten = text; }
+
+    /** Only for a moment: the same text copied later on is a copy like any other. */
+    boolean justWrote(String text) { return text.equals(lastWritten) && android.os.SystemClock.elapsedRealtime() - writtenAt < 3000; }
+
     private final SharedPreferences p;
     private final File dir;
 

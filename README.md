@@ -15,7 +15,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 - **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkScrub you copy as usual and the card appears by itself.
 - **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. You only hear from it otherwise when an address looks dangerous or a share code cannot be read.
-- **Explains before it changes anything.** Each parameter is listed with its likely purpose, such as sharer ID, device information or ad click ID. Your clipboard changes only when you tap.
+- **Explains before it changes anything.** Each parameter is listed with its likely purpose, such as sharer ID, device information or ad click ID. Your clipboard changes only when you tap, unless you choose platforms that are cleaned without asking. That can be undone on the spot.
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
 - **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
 
@@ -23,15 +23,16 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 **What it cannot do:** no rule set finds every kind of tracking, and a few links may stop working without their parameters. See [Limits](#limits).
 
-**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts.
+**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts. On a phone that is already rooted, root can take its place.
 
 ## Also inside
 
 - Look up a short link once, only when you ask.
 - Read QR codes, and get a warning for imitated sites and IP loggers, all on the device.
 - Write your own rules, share them, and add rules from others after seeing what each one does.
-- Eight looks, from liquid glass to a cleaner who hangs from the camera hole on a rope. Light and dark.
-- English, Simplified and Traditional Chinese, and Japanese. The Japanese text is machine translated and has not been reviewed by a native speaker.
+- Your last clean links, one tap away in the quick settings.
+- Ten looks, from liquid glass to a cleaner who hangs from the camera hole on a rope, plus [characters you draw yourself](docs/characters.md).
+- English, Simplified and Traditional Chinese, Japanese, Korean and Spanish. The Japanese, Korean and Spanish texts are machine translated and have not been reviewed by native speakers. Corrections are welcome.
 
 ## Every feature in detail
 
@@ -46,18 +47,18 @@ The short version ends here. For the rest, open [What LinkScrub does, and why it
 | [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them |
 | [Clipboard care](docs/FEATURES.md#clipboard-care) | Clear the clipboard after a while |
 | [Pick words](docs/FEATURES.md#pick-words) | Take single words out of a long text |
-| [Statistics and history](docs/FEATURES.md#statistics-and-history) | Charts, a ranking of platforms, and a picture to share |
+| [Statistics and history](docs/FEATURES.md#statistics-and-history) | Charts, a history you can search, a ranking of platforms, and a picture to share |
 | [Backup and restore](docs/FEATURES.md#backup-and-restore) | One readable file with your settings and rules |
 | [Local mode](docs/FEATURES.md#local-mode) | No connection at all |
 | [Rules you can check](docs/FEATURES.md#rules-you-can-check) | Sources, SHA-256, every change, your own rules and those of others |
-| [Eight looks](docs/FEATURES.md#eight-looks) | From liquid glass to a cleaner on a rope |
+| [Ten looks](docs/FEATURES.md#ten-looks) | From liquid glass to a cleaner on a rope |
 | [Background check](docs/FEATURES.md#background-check) | Why listening may stop, and what to do |
 | [How it works](docs/FEATURES.md#how-it-works) | What runs where, and with which rights |
 
 ## Requirements
 
 - Android 12 or later.
-- [Shizuku](https://shizuku.rikka.app/) or a compatible service. Android does not let normal apps read the clipboard in the background, so a small listener runs as the shell user.
+- [Shizuku](https://shizuku.rikka.app/) or a compatible service, or root if the phone already has it. Android does not let normal apps read the clipboard in the background, so a small listener runs as the shell user.
 - Your consent, asked on first start. You can decline or withdraw it later; the listener then stays off.
 - Permission to display over other apps, for the card.
 
@@ -67,6 +68,7 @@ Copied text is checked on the device and is never uploaded. The app connects onl
 
 | When | Where |
 | --- | --- |
+| You tap "Check for a new version" | `api.github.com` |
 | You tap "Update now", or a schedule you turned on is due | The rule sources listed in the update center |
 | You tap "Look up once" on a short link | That short link and the pages it redirects to |
 | You tap "Load the ranking" in the wish list | `api.github.com` |
@@ -83,7 +85,7 @@ Platform rules are in `core/src/main/resources/site-rules.json`. General rules c
 ## Limits
 
 - Hints about risky links come from the address alone. No hint does not mean a link is safe.
-- After each copy, Android may say that something was pasted to “Shell”. That is LinkScrub checking for links through Shizuku. The notice can be turned off in the system privacy controls, but only for all apps at once.
+- After each copy, Android may say that something was pasted to “Shell”. That is the listener of LinkScrub, which runs with shell rights, checking for links. The notice can be turned off in the system privacy controls, but only for all apps at once.
 - Some passphrases contain no link. The app says so and leaves them alone.
 - A few parameters are needed to open the page. They are kept, and the card says so.
 - A site can change its link format before the rules catch up.

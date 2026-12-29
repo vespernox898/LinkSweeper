@@ -576,6 +576,7 @@ final class Popup implements ComponentCallbacks {
 
     /** Says that it is done and closes by itself. */
     private void finish(int message) {
+        done = true;
         if (hanger != null) {
             Theme t = Theme.of(app, app.store);
             hanger.say(words(new Ui(app, t), t, app.getString(message)));
@@ -599,7 +600,7 @@ final class Popup implements ComponentCallbacks {
     }
 
     static void write(App app, String text) {
-        app.store.lastWritten = text;
+        app.store.wrote(text);
         app.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("link", text));
         ClipClear.arm(app);
     }
@@ -625,7 +626,7 @@ final class Popup implements ComponentCallbacks {
             }
             String message = failed;
             app.main.post(() -> {
-                if (!showing() || result != from) return;
+                if (!showing() || done || result != from) return;
                 busy = false;
                 error = message;
                 result = new ScanResult(from.text(), out, from.passphrase());

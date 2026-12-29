@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+    <string name="never">Nunca</string>
+    <string name="just_now">Ahora mismo</string>
+    <string name="on">Activado</string>
+    <string name="off">Desactivado</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save">Guardar</string>
+    <string name="saved">Guardado</string>
+    <string name="delete">Eliminar</string>
+    <string name="got_it">Entendido</string>
+    <string name="loading">Cargando…</string>
+    <string name="list_sep">", "</string>
+    <string name="time">Hora</string>
+    <string name="welcome_update">¿Cómo se actualizan las reglas?</string>
+    <string name="welcome_update_text">Las plataformas cambian sus enlaces de vez en cuando. Puedes cambiar esto más tarde.</string>
+    <string name="manual">Solo cuando yo lo pida</string>
+    <string name="auto_daily">Cada día</string>
+    <string name="mode_local">En el dispositivo</string>
+    <string name="mode_offline">Sin conexión</string>
+    <string name="net_idle">Sin conectar</string>
+    <string name="net_busy">Conectando</string>
+    <string name="net_done">Conectado una vez</string>
+    <string name="net_updating">Actualizando reglas…</string>
+    <string name="setup_title">Termina la configuración</string>
+    <string name="setup_no_shizuku">Shizuku no está en marcha. LinkScrub lo necesita para saber cuándo copias algo. Inicia Shizuku y vuelve aquí.</string>
+    <string name="setup_shizuku">Permite el acceso a Shizuku para que LinkScrub sepa cuándo copias un enlace.</string>
+    <string name="allow_shizuku">Permitir Shizuku</string>
+    <string name="setup_connecting">Iniciando la escucha del portapapeles…</string>
+    <string name="setup_overlay">Permite mostrar sobre otras apps para que la tarjeta aparezca al copiar.</string>
+    <string name="allow_overlay">Permitir mostrar sobre otras apps</string>
+    <string name="stats_today">Rastreadores quitados hoy</string>
+    <string name="stats_empty">Copia un enlace con rastreo y el recuento empezará aquí</string>
+    <string name="group_identity">Identificadores de persona y dispositivo</string>
+    <string name="group_source">Seguimiento del origen</string>
+    <string name="group_affiliate">Afiliación</string>
+    <string name="group_other">Otros</string>
+    <string name="history">Historial</string>
+    <string name="see_all">Ver todo</string>
+    <string name="history_empty">Aún no hay enlaces limpios. Aquí solo se guardan enlaces ya limpiados, en este teléfono.</string>
+    <string name="history_text">Solo se guardan enlaces limpios, y solo en este teléfono. Toca uno para copiarlo.</string>
+    <string name="entry">%1$s, quitados: %2$d, %3$s</string>
+    <string name="entry_partial">%1$s, limpiado en parte, %3$s</string>
+    <string name="delete_all">Eliminar todo</string>
+    <string name="delete_all_ask">¿Eliminar todo el historial? No se puede deshacer.</string>
+    <string name="keep_history">Guardar historial</string>
+    <string name="auto_delete">Eliminar automáticamente</string>
+    <string name="local_mode">Modo local</string>
+    <string name="local_on_text">Sin ninguna conexión. Todo lo que funciona en este teléfono sigue funcionando. Las reglas no se pueden actualizar, así que si una plataforma cambia sus enlaces, algunos pueden quedar a medio limpiar. Los enlaces cortos no se pueden expandir. Desactiva el modo local para actualizar.</string>
+    <string name="local_off_text">Solo se conecta cuando tocas Actualizar, Expandir, la lista de deseos, los iconos de plataformas o la búsqueda de versiones, o a la hora de actualización que fijes.</string>
+    <string name="try_link">Probar un enlace</string>
+    <string name="try_text">Pega un enlace o un mensaje compartido para ver qué se quitaría.</string>
+    <string name="check">Comprobar</string>
+    <string name="try_nothing">No se ha encontrado rastreo</string>
+    <string name="settings">Ajustes</string>
+    <string name="style">Estilo</string>
+    <string name="night">Claro u oscuro</string>
+    <string name="sources">Fuentes de reglas</string>
+    <string name="custom">Mis reglas</string>
+    <string name="excluded">Apps que no se comprueban</string>
+    <string name="show_stats">Mostrar el recuento de hoy en el inicio</string>
+    <string name="reset_stats">Restablecer estadísticas</string>
+    <string name="reset_stats_ask">¿Poner todos los contadores a cero?</string>
+    <string name="privacy">Privacidad</string>
+    <string name="last_network">Última conexión</string>
+    <string name="advanced">Avanzado</string>
+    <string name="expand">Mostrar</string>
+    <string name="collapse">Ocultar</string>
+    <string name="about">Acerca de</string>
+    <string name="developer">Desarrollo</string>
+    <string name="license">Licencia</string>
+    <string name="adapted">%s, adaptado</string>
+    <string name="about_links">Los enlaces se abren en el navegador.</string>
+    <string name="no_browser">No se ha encontrado ningún navegador</string>
+    <string name="update_center">Centro de actualizaciones</string>
+    <string name="app_version">Versión de la app</string>
+    <string name="builtin_rules">Reglas incluidas por sitio</string>
+    <string name="with_app">Se actualizan con la app</string>
+    <string name="update_now">Actualizar ahora</string>
+    <string name="auto_update">Actualizaciones automáticas</string>
+    <string name="auto_time">Hora</string>
+    <string name="auto_notify">Avisarme del resultado</string>
+    <string name="auto_next">Próxima: hacia %s. El ahorro de batería puede retrasarla un poco.</string>
+    <string name="paused_local">En pausa por el modo local</string>
+    <string name="auto_channel">Actualización de reglas</string>
+    <string name="update_ok">Reglas actualizadas</string>
+    <string name="update_ok_detail">Toca para ver qué ha cambiado</string>
+    <string name="update_failed">Error al actualizar las reglas</string>
+    <string name="run_auto">Automática</string>
+    <string name="run_manual">Manual</string>
+    <string name="run_failed">%1$s ha fallado: %2$s. Se siguen usando las reglas anteriores.</string>
+    <string name="run_same">Ya está al día, no ha cambiado nada</string>
+    <string name="added_n">%d añadidas</string>
+    <string name="removed_n">%d eliminadas</string>
+    <string name="general">Todos los sitios</string>
+    <string name="updated_at">Actualizado: %s</string>
+    <string name="failed_at">Error: %s</string>
+    <string name="bundled">%s, incluida en la app</string>
+    <string name="from_source">Fuente</string>
+    <string name="entry_name">Entrada en el archivo de reglas</string>
+    <string name="address">Dirección</string>
+    <string name="updated">Actualizado</string>
+    <string name="no_file">Aún sin descargar</string>
+    <string name="rule_param">Quita este parámetro: %s</string>
+    <string name="rule_exception">Excepción: los enlaces así no se tocan</string>
+    <string name="rule_redirect">Saca la dirección real de un enlace de redirección</string>
+    <string name="rule_raw">Quita esta parte de la dirección</string>
+    <string name="rule_site">A qué enlaces se aplica esta entrada</string>
+    <string name="hash_verified">Coincide con el valor publicado</string>
+    <string name="hash_local">Calculado en este teléfono</string>
+    <string name="hash_verified_text">ClearURLs publica el SHA-256 de su archivo de reglas. Se compara en cada actualización y se rechaza el archivo que no coincide.</string>
+    <string name="hash_local_text">Este valor se ha calculado a partir del archivo de este teléfono. No se ha comparado con ningún valor publicado.</string>
+    <string name="err_hash">el SHA-256 no coincide con el valor publicado</string>
+    <string name="sources_text">Añade conjuntos de reglas en formato ClearURLs, de forma parecida a los repositorios de software.</string>
+    <string name="sites_n">Sitios: %d</string>
+    <string name="source_add">Añadir fuente</string>
+    <string name="source_warn">Añade solo fuentes en las que confíes. Las reglas añadidas pueden quitar parámetros, pero no pueden llevar un enlace a otro sitio.</string>
+    <string name="source_offline">Desactiva el modo local para añadir una fuente.</string>
+    <string name="source_https">La dirección debe empezar por https://</string>
+    <string name="source_exists">Ya está añadida</string>
+    <string name="source_bad">No se ha podido añadir: no hay conexión o no es un conjunto de reglas de ClearURLs</string>
+    <string name="source_delete_ask">¿Eliminar esta fuente y sus reglas?</string>
+    <string name="custom_text">Una regla por línea. Tus reglas van antes que las incluidas.\nexample.com: a, b*\u0020 quita estos parámetros\nexample.com: keep id\u0020 quita todo excepto id</string>
+    <string name="excluded_text">No se lee el texto copiado en estas apps. El texto que una app marca como confidencial se omite siempre.</string>
+    <string name="pop_link_of">Enlace de %s</string>
+    <string name="pop_short">Enlace corto de %s</string>
+    <string name="pop_short_sub">El rastreo está oculto detrás del enlace</string>
+    <string name="pop_code_taobao">Código de Taobao</string>
+    <string name="pop_code_douyin">Código de Douyin</string>
+    <string name="pop_code_sub">No hay ningún enlace en este texto</string>
+    <string name="pop_code_text">Solo la propia plataforma puede convertir un código en enlace, así que se ha dejado como estaba.</string>
+    <string name="pop_after">Limpio</string>
+    <string name="pop_seen">Enlace encontrado</string>
+    <string name="pop_partial">Se ha conservado xsec_token porque sin él la nota quizá no se abra. Aún puede identificar quién la compartió.</string>
+    <string name="only_link">Solo el enlace</string>
+    <string name="whole_text">Todo el texto</string>
+    <string name="pop_short_text">Para limpiarlo hay que preguntar una vez a %s adónde lleva el enlace. Verá tu dirección IP y la hora, pero nada del resto del texto que has copiado.</string>
+    <string name="pop_short_offline">El modo local está activado, así que no se pueden expandir enlaces cortos.</string>
+    <string name="leave">Dejar</string>
+    <string name="expand_once">Conectar y expandir una vez</string>
+    <string name="expanding">Expandiendo…</string>
+    <string name="expand_failed">No se ha podido expandir. Puede que el enlace haya caducado o que no haya conexión.</string>
+    <string name="copy_clean">Copiar enlace limpio</string>
+    <string name="copy_clean_many">Copiar enlaces limpios</string>
+    <string name="copied">Copiado</string>
+    <string name="pop_foot">El portapapeles no cambia hasta que toques un botón</string>
+    <string name="pop_foot_net">Ni conexión ni cambios en el portapapeles hasta que toques un botón</string>
+    <string name="kind_sharer">quién lo compartió</string>
+    <string name="kind_device">datos del dispositivo</string>
+    <string name="kind_session">identificador de este envío</string>
+    <string name="kind_click">clic de anuncio</string>
+    <string name="kind_source">dónde se compartió</string>
+    <string name="kind_affiliate">afiliación</string>
+    <string name="kind_other">parámetro añadido</string>
+    <plurals name="pop_found">
+        <item quantity="one">%d rastreador encontrado</item>
+        <item quantity="many">%d rastreadores encontrados</item>
+        <item quantity="other">%d rastreadores encontrados</item>
+    </plurals>
+    <string-array name="styles">
+        <item>Cristal líquido</item>
+        <item>Nativo</item>
+        <item>Minimalista</item>
+        <item>Estilo Xiaomi</item>
+        <item>Estilo Samsung</item>
+        <item>Estilo Microsoft</item>
+        <item>Tormenta de código</item>
+        <item>Caja de gravedad</item>
+        <item>El barrendero</item>
+        <item>Navidad</item>
+    </string-array>
+    <string-array name="nights">
+        <item>Sistema</item>
+        <item>Claro</item>
+        <item>Oscuro</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>No</item>
+        <item>Cada día</item>
+        <item>Cada semana</item>
+        <item>Cada mes</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>Tras 1 día</item>
+        <item>Tras 7 días</item>
+        <item>Tras 30 días</item>
+        <item>Nunca</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>El texto que copias se comprueba en este teléfono y nunca se envía.</item>
+        <item>En el historial solo se guardan enlaces limpios, con los nombres de los parámetros quitados pero no sus valores. El enlace original y cualquier otro texto no se guardan.</item>
+        <item>La escucha funciona con permisos de shell. La inicia Shizuku o, si así lo eliges, tu gestor de root, y solo entrega texto que contenga un enlace o un código.</item>
+        <item>El portapapeles solo cambia cuando tocas un botón, o con las plataformas que hayas elegido limpiar sin preguntar.</item>
+        <item>LinkScrub se conecta en seis casos: tocas Actualizar o añades una fuente, buscas una versión nueva de la app, tocas Expandir, cargas la lista de deseos, cargas los iconos de plataformas, o las actualizaciones automáticas están activadas y llega la hora. Al actualizar las reglas también se descargan iconos, siempre de toda la lista pública y nunca por un enlace que hayas copiado; puedes desactivarlo. El modo local bloquea los seis casos.</item>
+        <item>Al expandir un enlace corto, la plataforma ve tu dirección IP y la hora.</item>
+        <item>Las estadísticas se cuentan en este teléfono. La copia de seguridad del sistema está desactivada para esta app; solo existe un archivo de copia si lo guardas tú.</item>
+        <item>Lo que revela un parámetro se deduce de su nombre, así que la descripción puede no ser siempre exacta.</item>
+        <item>La cámara solo se usa cuando eliges escanear un código QR. Las imágenes se leen en este dispositivo y no se guardan. Sin el permiso, todo lo demás sigue funcionando.</item>
+        <item>Comprobar con VirusTotal, Google o Kaspersky abre el navegador. Entonces ven el enlace o su sitio, y tu dirección IP.</item>
+    </string-array>
+    <string name="consent_title">Antes de empezar</string>
+    <string name="agree">Aceptar y activar</string>
+    <string name="not_now">Ahora no</string>
+    <string name="consent">Consentimiento</string>
+    <string name="consent_off">La comprobación de enlaces está desactivada</string>
+    <string name="consent_off_text">LinkScrub no lee el portapapeles hasta que aceptes.</string>
+    <string name="consent_review">Revisar y activar</string>
+    <string name="withdraw">Retirar</string>
+    <string name="withdraw_ask">¿Retirar el consentimiento? LinkScrub deja de leer el portapapeles y pausa las actualizaciones programadas. El historial se conserva hasta que lo elimines.</string>
+    <string name="paused_consent">En pausa: sin activar</string>
+    <string name="disclaimer">Aviso legal</string>
+    <string-array name="consent_points">
+        <item>LinkScrub lee lo que copias, también en segundo plano, para encontrar enlaces y el rastreo que contienen. Esto ocurre en este dispositivo y nada de lo que copias se envía.</item>
+        <item>Solo se guardan enlaces limpios y recuentos, en este dispositivo. Puedes desactivar el historial y borrar ambas cosas.</item>
+        <item>Solo se conecta a internet para actualizar reglas, o cuando tocas para consultar un enlace corto, cargar la lista de deseos, cargar iconos de plataformas o buscar una versión nueva.</item>
+        <item>Puede quedar algo de rastreo, y un enlace limpio puede no abrirse.</item>
+        <item>El software se ofrece tal cual. Cumple las leyes que te correspondan; lo usas por tu cuenta y riesgo.</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>Este proyecto es una herramienta independiente y de código abierto que ayuda a quitar información de rastreo de los enlaces que copias. Este aviso complementa los derechos que concede la GNU General Public License v3.0 (GPL-3.0), sin sustituirlos ni limitarlos. En caso de conflicto, prevalece la licencia.</item>
+        <item>Sin garantía. El software se ofrece «tal cual» y «según disponibilidad», sin garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto, exactitud y no infracción. Los enlaces limpios pueden dejar de funcionar y puede quedar información de rastreo.</item>
+        <item>Avisos de seguridad. Los avisos sobre enlaces peligrosos se basan solo en la dirección. Pueden ser erróneos, y un enlace sin aviso no es necesariamente seguro.</item>
+        <item>Limitación de responsabilidad. En la máxima medida que permita la ley aplicable, los autores y colaboradores no responden de reclamaciones, daños, pérdida de datos, restricciones de cuentas ni otras responsabilidades derivadas del software o de su uso.</item>
+        <item>Tu responsabilidad. Tú decides cómo usar el software. Te corresponde cumplir las leyes que se te apliquen y las condiciones de los servicios que uses.</item>
+        <item>Privacidad. La limpieza de enlaces se hace en tu dispositivo. El software solo se conecta a internet para actualizar reglas, expandir enlaces cortos, cargar la lista de deseos o los iconos de plataformas, o buscar una versión nueva, como se describe en la app. Los sitios contactados pueden ver tu dirección IP.</item>
+        <item>Reglas de terceros. Las fuentes de reglas que añadas las mantienen otras personas. Revísalas antes de usarlas.</item>
+        <item>Marcas. Los nombres y logotipos de productos pertenecen a sus propietarios. Este proyecto no está afiliado a ellos ni cuenta con su patrocinio o aprobación.</item>
+        <item>No es asesoramiento jurídico. Nada de este proyecto constituye asesoramiento jurídico.</item>
+        <item>Derechos irrenunciables. Nada de lo anterior excluye responsabilidades o derechos de los consumidores que la ley aplicable no permita excluir. Si alguna parte no es exigible, el resto sigue vigente.</item>
+        <item>Prevalece la versión en inglés.</item>
+    </string-array>
+    <string name="language">Idioma</string>
+    <string name="follow_system">Igual que el sistema</string>
+    <string name="changelog">Novedades</string>
+    <string name="first_version">Primera versión</string>
+    <string-array name="changes_0_1_0">
+        <item>Una tarjeta al copiar un enlace: qué te rastrea y una copia limpia con un toque. Las plataformas que elijas se pueden limpiar sin preguntar, y se puede deshacer.</item>
+        <item>Avisos sobre enlaces que imitan otro sitio o registran a quien los abre, evaluados en este dispositivo.</item>
+        <item>Expansión de enlaces cortos, códigos QR, selección de palabras de un texto y un botón de ajustes rápidos con los enlaces limpios recientes.</item>
+        <item>Estadísticas con varios estilos de gráfico, historial con búsqueda e imagen para compartir. Todo se queda en este dispositivo.</item>
+        <item>Centro de actualizaciones con comprobación SHA-256 y actualizaciones programadas, reglas propias, reglas de otras personas y lista de plataformas compatibles.</item>
+        <item>Diez estilos, personajes que puedes dibujar tú y seis idiomas.</item>
+        <item>Copia de seguridad y restauración, modo local y una escucha que inician Shizuku o root.</item>
+    </string-array>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_stats">Datos</string>
+    <string name="tab_history">Historial</string>
+    <string name="master">Comprobar enlaces</string>
+    <string name="master_on">Comprobando en directo</string>
+    <string name="master_off">En pausa. No se lee el portapapeles.</string>
+    <string name="place">Posición de la ventana</string>
+    <string name="place_try">Ver un ejemplo</string>
+    <string name="copy">Copiar</string>
+    <string name="expand_short">Expandir</string>
+    <string-array name="places">
+        <item>Isla</item>
+        <item>Arriba</item>
+        <item>Abajo</item>
+    </string-array>
+    <string name="stats_removed">Rastreadores quitados</string>
+    <string name="stats_links">Enlaces: %,d</string>
+    <string name="stats_none">No se ha quitado nada en este periodo</string>
+    <string-array name="ranges">
+        <item>Hoy</item>
+        <item>7 días</item>
+        <item>30 días</item>
+        <item>Todo</item>
+    </string-array>
+    <string name="master_wait">Aún sin conectar</string>
+    <string name="last_check">última comprobación: %s</string>
+    <string name="wrap">Crecer alrededor de la cámara</string>
+    <string name="wrap_label">LinkScrub: ventana sobre la barra de estado</string>
+    <string name="wrap_service">Permite que la ventana de LinkScrub cubra la barra de estado para crecer alrededor del orificio de la cámara. No lee la pantalla ni recibe lo que haces en otras apps. Puedes desactivarlo cuando quieras.</string>
+    <string name="wrap_gain_title">Qué consigues</string>
+    <string name="wrap_cost_title">Qué debes saber antes</string>
+    <string name="wrap_on">Lo entiendo, abrir los ajustes de accesibilidad</string>
+    <string name="wrap_off">Desactivar</string>
+    <string-array name="wrap_gain">
+        <item>La ventana sale del orificio de la cámara, cubre la barra de estado y se abre desde ahí.</item>
+        <item>Sin esto la ventana también funciona. Entonces aparece justo debajo de la barra de estado.</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>Usa un servicio de accesibilidad. Android muestra la misma advertencia seria para todos ellos, incluido que pueden controlar el dispositivo.</item>
+        <item>Este no ha pedido leer la pantalla ni recibir lo que haces en otras apps. Solo sirve para mostrar la ventana, y el código es abierto.</item>
+        <item>Algunas apps de bancos, pagos y juegos avisan o no funcionan mientras haya un servicio de accesibilidad activo.</item>
+        <item>Si el interruptor está en gris, abre la información de la app LinkScrub, toca el menú de arriba y permite los ajustes restringidos.</item>
+        <item>La protección avanzada de Android 17 desactiva este tipo de servicios.</item>
+        <item>Está desactivado de serie y tú decides. Puedes desactivarlo aquí o en los ajustes del sistema cuando quieras.</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="one">%d rastreador</item>
+        <item quantity="many">%d rastreadores</item>
+        <item quantity="other">%d rastreadores</item>
+    </plurals>
+    <string name="app_icon">Icono de la app</string>
+    <string name="app_icon_text">El icono cambia en la pantalla de inicio y en la lista de apps. Puede tardar unos segundos.</string>
+    <string name="app_icon_ask">¿Usar este icono? La pantalla de inicio puede quitar el anterior, y quizá tengas que colocar el nuevo.</string>
+    <string name="app_icon_use">Usar</string>
+    <string-array name="icon_names">
+        <item>Espiral</item>
+        <item>Dos eslabones</item>
+        <item>Cola cortada</item>
+        <item>Escudo</item>
+        <item>Gota</item>
+        <item>Espiral doble</item>
+    </string-array>
+    <string name="backdrop">Fondo</string>
+    <string-array name="backdrops">
+        <item>Liso</item>
+        <item>Vivo</item>
+    </string-array>
+    <string name="recent">Recientes</string>
+    <string name="recent_empty">Los enlaces que limpies aparecerán aquí. Toca uno para volver a copiarlo.</string>
+    <string name="coffee">Invitar a un café</string>
+    <string name="coffee_soon">Próximamente</string>
+    <string name="scan_camera">Escanear un código QR con la cámara</string>
+    <string name="scan_album">Leer un código QR de una imagen</string>
+    <string name="scan_text">Los códigos se leen en este dispositivo y las imágenes no se guardan. La cámara es opcional y solo se pide al usarla.</string>
+    <string name="scan_hint">Coloca el código QR dentro del marco</string>
+    <string name="scan_torch">Luz</string>
+    <string name="scan_denied">Sin permiso de cámara no se puede escanear. Todo lo demás funciona, y puedes leer un código de una imagen.</string>
+    <string name="scan_none">No hay ningún código QR en esta imagen</string>
+    <string name="scan_failed">No se ha podido abrir la cámara</string>
+    <string name="result">Resultado</string>
+    <string name="result_text">Esto no es un enlace.</string>
+    <string name="result_code">Contiene un código de plataforma</string>
+    <string name="result_open_card">Ver el rastreo y copiar</string>
+    <string name="copy_text">Copiar el contenido</string>
+    <string name="hint_short_title">Enlace corto</string>
+    <string name="safe_none">Nada raro en la dirección</string>
+    <string name="safe_note">Evaluado en este dispositivo solo por la dirección. No encontrar nada no significa que el enlace sea seguro.</string>
+    <string name="open_browser">Abrir en el navegador</string>
+    <string name="open_ask">Este enlace parece peligroso. ¿Abrirlo de todos modos?</string>
+    <string name="open_anyway">Abrir de todos modos</string>
+    <string name="deep">Comprobar con %s</string>
+    <string name="deep_ask">%s se abre en el navegador y verá este enlace o su sitio, y tu dirección IP. No sigas si el enlace es privado.</string>
+    <string name="deep_yes">Continuar</string>
+    <plurals name="safe_some">
+        <item quantity="one">%d aspecto que mirar</item>
+        <item quantity="many">%d aspectos que mirar</item>
+        <item quantity="other">%d aspectos que mirar</item>
+    </plurals>
+    <!-- Same order as LinkCheck.Hint -->
+    <string-array name="hints">
+        <item formatted="false">%s es conocido por registrar la dirección IP y el dispositivo de quien abre el enlace.</item>
+        <item formatted="false">El nombre se parece a %s, pero es otra dirección.</item>
+        <item formatted="false">%s mezcla letras de distintos alfabetos, una forma habitual de imitar un sitio.</item>
+        <item formatted="false">Hay texto delante de una arroba. El sitio real es %s.</item>
+        <item formatted="false">El enlace descarga un archivo que se puede instalar: %s</item>
+        <item formatted="false">La dirección es un número (%s) en lugar de un nombre.</item>
+        <item formatted="false">%s es un enlace corto. No se ve adónde lleva.</item>
+        <item formatted="false">La conexión no está cifrada (http).</item>
+    </string-array>
+    <string name="by_platform">Por plataforma</string>
+    <string name="colour_hint">Toca una plataforma para cambiar su color.</string>
+    <string-array name="colour_names">
+        <item>Azul</item>
+        <item>Naranja</item>
+        <item>Turquesa</item>
+        <item>Amarillo</item>
+        <item>Rosa</item>
+        <item>Verde</item>
+        <item>Violeta</item>
+        <item>Rojo</item>
+    </string-array>
+    <string name="clip_after">Borrar del portapapeles los enlaces copiados aquí</string>
+    <string-array name="clip_times">
+        <item>No</item>
+        <item>1 minuto</item>
+        <item>5 minutos</item>
+    </string-array>
+    <string name="clip_text">Muchas apps leen el portapapeles al abrirlas. Solo se borra lo que haya puesto LinkScrub; si después has copiado otra cosa, se queda. El historial que guarda tu teclado es aparte y no se toca.</string>
+    <string name="clip_now">Borrar el portapapeles ahora</string>
+    <string name="clip_done">Portapapeles borrado</string>
+    <plurals name="pop_clear">
+        <item quantity="one">Borrar el portapapeles en %d minuto aprox.</item>
+        <item quantity="many">Borrar el portapapeles en %d minutos aprox.</item>
+        <item quantity="other">Borrar el portapapeles en %d minutos aprox.</item>
+    </plurals>
+    <string name="pop_from">desde %s</string>
+    <string name="code_text">Las palabras que caen son nombres de parámetros de rastreo reales. La tormenta se detiene con el ahorro de batería y cuando las animaciones del sistema están desactivadas.</string>
+    <string name="risk_logger">Cuidado: registra tu IP</string>
+    <string name="risk_fake">Cuidado: puede ser un sitio falso</string>
+    <string name="risk_short">Cuidado</string>
+    <string name="risk_sub">No hay rastreo, pero la dirección es sospechosa</string>
+    <string name="risk_look">Ver</string>
+    <string name="risk_site">El enlace lleva en realidad a</string>
+    <string name="risk_advice">No escribas allí contraseñas, códigos ni datos de pago. Esto se deduce solo de la dirección y puede ser erróneo.</string>
+    <string name="risk_trust">Este sitio está bien, no volver a avisar</string>
+    <string name="trusted">Sitios sin avisos</string>
+    <string name="trusted_ask">¿Volver a avisar sobre estos sitios?</string>
+    <string name="trusted_reset">Volver a avisar</string>
+    <string name="bang">Elegir palabras</string>
+    <string name="bang_menu">Elegir palabras</string>
+    <string name="bang_empty">No hay texto que separar. Copia algo antes, o selecciona texto en cualquier app y elige Elegir palabras.</string>
+    <string name="bang_hint">Toca palabras o desliza sobre varias</string>
+    <string name="bang_all">Seleccionar todo</string>
+    <string name="bang_none">Quitar selección</string>
+    <string name="bang_copied">Copiado</string>
+    <string name="bang_long">Texto largo: se muestran los primeros %d fragmentos</string>
+    <string-array name="bang_modes">
+        <item>Palabras</item>
+        <item>Letras</item>
+    </string-array>
+    <string name="haptics">Vibración al tocar</string>
+    <string name="haptics_text">Sigue el ajuste de vibración táctil del sistema: si está desactivado, aquí tampoco vibra nada.</string>
+    <string-array name="haptic_levels">
+        <item>No</item>
+        <item>Suave</item>
+        <item>Media</item>
+        <item>Fuerte</item>
+    </string-array>
+    <string name="gravity_text">Cae un bloque por cada enlace limpiado hoy, con el icono de su app. Inclina, gira o agita el teléfono y el montón lo sigue. El sensor de movimiento solo se lee mientras esta pantalla está abierta, y no se guarda nada. El montón se queda quieto con el ahorro de batería y cuando las animaciones del sistema están desactivadas.</string>
+    <string name="sweeper_text">Al abrir la app cae un bloque por cada enlace limpiado hoy, y el barrendero viene a aspirarlos. En este estilo algunos textos son más animados; los avisos y los textos de privacidad no cambian. Con el ahorro de batería, o si las animaciones del sistema están desactivadas, todo se queda quieto.\n\nCuando la ventana está en la isla, el barrendero cuelga de una cuerda desde la cámara y te dice lo que ha encontrado. Se balancea con el teléfono y puedes darle un empujón. El sensor de movimiento solo se lee mientras está ahí, y no se guarda nada. Los avisos usan la ventana de siempre.</string>
+    <string name="sweep_none">Hoy todo está limpio por ahora</string>
+    <string name="fun_master_on">El barrendero está de ronda</string>
+    <string name="fun_master_off">Fuera de servicio, no se lee el portapapeles</string>
+    <string name="fun_stats_today">Colas barridas hoy</string>
+    <string name="fun_history">Lo barrido</string>
+    <string name="fun_recent_empty">El suelo está impecable. Los enlaces que limpies aparecerán aquí; toca uno para volver a copiarlo.</string>
+    <string name="fun_copied">Barrido y copiado</string>
+    <string name="fun_copy_clean">Barrer y copiar</string>
+    <string name="fun_leave">Dejarlo ir</string>
+    <string name="fun_pop_after">Después de barrer</string>
+    <plurals name="fun_pop_found">
+        <item quantity="one">He pillado %d colita</item>
+        <item quantity="many">He pillado %d colitas</item>
+        <item quantity="other">He pillado %d colitas</item>
+    </plurals>
+    <plurals name="sweep_done">
+        <item quantity="one">¡Listo! %d enlace barrido hoy</item>
+        <item quantity="many">¡Listo! %d enlaces barridos hoy</item>
+        <item quantity="other">¡Listo! %d enlaces barridos hoy</item>
+    </plurals>
+    <string name="glow">Color de la pantalla</string>
+    <string-array name="glows">
+        <item>Verde</item>
+        <item>Ámbar</item>
+        <item>Blanco frío</item>
+    </string-array>
+    <string name="back_title">Revisión en segundo plano</string>
+    <string name="back_good">Bien</string>
+    <string name="back_bad">Falta</string>
+    <string name="back_look">Revisar</string>
+    <string name="back_missing">Faltan: %d</string>
+    <string name="back_doubtful">Por revisar: %d</string>
+    <string name="back_text">Lo que LinkScrub necesita para notar una copia y lo que podría detenerlo más tarde. Esta página solo mira; no cambia nada.</string>
+    <string name="back_need">Necesario</string>
+    <string name="back_more">Puede estorbar</string>
+    <string name="back_know">Conviene saber</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">En marcha.</string>
+    <string name="back_grant">Permiso de Shizuku</string>
+    <string name="back_grant_ok">Permitido.</string>
+    <string name="back_listen">Escucha del portapapeles</string>
+    <string name="back_listen_ok">Conectada y esperando la próxima copia.</string>
+    <string name="back_overlay">Mostrar sobre otras apps</string>
+    <string name="back_overlay_ok">Permitido, así que la tarjeta puede aparecer.</string>
+    <string name="back_limit">Uso en segundo plano</string>
+    <string name="back_limit_ok">El sistema no limita esta app.</string>
+    <string name="back_limit_on">El sistema limita esta app en segundo plano, así que la tarjeta puede tardar o no aparecer. Permite el uso en segundo plano en el apartado de batería de los ajustes de la app.</string>
+    <string name="back_battery">Optimización de batería</string>
+    <string name="back_battery_ok">Sin optimizar, así que las tareas programadas se ejecutan a su hora.</string>
+    <string name="back_battery_on">Optimizada, que es lo normal. La tarjeta suele funcionar igual, pero las reglas pueden actualizarse tarde. Si notas retrasos, elige «Sin restricciones» en el apartado de batería de los ajustes de la app.</string>
+    <string name="back_stops">Detenciones forzadas</string>
+    <string name="back_stops_ok">Ninguna en los últimos 7 días, que el sistema recuerde.</string>
+    <string name="back_stops_on">Detenciones en los últimos 7 días: %1$d, la última el %2$s. La tarjeta se abre igualmente con la próxima copia mientras la escucha esté activa, pero el borrado programado del portapapeles y las actualizaciones programadas de reglas se cancelan cada vez, hasta que la app vuelva a iniciarse.</string>
+    <string name="back_brevent">Brevent está instalado y puede detener apps de esta forma. Si no era tu intención, permite LinkScrub y Shizuku en Brevent.</string>
+    <string name="back_open">Abrir los ajustes de la app</string>
+    <string-array name="back_notes">
+        <item>Tras reiniciar el teléfono, puede que haya que iniciar Shizuku otra vez. Su propia app explica cómo.</item>
+        <item>Algunos teléfonos tienen otra lista de inicio automático o de apps en segundo plano en los ajustes o en la app de seguridad. Ninguna app puede leer esas listas, así que comprueba ahí que LinkScrub y Shizuku estén permitidos.</item>
+        <item>Las herramientas de limpieza o de congelación pueden detener ambas apps. Añádelas a la lista de excepciones.</item>
+    </string-array>
+    <string name="wishes">Lista de deseos</string>
+    <string name="wishes_text">Mira lo que piden otras personas o añade un deseo. La lista se carga de GitHub solo cuando tocas el botón; GitHub ve entonces tu dirección IP. Para votar o añadir un deseo se abre el navegador y hace falta una cuenta de GitHub. Para votar, pon un pulgar arriba en el primer mensaje.</string>
+    <string name="wishes_load">Cargar la clasificación</string>
+    <string name="wishes_again">Volver a cargar</string>
+    <string name="wishes_loading">Cargando…</string>
+    <string name="wishes_new">Añadir un deseo</string>
+    <string name="wishes_none">Aún no hay deseos</string>
+    <string name="wishes_failed">No se ha podido cargar la lista. Inténtalo de nuevo en un minuto.</string>
+    <string name="wishes_local">El modo local está activado, así que no se puede cargar la clasificación.</string>
+    <string name="up_plain">Reglas</string>
+    <string name="up_due">Actualizar</string>
+    <string name="up_news">Novedades</string>
+    <string name="up_running">Actualizando…</string>
+    <string name="backup">Copia de seguridad</string>
+    <string name="backup_save">Guardar una copia</string>
+    <string name="backup_save_text">Tus ajustes, reglas propias, fuentes de reglas, apps excluidas, sitios de confianza y estadísticas van en un solo archivo. Tú eliges dónde se guarda. La app no lo envía a ningún sitio.</string>
+    <string name="backup_history">Incluir el historial</string>
+    <string name="backup_history_text">El historial contiene los enlaces que has limpiado. El archivo no está cifrado, así que quien lo consiga puede leerlo.</string>
+    <string name="backup_restore">Restaurar</string>
+    <string name="backup_restore_text">Elige un archivo de copia. Verás lo que contiene antes de que cambie nada.</string>
+    <string name="backup_pick">Elegir un archivo</string>
+    <string name="backup_undo">Deshacer la última restauración</string>
+    <string name="backup_undo_ask">¿Volver a como estaba todo antes de la última restauración? Se pierden los cambios hechos desde entonces.</string>
+    <string name="backup_undone">Restauración deshecha</string>
+    <string name="backup_not">No van en la copia: tu consentimiento, los permisos, el icono de la app y el idioma, porque son propios de cada teléfono. Tampoco las reglas descargadas; toca Actualizar después de restaurar. Si el modo local está activado, sigue activado.</string>
+    <string name="backup_saved">Copia guardada y comprobada</string>
+    <string name="backup_failed">No se ha podido guardar la copia. Prueba en otra carpeta.</string>
+    <string name="backup_unreadable">Este archivo no es una copia válida. No se ha cambiado nada.</string>
+    <string name="backup_newer">Esta copia se hizo con una versión más nueva de la app. Actualiza antes la app. No se ha cambiado nada.</string>
+    <string name="backup_restore_ask">¿Restaurar esta copia?</string>
+    <string name="backup_from">Guardada: %1$s</string>
+    <string name="backup_none">no incluido</string>
+    <string name="backup_replace">Se sustituirán tus ajustes, reglas y estadísticas actuales. Puedes deshacerlo durante 24 horas.</string>
+    <string name="backup_restored">Copia restaurada</string>
+    <string name="colon">": "</string>
+    <string name="stats_total">Total de rastreadores quitados</string>
+    <string name="xmas_master_on">Papá Noel está de servicio</string>
+    <string name="xmas_master_off">Papá Noel descansa, no se lee el portapapeles</string>
+    <string name="xmas_stats_today">Colas recogidas hoy</string>
+    <string name="xmas_history">En el saco</string>
+    <string name="xmas_recent_empty">El saco sigue vacío. Los enlaces que limpies aparecerán aquí; toca uno para volver a copiarlo.</string>
+    <string name="xmas_copied">Envuelto y copiado</string>
+    <string name="xmas_copy_clean">Limpiar y copiar</string>
+    <string name="xmas_leave">Dejarlo así</string>
+    <string name="xmas_pop_after">Enlace limpio</string>
+    <string name="xmas_none">El saco sigue vacío</string>
+    <string name="xmas_text">Al abrir la app cae un bloque por cada enlace limpiado hoy, y Papá Noel los recoge en su trineo. En este estilo algunos textos son más animados; los avisos y los textos de privacidad no cambian. Con el ahorro de batería, o si las animaciones del sistema están desactivadas, todo se queda quieto.\n\nCuando la ventana está en la isla, el orificio de la cámara se convierte en chimenea: Papá Noel sale con las botas por delante, se balancea en una tira de luces y te dice lo que ha encontrado. El sensor de movimiento solo se lee mientras está ahí, y no se guarda nada. Los avisos usan la ventana de siempre.</string>
+    <plurals name="xmas_pop_found">
+        <item quantity="one">He encontrado %d colita</item>
+        <item quantity="many">He encontrado %d colitas</item>
+        <item quantity="other">He encontrado %d colitas</item>
+    </plurals>
+    <plurals name="xmas_done">
+        <item quantity="one">%d enlace en el saco hoy</item>
+        <item quantity="many">%d enlaces en el saco hoy</item>
+        <item quantity="other">%d enlaces en el saco hoy</item>
+    </plurals>
+    <string name="cover">Plataformas compatibles</string>
+    <string name="cover_text">Se genera a partir de las reglas en uso, así que cambia con cada actualización. En los sitios que no aparecen también se quitan parámetros comunes como utm_source.</string>
+    <string name="cover_find">Buscar, por ejemplo YouTube</string>
+    <string name="cover_count">Plataformas y sitios: %1$d\nReglas: %2$s</string>
+    <string name="cover_own">Reglas propias</string>
+    <string name="cover_other">Otros sitios</string>
+    <string name="cover_hops">Redirecciones que se pueden resolver</string>
+    <string name="cover_from_own">Regla propia</string>
+    <string name="cover_from_hop">Encuentra la dirección real</string>
+    <string name="cover_fresh">Recién actualizado</string>
+    <string name="cover_from_n">%1$s: %2$d patrones</string>
+    <string name="share_out">Compartir mis reglas</string>
+    <string name="share_in">Añadir reglas de otras personas</string>
+    <string name="share_out_text">Elige qué compartir. El archivo es texto sin formato con las reglas y el nombre que escribas, nada más.</string>
+    <string name="share_in_text">Elige un archivo de reglas o pega el texto que te hayan enviado. Verás cada regla antes de usarla.</string>
+    <string name="share_name">Nombre que se mostrará (opcional)</string>
+    <string name="share_file">Guardar como archivo</string>
+    <string name="share_send">Enviar como texto</string>
+    <string name="share_paste">Pegar texto</string>
+    <string name="share_look">Ver el contenido</string>
+    <string name="share_take">Usar las reglas elegidas</string>
+    <string name="share_from">De %1$s</string>
+    <string name="share_nobody">alguien sin nombre</string>
+    <string name="share_n">Reglas: %1$d</string>
+    <string name="share_found">Reglas encontradas: %1$d</string>
+    <string name="share_unchecked">Escritas por otras personas y sin revisar por LinkScrub. Estas reglas solo pueden quitar parámetros. No pueden llevar un enlace a otro sitio, pero una mala regla puede impedir que se abra una página.</string>
+    <string name="share_left">Líneas omitidas por no ser reglas válidas: %1$d</string>
+    <string name="share_again">Ya tienes reglas de %1$s. Se sustituirán.</string>
+    <string name="share_none">No has elegido nada</string>
+    <string name="share_nothing">No contiene reglas utilizables</string>
+    <string name="share_empty">Aún no has escrito ninguna regla. Añade una en la página anterior.</string>
+    <string name="share_full">Hay demasiadas. Elimina algunas antes.</string>
+    <string name="share_saved">Reglas guardadas</string>
+    <string name="share_taken">Reglas añadidas</string>
+    <string name="share_delete">¿Eliminar estas reglas?</string>
+    <string name="share_keep">Conserva solo %1$s</string>
+    <string name="share_remove">Quita %1$s</string>
+    <string name="share_all">Quita todos los parámetros. Puede que algunas páginas dejen de abrirse.</string>
+    <string name="icons_text">Las apps que tienes instaladas muestran su propio icono, y las demás una letra. El botón descarga de DuckDuckGo los iconos que faltan, y algunos de las propias plataformas. Ven tu dirección IP, pero nada de lo que copias. Los iconos se guardan luego en este teléfono. Las actualizaciones de reglas traen los nuevos; copiar un enlace nunca lo hace.</string>
+    <string name="icons_local">El modo local está activado, así que no se pueden descargar iconos.</string>
+    <string name="icons_load">Cargar iconos</string>
+    <string name="icons_loading">Cargando %1$d / %2$d</string>
+    <string name="icons_done">Iconos cargados: %1$d</string>
+    <string name="icons_failed">No se ha podido cargar ningún icono. Revisa la conexión.</string>
+    <string name="icons_auto">Cargar iconos al actualizar las reglas</string>
+    <string name="advanced_note">La mayoría puede dejar esto como está. Una regla errónea puede estropear un enlace, y las estadísticas borradas no se recuperan.</string>
+    <string name="list_dot">", "</string>
+    <string name="site_does">Qué se hace con sus enlaces</string>
+    <string name="site_all">se quitan todos los parámetros</string>
+    <string name="site_keep">solo se conserva %1$s, todo lo demás se quita</string>
+    <string name="site_content">Enlaces a una publicación, un vídeo o un producto: %1$s.</string>
+    <string name="site_any">Todos los enlaces: %1$s.</string>
+    <string name="site_mine"> (tu regla)</string>
+    <string name="site_listed">Se quitan %1$d parámetros por su nombre; la lista está más abajo.</string>
+    <string name="site_short">Enlaces cortos: %1$s. Los parámetros solo se ven después de tocar Expandir.</string>
+    <string name="site_unwraps">Los enlaces de redirección se sustituyen por la dirección real que hay detrás.</string>
+    <string name="site_path">Se recorta el rastreo escrito en la propia dirección.</string>
+    <string name="site_general">Además, en todos los sitios se aplican %1$d reglas generales, como utm_source.</string>
+    <string name="site_params">Parámetros que quita</string>
+    <string name="site_params_text">* significa cualquier texto y ? un carácter opcional. Los títulos se deducen del nombre y pueden no ser siempre exactos.</string>
+    <string name="site_seen">Quitado de enlaces que has copiado</string>
+    <string name="site_seen_text">Se lee del historial de este teléfono. Está vacío si el historial está desactivado o borrado.</string>
+    <string name="site_changes">Cambios en las reglas</string>
+    <string name="site_no_changes">Las reglas de este sitio no han cambiado desde que se instaló la app.</string>
+    <string name="site_own_updates">Las reglas escritas para esta app cambian con sus actualizaciones.</string>
+    <string name="rank_title">Media oculta en cada enlace</string>
+    <string name="rank_value">%1$s</string>
+    <string name="card_make">Crear una imagen para compartir</string>
+    <string name="card_title">Oculto en los enlaces que he copiado</string>
+    <string name="card_sum">rastreadores quitados (enlaces: %1$d)</string>
+    <string name="card_line">Copia un enlace, olvida el rastreo</string>
+    <string name="card_save">Guardar en la galería</string>
+    <string name="card_share">Compartir</string>
+    <string name="card_saved">Guardada en Pictures/LinkScrub</string>
+    <string name="card_failed">No se ha podido guardar la imagen</string>
+    <string name="card_text">La imagen solo muestra recuentos, nunca un enlace. Desactiva las plataformas que prefieras no mostrar. Al compartirla también se guarda en la galería.</string>
+    <string-array name="card_spans">
+        <item>Hoy</item>
+        <item>Últimos 7 días</item>
+        <item>Últimos 30 días</item>
+        <item>Desde que empecé</item>
+    </string-array>
+    <plurals name="rank_from"><item quantity="one">%d enlace</item><item quantity="many">%d enlaces</item><item quantity="other">%d enlaces</item></plurals>
+    <string name="shell_title">El aviso después de cada copia</string>
+    <string name="shell_text">Android te avisa cuando una app lee el portapapeles. La escucha de LinkScrub lo lee con permisos de shell, así que después de copiar el sistema puede decir que algo se ha pegado en «Shell». Es esta app buscando enlaces, y nada sale de tu teléfono.\n\nEl aviso se puede desactivar en los controles de privacidad del sistema («Mostrar acceso al portapapeles» en Android puro). Eso lo oculta para todas las apps, así que ya no verías cuándo otra app lee tu portapapeles. Recomendamos dejarlo activado.</string>
+    <string name="item_short">Enlace corto</string>
+    <string name="item_redirect">Redirección</string>
+    <string name="item_path">Parte de la dirección</string>
+    <string name="shell_open">Abrir los ajustes de privacidad del sistema</string>
+    <string name="chart_look">Estilo de gráfico</string>
+    <string name="chart_time">A lo largo del tiempo</string>
+    <string name="chart_share">Por plataforma</string>
+    <string-array name="chart_times">
+        <item>Barras</item>
+        <item>Línea</item>
+        <item>Área</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>Anillo</item>
+        <item>Barras</item>
+    </string-array>
+    <string name="find_link">Buscar enlaces</string>
+    <string name="filter_platform">Plataforma</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_none">Sin coincidencias.</string>
+    <string name="news_title">Actualizado a %s</string>
+    <string name="news_open">Ver las novedades</string>
+    <string name="dismiss">Descartar</string>
+    <string name="app_check">Buscar una versión nueva</string>
+    <string name="app_checking">Buscando…</string>
+    <string name="app_latest">Tienes la última versión</string>
+    <string name="app_newer">%s está disponible</string>
+    <string name="app_failed">No se ha podido comprobar. Inténtalo más tarde.</string>
+    <string name="app_offline">El modo local está activado, así que no se puede comprobar.</string>
+    <string name="auto_title">Limpiar sin preguntar</string>
+    <string name="auto_text">En las plataformas que actives, LinkScrub cambia enseguida el enlace copiado por el limpio y te lo dice con un aviso breve, donde puedes deshacerlo. El texto que rodea al enlace no cambia. Se te seguirá preguntando si un enlace parece peligroso, es corto o solo se puede limpiar en parte.</string>
+    <string name="auto_off">Preguntar siempre</string>
+    <string name="auto_undo">Deshacer</string>
+    <string name="auto_undone">Se ha recuperado el enlace original</string>
+    <string name="recent_title">Enlaces limpios recientes</string>
+    <string name="recent_text">Añade un botón a los ajustes rápidos. Tócalo en cualquier app y tus cinco últimos enlaces limpios bajan desde la parte superior de la pantalla, listos para copiarlos otra vez. Solo se muestran enlaces del historial, nunca otras cosas que hayas copiado.</string>
+    <string name="recent_add">Añadir a los ajustes rápidos</string>
+    <string name="recent_how">Baja los ajustes rápidos, toca editar y arrastra «Enlaces limpios recientes».</string>
+    <string name="recent_none">Aún no hay enlaces limpios.</string>
+    <plurals name="auto_done"><item quantity="one">%d rastreador quitado</item><item quantity="many">%d rastreadores quitados</item><item quantity="other">%d rastreadores quitados</item></plurals>
+    <string name="pack_title">Tu propio personaje</string>
+    <string name="pack_by">%1$s, dibujado por %2$s</string>
+    <string name="pack_text">Un paquete de personaje es un archivo zip con imágenes, un nombre y dos frases cortas. El personaje recoge los bloques en la página de inicio y cuelga del orificio de la cámara en la ventana. Un paquete no puede ejecutar nada, conectarse ni cambiar botones o avisos. Importa solo imágenes que puedas usar. En la página del proyecto se explica cómo hacer uno.</string>
+    <string name="pack_import">Importar un personaje</string>
+    <string name="pack_replace">Importar otro</string>
+    <string name="pack_remove">Quitar</string>
+    <string name="pack_remove_ask">¿Quitar este personaje de la app? El archivo que importaste se queda donde está.</string>
+    <string name="pack_bad">Este paquete no se puede usar</string>
+    <string name="pack_unreadable">No se ha podido leer el archivo.</string>
+    <string name="pack_done">Personaje importado</string>
+    <string name="root_use">Usar root en lugar de Shizuku</string>
+    <string name="root_text">Para teléfonos que ya tienen root. Tu gestor de root inicia la escucha del portapapeles, así que Shizuku no hace falta ni hay que iniciarlo tras reiniciar. La escucha renuncia a root enseguida y sigue con los mismos permisos que con Shizuku. Está desactivado salvo que lo actives; si Shizuku te funciona, no ganas nada con esto.</string>
+    <string name="root_ask">Tu gestor de root preguntará ahora si LinkScrub puede usar root. Con root una app puede cambiar cualquier cosa del teléfono, así que permítelo solo si confías en esta app. LinkScrub lo usa para una única orden que inicia la escucha. Puedes retirarlo en el gestor de root cuando quieras.</string>
+    <string name="root_title">Root</string>
+    <string name="root_ok">Solo se usa para iniciar la escucha.</string>
+    <string name="root_waiting">Esperando a tu gestor de root…</string>
+    <string name="root_refused">Se ha denegado root o no está disponible. Permite LinkScrub en tu gestor de root e inténtalo de nuevo, o vuelve a Shizuku.</string>
+    <string name="root_again">Intentar de nuevo</string>
+</resources>
