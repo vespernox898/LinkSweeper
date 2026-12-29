@@ -102,7 +102,7 @@ public final class Screens extends Activity {
         page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(24));
         ScrollView scroll = new ScrollView(this);
         scroll.setTag(stack.peek());
-        scroll.setBackground(t.screen());
+        scroll.setBackground(t.screen(this));
         scroll.setClipToPadding(false);
         scroll.addView(page);
         stack.peek().run();

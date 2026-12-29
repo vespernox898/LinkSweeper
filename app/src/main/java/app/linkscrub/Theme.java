@@ -5,7 +5,6 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
 import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
@@ -111,20 +110,8 @@ final class Theme {
         return d;
     }
 
-    /** Screen background: one plain colour, or soft fixed glows when the user picked the colourful one. */
-    Drawable screen() {
-        if (!vivid) return shape(bg, 0, 0);
-        return new LayerDrawable(new Drawable[]{shape(bg, 0, 0),
-                glow(dark ? 0xFF1C4480 : 0xFFA9D0FF, .1f, .1f), glow(dark ? 0xFF4B2C72 : 0xFFE3C4FF, .95f, .38f), glow(dark ? 0xFF12564E : 0xFFBFF0E4, .2f, .92f)});
-    }
-
-    private GradientDrawable glow(int color, float x, float y) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{color, color & 0xFFFFFF});
-        g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        g.setGradientCenter(x, y);
-        g.setGradientRadius(360 * density);
-        return g;
-    }
+    /** Screen background: one plain colour, or slow soft balls when the user picked the colourful one. */
+    Drawable screen(Context c) { return vivid ? new Orbs(c, bg, dark) : shape(bg, 0, 0); }
 
     /** Popup background: see-through only where the system can blur what is behind it. */
     Drawable popup(boolean blur) {
