@@ -172,7 +172,7 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
 
     private void toggleTorch() { if (session == null) return; light = !light; torch.setSelected(light); repeat(); }
 
-    /** Runs on the scan thread. Every fourth picture gets the slower, more thorough look. */
+    /** Runs on the scan thread. Every other picture gets a slower, more thorough look. */
     private void look(ImageReader r) {
         try (Image i = r.acquireLatestImage()) {
             if (i == null || done) return;
@@ -181,9 +181,24 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
             int w = i.getWidth(), h = i.getHeight(), row = plane.getRowStride();
             byte[] grey = new byte[w * h];
             for (int y = 0; y < h; y++) { from.position(y * row); from.get(grey, y * w, w); }
-            String text = Qr.read(new PlanarYUVLuminanceSource(grey, w, h, 0, 0, w, h, false), ++frame % 4 == 0);
+            int turn = ++frame % 4;
+            String text;
+            if (turn == 2) { // averaging four points removes the grain of a dim room
+                byte[] half = halved(grey, w, h);
+                text = Qr.read(new PlanarYUVLuminanceSource(half, w / 2, h / 2, 0, 0, w / 2, h / 2, false), true);
+            } else text = Qr.read(new PlanarYUVLuminanceSource(grey, w, h, 0, 0, w, h, false), turn == 0);
             if (text != null && !text.isEmpty()) { done = true; runOnUiThread(() -> end(RESULT_OK, new Intent().putExtra(TEXT, text))); }
         } catch (RuntimeException ignored) { /* the reader closed under us */ }
+    }
+
+    static byte[] halved(byte[] grey, int w, int h) {
+        int hw = w / 2, hh = h / 2;
+        byte[] half = new byte[hw * hh];
+        for (int y = 0; y < hh; y++) for (int x = 0; x < hw; x++) {
+            int at = 2 * y * w + 2 * x;
+            half[y * hw + x] = (byte) ((grey[at] & 255) + (grey[at + 1] & 255) + (grey[at + w] & 255) + (grey[at + w + 1] & 255) + 2 >> 2);
+        }
+        return half;
     }
 
     private void end(int result, Intent data) {

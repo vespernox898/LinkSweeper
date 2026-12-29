@@ -487,7 +487,7 @@ public final class Screens extends Activity {
         shown.setTextIsSelectable(true);
         c.addView(shown);
         if (links.isEmpty()) para(c, getString(R.string.result_text), t.muted);
-        c.addView(ui.smallButton(getString(R.string.copy_text), () -> { Popup.write(app, text); toast(R.string.copied); }), ui.margins(-1, -2, 0, 8, 0, 0));
+        c.addView(ui.smallButton(getString(R.string.copy_text), () -> { Popup.write(app, text); toast(R.string.copied); }), ui.margins(-2, -2, 0, 8, 0, 0));
         if (r != null && r.isInteresting()) {
             int n = 0;
             for (LinkResult l : links) n += l.removed().size();
@@ -662,7 +662,9 @@ public final class Screens extends Activity {
         c.addView(ui.text(BuildConfig.VERSION_NAME, 14, t.muted));
         LinearLayout l = addCard(true);
         ui.row(l, getString(R.string.changelog), "", () -> go(this::changelog));
-        ui.row(l, getString(R.string.developer), "vespernox898", () -> open("https://github.com/vespernox898"));
+        TextView maker = ui.row(l, getString(R.string.developer), "vespernox898", () -> open("https://github.com/vespernox898"));
+        NameTag tag = new NameTag(maker, "vespernox898", t);
+        ((View) maker.getParent()).setOnLongClickListener(v -> { tag.next(); return true; });
         ui.row(l, getString(R.string.license), "GPL-3.0", () -> open("https://www.gnu.org/licenses/gpl-3.0.html"));
         LinearLayout o = addCard(true);
         ui.row(o, "ClearURLs Rules", "LGPL-3.0", () -> open("https://github.com/ClearURLs/Rules"));
