@@ -256,6 +256,7 @@
         <item>更新中心带 SHA-256 校验和定时更新，支持自定义规则、导入别人的规则，并列出支持的平台。</item>
         <item>十种风格、可以自己画的角色和七种语言。</item>
         <item>备份和恢复、本地模式，监听可由 Shizuku 或 root 启动。</item>
+        <item>九款纪念图标，输入支持者解锁码后可用，在手机上核对。</item>
     </string-array>
     <string name="tab_home">首页</string>
     <string name="tab_stats">统计</string>
@@ -305,6 +306,26 @@
     <plurals name="pop_found_short">
         <item quantity="other">%d 项追踪</item>
     </plurals>
+    <string name="supporter">支持者图标</string>
+    <string name="supporter_text">九款纪念图标，用来感谢支持这个项目的人。输入解锁码即可使用，核对在手机上完成，不联网。图标之外没有任何区别，所有功能都对所有人免费开放。</string>
+    <string name="supporter_tier">第 %1$d 档</string>
+    <string name="supporter_code">解锁码</string>
+    <string name="supporter_unlock">解锁</string>
+    <string name="supporter_wrong">解锁码不正确，请检查有没有输错。</string>
+    <string name="supporter_done">图标已解锁，谢谢你的支持。</string>
+    <string name="supporter_locked">尚未解锁，请先输入解锁码。</string>
+    <string name="supporter_soon">打赏尚未开放，目前还没有解锁码。</string>
+    <string-array name="supporter_names">
+        <item>烧钛</item>
+        <item>珍珠鹦鹉螺</item>
+        <item>极光水晶</item>
+        <item>镭射螺旋</item>
+        <item>幻彩车衣</item>
+        <item>糖纸镶边</item>
+        <item>镭射光盘</item>
+        <item>糖果</item>
+        <item>黑卡</item>
+    </string-array>
     <string name="app_icon">应用图标</string>
     <string name="app_icon_text">桌面和应用列表里的图标会一起换，可能要等几秒。</string>
     <string name="app_icon_ask">换成这个图标？桌面可能会移除旧图标，需要你把新的重新放上去。</string>

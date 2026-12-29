@@ -128,7 +128,7 @@ The two characters, recorded on a phone:
 
 All but Code storm come in light and dark. Moving backgrounds stop when they are out of sight, in battery saver, and when system animations are off.
 
-Small things: buttons, switches and the bar can be felt under the finger, at a strength you choose. The status light on the home page beats like a resting heart, 60 times a minute. There are six app icons.
+Small things: buttons, switches and the bar can be felt under the finger, at a strength you choose. The status light on the home page beats like a resting heart, 60 times a minute. There are six app icons to choose from, and nine commemorative ones that a supporter code unlocks. The code is checked on the phone, without going online.
 
 ## Consent first
 

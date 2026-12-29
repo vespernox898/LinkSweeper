@@ -33,6 +33,18 @@
 
 **できないこと：** すべての追跡を見つけられるとは限りません。また、パラメータを取り除くと開けなくなるリンクもまれにあります。コピーのあとに「Shell」に貼り付けたという Android の通知が出ることがありますが、これは LinkSweeper の監視機能がリンクを調べているものです。
 
+## 対応システム
+
+| システム | 状況 | ダウンロード |
+| --- | --- | --- |
+| Android 12 以降 | 対応（ベータ版） | [Releases](https://github.com/vespernox898/LinkSweeper/releases) の APK |
+| LineageOS（Android 12 以降がベース） | 対応（ベータ版） | 同じ APK |
+| Windows | 計画中、未対応 | なし |
+| iPhone と iPad | 計画中、未対応 | なし |
+| HarmonyOS | 計画中、未対応 | なし |
+
+Android はメーカーごとに違いがあり、一部の動作が異なることがあります。問題があれば issue でお知らせください。
+
 ## 必要なもの
 
 - Android 12 以降。

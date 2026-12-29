@@ -63,6 +63,18 @@ The short version ends here. For the rest, open [What LinkSweeper does, and why 
 | [Background check](docs/FEATURES.md#background-check) | Why listening may stop, and what to do |
 | [How it works](docs/FEATURES.md#how-it-works) | What runs where, and with which rights |
 
+## Supported systems
+
+| System | Status | Download |
+| --- | --- | --- |
+| Android 12 or later | Supported (beta) | APK from [Releases](https://github.com/vespernox898/LinkSweeper/releases) |
+| LineageOS based on Android 12 or later | Supported (beta) | The same APK |
+| Windows | Planned, not available yet | None yet |
+| iPhone and iPad | Planned, not available yet | None yet |
+| HarmonyOS | Planned, not supported yet | None yet |
+
+Phone makers change Android in different ways, so some things may behave differently on yours. If something does not work, please open an issue.
+
 ## Requirements
 
 - Android 12 or later.
@@ -110,7 +122,7 @@ The source is public, so there is nothing to find by taking the app apart: it ho
 f061a8320dbebfbdb7d85bb310b8006aee6ec3f76ffbf768ff0621298bf6ff1e
 ```
 
-To report a weakness, use "Report a vulnerability" on the Security tab instead of a public issue.
+To report a weakness, use "Report a vulnerability" on the Security tab instead of a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 
@@ -120,9 +132,9 @@ Provided as is, without warranty. See [DISCLAIMER.md](DISCLAIMER.md).
 
 LinkSweeper is a personal project, made in spare time. It started with a simple wish: sharing a link should not mean sharing information about yourself.
 
-It is free and open source, with no ads, and every feature is open to everyone. If tips are opened one day, they will unlock a few commemorative icons and nothing else.
+It is free and open source, with no ads, and every feature is open to everyone. If tips are opened one day, supporters will get a code that unlocks a few commemorative icons and nothing else.
 
-If it helps you, a star, a new rule, a bug report or telling a friend is a great support.
+If it helps you, a star, a new rule, a bug report or telling a friend is a great support. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to send rules and code, and what to leave out of a public post.
 
 ## Build
 

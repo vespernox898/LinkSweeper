@@ -244,6 +244,7 @@
         <item>Центр обновлений с проверкой SHA-256 и обновлением по расписанию, свои правила, правила других людей и список поддерживаемых платформ.</item>
         <item>Десять стилей, персонажи, которых можно нарисовать самому, и семь языков.</item>
         <item>Резервная копия и восстановление, локальный режим, запуск слежения через Shizuku или root.</item>
+        <item>Девять памятных значков, которые открывает код. Он проверяется на телефоне.</item>
     </string-array>
     <string name="tab_home">Главная</string>
     <string name="tab_stats">Счёт</string>
@@ -296,6 +297,26 @@
         <item quantity="many">%d меток</item>
         <item quantity="other">%d метки</item>
     </plurals>
+    <string name="supporter">Значки для поддержавших</string>
+    <string name="supporter_text">Девять памятных значков в благодарность тем, кто поддерживает проект. Их открывает код, который проверяется на этом телефоне без подключения к сети. Больше они ничего не меняют: все функции бесплатны для всех.</string>
+    <string name="supporter_tier">Уровень %1$d</string>
+    <string name="supporter_code">Код</string>
+    <string name="supporter_unlock">Открыть</string>
+    <string name="supporter_wrong">Код не подходит. Проверьте, нет ли опечаток.</string>
+    <string name="supporter_done">Значки открыты. Спасибо за поддержку.</string>
+    <string name="supporter_locked">Закрыто. Сначала введите код.</string>
+    <string name="supporter_soon">Поддержка пока не открыта, поэтому получить код сейчас нельзя.</string>
+    <string-array name="supporter_names">
+        <item>Обожжённый титан</item>
+        <item>Наутилус</item>
+        <item>Кристалл сияния</item>
+        <item>Голографическая спираль</item>
+        <item>Перелив</item>
+        <item>Фольга</item>
+        <item>Лазерный диск</item>
+        <item>Конфета</item>
+        <item>Чёрная карта</item>
+    </string-array>
     <string name="app_icon">Значок приложения</string>
     <string name="app_icon_text">Значок меняется на главном экране и в списке приложений. Это может занять несколько секунд.</string>
     <string name="app_icon_ask">Использовать этот значок? Старый может исчезнуть с главного экрана, и новый придётся поставить заново.</string>

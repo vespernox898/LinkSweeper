@@ -257,6 +257,7 @@
         <item>SHA-256 の照合と自動更新を備えた更新センター、自分のルール、他の人のルール、対応サービスの一覧。</item>
         <item>10 種類のスタイル、自分で描けるキャラクター、7 つの言語。</item>
         <item>バックアップと復元、ローカルモード、Shizuku または root で起動する監視機能。</item>
+        <item>サポーターコードで使える記念アイコン 9 種類。コードは端末内で確認します。</item>
     </string-array>
     <string name="tab_home">ホーム</string>
     <string name="tab_stats">統計</string>
@@ -306,6 +307,26 @@
     <plurals name="pop_found_short">
         <item quantity="other">追跡 %d 件</item>
     </plurals>
+    <string name="supporter">サポーターアイコン</string>
+    <string name="supporter_text">プロジェクトを支援してくださった方へのお礼として、9 種類の記念アイコンを用意しました。コードを入力すると使えます。確認は端末内で行い、通信はしません。違いはアイコンだけで、すべての機能を誰でも無料で使えます。</string>
+    <string name="supporter_tier">ランク %1$d</string>
+    <string name="supporter_code">コード</string>
+    <string name="supporter_unlock">解除</string>
+    <string name="supporter_wrong">コードが正しくありません。入力の誤りがないか確認してください。</string>
+    <string name="supporter_done">アイコンを解除しました。ご支援ありがとうございます。</string>
+    <string name="supporter_locked">まだ解除されていません。先にコードを入力してください。</string>
+    <string name="supporter_soon">支援の受付はまだ始まっていないため、コードはまだ入手できません。</string>
+    <string-array name="supporter_names">
+        <item>焼きチタン</item>
+        <item>オウムガイ</item>
+        <item>オーロラクリスタル</item>
+        <item>ホロスパイラル</item>
+        <item>カラーシフト</item>
+        <item>ホイルの縁</item>
+        <item>レーザーディスク</item>
+        <item>キャンディ</item>
+        <item>ブラックカード</item>
+    </string-array>
     <string name="app_icon">アプリのアイコン</string>
     <string name="app_icon_text">ホーム画面とアプリ一覧のアイコンが変わります。数秒かかることがあります。</string>
     <string name="app_icon_ask">このアイコンに変えますか？ホーム画面から古いアイコンが消え、置き直しが必要になることがあります。</string>

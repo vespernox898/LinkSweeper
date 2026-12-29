@@ -243,6 +243,7 @@
         <item>Centro de actualizaciones con comprobación SHA-256 y actualizaciones programadas, reglas propias, reglas de otras personas y lista de plataformas compatibles.</item>
         <item>Diez estilos, personajes que puedes dibujar tú y siete idiomas.</item>
         <item>Copia de seguridad y restauración, modo local y una escucha que inician Shizuku o root.</item>
+        <item>Nueve iconos conmemorativos que se desbloquean con un código, comprobado en el teléfono.</item>
     </string-array>
     <string name="tab_home">Inicio</string>
     <string name="tab_stats">Datos</string>
@@ -294,6 +295,26 @@
         <item quantity="many">%d rastreadores</item>
         <item quantity="other">%d rastreadores</item>
     </plurals>
+    <string name="supporter">Iconos de apoyo</string>
+    <string name="supporter_text">Nueve iconos conmemorativos para dar las gracias a quienes apoyan el proyecto. Se desbloquean con un código, que se comprueba en este teléfono sin conexión. No cambian nada más: todas las funciones son gratis para todos.</string>
+    <string name="supporter_tier">Nivel %1$d</string>
+    <string name="supporter_code">Código</string>
+    <string name="supporter_unlock">Desbloquear</string>
+    <string name="supporter_wrong">El código no es válido. Comprueba si hay algún error.</string>
+    <string name="supporter_done">Iconos desbloqueados. Gracias por tu apoyo.</string>
+    <string name="supporter_locked">Bloqueado. Introduce antes un código.</string>
+    <string name="supporter_soon">Las propinas aún no están abiertas, así que por ahora no hay códigos.</string>
+    <string-array name="supporter_names">
+        <item>Titanio quemado</item>
+        <item>Nautilo</item>
+        <item>Cristal aurora</item>
+        <item>Espiral holográfica</item>
+        <item>Color cambiante</item>
+        <item>Borde metálico</item>
+        <item>Disco láser</item>
+        <item>Caramelo</item>
+        <item>Tarjeta negra</item>
+    </string-array>
     <string name="app_icon">Icono de la app</string>
     <string name="app_icon_text">El icono cambia en la pantalla de inicio y en la lista de apps. Puede tardar unos segundos.</string>
     <string name="app_icon_ask">¿Usar este icono? La pantalla de inicio puede quitar el anterior, y quizá tengas que colocar el nuevo.</string>

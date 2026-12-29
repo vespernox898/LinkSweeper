@@ -36,6 +36,7 @@ import app.linksweeper.core.Rules;
 import app.linksweeper.core.ScanResult;
 import app.linksweeper.core.CharacterPack;
 import app.linksweeper.core.Versions;
+import app.linksweeper.core.Supporter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -889,7 +890,8 @@ public final class Screens extends Activity {
         para(touch, getString(R.string.haptics_text), t.muted);
 
         LinearLayout look = addCard(true);
-        ui.row(look, getString(R.string.app_icon), getResources().getStringArray(R.array.icon_names)[currentIcon()], () -> go(this::iconScreen));
+        ui.row(look, getString(R.string.app_icon), iconNames()[currentIcon()], () -> go(this::iconScreen));
+        ui.row(look, getString(R.string.supporter), "", () -> go(this::supporterScreen));
 
         LinearLayout w = addCard(false);
         w.addView(ui.text(getString(R.string.place), 13, t.muted));
@@ -1044,8 +1046,12 @@ public final class Screens extends Activity {
         else page.addView(ui.button(getString(R.string.wrap_on), true, () -> settingsPage(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 0));
     }
 
-    private static final String[] ALIASES = {".MainActivity", ".Icon2", ".Icon3", ".Icon4", ".Icon5", ".Icon6"};
-    private static final int[] ICONS = {R.mipmap.ic_launcher, R.mipmap.ic_launcher_2, R.mipmap.ic_launcher_3, R.mipmap.ic_launcher_4, R.mipmap.ic_launcher_5, R.mipmap.ic_launcher_6};
+    private static final String[] ALIASES = {".MainActivity", ".Icon2", ".Icon3", ".Icon4", ".Icon5", ".Icon6",
+            ".Icon7", ".Icon8", ".Icon9", ".Icon10", ".Icon11", ".Icon12", ".Icon13", ".Icon14", ".Icon15"};
+    /** The first ones are open to everyone, then three for each supporter tier. */
+    private static final int OPEN_ICONS = 6;
+    private static final int[] ICONS = {R.mipmap.ic_launcher, R.mipmap.ic_launcher_2, R.mipmap.ic_launcher_3, R.mipmap.ic_launcher_4, R.mipmap.ic_launcher_5, R.mipmap.ic_launcher_6,
+            R.mipmap.ic_launcher_7, R.mipmap.ic_launcher_8, R.mipmap.ic_launcher_9, R.mipmap.ic_launcher_10, R.mipmap.ic_launcher_11, R.mipmap.ic_launcher_12, R.mipmap.ic_launcher_13, R.mipmap.ic_launcher_14, R.mipmap.ic_launcher_15};
 
     private android.content.ComponentName alias(int i) { return new android.content.ComponentName(getPackageName(), "app.linksweeper" + ALIASES[i]); }
 
@@ -1163,9 +1169,21 @@ public final class Screens extends Activity {
         title(getString(R.string.app_icon));
         para(page, getString(R.string.app_icon_text), t.muted);
         page.addView(new View(this), new LinearLayout.LayoutParams(1, t.dp(10)));
-        String[] names = getResources().getStringArray(R.array.icon_names);
+        iconTiles(0, OPEN_ICONS, false);
+        page.addView(ui.button(getString(R.string.supporter), false, () -> go(this::supporterScreen)), ui.margins(-1, -2, 0, 4, 0, 0));
+    }
+
+    private String[] iconNames() {
+        List<String> all = new ArrayList<>(Arrays.asList(getResources().getStringArray(R.array.icon_names)));
+        all.addAll(Arrays.asList(getResources().getStringArray(R.array.supporter_names)));
+        return all.toArray(new String[0]);
+    }
+
+    /** Three to a row. Locked ones can be looked at, but not chosen. */
+    private void iconTiles(int from, int to, boolean locked) {
+        String[] names = iconNames();
         int now = currentIcon();
-        for (int i = 0; i < ICONS.length; i += 3) {
+        for (int i = from; i < to; i += 3) {
             LinearLayout l = ui.line();
             for (int k = i; k < i + 3; k++) {
                 int icon = k;
@@ -1175,18 +1193,47 @@ public final class Screens extends Activity {
                 c.setBackground(ui.press(t.shape(t.card, k == now ? t.accent : t.cardLine, t.radiusInset)));
                 ImageView v = new ImageView(this);
                 v.setImageResource(ICONS[k]);
+                if (locked) v.setAlpha(.55f);
                 c.addView(v, ui.margins(68, 68, 0, 0, 0, 8));
-                TextView name = ui.text(names[k], 13, k == now ? t.accent : t.fg);
+                TextView name = ui.text(names[k], 13, k == now ? t.accent : locked ? t.muted : t.fg);
                 name.setGravity(Gravity.CENTER);
                 c.addView(name);
                 c.setSelected(k == now);
-                c.setContentDescription(names[k]);
-                c.setOnClickListener(x -> { Haptics.tick(); if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon)); });
+                c.setContentDescription(locked ? names[k] + ", " + getString(R.string.supporter_locked) : names[k]);
+                c.setOnClickListener(x -> {
+                    Haptics.tick();
+                    if (locked) toast(R.string.supporter_locked);
+                    else if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon));
+                });
                 LinearLayout.LayoutParams p = Ui.weight(1);
                 p.setMargins(k > i ? t.dp(10) : 0, 0, 0, 0);
                 l.addView(c, p);
             }
             page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
+        }
+    }
+
+    /** The code is checked here on the phone; see Supporter. */
+    private void supporterScreen() {
+        title(getString(R.string.supporter));
+        para(page, getString(R.string.supporter_text), t.muted);
+        int tier = store.supporter();
+        if (tier < Supporter.TIERS) {
+            LinearLayout c = addCard(false);
+            EditText in = field(c, getString(R.string.supporter_code), "", 1);
+            in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); // plain letters, also from a Pinyin keyboard
+            c.addView(ui.button(getString(R.string.supporter_unlock), true, () -> {
+                int got = Supporter.tier(in.getText().toString());
+                if (got == 0) { toast(R.string.supporter_wrong); return; }
+                store.supporter(Math.max(got, store.supporter()));
+                toast(R.string.supporter_done);
+                render();
+            }), ui.margins(-1, -2, 0, 10, 0, 0));
+            para(c, getString(R.string.supporter_soon), t.muted);
+        }
+        for (int i = 1; i <= Supporter.TIERS; i++) {
+            page.addView(ui.text(getString(R.string.supporter_tier, i), 13, t.muted), ui.margins(-1, -2, 4, 14, 0, 8));
+            iconTiles(OPEN_ICONS + (i - 1) * 3, OPEN_ICONS + i * 3, i > tier);
         }
     }
 
@@ -1279,7 +1326,7 @@ public final class Screens extends Activity {
         }
         if (store.localMode()) para(page, getString(R.string.wishes_local), t.danger);
         else page.addView(ui.button(getString(wishing ? R.string.wishes_loading : wishes == null ? R.string.wishes_load : R.string.wishes_again), wishes == null, this::loadWishes), ui.margins(-1, -2, 0, 0, 0, 10));
-        page.addView(ui.button(getString(R.string.wishes_new), false, () -> open(repo + "new?labels=wish")), ui.margins(-1, -2, 0, 0, 0, 12));
+        page.addView(ui.button(getString(R.string.wishes_new), false, () -> open(repo + "new?template=wish.yml")), ui.margins(-1, -2, 0, 0, 0, 12));
     }
 
     private void loadWishes() {

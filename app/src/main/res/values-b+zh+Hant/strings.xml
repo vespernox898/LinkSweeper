@@ -256,6 +256,7 @@
         <item>更新中心帶 SHA-256 校驗和定時更新，支援自訂規則、匯入別人的規則，並列出支援的平台。</item>
         <item>十種風格、可以自己畫的角色和七種語言。</item>
         <item>備份和恢復、本地模式，監聽可由 Shizuku 或 root 啟動。</item>
+        <item>九款紀念圖示，輸入支持者解鎖碼後可用，在手機上核對。</item>
     </string-array>
     <string name="tab_home">首頁</string>
     <string name="tab_stats">統計</string>
@@ -305,6 +306,26 @@
     <plurals name="pop_found_short">
         <item quantity="other">%d 項追蹤</item>
     </plurals>
+    <string name="supporter">支持者圖示</string>
+    <string name="supporter_text">九款紀念圖示，用來感謝支持這個專案的人。輸入解鎖碼即可使用，核對在手機上完成，不連網。圖示之外沒有任何區別，所有功能都對所有人免費開放。</string>
+    <string name="supporter_tier">第 %1$d 檔</string>
+    <string name="supporter_code">解鎖碼</string>
+    <string name="supporter_unlock">解鎖</string>
+    <string name="supporter_wrong">解鎖碼不正確，請檢查有沒有輸錯。</string>
+    <string name="supporter_done">圖示已解鎖，謝謝你的支持。</string>
+    <string name="supporter_locked">尚未解鎖，請先輸入解鎖碼。</string>
+    <string name="supporter_soon">贊助尚未開放，目前還沒有解鎖碼。</string>
+    <string-array name="supporter_names">
+        <item>燒鈦</item>
+        <item>珍珠鸚鵡螺</item>
+        <item>極光水晶</item>
+        <item>鐳射螺旋</item>
+        <item>幻彩車衣</item>
+        <item>糖紙鑲邊</item>
+        <item>鐳射光碟</item>
+        <item>糖果</item>
+        <item>黑卡</item>
+    </string-array>
     <string name="app_icon">應用程式圖示</string>
     <string name="app_icon_text">桌面和應用程式列表裡的圖示會一起換，可能要等幾秒。</string>
     <string name="app_icon_ask">換成這個圖示？桌面可能會移除舊圖示，需要你把新的重新放上去。</string>

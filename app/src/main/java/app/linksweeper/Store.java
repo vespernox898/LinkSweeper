@@ -61,6 +61,9 @@ final class Store {
     void style(String v) { put("style", v); }
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
     int linksTotalToday() { int n = 0; for (int v : linksToday().values()) n += v; return n; }
+    /** The unlocked supporter tier, 0 to 3. Only icons depend on it, and it is not part of a backup. */
+    int supporter() { return p.getInt("supporter", 0); }
+    void supporter(int v) { p.edit().putInt("supporter", v).apply(); }
     int glow() { return p.getInt("glow", 0); }
     void glow(int v) { p.edit().putInt("glow", v).apply(); }
     boolean vivid() { return p.getBoolean("vivid", false); }

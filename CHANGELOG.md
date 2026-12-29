@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Nine commemorative icons, unlocked with a supporter code that is checked on the phone.
 - A card after you copy a link: what tracks you, and a clean copy in one tap.
 - Short link lookup, once per tap.
 - QR codes from the camera (optional permission) or a picture, read on the device.

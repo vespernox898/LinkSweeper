@@ -292,6 +292,7 @@
         <item>Update center with SHA-256 checks and scheduled updates, own rules, rules from others, and a list of supported platforms.</item>
         <item>Ten looks, characters you can draw yourself, and seven languages.</item>
         <item>Backup and restore, local mode, and a listener started by Shizuku or root.</item>
+        <item>Nine commemorative icons, unlocked with a supporter code that is checked on the phone.</item>
     </string-array>
     <string name="tab_home">Home</string>
     <string name="tab_stats">Stats</string>
@@ -342,6 +343,26 @@
         <item quantity="one">%d tracker</item>
         <item quantity="other">%d trackers</item>
     </plurals>
+    <string name="supporter">Supporter icons</string>
+    <string name="supporter_text">Nine commemorative icons, a thank-you to those who support the project. A code unlocks them, checked on this phone without going online. They change nothing else: every feature is free for everyone.</string>
+    <string name="supporter_tier">Tier %1$d</string>
+    <string name="supporter_code">Code</string>
+    <string name="supporter_unlock">Unlock</string>
+    <string name="supporter_wrong">This code is not valid. Check it for typing mistakes.</string>
+    <string name="supporter_done">Icons unlocked. Thank you for your support.</string>
+    <string name="supporter_locked">Locked. Enter a code first.</string>
+    <string name="supporter_soon">Tips are not open yet, so there are no codes to get for now.</string>
+    <string-array name="supporter_names">
+        <item>Burnt titanium</item>
+        <item>Nautilus</item>
+        <item>Aurora crystal</item>
+        <item>Holo spiral</item>
+        <item>Colour shift</item>
+        <item>Foil edge</item>
+        <item>Laser disc</item>
+        <item>Candy</item>
+        <item>Black card</item>
+    </string-array>
     <string name="app_icon">App icon</string>
     <string name="app_icon_text">The icon changes on the home screen and in the app list. It can take a few seconds.</string>
     <string name="app_icon_ask">Use this icon? Your home screen may remove the old icon, and you may need to place the new one again.</string>
