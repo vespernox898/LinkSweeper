@@ -705,7 +705,7 @@ public final class Screens extends Activity {
             LinearLayout l = ui.line();
             for (int k = i; k < i + 2; k++) {
                 LinearLayout.LayoutParams p = Ui.weight(1);
-                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, t.dp(10));
+                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, 0);
                 if (k == STYLES.length) { l.addView(new View(this), p); break; }
                 String style = STYLES[k];
                 boolean now = style.equals(t.style);
@@ -736,7 +736,7 @@ public final class Screens extends Activity {
                 c.setOnClickListener(v -> { if (style.equals(Theme.CODE)) Rain.restart(); store.style(style); render(); });
                 l.addView(c, p);
             }
-            page.addView(l);
+            page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
         }
         if (t.style.equals(Theme.CODE)) para(page, getString(R.string.code_text), t.muted);
     }
@@ -765,10 +765,10 @@ public final class Screens extends Activity {
                 c.setContentDescription(names[k]);
                 c.setOnClickListener(x -> { if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon)); });
                 LinearLayout.LayoutParams p = Ui.weight(1);
-                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, t.dp(10));
+                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, 0);
                 l.addView(c, p);
             }
-            page.addView(l);
+            page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
         }
     }
 

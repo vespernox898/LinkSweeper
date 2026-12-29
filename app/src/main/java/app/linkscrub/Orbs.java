@@ -34,6 +34,7 @@ final class Orbs extends Drawable {
     Orbs(Context c, int back, boolean dark) {
         context = c;
         this.back = back;
+        super.setVisible(false, false); // a view only reports changes, so start hidden to be told when it is shown
         int[] colors = dark ? DARK : LIGHT;
         for (int i = 0; i < paints.length; i++) {
             int k = colors[i];

@@ -38,6 +38,7 @@ final class Rain extends Drawable {
     Rain(Context c, int back) {
         context = c;
         this.back = back;
+        super.setVisible(false, false); // a view only reports changes, so start hidden to be told when it is shown
         float dp = c.getResources().getDisplayMetrics().density;
         cell = 17 * dp;
         line = 17 * dp;
