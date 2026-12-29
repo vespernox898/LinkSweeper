@@ -112,6 +112,15 @@ final class Store {
         put("sources", a.toString());
     }
 
+    /** Written at once, because the process ends right after. */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    void disableSources() {
+        List<Source> off = new ArrayList<>();
+        for (Source s : sources()) off.add(new Source(s.url, false, s.updated, s.sites));
+        sources(off);
+        p.edit().commit();
+    }
+
     void sourceRules(String url, String json) throws Exception { write(name(url), json); }
     String sourceRules(String url) { return read(name(url)); }
     String updateLog() { return read("updates.json"); }

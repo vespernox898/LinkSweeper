@@ -87,12 +87,12 @@ public final class Rules {
             String name = it.next();
             JSONObject p = all.getJSONObject(name);
             if (p.optBoolean("completeProvider")) continue; // blocks whole sites; not a link cleaner's job
-            Pattern url = compile(p.getString("urlPattern"));
+            Pattern url = compile(p.getString("urlPattern"), trusted);
             if (url == null) continue;
-            List<Pattern> params = list(p, "rules");
-            params.addAll(list(p, "referralMarketing"));
-            providers.add(new Provider(name, url, params, trusted ? list(p, "rawRules") : List.of(),
-                    list(p, "exceptions"), trusted ? list(p, "redirections") : List.of()));
+            List<Pattern> params = list(p, "rules", trusted);
+            params.addAll(list(p, "referralMarketing", trusted));
+            providers.add(new Provider(name, url, params, trusted ? list(p, "rawRules", true) : List.of(),
+                    list(p, "exceptions", trusted), trusted ? list(p, "redirections", true) : List.of()));
         }
         if (providers.size() == before) throw new JSONException("no providers");
     }
@@ -113,18 +113,47 @@ public final class Rules {
         }
     }
 
-    private List<Pattern> list(JSONObject p, String key) throws JSONException {
+    private List<Pattern> list(JSONObject p, String key, boolean trusted) throws JSONException {
         List<Pattern> out = new ArrayList<>();
         JSONArray a = p.optJSONArray(key);
         if (a != null) for (int i = 0; i < a.length(); i++) {
-            Pattern c = compile(a.getString(i));
+            Pattern c = compile(a.getString(i), trusted);
             if (c != null) out.add(c);
         }
         return out;
     }
 
-    private Pattern compile(String s) {
+    private Pattern compile(String s, boolean trusted) {
+        if (!trusted && (s.length() > 2000 || repeatsARepeat(s))) { skippedPatterns++; return null; }
         try { return ci(s); } catch (PatternSyntaxException e) { skippedPatterns++; return null; }
+    }
+
+    /** The usual way to write "any subdomain" or "any ending". The dot between the parts keeps it fast. */
+    private static final Pattern DOTTED = Pattern.compile("\\((?:\\?:)?(?:\\\\\\.\\[[^\\].]+\\][+*]|\\\\\\.\\[[^\\].]+\\]\\{\\d+,\\d*\\}|\\[[^\\].]+\\][+*]\\\\\\.|_\\[[^\\]._]+\\][+*])\\)(?:[+*]|\\{\\d+,\\d*\\})\\??");
+
+    /** True for patterns such as "(a+)+", which can keep the matcher busy for years on a short text. */
+    static boolean repeatsARepeat(String s) {
+        s = DOTTED.matcher(s).replaceAll("x*");
+        java.util.ArrayDeque<Boolean> outer = new java.util.ArrayDeque<>();
+        boolean repeat = false, set = false;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\') i++;
+            else if (set) set = c != ']';
+            else if (c == '[') set = true;
+            else if (c == '(') { outer.push(repeat); repeat = false; }
+            else if (c == ')' && !outer.isEmpty()) {
+                if (repeat && unbounded(s, i + 1)) return true;
+                repeat |= outer.pop();
+            } else if (unbounded(s, i)) repeat = true;
+        }
+        return false;
+    }
+
+    private static boolean unbounded(String s, int i) {
+        if (i >= s.length()) return false;
+        char c = s.charAt(i);
+        return c == '*' || c == '+' || c == '{' && s.indexOf('}', i) > 0 && !s.substring(i, s.indexOf('}', i)).matches("\\{\\d+(,\\d+)?");
     }
 
     private static Pattern ci(String s) { return Pattern.compile(s, Pattern.CASE_INSENSITIVE); }

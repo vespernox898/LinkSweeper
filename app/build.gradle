@@ -12,19 +12,21 @@ android {
         applicationId 'app.linkscrub'
         minSdk 31
         targetSdk 36
-        versionCode 16
+        versionCode 18
         versionName '0.1.0'
     }
     buildFeatures { aidl true; buildConfig true }
     signingConfigs {
         if (keyFile.exists()) release {
             storeFile file(keys['storeFile']); storePassword keys['storePassword']
+            enableV3Signing true
             keyAlias keys['keyAlias']; keyPassword keys['keyPassword']
         }
     }
     buildTypes {
         release {
             minifyEnabled false
+            vcsInfo.include false
             if (keyFile.exists()) signingConfig signingConfigs.release
         }
     }

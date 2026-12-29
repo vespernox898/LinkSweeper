@@ -163,7 +163,7 @@ public final class Scrubber {
             for (Pattern raw : p.raw()) {
                 String after = raw.matcher(u.toString()).replaceAll("");
                 Url next = after.equals(u.toString()) ? null : Url.parse(after);
-                if (next == null) continue;
+                if (next == null || !next.origin.equals(u.origin)) continue; // a rule may never change the site
                 removed.add(new Removed("path", "", Kind.SOURCE));
                 u.origin = next.origin; u.host = next.host; u.path = next.path; u.query = next.query; u.fragment = next.fragment;
             }

@@ -62,6 +62,33 @@ public class ScrubberTest {
         cleaned("https://example.com/?a=%20b&utm_source=x&c=1", "https://example.com/?a=%20b&c=1");
     }
 
+    @Test public void disguisedHostsAreNotAccepted() {
+        for (String t : new String[]{"https://evil.com\\.bilibili.com/video/?spm_id_from=1", "https://bilibili.com\\@evil.com/video/x?spm_id_from=1",
+                "https://\u202Emoc.live/?utm_source=1", "https://" + "a.".repeat(10_000) + "/?utm_source=1"}) assertTrue(s.scan(t).links().isEmpty());
+        assertNull(s.scan("https://bilibili.com@evil.com/video/x?spm_id_from=1").links().get(0).platform());
+        cleaned("https://[2001:db8::1]:8443/a?utm_source=1", "https://[2001:db8::1]:8443/a");
+    }
+
+    @Test public void endlessPatternsAreRefused() {
+        for (String p : new String[]{"(a+)+b", "((a*)b?)*", "(x{2,})+", "(?:[a-z]+)*$"}) assertTrue(p, Rules.repeatsARepeat(p));
+        for (String p : new String[]{"utm_[a-z]*", "^https?:\\/\\/(?:[a-z0-9-]+\\.)*?example(?:\\.[a-z]{2,}){1,}", "(a|b)+", "[(+)]+", "(a\\+)+", "x{2}+"}) assertFalse(p, Rules.repeatsARepeat(p));
+    }
+
+    /** Sources written in the ClearURLs format must keep working when they are not the official one. */
+    @Test public void ordinarySourcesLoseNothing() throws Exception {
+        org.json.JSONObject all = new org.json.JSONObject(Rules.bundledClearUrls()).getJSONObject("providers");
+        java.util.List<String> refused = new java.util.ArrayList<>();
+        for (String name : all.keySet()) {
+            org.json.JSONObject p = all.getJSONObject(name);
+            if (Rules.repeatsARepeat(p.getString("urlPattern"))) refused.add(p.getString("urlPattern"));
+            for (String key : new String[]{"rules", "referralMarketing", "exceptions"}) {
+                org.json.JSONArray a = p.optJSONArray(key);
+                if (a != null) for (int i = 0; i < a.length(); i++) if (Rules.repeatsARepeat(a.getString(i))) refused.add(a.getString(i));
+            }
+        }
+        assertEquals(List.of(), refused);
+    }
+
     @Test public void redirectsAreUnwrapped() {
         cleaned("https://link.zhihu.com/?target=https%3A//example.com/a%3Futm_source%3Dz", "https://example.com/a");
         cleaned("https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.com%2Fa%3Ffbclid%3D1&h=2", "https://example.com/a");

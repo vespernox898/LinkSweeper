@@ -4,11 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 /** Splits a URL without re-encoding or reordering anything that is kept. */
 final class Url {
     String origin, host, path, query, fragment;
 
+    /** Anything else, such as a backslash, is read differently by browsers and could pass one site off as another. */
+    private static final Pattern HOST = Pattern.compile("[\\p{L}\\p{M}\\p{N}._-]{1,253}|\\[[0-9a-f:.]{2,45}]");
+
+    /** Null when this is not an address with a plain host name. */
     static Url parse(String s) {
         int scheme = s.indexOf("://");
         if (scheme < 0) return null;
@@ -24,9 +29,9 @@ final class Url {
         u.path = slash < 0 ? "" : rest.substring(slash);
         String h = u.origin.substring(scheme + 3);
         h = h.substring(h.lastIndexOf('@') + 1);
-        int port = h.indexOf(':');
+        int port = h.indexOf(':', h.startsWith("[") ? h.indexOf(']') + 1 : 0);
         u.host = (port < 0 ? h : h.substring(0, port)).toLowerCase(Locale.ROOT);
-        return u.host.isEmpty() ? null : u;
+        return u.origin.indexOf('\\') < 0 && HOST.matcher(u.host).matches() ? u : null;
     }
 
     void removeQuery(Predicate<String> test, List<Removed> out) { query = filter(query, test, out); }

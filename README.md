@@ -31,7 +31,7 @@ Nothing connects in local mode. The app keeps cleaned links and counts per day a
 
 ## Rules
 
-Platform rules are in `core/src/main/resources/site-rules.json`. General rules come from [ClearURLs](https://github.com/ClearURLs/Rules). Each ClearURLs update is compared with the SHA-256 the project publishes and refused if it differs. The hash shows that the file was not altered on the way; it does not vouch for its content. Extra sources can only remove parameters. They cannot point a link to another site.
+Platform rules are in `core/src/main/resources/site-rules.json`. General rules come from [ClearURLs](https://github.com/ClearURLs/Rules). Each ClearURLs update is compared with the SHA-256 the project publishes and refused if it differs. The hash shows that the file was not altered on the way; it does not vouch for its content. Extra sources can only remove parameters. They cannot point a link to another site. Patterns that could keep the app busy without end are refused, and if a source still blocks it, all added sources are switched off.
 
 ## Limits
 
@@ -42,6 +42,16 @@ Platform rules are in `core/src/main/resources/site-rules.json`. General rules c
 ## Changes
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## Security
+
+The source is public, so there is nothing to find by taking the app apart: it holds no keys, accounts or server addresses of its own. Anyone can build a changed copy, though. Install it only from this repository, and check the signature with `apksigner verify --print-certs`. The certificate SHA-256 of genuine builds is:
+
+```
+f061a8320dbebfbdb7d85bb310b8006aee6ec3f76ffbf768ff0621298bf6ff1e
+```
+
+To report a weakness, use "Report a vulnerability" on the Security tab instead of a public issue.
 
 ## Disclaimer
 

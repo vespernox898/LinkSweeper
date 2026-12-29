@@ -32,7 +32,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile Set<String> excluded = Set.of();
-    private volatile int userId;
+    private volatile int userId, owner;
     private volatile boolean listening;
     private ClipboardManager clipboard;
     private String lastText;
@@ -54,7 +54,8 @@ public final class ClipDaemon extends IClipDaemon.Stub {
     /** The binder is only handed to the app that started this service; check anyway. */
     private void enforceApp() {
         int uid = getCallingUid();
-        if (uid < Process.FIRST_APPLICATION_UID) throw new SecurityException();
+        if (uid < Process.FIRST_APPLICATION_UID || owner != 0 && owner != uid) throw new SecurityException();
+        owner = uid;
     }
 
     private void listen() {

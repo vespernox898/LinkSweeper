@@ -109,13 +109,31 @@ public final class App extends Application {
         if (text.equals(lastText) && now - lastTime < 1500) { done.run(); return; }
         lastText = text;
         lastTime = now;
+        scan(text, r -> { if (r != null && r.isInteresting() && !text.equals(store.lastWritten)) popup.show(r); done.run(); });
+    }
+
+    /** Checks text on the worker and answers on the main thread; null when it could not be checked. */
+    void scan(String text, java.util.function.Consumer<ScanResult> then) {
         work.execute(() -> {
-            try {
-                ScanResult r = scrubber().scan(text);
-                if (r.isInteresting() && !text.equals(store.lastWritten)) main.post(() -> popup.show(r));
-            } catch (Exception ignored) { /* leave the clipboard and the user alone */ }
-            main.post(done);
+            java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean();
+            main.postDelayed(() -> watch(finished, 7), 1000);
+            ScanResult r = null;
+            try { r = scrubber().scan(text); } catch (Throwable ignored) { /* leave the clipboard and the user alone */ }
+            finished.set(true);
+            ScanResult result = r;
+            main.post(() -> then.accept(result));
         });
+    }
+
+    /**
+     * A bad rule from an added source can keep the matcher busy for good, and Java cannot interrupt it.
+     * After several seconds the added sources are switched off and the process restarts on the next copy.
+     */
+    private void watch(java.util.concurrent.atomic.AtomicBoolean finished, int left) {
+        if (finished.get() || store.extraRules().isEmpty()) return;
+        if (left > 0) { main.postDelayed(() -> watch(finished, left - 1), 1000); return; }
+        store.disableSources();
+        Process.killProcess(Process.myPid());
     }
 
     static List<String> lines(String s) {

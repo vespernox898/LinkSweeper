@@ -365,11 +365,7 @@ public final class MainActivity extends Activity {
         EditText in = field(c, "https://", "", 3);
         c.addView(ui.button(getString(R.string.check), true, () -> {
             String text = in.getText().toString();
-            app.work.execute(() -> {
-                ScanResult r;
-                try { r = app.scrubber().scan(text); } catch (Exception e) { return; }
-                app.main.post(() -> { if (r.isInteresting()) app.popup.show(r); else toast(R.string.try_nothing); });
-            });
+            app.scan(text, r -> { if (r != null && r.isInteresting()) app.popup.show(r); else toast(R.string.try_nothing); });
         }), ui.margins(-1, -2, 0, 10, 0, 0));
     }
 
