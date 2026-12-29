@@ -76,6 +76,7 @@ public final class App extends Application {
                 boolean ok = shizukuGranted();
                 android.util.Log.i("LinkSweeper", "connect: granted=" + ok);
                 if (ok) Shizuku.bindUserService(args(), connection);
+                else if (Services.next(getPackageName())) return;
             } catch (Throwable t) { android.util.Log.w("LinkSweeper", "bind failed, will retry", t); }
             onStatus.run();
         });

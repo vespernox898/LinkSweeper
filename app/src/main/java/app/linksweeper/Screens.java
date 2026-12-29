@@ -118,12 +118,18 @@ public final class Screens extends Activity {
         page = ui.column();
         boolean box = t.blocky() && stack.peek() == tabs[0]; // leaves the pile some room of its own
         page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(box ? 210 : 24));
-        ScrollView scroll = new ScrollView(this);
+        ScrollView scroll = new Scroll(this);
         scroll.setTag(stack.peek());
         scroll.setBackground(t.screen(this));
         scroll.setClipToPadding(false);
         scroll.addView(page);
         stack.peek().run();
+        if (scroll.getBackground() instanceof Pile pile) {
+            LinearLayout cards = page;
+            Runnable end = () -> pile.cards(cards.getBottom() - cards.getPaddingBottom() - scroll.getScrollY());
+            cards.addOnLayoutChangeListener((v, l, top, r, b, ol, ot, or, ob) -> end.run());
+            scroll.setOnScrollChangeListener((v, x, top, ox, oy) -> end.run());
+        }
         if (root == null) {
             root = new FrameLayout(this);
             setContentView(root);
@@ -143,6 +149,16 @@ public final class Screens extends Activity {
         int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
         getWindow().getInsetsController().setSystemBarsAppearance(t.dark ? 0 : light, light);
         if (y > 0) scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    /**
+     * The page runs on behind the bars, and the system counts that part as visible: a page only a little too long would
+     * then not move under the finger, with its end stuck behind the bar.
+     */
+    private static final class Scroll extends ScrollView {
+        Scroll(android.content.Context c) { super(c); }
+        @Override protected int computeVerticalScrollExtent() { return getHeight() - getPaddingTop() - getPaddingBottom(); }
+        @Override protected int computeVerticalScrollRange() { return getChildCount() == 0 ? 0 : getChildAt(0).getHeight(); }
     }
 
     private void insets(ScrollView scroll, WindowInsets in) {

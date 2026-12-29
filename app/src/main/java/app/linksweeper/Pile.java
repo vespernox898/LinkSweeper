@@ -61,7 +61,7 @@ final class Pile extends Drawable implements SensorEventListener {
     private final Crew crew;
     private boolean running, scheduled;
     private long last;
-    private int foot;
+    private int foot, cards;
     /** How the phone is held, kept while screens are rebuilt. */
     private static float ax, ay = 9.8f, restX, restY = 9.8f;
     private static java.lang.ref.WeakReference<Pile> shown = new java.lang.ref.WeakReference<>(null);
@@ -99,6 +99,13 @@ final class Pile extends Drawable implements SensorEventListener {
 
     /** Height at the bottom that the bar and the system cover; the pile stands on it. */
     void floor(int px) { foot = px; place(); }
+
+    /** Where the cards of the page end on the screen; they lie in front, so nothing worth reading goes behind them. */
+    void cards(int px) {
+        if (px == cards) return;
+        cards = px;
+        if (sweeps && crew.done()) invalidateSelf();
+    }
 
     @Override protected void onBoundsChange(Rect b) {
         back.setShader(new LinearGradient(0, 0, 0, Math.max(1, b.height()), t.bg, shade(t.bg, t.dark ? .5f : .88f), Shader.TileMode.CLAMP));
@@ -236,11 +243,22 @@ final class Pile extends Drawable implements SensorEventListener {
         if (own != null) s = own;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setTextSize(13 * context.getResources().getConfiguration().fontScale);
-        float w = p.measureText(s) + 24, mid = Math.min(crew.x, getBounds().width() / t.density - 14 - w / 2), low = crew.floor - crew.tall() - 14;
+        float w = p.measureText(s) + 24, mid, low, head = crew.floor - crew.tall(), free = cards / t.density;
+        Path tail = new Path();
+        if (head - 50 >= free) { // over the head
+            mid = Math.min(crew.x, getBounds().width() / t.density - 14 - w / 2);
+            low = head - 14;
+            tail.moveTo(crew.x - 7, low - 1); tail.lineTo(crew.x + 7, low - 1); tail.lineTo(crew.x, low + 7);
+        } else { // no room there, so beside it
+            float edge = crew.x - 42;
+            mid = edge - w / 2;
+            low = head + 38;
+            if (head + 6 < free || mid - w / 2 < 14) return;
+            tail.moveTo(edge - 1, low - 23); tail.lineTo(edge - 1, low - 9); tail.lineTo(edge + 8, low - 16);
+        }
+        tail.close();
         p.setColor(t.button2);
         c.drawRoundRect(mid - w / 2, low - 32, mid + w / 2, low, 14, 14, p);
-        Path tail = new Path();
-        tail.moveTo(crew.x - 7, low - 1); tail.lineTo(crew.x + 7, low - 1); tail.lineTo(crew.x, low + 7); tail.close();
         c.drawPath(tail, p);
         p.setColor(t.fg);
         p.setTextAlign(Paint.Align.CENTER);

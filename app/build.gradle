@@ -12,7 +12,7 @@ android {
         applicationId 'app.linksweeper'
         minSdk 31
         targetSdk 36
-        versionCode 82
+        versionCode 87
         versionName '0.1.0'
         // The public repository as owner/name. Empty until there is one; the wish list is then a grey placeholder.
         buildConfigField 'String', 'REPO', "\"${findProperty('repo') ?: ''}\""

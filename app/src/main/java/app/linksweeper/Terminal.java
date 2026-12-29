@@ -17,7 +17,7 @@ import android.widget.TextView;
 /** Small command line touches of the code storm look. They decorate; no information exists only here. */
 final class Terminal {
     /** What the four main screens would be called in a shell. */
-    private static final String[] COMMANDS = {"scrub --watch", "scrub --stats", "scrub --log", "scrub --config"}, FOLDERS = {"", "/stats", "/log", "/config"};
+    private static final String[] COMMANDS = {"sweep --watch", "sweep --stats", "sweep --log", "sweep --config"}, FOLDERS = {"", "/stats", "/log", "/config"};
     private static String last;
 
     private Terminal() { }
