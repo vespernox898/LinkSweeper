@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - QR codes from the camera (optional permission) or a picture, read on the device.
 - The card names the app the text was copied from.
 - Optional clearing of the clipboard after a copy, and a button to clear it at once.
+- Pick words: takes a text apart into words to choose from, from the text selection menu, the share sheet or the home page.
 - A warning when a copied link imitates a known site or is a known IP logger, even without tracking.
 - On-device hints about risky links: known IP loggers, imitated names, installable files and more.
 - Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.

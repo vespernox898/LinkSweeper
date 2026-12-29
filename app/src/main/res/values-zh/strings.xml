@@ -389,4 +389,16 @@
     <string name="trusted">不再提醒的网站</string>
     <string name="trusted_ask">重新提醒这些网站？</string>
     <string name="trusted_reset">重新提醒</string>
+    <string name="bang">文字大爆炸</string>
+    <string name="bang_menu">大爆炸</string>
+    <string name="bang_empty">没有可以炸开的文字。先复制一段，或在别的 App 里选中文字后点「大爆炸」。</string>
+    <string name="bang_hint">点选词语，或用手指划过连选</string>
+    <string name="bang_all">全选</string>
+    <string name="bang_none">清除</string>
+    <string name="bang_copied">已复制</string>
+    <string name="bang_long">文字较长，只显示前 %d 块</string>
+    <string-array name="bang_modes">
+        <item>词</item>
+        <item>字</item>
+    </string-array>
 </resources>

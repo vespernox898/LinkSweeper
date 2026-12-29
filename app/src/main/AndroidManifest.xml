@@ -72,6 +72,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+        <!-- Opens from the text selection menu, the share sheet or the home page. -->
+        <activity android:name=".BangActivity" android:exported="true" android:excludeFromRecents="true" android:label="@string/bang_menu" android:taskAffinity="" android:theme="@style/SheetTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <!-- Only shell or root holds DUMP, so no ordinary app can feed text in here. -->
         <receiver android:name=".ClipReceiver" android:exported="true" android:permission="android.permission.DUMP" />
         <receiver android:name=".BootReceiver" android:exported="false">

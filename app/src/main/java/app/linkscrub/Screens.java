@@ -312,6 +312,15 @@ public final class Screens extends Activity {
         });
         para(l, getString(store.localMode() ? R.string.local_on_text : R.string.local_off_text), store.localMode() ? t.danger : t.muted);
         ui.row(l, getString(R.string.try_link), "", () -> go(this::tryLink));
+        ui.row(l, getString(R.string.bang), "", this::bang);
+    }
+
+    /** Reads the clipboard once, because the user tapped. */
+    private void bang() {
+        android.content.ClipData c = getSystemService(android.content.ClipboardManager.class).getPrimaryClip();
+        CharSequence s = c == null || c.getItemCount() == 0 ? null : c.getItemAt(0).getText();
+        if (s == null || s.toString().isBlank()) { Toast.makeText(this, R.string.bang_empty, Toast.LENGTH_LONG).show(); return; }
+        startActivity(new Intent(this, BangActivity.class).putExtra(Intent.EXTRA_TEXT, s.length() > 20_000 ? s.subSequence(0, 20_000).toString() : s.toString()));
     }
 
     /** Shown only while something is missing. */

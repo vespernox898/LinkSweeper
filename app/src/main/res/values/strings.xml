@@ -422,4 +422,16 @@
     <string name="trusted">Sites without warnings</string>
     <string name="trusted_ask">Warn about these sites again?</string>
     <string name="trusted_reset">Warn again</string>
+    <string name="bang">Pick words</string>
+    <string name="bang_menu">Pick words</string>
+    <string name="bang_empty">No text to take apart. Copy some first, or select text in any app and choose Pick words.</string>
+    <string name="bang_hint">Tap words, or slide across several</string>
+    <string name="bang_all">Select all</string>
+    <string name="bang_none">Clear</string>
+    <string name="bang_copied">Copied</string>
+    <string name="bang_long">Long text: showing the first %d pieces</string>
+    <string-array name="bang_modes">
+        <item>Words</item>
+        <item>Characters</item>
+    </string-array>
 </resources>

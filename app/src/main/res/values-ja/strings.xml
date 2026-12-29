@@ -390,4 +390,16 @@
     <string name="trusted">警告しないサイト</string>
     <string name="trusted_ask">これらのサイトを再び警告しますか？</string>
     <string name="trusted_reset">再び警告する</string>
+    <string name="bang">単語を選ぶ</string>
+    <string name="bang_menu">単語を選ぶ</string>
+    <string name="bang_empty">分ける文字がありません。先にコピーするか、他のアプリで文字を選択して「単語を選ぶ」を押してください。</string>
+    <string name="bang_hint">タップ、またはなぞって選択</string>
+    <string name="bang_all">すべて選択</string>
+    <string name="bang_none">解除</string>
+    <string name="bang_copied">コピーしました</string>
+    <string name="bang_long">長い文章のため、最初の %d 個だけ表示します</string>
+    <string-array name="bang_modes">
+        <item>単語</item>
+        <item>文字</item>
+    </string-array>
 </resources>
