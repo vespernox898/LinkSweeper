@@ -14,14 +14,14 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 ## Why you will keep it
 
 - **Nothing to open.** Many link cleaners wait in the share menu, or ask you to paste the link in and copy it out again. Here you copy as you always do, and the card comes to you.
-- **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. The one exception is a copied address that looks dangerous.
+- **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. You only hear from it otherwise when an address looks dangerous or a share code cannot be read.
 - **You see what goes.** Each parameter is named and explained: who shared it, which device, which ad. Your clipboard changes only when you tap.
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
 - **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
 
 26 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
 
-**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it has to be started again after the phone restarts.
+**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts.
 
 ## Also inside
 
