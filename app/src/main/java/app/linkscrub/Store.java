@@ -31,7 +31,7 @@ final class Store {
             "com.kunzisoft.keepass.libre", "com.kunzisoft.keepass.free", "proton.android.pass", "com.google.android.apps.authenticator2",
             "com.beemdevelopment.aegis", "com.azure.authenticator");
 
-    record Entry(long time, String url, String host, String platform, int count, boolean partial) { }
+    record Entry(long time, String url, String host, String platform, int count, boolean partial, String removed) { }
     record Source(String url, boolean enabled, long updated, int sites) { }
 
     /** What this app last put on the clipboard, so it does not react to itself. Memory only. */
@@ -48,6 +48,8 @@ final class Store {
     String style() { return p.getString("style", "glass"); }
     void style(String v) { put("style", v); }
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
+    int glow() { return p.getInt("glow", 0); }
+    void glow(int v) { p.edit().putInt("glow", v).apply(); }
     boolean vivid() { return p.getBoolean("vivid", false); }
     void vivid(boolean v) { p.edit().putBoolean("vivid", v).apply(); }
     /** Minutes until a link copied here is cleared from the clipboard; 0 leaves it. */
@@ -174,7 +176,8 @@ final class Store {
             for (Removed r : l.removed()) groups[r.kind().group.ordinal()]++;
             String name = l.platform() == null ? l.host() : l.platform();
             platforms.merge(name, l.removed().size(), Integer::sum);
-            entries.add(new Entry(System.currentTimeMillis(), l.cleaned(), l.host(), name, l.removed().size(), !l.keptIds().isEmpty()));
+            entries.add(new Entry(System.currentTimeMillis(), l.cleaned(), l.host(), name, l.removed().size(), !l.keptIds().isEmpty(),
+                    l.removed().stream().map(Removed::name).distinct().limit(12).collect(java.util.stream.Collectors.joining(", "))));
         }
         String today = LocalDate.now().toString();
         Map<String, Integer> count = linksToday();
@@ -333,7 +336,7 @@ final class Store {
             JSONArray a = new JSONArray(json);
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
-                out.add(new Entry(o.getLong("t"), o.getString("u"), o.getString("h"), o.getString("p"), o.getInt("n"), o.optBoolean("k")));
+                out.add(new Entry(o.getLong("t"), o.getString("u"), o.getString("h"), o.getString("p"), o.getInt("n"), o.optBoolean("k"), o.optString("r")));
             }
         } catch (JSONException ignored) { /* treated as empty */ }
         return out;
@@ -344,7 +347,7 @@ final class Store {
         JSONArray a = new JSONArray();
         try {
             for (Entry e : list) if (e.time >= oldest && a.length() < MAX_HISTORY) {
-                a.put(new JSONObject().put("t", e.time).put("u", e.url).put("h", e.host).put("p", e.platform).put("n", e.count).put("k", e.partial));
+                a.put(new JSONObject().put("t", e.time).put("u", e.url).put("h", e.host).put("p", e.platform).put("n", e.count).put("k", e.partial).put("r", e.removed));
             }
             if (a.length() == 0) new File(dir, "history.json").delete();
             else write("history.json", a.toString());

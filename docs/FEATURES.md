@@ -58,7 +58,7 @@ Takes a text apart into words, or single characters, so that you can pick the pi
 ## Statistics and history
 
 - Items removed today, in 7 days, in 30 days, or in total, with a chart over time, the kinds of tracking, and a ring with the share of each platform. Tap a platform to change its colour.
-- The history keeps cleaned links only. The original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
+- The history keeps cleaned links and the names of the removed parameters. Their values, the original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
 - Both stay on the device, and system backup is off for this app.
 
 ## Local mode
@@ -82,7 +82,7 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 | Native | Material shapes in the colours of your wallpaper |
 | Minimal | Black, white and one accent |
 | Xiaomi look | The calm cards and spacing known from Xiaomi phones |
-| Code storm | A terminal: a prompt that types itself, a status bar, and removed parameters shown as a diff. The falling words are names of real tracking parameters |
+| Code storm | A terminal: a prompt that types itself, a status bar, and removed parameters shown as a diff. The history reads like a log, the falling words are names of real tracking parameters, and the screen glows green, amber or cool white |
 | Gravity box | One block falls for each link cleaned today, with the icon of its app. The blocks pile up, and roll when you tilt or shake the phone |
 | The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. The wording is livelier too, except in warnings and privacy texts |
 

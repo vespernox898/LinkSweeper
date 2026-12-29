@@ -14,6 +14,8 @@ final class Theme {
     final String style;
     final boolean dark, vivid;
     final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger, live, strong;
+    /** Screen colour of the code storm: 0 green, 1 amber, 2 cool white. */
+    final int glow;
     final float radius, radiusInset, radiusButton, radiusBadge;
     final float density;
 
@@ -34,12 +36,13 @@ final class Theme {
 
     private Theme(Context c, String style, boolean dark, boolean vivid) {
         this.style = style;
-        dark |= style.equals(CODE); // green on black only
+        dark |= style.equals(CODE); // bright on black only
+        glow = style.equals(CODE) ? App.get.store.glow() : 0;
         this.dark = dark;
         this.vivid = vivid && style.equals(GLASS);
         density = c.getResources().getDisplayMetrics().density;
         danger = dark ? 0xFFFF8A80 : 0xFFB3261E;
-        live = dark ? 0xFF4CD680 : 0xFF0B7A3E;
+        live = glow > 0 ? tint(0xFF35F07A) : dark ? 0xFF4CD680 : 0xFF0B7A3E;
         switch (style) {
             case NATIVE -> {
                 bg = sys(c, dark ? android.R.color.system_neutral1_1000 : android.R.color.system_neutral1_10);
@@ -95,23 +98,23 @@ final class Theme {
                 radius = 18; radiusInset = 14; radiusButton = 16; radiusBadge = 14;
             }
             case CODE -> {
-                bg = 0xFF020604;
-                fg = 0xFFC4F7D1;
-                muted = 0xFF7CC492;
-                card = 0xE806110A;
-                cardLine = 0x5923D160;
-                inset = 0xFF0B1D12;
-                insetLine = 0x3323D160;
-                line = 0x2E23D160;
-                accent = 0xFF35F07A;
-                onAccent = 0xFF00210B;
-                button2 = 0xFF0E2617;
-                selected = 0xFF17502C;
-                onSelected = 0xFFE2FFEA;
+                bg = tint(0xFF020604);
+                fg = tint(0xFFC4F7D1);
+                muted = tint(0xFF7CC492);
+                card = tint(0xE806110A);
+                cardLine = tint(0x5923D160);
+                inset = tint(0xFF0B1D12);
+                insetLine = tint(0x3323D160);
+                line = tint(0x2E23D160);
+                accent = tint(0xFF35F07A);
+                onAccent = tint(0xFF00210B);
+                button2 = tint(0xFF0E2617);
+                selected = tint(0xFF17502C);
+                onSelected = tint(0xFFE2FFEA);
                 badge = accent;
                 onBadge = onAccent;
-                chip = 0xFF0E3A1D;
-                onChip = 0xFF7DF5A5;
+                chip = tint(0xFF0E3A1D);
+                onChip = tint(0xFF7DF5A5);
                 radius = 6; radiusInset = 4; radiusButton = 4; radiusBadge = 4;
             }
             case GRAVITY -> { // a paper-lined box; cards let the blocks behind them show through a little
@@ -176,6 +179,16 @@ final class Theme {
         strong = style.equals(CODE) ? 0xFFFF6B66 : fg;
     }
 
+    /** A green of the code storm in the chosen screen colour, as bright as before. */
+    int tint(int green) {
+        if (glow == 0) return green;
+        float[] hsv = new float[3];
+        Color.colorToHSV(green, hsv);
+        hsv[0] = glow == 1 ? 38 : 208;
+        hsv[1] *= glow == 1 ? 1 : .16f;
+        return Color.HSVToColor(Color.alpha(green), hsv);
+    }
+
     private int pick(int vividDark, int vividLight, int plainDark, int plainLight) { return vivid ? (dark ? vividDark : vividLight) : dark ? plainDark : plainLight; }
 
     private static int sys(Context c, int id) { return c.getColor(id); }
@@ -188,7 +201,7 @@ final class Theme {
                 : new int[]{0xFF257DE0, 0xFFF47230, 0xFF00B894, 0xFFF2A600, 0xFFEE7FAC, 0xFF008A17, 0xFF6A4CE2, 0xFFEC4647};
     }
 
-    int[] groupColors() { return style.equals(CODE) ? new int[]{0xFFFF6B66, 0xFF35F07A, 0xFFE3C341, 0xFF6F8F79} : new int[]{style.equals(MINIMAL) && !dark ? 0xFF131415 : accent, 0xFF2F9E8F, 0xFFD9912B, 0xFF8B8F98}; }
+    int[] groupColors() { return style.equals(CODE) ? new int[]{0xFFFF6B66, accent, glow == 1 ? 0xFF6FB7E8 : 0xFFE3C341, tint(0xFF6F8F79)} : new int[]{style.equals(MINIMAL) && !dark ? 0xFF131415 : accent, 0xFF2F9E8F, 0xFFD9912B, 0xFF8B8F98}; }
 
     GradientDrawable shape(int fill, int stroke, float radiusDp) {
         GradientDrawable d = new GradientDrawable();
@@ -199,7 +212,7 @@ final class Theme {
     }
 
     /** Screen background: one plain colour, or the moving one that belongs to the style. */
-    Drawable screen(Context c) { return blocky() ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
+    Drawable screen(Context c) { return blocky() ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, this) : shape(bg, 0, 0); }
 
     /** Has the pile of blocks at the bottom. */
     boolean blocky() { return style.equals(GRAVITY) || style.equals(SWEEPER); }

@@ -184,7 +184,7 @@
     </string-array>
     <string-array name="privacy_points">
         <item>你複製的文字只在這台手機上檢查，不會上傳。</item>
-        <item>清理記錄只儲存清理後的連結，不儲存原連結和其他文字。</item>
+        <item>清理記錄只儲存清理後的連結和去掉的參數名，不儲存參數內容、原連結和其他文字。</item>
         <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
         <item>只有三種情況會連網：你點了更新或新增規則源；你點了展開短連結；你開了自動更新並且到了時間。開啟本地模式後，三種都不會發生。</item>
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
@@ -429,4 +429,10 @@
     <plurals name="sweep_done">
         <item quantity="other">收工！今天掃了 %d 條連結</item>
     </plurals>
+    <string name="glow">螢幕顏色</string>
+    <string-array name="glows">
+        <item>綠色</item>
+        <item>琥珀</item>
+        <item>冷白</item>
+    </string-array>
 </resources>

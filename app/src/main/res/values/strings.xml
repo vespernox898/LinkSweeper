@@ -186,7 +186,7 @@
     </string-array>
     <string-array name="privacy_points">
         <item>The text you copy is checked on this phone and never uploaded.</item>
-        <item>Only cleaned links are kept in the history. The original link and all other text are not saved.</item>
+        <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
         <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
         <item>LinkScrub connects in three cases: you tap Update or add a source, you tap Expand, or automatic updates are on and the time has come. Local mode blocks all three.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
@@ -464,4 +464,10 @@
         <item quantity="one">Done! %d link swept today</item>
         <item quantity="other">Done! %d links swept today</item>
     </plurals>
+    <string name="glow">Screen colour</string>
+    <string-array name="glows">
+        <item>Green</item>
+        <item>Amber</item>
+        <item>Cool white</item>
+    </string-array>
 </resources>

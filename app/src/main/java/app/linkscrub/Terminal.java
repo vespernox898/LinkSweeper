@@ -91,10 +91,23 @@ final class Terminal {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
+    /** One cleaned link as a line of a log: time, platform, how many parts went and what they were called. */
+    static CharSequence log(Theme t, String time, String platform, Store.Entry e) {
+        android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder();
+        piece(s, time + " ", t.muted);
+        piece(s, platform + " ", t.accent);
+        piece(s, "-" + e.count(), t.strong);
+        if (!e.removed().isEmpty()) piece(s, " " + e.removed(), t.fg);
+        if (e.partial()) piece(s, " (partial)", t.muted);
+        return s;
+    }
+
+    private static void piece(android.text.SpannableStringBuilder s, String text, int color) { s.append(text, new android.text.style.ForegroundColorSpan(color), 0); }
+
     /** The four screens as the windows of a terminal multiplexer. */
     static void bar(Dock dock, Ui ui, Theme t) {
         Context c = dock.getContext();
-        dock.setBackgroundColor(0xFF07140B);
+        dock.setBackgroundColor(t.tint(0xFF07140B));
         LinearLayout l = ui.line();
         TextView name = ui.bold("[ls]", 13);
         name.setTextColor(t.onAccent);

@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The card names the app the text was copied from.
 - Optional clearing of the clipboard after a copy, and a button to clear it at once.
 - Touch feedback for buttons, switches and the bottom bar: off, light, medium or strong.
-- The code storm look gained a prompt, framed cards, a terminal style bottom bar and a diff view of removed parts.
+- The code storm look gained a prompt, framed cards, a terminal style bottom bar, a diff view of removed parts, a history that reads like a log, and amber and cool white screens.
 - The Sweeper look: a cleaner vacuums up the blocks of today's links, with livelier wording.
 - Gravity box look: a block for each link cleaned today, in a pile that follows the way the phone is held.
 - Fixed: the light could stay on after leaving the scan page.

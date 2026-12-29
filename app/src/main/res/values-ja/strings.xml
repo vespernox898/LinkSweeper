@@ -198,7 +198,7 @@
     </string-array>
     <string-array name="privacy_points">
         <item>コピーした文章は端末内で確認し、アップロードしません。</item>
-        <item>履歴には処理後のリンクだけを保存します。元のリンクや他の文章は保存しません。</item>
+        <item>履歴には処理後のリンクと、取り除いたパラメータの名前だけを保存します。その値、元のリンク、他の文章は保存しません。</item>
         <item>監視機能は Shizuku を通じて shell 権限で動作し、リンクか合言葉を含む文章だけをアプリに渡します。</item>
         <item>接続するのは次の3つの場合だけです。更新をタップするか配信元を追加したとき、展開をタップしたとき、自動更新がオンで時刻になったとき。ローカルモードではすべて止まります。</item>
         <item>短縮リンクを展開すると、相手に IP アドレスと時刻が伝わります。</item>
@@ -430,4 +430,10 @@
     <plurals name="sweep_done">
         <item quantity="other">完了！今日は %d 件掃除しました</item>
     </plurals>
+    <string name="glow">画面の色</string>
+    <string-array name="glows">
+        <item>グリーン</item>
+        <item>アンバー</item>
+        <item>クールホワイト</item>
+    </string-array>
 </resources>

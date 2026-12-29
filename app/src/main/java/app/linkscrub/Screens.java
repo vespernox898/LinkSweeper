@@ -472,14 +472,24 @@ public final class Screens extends Activity {
         ui.divider(into);
         LinearLayout l = ui.line();
         l.setPadding(0, t.dp(9), 0, t.dp(9));
-        l.addView(ui.platformIcon(e.platform(), 38));
+        boolean log = t.style.equals(Theme.CODE);
+        if (!log) l.addView(ui.platformIcon(e.platform(), 38));
         LinearLayout mid = ui.column();
         TextView url = ui.mono(e.url().replaceFirst("^https?://(www\\.)?", ""), 13);
         url.setSingleLine();
         url.setEllipsize(TextUtils.TruncateAt.END);
-        Ui.add(mid, url, ui.text(getString(e.partial() ? R.string.entry_partial : R.string.entry, ui.platformName(e.platform()), e.count(), when(e.time())), 12, t.muted));
+        String about = getString(e.partial() ? R.string.entry_partial : R.string.entry, ui.platformName(e.platform()), e.count(), when(e.time()));
+        if (log) {
+            boolean today = android.text.format.DateUtils.isToday(e.time());
+            TextView v = ui.mono("", 13);
+            v.setText(Terminal.log(t, new java.text.SimpleDateFormat(today ? "HH:mm" : "MM-dd HH:mm", Locale.ROOT).format(e.time()), ui.platformName(e.platform()), e));
+            v.setContentDescription(about);
+            url.setTextSize(12);
+            url.setTextColor(t.muted);
+            Ui.add(mid, v, url);
+        } else Ui.add(mid, url, ui.text(about, 12, t.muted));
         LinearLayout.LayoutParams p = Ui.weight(1);
-        p.setMargins(t.dp(12), 0, t.dp(6), 0);
+        p.setMargins(log ? 0 : t.dp(12), 0, t.dp(6), 0);
         l.addView(mid, p);
         l.addView(delete == null ? ui.icon(R.drawable.ic_copy, t.muted, 19) : iconButton(R.drawable.ic_close, getString(R.string.delete), delete));
         l.setBackground(ui.press(null));
@@ -649,7 +659,10 @@ public final class Screens extends Activity {
             c.addView(ui.text(getString(R.string.backdrop), 13, t.muted));
             c.addView(ui.segments(getResources().getStringArray(R.array.backdrops), store.vivid() ? 1 : 0, i -> { store.vivid(i == 1); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
         }
-        if (!t.style.equals(Theme.CODE)) {
+        if (t.style.equals(Theme.CODE)) {
+            c.addView(ui.text(getString(R.string.glow), 13, t.muted));
+            c.addView(ui.segments(getResources().getStringArray(R.array.glows), store.glow(), i -> { store.glow(i); dockLook = null; render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+        } else {
             c.addView(ui.text(getString(R.string.night), 13, t.muted));
             c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
         }

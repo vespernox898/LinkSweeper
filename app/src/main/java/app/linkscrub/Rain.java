@@ -28,16 +28,18 @@ final class Rain extends Drawable {
     private static boolean[] red;
 
     private final Context context;
-    private final int back;
+    private final int back, first, rest;
     private final float cell, line;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Runnable tick = this::tick;
     private boolean running;
     private long last;
 
-    Rain(Context c, int back) {
+    Rain(Context c, Theme t) {
         context = c;
-        this.back = back;
+        back = t.bg;
+        first = t.tint(0xFFC9FFD8);
+        rest = t.tint(0xFF23D160);
         super.setVisible(false, false); // a view only reports changes, so start hidden to be told when it is shown
         float dp = c.getResources().getDisplayMetrics().density;
         cell = 17 * dp;
@@ -103,7 +105,7 @@ final class Rain extends Drawable {
             char[] w = WORDS[word[i]];
             for (int k = 0; k < TAIL && top - k >= 0; k++) {
                 float a = k == 0 ? .8f : .5f * (1 - k / (float) TAIL);
-                paint.setColor(Theme.faded(red[i] ? 0xFFFF4D48 : k == 0 ? 0xFFC9FFD8 : 0xFF23D160, a));
+                paint.setColor(Theme.faded(red[i] ? 0xFFFF4D48 : k == 0 ? first : rest, a));
                 c.drawText(w, (top - k) % w.length, 1, (i + .5f) * cell, (top - k + 1) * line, paint);
             }
         }
