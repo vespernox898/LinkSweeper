@@ -12,6 +12,12 @@
   <img src="docs/images/badge-languages.svg" alt="语言：7 种">
 </p>
 
+<p align="center">
+  <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/v/release/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&include_prereleases&label=version&color=2b7a3d" alt="最新版本"></a>
+  <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/downloads/vespernox898/LinkSweeper/total?style=flat&labelColor=3a3f47&color=1f66c1" alt="下载量"></a>
+  <a href="https://github.com/vespernox898/LinkSweeper/stargazers"><img src="https://img.shields.io/github/stars/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&color=b45309" alt="星标"></a>
+</p>
+
 **链接清道夫在复制链接时检查其中的追踪参数，点一下即可换成清理后的链接。** 免费开源，在手机上完成处理。
 
 许多 App 会在分享链接中加入编号，平台可以据此判断链接由谁分享、由谁打开。复制这类链接时，链接清道夫会在屏幕顶部显示一张卡片，列出找到的参数和可能的用途，由你决定是否替换。

@@ -12,6 +12,12 @@
   <img src="docs/images/badge-languages.svg" alt="Languages: 7">
 </p>
 
+<p align="center">
+  <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/v/release/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&include_prereleases&label=version&color=2b7a3d" alt="Latest version"></a>
+  <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/downloads/vespernox898/LinkSweeper/total?style=flat&labelColor=3a3f47&color=1f66c1" alt="Downloads"></a>
+  <a href="https://github.com/vespernox898/LinkSweeper/stargazers"><img src="https://img.shields.io/github/stars/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&color=b45309" alt="Stars"></a>
+</p>
+
 **LinkSweeper checks links for tracking as you copy them. One tap replaces the link with a clean one.** Free, open source, and done on your phone.
 
 Many apps add an ID to the links you share. The platform can use it to tell who sent a link and who opened it. When you copy such a link, LinkSweeper shows a card at the top of the screen with the parameters it found and what each is probably for. You decide whether to replace the link.
