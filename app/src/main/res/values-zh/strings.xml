@@ -162,6 +162,7 @@
         <item>极简</item>
         <item>小米风</item>
         <item>代码风暴</item>
+        <item>重力盒子</item>
     </string-array>
     <string-array name="nights">
         <item>跟随系统</item>
@@ -409,4 +410,5 @@
         <item>中</item>
         <item>强</item>
     </string-array>
+    <string name="gravity_text">今天清理了几条链接，就会掉下几个对应 App 的小方块。倾斜、旋转或摇一摇手机，它们会跟着滚动。只有打开这个界面时才读取重力感应，数据不会保存。省电模式或关闭系统动画时，方块会静止。</string>
 </resources>

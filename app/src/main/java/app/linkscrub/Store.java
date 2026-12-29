@@ -177,6 +177,9 @@ final class Store {
             entries.add(new Entry(System.currentTimeMillis(), l.cleaned(), l.host(), name, l.removed().size(), !l.keptIds().isEmpty()));
         }
         String today = LocalDate.now().toString();
+        Map<String, Integer> count = linksToday();
+        for (Entry x : entries) count.merge(x.platform(), 1, Integer::sum);
+        e.putString("links_day", today).putString("links_today", new JSONObject(count).toString());
         e.putInt("total", total() + items).putInt("links", links() + cleaned)
                 .putInt("today", today() + items).putString("day", today);
         for (int i = 0; i < groups.length; i++) e.putInt("g" + i, group(i) + groups[i]);
@@ -212,6 +215,19 @@ final class Store {
         }
     }
 
+    /** How many links were cleaned today, per platform. */
+    Map<String, Integer> linksToday() {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        LocalDate now = LocalDate.now();
+        if (now.toString().equals(p.getString("links_day", ""))) try {
+            JSONObject o = new JSONObject(p.getString("links_today", "{}"));
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) { String k = it.next(); m.put(k, o.optInt(k)); }
+            return m;
+        } catch (JSONException ignored) { /* counted from the history instead */ }
+        for (Entry x : history()) if (java.time.Instant.ofEpochMilli(x.time()).atZone(java.time.ZoneId.systemDefault()).toLocalDate().equals(now)) m.merge(x.platform(), 1, Integer::sum);
+        return m;
+    }
+
     int total() { return p.getInt("total", 0); }
     int links() { return p.getInt("links", 0); }
     int today() { return LocalDate.now().toString().equals(p.getString("day", "")) ? p.getInt("today", 0) : 0; }
@@ -229,7 +245,7 @@ final class Store {
     }
 
     void clearStats() {
-        SharedPreferences.Editor e = p.edit().remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").remove("hours");
+        SharedPreferences.Editor e = p.edit().putString("links_day", LocalDate.now().toString()).remove("links_today").remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").remove("hours");
         for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
         e.apply();
     }

@@ -45,7 +45,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class Screens extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -66,6 +66,7 @@ public final class Screens extends Activity {
         app = App.get;
         store = app.store;
         tab = b == null ? 0 : b.getInt("tab");
+        if (b == null) Pile.restart();
         stack.push(store.asked() ? tabs[tab] : this::welcome);
     }
 
@@ -101,7 +102,8 @@ public final class Screens extends Activity {
         t = Theme.of(this, store);
         ui = new Ui(this, t);
         page = ui.column();
-        page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(24));
+        boolean box = t.style.equals(Theme.GRAVITY) && stack.peek() == tabs[0]; // leaves the pile some room of its own
+        page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(box ? 210 : 24));
         ScrollView scroll = new ScrollView(this);
         scroll.setTag(stack.peek());
         scroll.setBackground(t.screen(this));
@@ -133,6 +135,7 @@ public final class Screens extends Activity {
         android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
         scroll.setPadding(i.left, i.top, i.right, i.bottom + (dock == null ? 0 : dock.room()));
         if (dock != null) dock.bottomInset(i.bottom);
+        if (scroll.getBackground() instanceof Pile pile) pile.floor(in.getInsets(WindowInsets.Type.systemBars()).bottom + (dock == null ? 0 : dock.room()));
     }
 
     // Building blocks
@@ -761,6 +764,7 @@ public final class Screens extends Activity {
                 View pill = new View(this);
                 pill.setBackground(s.shape(s.accent, 0, s.radiusButton * .5f));
                 card.addView(pill, ui.margins(-1, 18, 0, 8, 0, 0));
+                if (style.equals(Theme.GRAVITY)) card.setRotation(-5);
                 screen.addView(card);
                 c.addView(screen);
                 TextView name = ui.text(names[k], 14, now ? t.accent : t.fg);
@@ -768,12 +772,13 @@ public final class Screens extends Activity {
                 c.addView(name, ui.margins(-1, -2, 0, 9, 0, 0));
                 c.setSelected(now);
                 c.setContentDescription(names[k]);
-                c.setOnClickListener(v -> { Haptics.tick(); if (style.equals(Theme.CODE)) Rain.restart(); store.style(style); render(); });
+                c.setOnClickListener(v -> { Haptics.tick(); if (style.equals(Theme.CODE)) Rain.restart(); if (style.equals(Theme.GRAVITY)) Pile.restart(); store.style(style); render(); });
                 l.addView(c, p);
             }
             page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
         }
         if (t.style.equals(Theme.CODE)) para(page, getString(R.string.code_text), t.muted);
+        if (t.style.equals(Theme.GRAVITY)) para(page, getString(R.string.gravity_text), t.muted);
     }
 
     private void iconScreen() {

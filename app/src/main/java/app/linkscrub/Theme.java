@@ -9,7 +9,7 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity";
 
     final String style;
     final boolean dark, vivid;
@@ -114,6 +114,25 @@ final class Theme {
                 onChip = 0xFF7DF5A5;
                 radius = 6; radiusInset = 4; radiusButton = 4; radiusBadge = 4;
             }
+            case GRAVITY -> { // a paper-lined box; cards let the blocks behind them show through a little
+                bg = dark ? 0xFF1A1C21 : 0xFFF0EADF;
+                fg = dark ? 0xFFF3F1EC : 0xFF211C15;
+                muted = dark ? 0xFFBBB8B0 : 0xFF5C5345;
+                card = dark ? 0xD926292F : 0xDEFFFDF9;
+                cardLine = dark ? 0x26FFFFFF : 0x2E6B5636;
+                inset = dark ? 0x99383C45 : 0xB3F1EADD;
+                insetLine = line = dark ? 0x1FFFFFFF : 0x24584629;
+                accent = dark ? 0xFFFFB347 : 0xFF9A5200;
+                onAccent = dark ? 0xFF2B1800 : 0xFFFFFFFF;
+                button2 = dark ? 0xFF3A3E47 : 0xFFE9E0CF;
+                selected = dark ? 0xFF555A66 : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF46371F : 0xFFF7E3C4;
+                onChip = dark ? 0xFFFFD08A : 0xFF7A4100;
+                radius = 22; radiusInset = 14; radiusButton = 16; radiusBadge = 13;
+            }
             default -> { // glass belongs to the bar and the drop; what they float over is plain, or colourful when chosen
                 bg = pick(0xFF0B0F18, 0xFFEAF0F9, 0xFF000000, 0xFFF2F2F7);
                 fg = pick(0xFFF4F7FC, 0xFF10151D, 0xFFFFFFFF, 0xFF000000);
@@ -160,8 +179,8 @@ final class Theme {
         return d;
     }
 
-    /** Screen background: one plain colour, or slow soft balls when the user picked the colourful one. */
-    Drawable screen(Context c) { return vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
+    /** Screen background: one plain colour, or the moving one that belongs to the style. */
+    Drawable screen(Context c) { return style.equals(GRAVITY) ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
 
     Drawable cardShape() { return style.equals(CODE) ? new Terminal.Frame(this, card) : shape(card, cardLine, radius); }
 

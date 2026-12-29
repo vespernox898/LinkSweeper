@@ -227,18 +227,27 @@ final class Ui {
         return key;
     }
 
+    String letter(String key) { return platformName(key).substring(0, 1).toUpperCase(java.util.Locale.ROOT); }
+
+    /** The installed app's own icon, or null. */
+    android.graphics.drawable.Drawable appIcon(String key) {
+        for (String pkg : PACKAGES.getOrDefault(key, new String[0])) {
+            try { return c.getPackageManager().getApplicationIcon(pkg); } catch (PackageManager.NameNotFoundException ignored) { /* not installed */ }
+        }
+        return null;
+    }
+
     /** The installed app's own icon, or a plain letter tile; no brand artwork ships with this app. */
     View platformIcon(String key, int sizeDp) {
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(t.dp(sizeDp), t.dp(sizeDp));
-        for (String pkg : PACKAGES.getOrDefault(key, new String[0])) {
-            try {
-                ImageView v = new ImageView(c);
-                v.setImageDrawable(c.getPackageManager().getApplicationIcon(pkg));
-                v.setLayoutParams(size);
-                return v;
-            } catch (PackageManager.NameNotFoundException ignored) { /* not installed */ }
+        android.graphics.drawable.Drawable d = appIcon(key);
+        if (d != null) {
+            ImageView v = new ImageView(c);
+            v.setImageDrawable(d);
+            v.setLayoutParams(size);
+            return v;
         }
-        TextView v = bold(platformName(key).substring(0, 1).toUpperCase(java.util.Locale.ROOT), 16);
+        TextView v = bold(letter(key), 16);
         v.setGravity(Gravity.CENTER);
         v.setBackground(t.shape(t.inset, t.line, 11));
         v.setLayoutParams(size);

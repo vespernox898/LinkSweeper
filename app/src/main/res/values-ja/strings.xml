@@ -176,6 +176,7 @@
         <item>ミニマル</item>
         <item>Xiaomi 風</item>
         <item>コードストーム</item>
+        <item>重力ボックス</item>
     </string-array>
     <string-array name="nights">
         <item>システム</item>
@@ -410,4 +411,5 @@
         <item>中</item>
         <item>強</item>
     </string-array>
+    <string name="gravity_text">今日クリーンにしたリンクの数だけ、そのアプリのブロックが落ちてきます。スマホを傾けたり、回したり、振ったりすると一緒に転がります。モーションセンサーはこの画面を開いている間だけ読み取り、保存はしません。バッテリーセーバー中やアニメーションがオフのときは静止します。</string>
 </resources>

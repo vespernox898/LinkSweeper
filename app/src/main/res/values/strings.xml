@@ -164,6 +164,7 @@
         <item>Minimal</item>
         <item>Xiaomi look</item>
         <item>Code storm</item>
+        <item>Gravity box</item>
     </string-array>
     <string-array name="nights">
         <item>System</item>
@@ -442,4 +443,5 @@
         <item>Medium</item>
         <item>Strong</item>
     </string-array>
+    <string name="gravity_text">One block falls for each link cleaned today, with the icon of its app. Tilt, turn or shake the phone and the pile follows. The motion sensor is read only while this screen is open, and nothing is stored. The pile lies still in battery saver and when system animations are off.</string>
 </resources>
