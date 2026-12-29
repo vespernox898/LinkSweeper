@@ -315,7 +315,8 @@ final class Ui {
             super.onAttachedToWindow();
             if (!live || !android.animation.ValueAnimator.areAnimatorsEnabled()) return;
             pulse = android.animation.ValueAnimator.ofFloat(0, 1);
-            pulse.setDuration(1800);
+            pulse.setDuration(1000); // a calm heart, 60 beats a minute
+            pulse.setInterpolator(new android.view.animation.LinearInterpolator());
             pulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
             pulse.addUpdateListener(a -> { at = (float) a.getAnimatedValue(); if (isShown()) invalidate(); });
             if (getWindowVisibility() == VISIBLE) pulse.start();
@@ -326,13 +327,58 @@ final class Ui {
         }
         @Override protected void onDetachedFromWindow() { if (pulse != null) pulse.cancel(); pulse = null; super.onDetachedFromWindow(); }
         @Override protected void onDraw(Canvas canvas) {
-            float cx = getWidth() / 2f, cy = getHeight() / 2f, r = getWidth() * .22f;
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, r = getWidth() * .2f;
             if (pulse != null) {
-                paint.setColor(Theme.faded(color, .45f * (1 - at)));
+                paint.setColor(Theme.faded(color, .4f * (1 - at)));
                 canvas.drawCircle(cx, cy, r + (getWidth() / 2f - r) * at, paint);
-            }
-            paint.setColor(pulse == null ? color : Theme.faded(color, .7f + .3f * (float) Math.cos(at * 2 * Math.PI)));
+                float beat = Math.min(1, bump(.12f, .07f) + .55f * bump(.36f, .08f)); // two sounds, then a rest
+                r *= 1 + .3f * beat;
+                paint.setColor(Theme.faded(color, .7f + .3f * beat));
+            } else paint.setColor(color);
             canvas.drawCircle(cx, cy, r, paint);
+        }
+        private float bump(float when, float width) { float d = (at - when) / width; return (float) Math.exp(-d * d); }
+    }
+
+    /** Shares of a whole. The names and numbers stand beside it, so colour is never the only clue. */
+    static final class Ring extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Theme t;
+        private final int[] values, colors;
+        private final String big, small;
+        Ring(Context c, Theme t, int[] values, int[] colors, String big, String small) {
+            super(c);
+            this.t = t; this.values = values; this.colors = colors; this.big = big; this.small = small;
+            paint.setTextAlign(Paint.Align.CENTER);
+            setContentDescription(small + " " + big);
+        }
+        @Override protected void onDraw(Canvas canvas) {
+            float thick = t.dp(17), cx = getWidth() / 2f, cy = getHeight() / 2f, r = Math.min(cx, cy) - thick / 2, from = -90;
+            int sum = 0, n = 0;
+            for (int v : values) { sum += v; if (v > 0) n++; }
+            if (sum == 0) return;
+            float gap = n < 2 ? 0 : (float) Math.toDegrees(t.dp(2) / r), least = n < 2 ? 0 : gap + 3, extra = 0, large = 0;
+            for (int v : values) { float a = 360f * v / sum; if (v > 0 && a < least) extra += least - a; else large += a; }
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(thick);
+            for (int i = 0; i < values.length; i++) {
+                if (values[i] == 0) continue;
+                float a = 360f * values[i] / sum;
+                a = a < least ? least : a - extra * a / large; // a sliver stays visible
+                paint.setColor(colors[i]);
+                canvas.drawArc(cx - r, cy - r, cx + r, cy + r, from + gap / 2, a - gap, false, paint);
+                from += a;
+            }
+            paint.setStyle(Paint.Style.FILL);
+            float sp = getResources().getDisplayMetrics().scaledDensity, room = 2 * r - thick - t.dp(12);
+            paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            paint.setTextSize(24 * sp);
+            paint.setColor(t.fg);
+            canvas.drawText(big, cx, cy + 4 * sp, paint);
+            paint.setTypeface(android.graphics.Typeface.DEFAULT);
+            paint.setTextSize(12 * sp);
+            paint.setColor(t.muted);
+            canvas.drawText(TextUtils.ellipsize(small, new android.text.TextPaint(paint), room, TextUtils.TruncateAt.END).toString(), cx, cy + 21 * sp, paint);
         }
     }
 

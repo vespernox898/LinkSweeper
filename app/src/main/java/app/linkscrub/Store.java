@@ -272,6 +272,35 @@ final class Store {
         return new Period(items, links, groups, l, days == 1 ? hours() : bars);
     }
 
+    /** Close to each platform's own colour where that keeps them apart: YouTube and Xiaohongshu are both red, so one is orange. */
+    private static final Map<String, Integer> USUAL = Map.ofEntries(Map.entry("Zhihu", 0), Map.entry("YouTube", 1), Map.entry("Douyin", 2), Map.entry("TikTok", 2), Map.entry("Bilibili", 4),
+            Map.entry("Xiaohongshu", 7), Map.entry("Weibo", 3), Map.entry("Taobao", 1), Map.entry("JD", 7), Map.entry("Douban", 5), Map.entry("Spotify", 5), Map.entry("Instagram", 6));
+    private static final int COLOURS = 8;
+
+    /** A platform keeps its colour in every period and after every restart, whatever its rank. */
+    synchronized int colour(String platform) {
+        try {
+            JSONObject o = new JSONObject(p.getString("colours", "{}"));
+            if (o.has(platform)) return Math.floorMod(o.getInt(platform), COLOURS);
+            int[] used = new int[COLOURS];
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) used[Math.floorMod(o.optInt(it.next()), COLOURS)]++;
+            int best = USUAL.getOrDefault(platform, 0);
+            for (int i = 0; i < COLOURS; i++) if (used[i] < used[best]) best = i;
+            p.edit().putString("colours", o.put(platform, best).toString()).apply();
+            return best;
+        } catch (JSONException e) { return USUAL.getOrDefault(platform, 0); }
+    }
+
+    /** Gives a platform a colour; whichever of the shown ones had it takes the old colour, so they stay different. */
+    synchronized void colour(String platform, int slot, List<String> shown) {
+        int old = colour(platform);
+        try {
+            JSONObject o = new JSONObject(p.getString("colours", "{}"));
+            for (String s : shown) if (o.optInt(s, -1) == slot) o.put(s, old);
+            p.edit().putString("colours", o.put(platform, slot).toString()).apply();
+        } catch (JSONException ignored) { /* stays as it was */ }
+    }
+
     // History: cleaned links only
     synchronized List<Entry> history() {
         List<Entry> out = new ArrayList<>();

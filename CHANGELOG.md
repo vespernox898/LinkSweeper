@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Short link lookup, once per tap.
 - QR codes from the camera (optional permission) or a picture, read on the device.
 - On-device hints about risky links: known IP loggers, imitated names, installable files and more.
-- Local mode, history, and statistics kept on the device.
+- Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.
 - Update center with SHA-256 checks and scheduled rule updates.
 - Custom rules, extra rule sources, and apps that are never checked.
 - Three looks, light and dark, and four languages.

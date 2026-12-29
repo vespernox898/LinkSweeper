@@ -349,4 +349,16 @@
         <item formatted="false">%s 是短連結，看不出會跳到哪裡。</item>
         <item formatted="false">連線沒有加密（http）。</item>
     </string-array>
+    <string name="by_platform">各平台占比</string>
+    <string name="colour_hint">點平台可以換顏色。</string>
+    <string-array name="colour_names">
+        <item>藍色</item>
+        <item>橙色</item>
+        <item>青色</item>
+        <item>黃色</item>
+        <item>粉色</item>
+        <item>綠色</item>
+        <item>紫色</item>
+        <item>紅色</item>
+    </string-array>
 </resources>

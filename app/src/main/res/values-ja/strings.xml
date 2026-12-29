@@ -350,4 +350,16 @@
         <item formatted="false">%s は短縮リンクで、移動先がわかりません。</item>
         <item formatted="false">接続が暗号化されていません（http）。</item>
     </string-array>
+    <string name="by_platform">プラットフォーム別</string>
+    <string name="colour_hint">項目をタップすると色を変えられます。</string>
+    <string-array name="colour_names">
+        <item>青</item>
+        <item>オレンジ</item>
+        <item>青緑</item>
+        <item>黄</item>
+        <item>ピンク</item>
+        <item>緑</item>
+        <item>紫</item>
+        <item>赤</item>
+    </string-array>
 </resources>

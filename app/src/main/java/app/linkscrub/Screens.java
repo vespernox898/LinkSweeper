@@ -353,8 +353,72 @@ public final class Screens extends Activity {
         c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, p.items() == 0 ? 56 : 162, 0, 14, 0, 0));
         groups(addCard(false), p.groups());
         if (p.platforms().isEmpty()) return;
-        LinearLayout l = addCard(true);
-        for (Map.Entry<String, Integer> e : p.platforms().subList(0, Math.min(8, p.platforms().size()))) ui.row(l, ui.platformName(e.getKey()), String.valueOf(e.getValue()), null);
+        platforms(p.platforms());
+    }
+
+    /** Ring and list: the five largest, and the rest together in grey. */
+    private void platforms(List<Map.Entry<String, Integer>> all) {
+        int most = all.size() == 6 ? 6 : Math.min(5, all.size()), n = all.size() > most ? most + 1 : most, sum = 0;
+        int[] values = new int[n], colors = new int[n];
+        List<String> shown = new ArrayList<>();
+        for (int i = 0; i < all.size(); i++) {
+            Map.Entry<String, Integer> e = all.get(i);
+            sum += e.getValue();
+            values[Math.min(i, n - 1)] += e.getValue();
+            if (i < most) { colors[i] = t.platformColors()[store.colour(e.getKey())]; shown.add(e.getKey()); }
+        }
+        if (n > most) colors[most] = 0xFF8B8F98;
+        LinearLayout c = addCard(false);
+        c.addView(ui.text(getString(R.string.by_platform), 13, t.muted));
+        LinearLayout h = ui.line();
+        h.addView(new Ui.Ring(this, t, values, colors, percent(values[0], sum), ui.platformName(shown.get(0))), ui.margins(124, 124, 0, 0, 16, 0));
+        LinearLayout list = ui.column();
+        for (int i = 0; i < n; i++) {
+            LinearLayout l = ui.line();
+            l.setMinimumHeight(t.dp(42));
+            View dot = new View(this);
+            dot.setBackground(t.shape(colors[i], 0, 6));
+            l.addView(dot, ui.margins(12, 12, 0, 0, 9, 0));
+            TextView name = ui.text(i < most ? ui.platformName(shown.get(i)) : getString(R.string.group_other), 14, t.fg);
+            name.setSingleLine();
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            l.addView(name, Ui.weight(1));
+            l.addView(ui.text(values[i] + " \u00B7 " + percent(values[i], sum), 13, t.muted));
+            if (i < most) {
+                String key = shown.get(i);
+                l.setBackground(ui.press(null));
+                l.setOnClickListener(v -> pickColour(key, shown));
+            }
+            list.addView(l);
+        }
+        h.addView(list, Ui.weight(1));
+        c.addView(h, ui.margins(-1, -2, 0, 10, 0, 0));
+        para(c, getString(R.string.colour_hint), t.muted);
+    }
+
+    private static String percent(int part, int all) { return part * 100 < all ? "<1%" : Math.round(part * 100f / all) + "%"; }
+
+    private void pickColour(String platform, List<String> shown) {
+        LinearLayout grid = ui.column();
+        grid.setPadding(t.dp(20), t.dp(12), t.dp(20), 0);
+        AlertDialog d = dialog().setTitle(ui.platformName(platform)).setView(grid).setNegativeButton(R.string.cancel, null).create();
+        String[] names = getResources().getStringArray(R.array.colour_names);
+        int now = store.colour(platform);
+        LinearLayout line = null;
+        for (int i = 0; i < names.length; i++) {
+            if (i % 4 == 0) grid.addView(line = ui.line());
+            int slot = i;
+            View swatch = new View(this);
+            swatch.setBackground(new android.graphics.drawable.InsetDrawable(t.shape(t.platformColors()[i], i == now ? t.fg : 0, 24), t.dp(6)));
+            swatch.setContentDescription(names[i]);
+            swatch.setSelected(i == now);
+            swatch.setOnClickListener(v -> { store.colour(platform, slot, shown); d.dismiss(); render(); });
+            LinearLayout cell = ui.line();
+            cell.setGravity(Gravity.CENTER);
+            cell.addView(swatch, new LinearLayout.LayoutParams(t.dp(56), t.dp(56)));
+            line.addView(cell, Ui.weight(1));
+        }
+        d.show();
     }
 
     /** Hours for 24 bars, weekdays for 7, dates for 30, months for 12. */

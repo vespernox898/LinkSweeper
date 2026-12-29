@@ -100,6 +100,12 @@ final class Theme {
 
     int dp(float v) { return Math.round(v * density); }
 
+    /** Eight hues told apart by most colour-blind readers as neighbours; order matters, see Store.colour. */
+    int[] platformColors() {
+        return dark ? new int[]{0xFF338CED, 0xFFE76624, 0xFF00A888, 0xFFD28E05, 0xFFE24D8B, 0xFF0AAC23, 0xFF9887EF, 0xFFEB6263}
+                : new int[]{0xFF257DE0, 0xFFF47230, 0xFF00B894, 0xFFF2A600, 0xFFEE7FAC, 0xFF008A17, 0xFF6A4CE2, 0xFFEC4647};
+    }
+
     int[] groupColors() { return new int[]{style.equals(MINIMAL) && !dark ? 0xFF131415 : accent, 0xFF2F9E8F, 0xFFD9912B, 0xFF8B8F98}; }
 
     GradientDrawable shape(int fill, int stroke, float radiusDp) {
