@@ -661,4 +661,12 @@
     <string name="pack_bad">这个角色包用不了</string>
     <string name="pack_unreadable">文件读取失败。</string>
     <string name="pack_done">角色已导入</string>
+    <string name="root_use">用 root 代替 Shizuku</string>
+    <string name="root_text">适合已经 root 的手机。由 root 管理器启动剪贴板监听，不需要 Shizuku，重启手机后也不用再手动启动它。监听进程一启动就放弃 root，之后的权限和用 Shizuku 时一样。默认关闭；Shizuku 用得好好的就不必开。</string>
+    <string name="root_ask">接下来 root 管理器会询问是否允许 LinkScrub 使用 root。有了 root，App 可以改动手机上的任何东西，所以请在信任本软件时才允许。LinkScrub 只用它执行一条启动监听的命令。你随时可以在 root 管理器里收回。</string>
+    <string name="root_title">Root 权限</string>
+    <string name="root_ok">只用来启动监听。</string>
+    <string name="root_waiting">正在等待 root 管理器…</string>
+    <string name="root_refused">没有拿到 root 权限。请在 root 管理器里允许 LinkScrub 后再试，或者改回 Shizuku。</string>
+    <string name="root_again">再试一次</string>
 </resources>

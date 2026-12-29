@@ -12,7 +12,7 @@ final class Background {
     /** An app many people use to stop others in the background. */
     private static final String BREVENT = "me.piebridge.brevent";
 
-    final boolean service = App.shizukuRunning(), granted = App.shizukuGranted(), listening = App.get.listening, overlay;
+    final boolean root = App.get.store.root(), service = root || App.shizukuRunning(), granted = root ? App.get.rootState != 2 : App.shizukuGranted(), listening = App.get.listening, overlay;
     final boolean restricted, batteryFree, rare, brevent;
     /** Times the app was stopped by force in the last seven days, and when last. */
     final int stops;

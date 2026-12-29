@@ -699,4 +699,12 @@
     <string name="pack_bad">This pack cannot be used</string>
     <string name="pack_unreadable">The file could not be read.</string>
     <string name="pack_done">Character imported</string>
+    <string name="root_use">Use root instead of Shizuku</string>
+    <string name="root_text">For phones that are already rooted. Your root manager starts the clipboard listener, so Shizuku is not needed and need not be started again after a restart. The listener gives root up at once and goes on with the same rights as under Shizuku. Off unless you turn it on; if Shizuku works for you, there is nothing to gain.</string>
+    <string name="root_ask">Your root manager will now ask whether LinkScrub may use root. With root an app can change anything on the phone, so allow it only if you trust this app. LinkScrub uses it for one command that starts the listener. You can withdraw it in the root manager at any time.</string>
+    <string name="root_title">Root</string>
+    <string name="root_ok">Used only to start the listener.</string>
+    <string name="root_waiting">Waiting for your root manager…</string>
+    <string name="root_refused">Root was refused or is not available. Allow LinkScrub in your root manager and try again, or go back to Shizuku.</string>
+    <string name="root_again">Try again</string>
 </resources>

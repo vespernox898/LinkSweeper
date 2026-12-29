@@ -662,4 +662,12 @@
     <string name="pack_bad">このパックは使えません</string>
     <string name="pack_unreadable">ファイルを読み取れませんでした。</string>
     <string name="pack_done">キャラクターを読み込みました</string>
+    <string name="root_use">Shizuku の代わりに root を使う</string>
+    <string name="root_text">すでに root 化した端末向けです。root 管理アプリがクリップボードの監視を起動するので、Shizuku は不要になり、再起動のたびに起動し直す必要もありません。監視プロセスは起動後すぐに root を手放し、その後の権限は Shizuku の場合と同じです。初期設定はオフです。Shizuku で問題なく動いていれば、オンにする必要はありません。</string>
+    <string name="root_ask">このあと root 管理アプリが、LinkScrub に root を許可するか確認します。root があればアプリは端末のすべてを変更できるため、このアプリを信頼できる場合だけ許可してください。LinkScrub は監視を起動するコマンド 1 つにだけ使います。許可は root 管理アプリでいつでも取り消せます。</string>
+    <string name="root_title">root 権限</string>
+    <string name="root_ok">監視の起動にだけ使います。</string>
+    <string name="root_waiting">root 管理アプリの応答を待っています…</string>
+    <string name="root_refused">root が拒否されたか、利用できません。root 管理アプリで LinkScrub を許可してもう一度試すか、Shizuku に戻してください。</string>
+    <string name="root_again">もう一度試す</string>
 </resources>

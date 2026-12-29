@@ -18,8 +18,8 @@ import java.util.concurrent.Executors;
 import rikka.shizuku.Shizuku;
 
 public final class App extends Application {
-    static final String ACTION_CLIP = "app.linkscrub.CLIP";
-    static final String EXTRA_TEXT = "text", EXTRA_VERSION = "version", EXTRA_DAEMON = "daemon", EXTRA_SOURCE = "source";
+    static final String ACTION_CLIP = "app.linkscrub.CLIP", ACTION_HELLO = "app.linkscrub.HELLO";
+    static final String EXTRA_TEXT = "text", EXTRA_VERSION = "version", EXTRA_DAEMON = "daemon", EXTRA_SOURCE = "source", EXTRA_ROOT = "root";
 
     static App get;
     final Handler main = new Handler(Looper.getMainLooper());
@@ -43,7 +43,7 @@ public final class App extends Application {
         store = new Store(this);
         popup = new Popup(this);
         Shizuku.addBinderReceivedListenerSticky(this::connect);
-        Shizuku.addBinderDeadListener(() -> { listening = false; daemon = null; main.post(() -> onStatus.run()); });
+        Shizuku.addBinderDeadListener(() -> { if (store.root()) return; listening = false; daemon = null; main.post(() -> onStatus.run()); });
         Shizuku.addRequestPermissionResultListener((code, result) -> connect());
         KeepAliveJob.schedule(this);
     }
@@ -71,6 +71,7 @@ public final class App extends Application {
         main.post(() -> {
             try {
                 if (!store.active()) { listening = false; onStatus.run(); return; }
+                if (store.root()) { connectRoot(false); return; }
                 boolean ok = shizukuGranted();
                 android.util.Log.i("LinkScrub", "connect: granted=" + ok);
                 if (ok) Shizuku.bindUserService(args(), connection);
@@ -79,8 +80,56 @@ public final class App extends Application {
         });
     }
 
+    /** 0 nothing yet, 1 waiting for the root manager, 2 refused. */
+    volatile int rootState;
+
+    /** Starts the listener through su, unless one of this version is still there. fresh: also when only its connection is missing. */
+    void connectRoot(boolean fresh) {
+        if (rootState == 1) return;
+        if (daemon != null && daemon.asBinder().pingBinder() || !fresh && store.rootListener() && RootStart.alive(store.rootPid())) { listening = true; onStatus.run(); return; }
+        listening = false;
+        if (rootState == 2 && !fresh) { onStatus.run(); return; } // asked once, so it does not ask again by itself
+        rootState = 1;
+        onStatus.run();
+        new Thread(() -> {
+            boolean ok = RootStart.start(getApplicationInfo().sourceDir, Process.myUid());
+            main.post(() -> { rootState = ok ? 0 : 2; onStatus.run(); });
+        }, "root").start();
+    }
+
+    /** A listener started by su has reported itself or sent a link. */
+    void adopt(IBinder binder, int pid) {
+        if (binder == null || daemon != null && daemon.asBinder() == binder) return;
+        try { binder.linkToDeath(() -> main.post(() -> { if (daemon != null && daemon.asBinder() == binder) { daemon = null; listening = false; onStatus.run(); } }), 0); }
+        catch (android.os.RemoteException e) { return; }
+        daemon = IClipDaemon.Stub.asInterface(binder);
+        store.rootPid(pid);
+        rootState = 0;
+        listening = true;
+        pushExclusions();
+        onStatus.run();
+    }
+
+    /** Changes how the listener is started. The one that is running ends first. */
+    void useRoot(boolean on) {
+        stopListening();
+        rootState = 0;
+        store.root(on);
+        connect();
+    }
+
     /** Consent withdrawn: end the listener. One started through another service is ended by {@link ClipReceiver}. */
     void stopListening() {
+        if (store.root()) {
+            IClipDaemon d = daemon;
+            daemon = null;
+            listening = false;
+            boolean there = d == null && store.rootListener() && RootStart.alive(store.rootPid());
+            store.rootPid(0);
+            if (d != null) try { d.destroy(); } catch (Exception ignored) { /* it ends while answering */ }
+            else if (there) new Thread(() -> RootStart.stop(Process.myUid()), "root").start();
+            return;
+        }
         try { if (shizukuGranted()) Shizuku.unbindUserService(args(), connection, true); } catch (Throwable t) { android.util.Log.w("LinkScrub", "unbind failed", t); }
         daemon = null;
         listening = false;
@@ -106,7 +155,8 @@ public final class App extends Application {
 
     void pushExclusions() {
         try {
-            if (daemon != null) daemon.start(new ArrayList<>(store.excluded()), Process.myUid() / 100_000);
+            if (daemon == null && store.root() && store.active()) connectRoot(true); // it reports back, and then gets the list
+            else if (daemon != null) daemon.start(new ArrayList<>(store.excluded()), Process.myUid() / 100_000);
         } catch (Exception ignored) { /* daemon gone; connect() will run again */ }
     }
 

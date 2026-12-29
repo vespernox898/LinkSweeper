@@ -27,7 +27,7 @@ public final class KeepAliveJob extends JobService {
     @Override public boolean onStartJob(JobParameters params) {
         App.get.connect();
         App.get.store.pruneHistory();
-        App.get.main.postDelayed(() -> jobFinished(params, params.getJobId() == SOON && !App.shizukuRunning()), 8_000);
+        App.get.main.postDelayed(() -> jobFinished(params, params.getJobId() == SOON && !App.get.store.root() && !App.shizukuRunning()), 8_000);
         return true;
     }
 

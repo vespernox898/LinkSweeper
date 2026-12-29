@@ -92,6 +92,14 @@ final class Store {
     /** When copied text was last looked at; the text itself is not kept. */
     long checkedAt() { return p.getLong("checkedAt", 0); }
     void checkedNow() { p.edit().putLong("checkedAt", System.currentTimeMillis()).apply(); }
+    /** The listener is started through su instead of Shizuku. */
+    boolean root() { return p.getBoolean("root", false); }
+    void root(boolean v) { put("root", v); }
+    int rootPid() { return p.getInt("rootPid", 0); }
+    /** Kept with the start of the phone and the version, because a process number means nothing after either changes. */
+    void rootPid(int pid) { p.edit().putInt("rootPid", pid).putString("rootMark", mark()).apply(); }
+    boolean rootListener() { return mark().equals(p.getString("rootMark", "")); }
+    private static String mark() { return BuildConfig.VERSION_CODE + "/" + android.provider.Settings.Global.getInt(App.get.getContentResolver(), android.provider.Settings.Global.BOOT_COUNT, 0); }
     boolean active() { return consented() && !paused(); }
     boolean localMode() { return p.getBoolean("local", false); }
     void localMode(boolean v) { put("local", v); }

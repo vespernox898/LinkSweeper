@@ -31,7 +31,7 @@ final class ClipClear {
     /** The listener knows which app the current content came from, so the content itself is not read. */
     private static void run(Runnable done) {
         App app = App.get;
-        if (app.daemon == null) app.connect();
+        if (app.daemon == null) { if (app.store.root()) app.connectRoot(true); else app.connect(); }
         app.main.postDelayed(() -> app.work.execute(() -> {
             try { if (app.store.clearAfter() > 0 && app.daemon != null && app.daemon.isOurs()) now(app); }
             catch (Exception e) { android.util.Log.w("LinkScrub", "clipboard not cleared: " + e.getClass().getSimpleName()); }

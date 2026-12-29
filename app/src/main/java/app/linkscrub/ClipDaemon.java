@@ -34,11 +34,26 @@ public final class ClipDaemon extends IClipDaemon.Stub {
     private volatile Set<String> excluded = Set.of();
     private volatile int userId, owner;
     private volatile boolean listening;
+    /** Started by su, so nobody holds a connection to this process and it has to report itself. */
+    private boolean root;
     private ClipboardManager clipboard;
     private String lastText;
     private long lastTime;
 
     public ClipDaemon() { }
+
+    /** Used instead of a service connection when su started this process. */
+    void serve(int uid, int userId) {
+        owner = uid;
+        this.userId = userId;
+        root = true;
+        main.post(() -> {
+            listen();
+            try { if (listening) tell(new Intent(App.ACTION_HELLO)); }
+            catch (Throwable t) { android.util.Log.e("LinkScrub", "could not report", t); }
+            if (!listening) System.exit(1);
+        });
+    }
 
     @Override public void destroy() { System.exit(0); }
 
@@ -68,7 +83,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
     private void listen() {
         if (listening) return;
         try {
-            // When Shizuku runs as root, give root up: shell is enough. Binder calls carry the main thread's uid.
+            // Started as root, give root up: shell is enough. Binder calls carry the main thread's uid.
             if (Os.getuid() == 0) { Os.setgid(SHELL_UID); Os.setuid(SHELL_UID); }
             Class<?> at = Class.forName("android.app.ActivityThread");
             Object thread = at.getMethod("currentActivityThread").invoke(null);
@@ -115,14 +130,17 @@ public final class ClipDaemon extends IClipDaemon.Stub {
         }
     }
 
-    /** Explicit broadcast to our own receiver. Reflection because this process is not a registered app. */
     private void deliver(String text, String source) throws Exception {
+        tell(new Intent(App.ACTION_CLIP).putExtra(App.EXTRA_TEXT, text).putExtra(App.EXTRA_SOURCE, source));
+    }
+
+    /** Explicit broadcast to our own receiver. Reflection because this process is not a registered app. */
+    private void tell(Intent i) throws Exception {
         Bundle self = new Bundle();
         self.putBinder(App.EXTRA_DAEMON, asBinder());
-        Intent i = new Intent(App.ACTION_CLIP)
-                .setComponent(new ComponentName(BuildConfig.APPLICATION_ID, BuildConfig.APPLICATION_ID + ".ClipReceiver"))
+        i.setComponent(new ComponentName(BuildConfig.APPLICATION_ID, BuildConfig.APPLICATION_ID + ".ClipReceiver"))
                 .addFlags(Intent.FLAG_RECEIVER_FOREGROUND | Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
-                .putExtras(self).putExtra(App.EXTRA_VERSION, BuildConfig.VERSION_CODE).putExtra(App.EXTRA_TEXT, text).putExtra(App.EXTRA_SOURCE, source);
+                .putExtras(self).putExtra(App.EXTRA_VERSION, BuildConfig.VERSION_CODE).putExtra(App.EXTRA_ROOT, root ? android.os.Process.myPid() : 0);
         Object am = Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
         for (Method m : Class.forName("android.app.IActivityManager").getMethods()) {
             if (!m.getName().equals("broadcastIntentWithFeature")) continue;

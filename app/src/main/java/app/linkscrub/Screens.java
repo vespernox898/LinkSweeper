@@ -398,16 +398,19 @@ public final class Screens extends Activity {
             return;
         }
         if (store.paused()) return;
-        boolean overlay = Settings.canDrawOverlays(this), running = App.shizukuRunning(), granted = App.shizukuGranted();
+        boolean overlay = Settings.canDrawOverlays(this), root = store.root(), running = root || App.shizukuRunning(), granted = root ? app.rootState != 2 : App.shizukuGranted();
         if (overlay && granted && app.listening) return;
         LinearLayout c = addCard(false);
         c.addView(ui.bold(getString(R.string.setup_title), 17));
         if (!running) {
             para(c, getString(R.string.setup_no_shizuku), t.muted);
+        } else if (!granted && root) {
+            para(c, getString(R.string.root_refused), t.muted);
+            c.addView(ui.smallButton(getString(R.string.root_again), () -> app.connectRoot(true)), ui.margins(-1, -2, 0, 4, 0, 6));
         } else if (!granted) {
             para(c, getString(R.string.setup_shizuku), t.muted);
             c.addView(ui.smallButton(getString(R.string.allow_shizuku), () -> Shizuku.requestPermission(1)), ui.margins(-1, -2, 0, 4, 0, 6));
-        } else if (!app.listening) para(c, getString(R.string.setup_connecting), t.muted);
+        } else if (!app.listening) para(c, getString(app.rootState == 1 ? R.string.root_waiting : R.string.setup_connecting), t.muted);
         if (!overlay) {
             para(c, getString(R.string.setup_overlay), t.muted);
             c.addView(ui.smallButton(getString(R.string.allow_overlay), () ->
@@ -956,8 +959,9 @@ public final class Screens extends Activity {
 
         LinearLayout need = addCard(false);
         need.addView(ui.bold(getString(R.string.back_need), 16));
-        check(need, R.string.back_service, b.service, true, getString(b.service ? R.string.back_service_ok : R.string.setup_no_shizuku), 0, null);
-        if (b.service) check(need, R.string.back_grant, b.granted, true, getString(b.granted ? R.string.back_grant_ok : R.string.setup_shizuku), R.string.allow_shizuku, () -> Shizuku.requestPermission(1));
+        if (b.root) check(need, R.string.root_title, b.granted, true, getString(b.granted ? app.rootState == 1 ? R.string.root_waiting : R.string.root_ok : R.string.root_refused), R.string.root_again, () -> app.connectRoot(true));
+        else check(need, R.string.back_service, b.service, true, getString(b.service ? R.string.back_service_ok : R.string.setup_no_shizuku), 0, null);
+        if (b.service && !b.root) check(need, R.string.back_grant, b.granted, true, getString(b.granted ? R.string.back_grant_ok : R.string.setup_shizuku), R.string.allow_shizuku, () -> Shizuku.requestPermission(1));
         if (b.granted) check(need, R.string.back_listen, b.listening, true, getString(b.listening ? R.string.back_listen_ok : R.string.setup_connecting), 0, null);
         check(need, R.string.back_overlay, b.overlay, true, getString(b.overlay ? R.string.back_overlay_ok : R.string.setup_overlay), R.string.allow_overlay, () -> system(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
 
@@ -967,6 +971,14 @@ public final class Screens extends Activity {
         check(more, R.string.back_battery, b.batteryFree, false, getString(b.batteryFree ? R.string.back_battery_ok : R.string.back_battery_on), R.string.back_open, () -> system(Settings.ACTION_APPLICATION_DETAILS_SETTINGS));
         String stopped = b.stops == 0 ? getString(R.string.back_stops_ok) : getString(R.string.back_stops_on, b.stops, when(b.lastStop)) + (b.brevent ? "\n" + getString(R.string.back_brevent) : "");
         check(more, R.string.back_stops, b.stops == 0, false, stopped, 0, null);
+
+        LinearLayout way = addCard(false);
+        ui.toggle(way, getString(R.string.root_use), b.root, v -> {
+            if (!v) { app.useRoot(false); render(); return; }
+            render(); // stays off until the question has been answered
+            confirm(R.string.root_ask, R.string.root_use, () -> { app.useRoot(true); render(); });
+        });
+        para(way, getString(R.string.root_text), t.muted);
 
         LinearLayout notice = addCard(false);
         notice.addView(ui.bold(getString(R.string.shell_title), 16));
