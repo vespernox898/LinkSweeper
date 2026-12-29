@@ -50,7 +50,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
         main.post(() -> {
             listen();
             try { if (listening) tell(new Intent(App.ACTION_HELLO)); }
-            catch (Throwable t) { android.util.Log.e("LinkScrub", "could not report", t); }
+            catch (Throwable t) { android.util.Log.e("LinkSweeper", "could not report", t); }
             if (!listening) System.exit(1);
         });
     }
@@ -96,7 +96,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
             clipboard.addPrimaryClipChangedListener(this::changed);
             listening = true;
         } catch (Throwable t) {
-            android.util.Log.e("LinkScrub", "listener not started", t);
+            android.util.Log.e("LinkSweeper", "listener not started", t);
         }
     }
 
@@ -118,7 +118,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
             lastTime = now;
             deliver(text, source);
         } catch (Throwable t) {
-            android.util.Log.e("LinkScrub", "clip not handled: " + t.getClass().getSimpleName());
+            android.util.Log.e("LinkSweeper", "clip not handled: " + t.getClass().getSimpleName());
         }
     }
 

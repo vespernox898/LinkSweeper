@@ -29,7 +29,7 @@ A missing picture is replaced: `hang` by `rest`, and everything else by `walk`. 
 {
   "format": 1,
   "name": "Broom Bot",
-  "by": "LinkScrub",
+  "by": "LinkSweeper",
   "height": 96,
   "fps": 8,
   "mouth": [32, 8],

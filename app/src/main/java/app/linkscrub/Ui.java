@@ -63,8 +63,13 @@ final class Ui {
         return v;
     }
 
-    TextView bold(CharSequence s, float sp) {
-        TextView v = text(s, sp, t.fg);
+    TextView bold(CharSequence s, float sp) { return titled(new TextView(c), s, sp); }
+
+    TextView titled(TextView v, CharSequence s, float sp) {
+        v.setText(s);
+        v.setTextSize(sp);
+        v.setTextColor(t.fg);
+        v.setLineSpacing(0, 1.12f);
         v.setTypeface(Typeface.create(t.style.equals(Theme.CODE) ? "monospace" : "sans-serif-medium", Typeface.BOLD));
         return v;
     }

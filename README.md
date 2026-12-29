@@ -1,10 +1,10 @@
-# LinkScrub
+# LinkSweeper
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-**LinkScrub checks links for tracking as you copy them. One tap replaces the link with a clean one.** Free, open source, and done on your phone.
+**LinkSweeper checks links for tracking as you copy them. One tap replaces the link with a clean one.** Free, open source, and done on your phone.
 
-Many apps add an ID to the links you share. The platform can use it to tell who sent a link and who opened it. When you copy such a link, LinkScrub shows a card at the top of the screen with the parameters it found and what each is probably for. You decide whether to replace the link.
+Many apps add an ID to the links you share. The platform can use it to tell who sent a link and who opened it. When you copy such a link, LinkSweeper shows a card at the top of the screen with the parameters it found and what each is probably for. You decide whether to replace the link.
 
 ```
 Before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared
@@ -13,7 +13,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 ## What it does
 
-- **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkScrub you copy as usual and the card appears by itself.
+- **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkSweeper you copy as usual and the card appears by itself.
 - **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. You only hear from it otherwise when an address looks dangerous or a share code cannot be read.
 - **Explains before it changes anything.** Each parameter is listed with its likely purpose, such as sharer ID, device information or ad click ID. Your clipboard changes only when you tap, unless you choose platforms that are cleaned without asking. That can be undone on the spot.
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
@@ -23,7 +23,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 **What it cannot do:** no rule set finds every kind of tracking, and a few links may stop working without their parameters. See [Limits](#limits).
 
-**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts. On a phone that is already rooted, root can take its place.
+**Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkSweeper needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts. On a phone that is already rooted, root can take its place.
 
 ## Also inside
 
@@ -32,11 +32,11 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 - Write your own rules, share them, and add rules from others after seeing what each one does.
 - Your last clean links, one tap away in the quick settings.
 - Ten looks, from liquid glass to a cleaner who hangs from the camera hole on a rope, plus [characters you draw yourself](docs/characters.md).
-- English, Simplified and Traditional Chinese, Japanese, Korean and Spanish. The Japanese, Korean and Spanish texts are machine translated and have not been reviewed by native speakers. Corrections are welcome.
+- English, Simplified and Traditional Chinese, Japanese, Korean, Spanish and Russian. The Japanese, Korean, Spanish and Russian texts are machine translated and have not been reviewed by native speakers. Corrections are welcome.
 
 ## Every feature in detail
 
-The short version ends here. For the rest, open [What LinkScrub does, and why it works that way](docs/FEATURES.md) or go straight to a part:
+The short version ends here. For the rest, open [What LinkSweeper does, and why it works that way](docs/FEATURES.md) or go straight to a part:
 
 | Part | What you will find |
 | --- | --- |
@@ -85,7 +85,7 @@ Platform rules are in `core/src/main/resources/site-rules.json`. General rules c
 ## Limits
 
 - Hints about risky links come from the address alone. No hint does not mean a link is safe.
-- After each copy, Android may say that something was pasted to “Shell”. That is the listener of LinkScrub, which runs with shell rights, checking for links. The notice can be turned off in the system privacy controls, but only for all apps at once.
+- After each copy, Android may say that something was pasted to “Shell”. That is the listener of LinkSweeper, which runs with shell rights, checking for links. The notice can be turned off in the system privacy controls, but only for all apps at once.
 - Some passphrases contain no link. The app says so and leaves them alone.
 - A few parameters are needed to open the page. They are kept, and the card says so.
 - A site can change its link format before the rules catch up.
@@ -110,7 +110,7 @@ Provided as is, without warranty. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## About this project
 
-LinkScrub is a personal project, made in spare time. It started with a simple wish: sharing a link should not mean sharing information about yourself.
+LinkSweeper is a personal project, made in spare time. It started with a simple wish: sharing a link should not mean sharing information about yourself.
 
 It is free and open source, with no ads, and every feature is open to everyone. If tips are opened one day, they will unlock a few commemorative icons and nothing else.
 

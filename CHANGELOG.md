@@ -36,5 +36,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Characters of your own, imported as a zip file, with a guide and an example.
 - Root as an alternative to Shizuku for phones that already have it. Off by default.
 - A check for a new version of the app, only when you tap.
-- Ten looks and six languages.
+- Ten looks and seven languages.
 - A consent page that can be declined or withdrawn.

@@ -73,9 +73,9 @@ public final class App extends Application {
                 if (!store.active()) { listening = false; onStatus.run(); return; }
                 if (store.root()) { connectRoot(false); return; }
                 boolean ok = shizukuGranted();
-                android.util.Log.i("LinkScrub", "connect: granted=" + ok);
+                android.util.Log.i("LinkSweeper", "connect: granted=" + ok);
                 if (ok) Shizuku.bindUserService(args(), connection);
-            } catch (Throwable t) { android.util.Log.w("LinkScrub", "bind failed, will retry", t); }
+            } catch (Throwable t) { android.util.Log.w("LinkSweeper", "bind failed, will retry", t); }
             onStatus.run();
         });
     }
@@ -130,7 +130,7 @@ public final class App extends Application {
             else if (there) new Thread(() -> RootStart.stop(Process.myUid()), "root").start();
             return;
         }
-        try { if (shizukuGranted()) Shizuku.unbindUserService(args(), connection, true); } catch (Throwable t) { android.util.Log.w("LinkScrub", "unbind failed", t); }
+        try { if (shizukuGranted()) Shizuku.unbindUserService(args(), connection, true); } catch (Throwable t) { android.util.Log.w("LinkSweeper", "unbind failed", t); }
         daemon = null;
         listening = false;
     }

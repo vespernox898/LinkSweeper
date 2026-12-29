@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">連結清道夫</string>
     <string name="back">返回</string>
     <string name="never">從未</string>
     <string name="just_now">剛剛</string>
@@ -24,8 +25,8 @@
     <string name="net_done">已連網一次</string>
     <string name="net_updating">正在更新規則…</string>
     <string name="setup_title">還差一步</string>
-    <string name="setup_no_shizuku">Shizuku 沒有執行。LinkScrub 要靠它才能知道你複製了連結。先啟動 Shizuku，再回到這裡。</string>
-    <string name="setup_shizuku">允許使用 Shizuku，LinkScrub 才能知道你複製了連結。</string>
+    <string name="setup_no_shizuku">Shizuku 沒有執行。連結清道夫要靠它才能知道你複製了連結。先啟動 Shizuku，再回到這裡。</string>
+    <string name="setup_shizuku">允許使用 Shizuku，連結清道夫才能知道你複製了連結。</string>
     <string name="allow_shizuku">允許 Shizuku</string>
     <string name="setup_connecting">正在啟動複製監聽…</string>
     <string name="setup_overlay">允許顯示在其他應用上層，複製後才能彈出卡片。</string>
@@ -217,14 +218,14 @@
     <string name="not_now">暫不開啟</string>
     <string name="consent">知情同意</string>
     <string name="consent_off">連結檢查沒有開啟</string>
-    <string name="consent_off_text">在你同意之前，LinkScrub 不會讀取剪貼簿。</string>
+    <string name="consent_off_text">在你同意之前，連結清道夫不會讀取剪貼簿。</string>
     <string name="consent_review">查看並開啟</string>
     <string name="withdraw">撤回同意</string>
-    <string name="withdraw_ask">要撤回同意嗎？LinkScrub 會停止讀取剪貼簿，並暫停定時更新。清理記錄會保留，可以另外刪除。</string>
+    <string name="withdraw_ask">要撤回同意嗎？連結清道夫會停止讀取剪貼簿，並暫停定時更新。清理記錄會保留，可以另外刪除。</string>
     <string name="paused_consent">沒有開啟，已暫停</string>
     <string name="disclaimer">免責聲明</string>
     <string-array name="consent_points">
-        <item>LinkScrub 會讀取你複製的內容（包括在背景時），用來找出連結和裡面的追蹤資訊。檢查只在這台裝置上進行，複製的內容不會上傳。</item>
+        <item>連結清道夫會讀取你複製的內容（包括在背景時），用來找出連結和裡面的追蹤資訊。檢查只在這台裝置上進行，複製的內容不會上傳。</item>
         <item>只在本機儲存清理後的連結和計數。記錄可以關閉，兩者都可以清空。</item>
         <item>只在更新規則，或你點了展開短連結、載入許願排行、平台圖示或檢查新版本時連網。</item>
         <item>部分追蹤可能清理不完全，清理後的連結也可能打不開。</item>
@@ -250,10 +251,10 @@
     <string-array name="changes_0_1_0">
         <item>複製連結後彈出卡片：列出追蹤資訊，一鍵複製乾淨連結。也可以指定平台自動清理，能當場還原。</item>
         <item>提示仿冒網站和會記錄訪客的連結，只在本機判斷。</item>
-        <item>短連結展開、QR 碼識別、文字大爆炸，以及顯示最近乾淨連結的快速設定按鈕。</item>
+        <item>短連結展開、QR 碼識別、拆詞選取，以及顯示最近乾淨連結的快速設定按鈕。</item>
         <item>多種圖表樣式的統計、可搜尋的記錄和分享圖，資料都只存在本機。</item>
         <item>更新中心帶 SHA-256 校驗和定時更新，支援自訂規則、匯入別人的規則，並列出支援的平台。</item>
-        <item>十種風格、可以自己畫的角色和六種語言。</item>
+        <item>十種風格、可以自己畫的角色和七種語言。</item>
         <item>備份和恢復、本地模式，監聽可由 Shizuku 或 root 啟動。</item>
     </string-array>
     <string name="tab_home">首頁</string>
@@ -283,8 +284,8 @@
     <string name="master_wait">還沒有連上監聽</string>
     <string name="last_check">上次檢查 %s</string>
     <string name="wrap">包住相機孔</string>
-    <string name="wrap_label">LinkScrub：彈窗蓋住狀態列</string>
-    <string name="wrap_service">讓 LinkScrub 的彈窗能蓋住狀態列，從相機孔展開。它不讀取螢幕內容，也不接收你在其他 App 裡的操作。隨時可以關閉。</string>
+    <string name="wrap_label">連結清道夫：彈窗蓋住狀態列</string>
+    <string name="wrap_service">讓連結清道夫的彈窗能蓋住狀態列，從相機孔展開。它不讀取螢幕內容，也不接收你在其他 App 裡的操作。隨時可以關閉。</string>
     <string name="wrap_gain_title">能換來什麼</string>
     <string name="wrap_cost_title">開啟前要知道</string>
     <string name="wrap_on">我了解了，去無障礙設定開啟</string>
@@ -297,7 +298,7 @@
         <item>這裡用的是無障礙服務。安卓對所有無障礙服務都會給出同樣的強烈警告，包括能控制整台裝置。</item>
         <item>這個服務沒有申請讀取螢幕內容，也沒有申請接收你在其他 App 裡的操作，只用來顯示彈窗，程式碼是公開的。</item>
         <item>有些銀行、支付和遊戲 App 發現開著無障礙服務，會警告或拒絕執行。</item>
-        <item>如果開關是灰色的，請打開 LinkScrub 的應用程式資訊，點右上角選單，允許受限制的設定。</item>
+        <item>如果開關是灰色的，請打開連結清道夫的應用程式資訊，點右上角選單，允許受限制的設定。</item>
         <item>Android 17 的進階保護模式會關掉這類服務。</item>
         <item>它預設關閉，開不開由你決定。隨時可以在這裡或系統設定裡關掉。</item>
     </string-array>
@@ -379,7 +380,7 @@
         <item>1 分鐘後</item>
         <item>5 分鐘後</item>
     </string-array>
-    <string name="clip_text">很多 App 一打開就會讀剪貼簿。這裡只清掉 LinkScrub 放進去的內容；如果你後來又複製了別的，不會動它。輸入法自己保存的剪貼簿記錄清不到。</string>
+    <string name="clip_text">很多 App 一打開就會讀剪貼簿。這裡只清掉連結清道夫放進去的內容；如果你後來又複製了別的，不會動它。輸入法自己保存的剪貼簿記錄清不到。</string>
     <string name="clip_now">立即清空剪貼簿</string>
     <string name="clip_done">剪貼簿已清空</string>
     <plurals name="pop_clear">
@@ -398,9 +399,9 @@
     <string name="trusted">不再提醒的網站</string>
     <string name="trusted_ask">重新提醒這些網站？</string>
     <string name="trusted_reset">重新提醒</string>
-    <string name="bang">文字大爆炸</string>
-    <string name="bang_menu">大爆炸</string>
-    <string name="bang_empty">沒有可以炸開的文字。先複製一段，或在別的 App 裡選中文字後點「大爆炸」。</string>
+    <string name="bang">拆詞選取</string>
+    <string name="bang_menu">拆詞</string>
+    <string name="bang_empty">沒有可以拆開的文字。先複製一段，或在別的 App 裡選中文字後點「拆詞」。</string>
     <string name="bang_hint">點選詞語，或用手指劃過連選</string>
     <string name="bang_all">全選</string>
     <string name="bang_none">清除</string>
@@ -448,7 +449,7 @@
     <string name="back_look">需留意</string>
     <string name="back_missing">缺少 %d 項</string>
     <string name="back_doubtful">%d 項需留意</string>
-    <string name="back_text">這裡列出 LinkScrub 識別複製所需的條件，以及之後可能影響它的因素。本頁只做檢查，不會更改任何設定。</string>
+    <string name="back_text">這裡列出連結清道夫識別複製所需的條件，以及之後可能影響它的因素。本頁只做檢查，不會更改任何設定。</string>
     <string name="back_need">必要條件</string>
     <string name="back_more">可能的影響</string>
     <string name="back_know">其他說明</string>
@@ -469,11 +470,11 @@
     <string name="back_stops">被強制停止</string>
     <string name="back_stops_ok">在系統保留的記錄中，最近 7 天沒有被強制停止。</string>
     <string name="back_stops_on">最近 7 天被強制停止 %1$d 次，最近一次是 %2$s。只要監聽還在執行，下次複製時彈窗仍會出現。但每次被停止後，定時清空剪貼簿和自動更新規則都會取消，直到應用程式再次啟動。</string>
-    <string name="back_brevent">手機上裝有黑域，它可以這樣停止應用程式。如果這不是你想要的，請在黑域中允許 LinkScrub 和 Shizuku 執行。</string>
+    <string name="back_brevent">手機上裝有黑域，它可以這樣停止應用程式。如果這不是你想要的，請在黑域中允許連結清道夫和 Shizuku 執行。</string>
     <string name="back_open">打開應用程式設定</string>
     <string-array name="back_notes">
         <item>手機重新啟動後，可能需要重新啟動 Shizuku，方法見 Shizuku 應用程式內的說明。</item>
-        <item>部分手機在系統設定或安全中心裡另有自動啟動或背景管理名單。應用程式無法讀取這些名單，請自行確認已允許 LinkScrub 和 Shizuku。</item>
+        <item>部分手機在系統設定或安全中心裡另有自動啟動或背景管理名單。應用程式無法讀取這些名單，請自行確認已允許連結清道夫和 Shizuku。</item>
         <item>清理和凍結類工具可能停止這兩個應用程式，請將它們加入例外名單。</item>
     </string-array>
     <string name="wishes">許願清單</string>
@@ -554,7 +555,7 @@
     <string name="share_nobody">未署名</string>
     <string name="share_n">共 %1$d 條</string>
     <string name="share_found">找到 %1$d 條規則</string>
-    <string name="share_unchecked">這些規則由他人編寫，未經 LinkScrub 審核。它們只能去掉參數，不能把連結指向別處，但寫錯的規則可能讓網頁打不開。</string>
+    <string name="share_unchecked">這些規則由他人編寫，未經連結清道夫審核。它們只能去掉參數，不能把連結指向別處，但寫錯的規則可能讓網頁打不開。</string>
     <string name="share_left">有 %1$d 行不是有效規則，沒有採用</string>
     <string name="share_again">已有來自 %1$s 的規則，會被取代。</string>
     <string name="share_none">沒有選取任何規則</string>
@@ -602,7 +603,7 @@
     <string name="card_line">複製連結，追蹤先去掉</string>
     <string name="card_save">存到相簿</string>
     <string name="card_share">分享</string>
-    <string name="card_saved">已存到相簿的 LinkScrub 資料夾</string>
+    <string name="card_saved">已存到相簿的 LinkSweeper 資料夾</string>
     <string name="card_failed">圖片沒有存成功</string>
     <string name="card_text">圖片裡只有數量，沒有任何連結。不想讓別人看到的平台，可以在下面關掉。分享時也會在相簿裡存一份。</string>
     <string-array name="card_spans">
@@ -613,7 +614,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="other">%d 條連結</item></plurals>
     <string name="shell_title">每次複製後的系統提示</string>
-    <string name="shell_text">有 App 讀取剪貼簿時，Android 會提示你。LinkScrub 的監聽程式以 shell 身分讀取剪貼簿，所以複製之後，系統可能會提示內容已貼到「Shell」。這是本 App 在檢查連結，內容不會離開手機。\n\n可以在系統的隱私權控制項裡關閉「顯示剪貼簿存取通知」。但它對所有 App 一起生效，關閉後，其他 App 讀取剪貼簿時你也不會知道。建議保留。</string>
+    <string name="shell_text">有 App 讀取剪貼簿時，Android 會提示你。連結清道夫的監聽程式以 shell 身分讀取剪貼簿，所以複製之後，系統可能會提示內容已貼到「Shell」。這是本 App 在檢查連結，內容不會離開手機。\n\n可以在系統的隱私權控制項裡關閉「顯示剪貼簿存取通知」。但它對所有 App 一起生效，關閉後，其他 App 讀取剪貼簿時你也不會知道。建議保留。</string>
     <string name="item_short">短連結</string>
     <string name="item_redirect">跳轉網址</string>
     <string name="item_path">網址中的一段</string>
@@ -666,10 +667,10 @@
     <string name="pack_done">角色已匯入</string>
     <string name="root_use">用 root 取代 Shizuku</string>
     <string name="root_text">適合已經 root 的手機。由 root 管理器啟動剪貼簿監聽，不需要 Shizuku，重新開機後也不用再手動啟動它。監聽程序一啟動就放棄 root，之後的權限和用 Shizuku 時一樣。預設關閉；Shizuku 用得好好的就不必開。</string>
-    <string name="root_ask">接下來 root 管理器會詢問是否允許 LinkScrub 使用 root。有了 root，App 可以改動手機上的任何東西，所以請在信任本軟體時才允許。LinkScrub 只用它執行一條啟動監聽的命令。你隨時可以在 root 管理器裡收回。</string>
+    <string name="root_ask">接下來 root 管理器會詢問是否允許連結清道夫使用 root。有了 root，App 可以改動手機上的任何東西，所以請在信任本軟體時才允許。連結清道夫只用它執行一條啟動監聽的命令。你隨時可以在 root 管理器裡收回。</string>
     <string name="root_title">Root 權限</string>
     <string name="root_ok">只用來啟動監聽。</string>
     <string name="root_waiting">正在等待 root 管理器…</string>
-    <string name="root_refused">沒有取得 root 權限。請在 root 管理器裡允許 LinkScrub 後再試，或者改回 Shizuku。</string>
+    <string name="root_refused">沒有取得 root 權限。請在 root 管理器裡允許連結清道夫後再試，或者改回 Shizuku。</string>
     <string name="root_again">再試一次</string>
 </resources>

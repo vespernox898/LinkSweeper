@@ -267,7 +267,7 @@ public final class Screens extends Activity {
 
     /** Rules this old are worth a hint; nothing is looked up to find out. */
     private static final long RULES_OLD = 14 * 86_400_000L;
-    private boolean nudged;
+    private boolean nudged, greeted;
 
     private boolean rulesDue() {
         if (store.localMode() || updating) return false;
@@ -311,8 +311,10 @@ public final class Screens extends Activity {
         prompt();
         LinearLayout head = ui.line();
         head.setMinimumHeight(t.dp(52));
-        TextView name = ui.bold(getString(R.string.app_name), 25);
-        name.setPadding(t.dp(6), 0, t.dp(10), 0);
+        TitleTail name = new TitleTail(this, t);
+        ui.titled(name, getString(R.string.app_name), 25);
+        name.setPadding(t.dp(6), t.dp(6), t.dp(10), t.dp(8));
+        head.setClipChildren(false);
         TextView chip = ui.chip(getString(updating ? R.string.net_updating : store.localMode() ? R.string.mode_offline : R.string.mode_local));
         android.graphics.drawable.Drawable next = getDrawable(R.drawable.ic_next).mutate();
         next.setTint(chip.getCurrentTextColor());
@@ -325,6 +327,8 @@ public final class Screens extends Activity {
         head.addView(new View(this), Ui.weight(1));
         View up = updatePill();
         head.addView(up);
+        name.aside(chip, up);
+        if (!greeted) name.greet(() -> greeted = true); // the page may be drawn again while it plays
         page.addView(head, ui.margins(-1, -2, 0, 0, 0, 10));
 
         if (store.consented()) {
@@ -1211,7 +1215,7 @@ public final class Screens extends Activity {
         render();
         app.net.execute(() -> {
             String got = null;
-            try { got = Net.latest(store); } catch (Exception e) { android.util.Log.w("LinkScrub", "version: " + e.getClass().getSimpleName()); }
+            try { got = Net.latest(store); } catch (Exception e) { android.util.Log.w("LinkSweeper", "version: " + e.getClass().getSimpleName()); }
             String v = got;
             app.main.post(() -> {
                 boolean newer = v != null && Versions.newer(v, BuildConfig.VERSION_NAME);
@@ -1263,7 +1267,7 @@ public final class Screens extends Activity {
         render();
         app.net.execute(() -> {
             List<Net.Wish> got = null;
-            try { got = Net.wishes(store); } catch (Exception e) { android.util.Log.w("LinkScrub", "wishes: " + e.getClass().getSimpleName()); }
+            try { got = Net.wishes(store); } catch (Exception e) { android.util.Log.w("LinkSweeper", "wishes: " + e.getClass().getSimpleName()); }
             List<Net.Wish> list = got;
             app.main.post(() -> {
                 wishing = false;

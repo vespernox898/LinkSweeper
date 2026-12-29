@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">LinkSweeper</string>
     <string name="back">Atrás</string>
     <string name="never">Nunca</string>
     <string name="just_now">Ahora mismo</string>
@@ -24,8 +25,8 @@
     <string name="net_done">Conectado una vez</string>
     <string name="net_updating">Actualizando reglas…</string>
     <string name="setup_title">Termina la configuración</string>
-    <string name="setup_no_shizuku">Shizuku no está en marcha. LinkScrub lo necesita para saber cuándo copias algo. Inicia Shizuku y vuelve aquí.</string>
-    <string name="setup_shizuku">Permite el acceso a Shizuku para que LinkScrub sepa cuándo copias un enlace.</string>
+    <string name="setup_no_shizuku">Shizuku no está en marcha. LinkSweeper lo necesita para saber cuándo copias algo. Inicia Shizuku y vuelve aquí.</string>
+    <string name="setup_shizuku">Permite el acceso a Shizuku para que LinkSweeper sepa cuándo copias un enlace.</string>
     <string name="allow_shizuku">Permitir Shizuku</string>
     <string name="setup_connecting">Iniciando la escucha del portapapeles…</string>
     <string name="setup_overlay">Permite mostrar sobre otras apps para que la tarjeta aparezca al copiar.</string>
@@ -192,7 +193,7 @@
         <item>En el historial solo se guardan enlaces limpios, con los nombres de los parámetros quitados pero no sus valores. El enlace original y cualquier otro texto no se guardan.</item>
         <item>La escucha funciona con permisos de shell. La inicia Shizuku o, si así lo eliges, tu gestor de root, y solo entrega texto que contenga un enlace o un código.</item>
         <item>El portapapeles solo cambia cuando tocas un botón, o con las plataformas que hayas elegido limpiar sin preguntar.</item>
-        <item>LinkScrub se conecta en seis casos: tocas Actualizar o añades una fuente, buscas una versión nueva de la app, tocas Expandir, cargas la lista de deseos, cargas los iconos de plataformas, o las actualizaciones automáticas están activadas y llega la hora. Al actualizar las reglas también se descargan iconos, siempre de toda la lista pública y nunca por un enlace que hayas copiado; puedes desactivarlo. El modo local bloquea los seis casos.</item>
+        <item>LinkSweeper se conecta en seis casos: tocas Actualizar o añades una fuente, buscas una versión nueva de la app, tocas Expandir, cargas la lista de deseos, cargas los iconos de plataformas, o las actualizaciones automáticas están activadas y llega la hora. Al actualizar las reglas también se descargan iconos, siempre de toda la lista pública y nunca por un enlace que hayas copiado; puedes desactivarlo. El modo local bloquea los seis casos.</item>
         <item>Al expandir un enlace corto, la plataforma ve tu dirección IP y la hora.</item>
         <item>Las estadísticas se cuentan en este teléfono. La copia de seguridad del sistema está desactivada para esta app; solo existe un archivo de copia si lo guardas tú.</item>
         <item>Lo que revela un parámetro se deduce de su nombre, así que la descripción puede no ser siempre exacta.</item>
@@ -204,14 +205,14 @@
     <string name="not_now">Ahora no</string>
     <string name="consent">Consentimiento</string>
     <string name="consent_off">La comprobación de enlaces está desactivada</string>
-    <string name="consent_off_text">LinkScrub no lee el portapapeles hasta que aceptes.</string>
+    <string name="consent_off_text">LinkSweeper no lee el portapapeles hasta que aceptes.</string>
     <string name="consent_review">Revisar y activar</string>
     <string name="withdraw">Retirar</string>
-    <string name="withdraw_ask">¿Retirar el consentimiento? LinkScrub deja de leer el portapapeles y pausa las actualizaciones programadas. El historial se conserva hasta que lo elimines.</string>
+    <string name="withdraw_ask">¿Retirar el consentimiento? LinkSweeper deja de leer el portapapeles y pausa las actualizaciones programadas. El historial se conserva hasta que lo elimines.</string>
     <string name="paused_consent">En pausa: sin activar</string>
     <string name="disclaimer">Aviso legal</string>
     <string-array name="consent_points">
-        <item>LinkScrub lee lo que copias, también en segundo plano, para encontrar enlaces y el rastreo que contienen. Esto ocurre en este dispositivo y nada de lo que copias se envía.</item>
+        <item>LinkSweeper lee lo que copias, también en segundo plano, para encontrar enlaces y el rastreo que contienen. Esto ocurre en este dispositivo y nada de lo que copias se envía.</item>
         <item>Solo se guardan enlaces limpios y recuentos, en este dispositivo. Puedes desactivar el historial y borrar ambas cosas.</item>
         <item>Solo se conecta a internet para actualizar reglas, o cuando tocas para consultar un enlace corto, cargar la lista de deseos, cargar iconos de plataformas o buscar una versión nueva.</item>
         <item>Puede quedar algo de rastreo, y un enlace limpio puede no abrirse.</item>
@@ -240,7 +241,7 @@
         <item>Expansión de enlaces cortos, códigos QR, selección de palabras de un texto y un botón de ajustes rápidos con los enlaces limpios recientes.</item>
         <item>Estadísticas con varios estilos de gráfico, historial con búsqueda e imagen para compartir. Todo se queda en este dispositivo.</item>
         <item>Centro de actualizaciones con comprobación SHA-256 y actualizaciones programadas, reglas propias, reglas de otras personas y lista de plataformas compatibles.</item>
-        <item>Diez estilos, personajes que puedes dibujar tú y seis idiomas.</item>
+        <item>Diez estilos, personajes que puedes dibujar tú y siete idiomas.</item>
         <item>Copia de seguridad y restauración, modo local y una escucha que inician Shizuku o root.</item>
     </string-array>
     <string name="tab_home">Inicio</string>
@@ -270,8 +271,8 @@
     <string name="master_wait">Aún sin conectar</string>
     <string name="last_check">última comprobación: %s</string>
     <string name="wrap">Crecer alrededor de la cámara</string>
-    <string name="wrap_label">LinkScrub: ventana sobre la barra de estado</string>
-    <string name="wrap_service">Permite que la ventana de LinkScrub cubra la barra de estado para crecer alrededor del orificio de la cámara. No lee la pantalla ni recibe lo que haces en otras apps. Puedes desactivarlo cuando quieras.</string>
+    <string name="wrap_label">LinkSweeper: ventana sobre la barra de estado</string>
+    <string name="wrap_service">Permite que la ventana de LinkSweeper cubra la barra de estado para crecer alrededor del orificio de la cámara. No lee la pantalla ni recibe lo que haces en otras apps. Puedes desactivarlo cuando quieras.</string>
     <string name="wrap_gain_title">Qué consigues</string>
     <string name="wrap_cost_title">Qué debes saber antes</string>
     <string name="wrap_on">Lo entiendo, abrir los ajustes de accesibilidad</string>
@@ -284,7 +285,7 @@
         <item>Usa un servicio de accesibilidad. Android muestra la misma advertencia seria para todos ellos, incluido que pueden controlar el dispositivo.</item>
         <item>Este no ha pedido leer la pantalla ni recibir lo que haces en otras apps. Solo sirve para mostrar la ventana, y el código es abierto.</item>
         <item>Algunas apps de bancos, pagos y juegos avisan o no funcionan mientras haya un servicio de accesibilidad activo.</item>
-        <item>Si el interruptor está en gris, abre la información de la app LinkScrub, toca el menú de arriba y permite los ajustes restringidos.</item>
+        <item>Si el interruptor está en gris, abre la información de la app LinkSweeper, toca el menú de arriba y permite los ajustes restringidos.</item>
         <item>La protección avanzada de Android 17 desactiva este tipo de servicios.</item>
         <item>Está desactivado de serie y tú decides. Puedes desactivarlo aquí o en los ajustes del sistema cuando quieras.</item>
     </string-array>
@@ -370,7 +371,7 @@
         <item>1 minuto</item>
         <item>5 minutos</item>
     </string-array>
-    <string name="clip_text">Muchas apps leen el portapapeles al abrirlas. Solo se borra lo que haya puesto LinkScrub; si después has copiado otra cosa, se queda. El historial que guarda tu teclado es aparte y no se toca.</string>
+    <string name="clip_text">Muchas apps leen el portapapeles al abrirlas. Solo se borra lo que haya puesto LinkSweeper; si después has copiado otra cosa, se queda. El historial que guarda tu teclado es aparte y no se toca.</string>
     <string name="clip_now">Borrar el portapapeles ahora</string>
     <string name="clip_done">Portapapeles borrado</string>
     <plurals name="pop_clear">
@@ -445,7 +446,7 @@
     <string name="back_look">Revisar</string>
     <string name="back_missing">Faltan: %d</string>
     <string name="back_doubtful">Por revisar: %d</string>
-    <string name="back_text">Lo que LinkScrub necesita para notar una copia y lo que podría detenerlo más tarde. Esta página solo mira; no cambia nada.</string>
+    <string name="back_text">Lo que LinkSweeper necesita para notar una copia y lo que podría detenerlo más tarde. Esta página solo mira; no cambia nada.</string>
     <string name="back_need">Necesario</string>
     <string name="back_more">Puede estorbar</string>
     <string name="back_know">Conviene saber</string>
@@ -466,11 +467,11 @@
     <string name="back_stops">Detenciones forzadas</string>
     <string name="back_stops_ok">Ninguna en los últimos 7 días, que el sistema recuerde.</string>
     <string name="back_stops_on">Detenciones en los últimos 7 días: %1$d, la última el %2$s. La tarjeta se abre igualmente con la próxima copia mientras la escucha esté activa, pero el borrado programado del portapapeles y las actualizaciones programadas de reglas se cancelan cada vez, hasta que la app vuelva a iniciarse.</string>
-    <string name="back_brevent">Brevent está instalado y puede detener apps de esta forma. Si no era tu intención, permite LinkScrub y Shizuku en Brevent.</string>
+    <string name="back_brevent">Brevent está instalado y puede detener apps de esta forma. Si no era tu intención, permite LinkSweeper y Shizuku en Brevent.</string>
     <string name="back_open">Abrir los ajustes de la app</string>
     <string-array name="back_notes">
         <item>Tras reiniciar el teléfono, puede que haya que iniciar Shizuku otra vez. Su propia app explica cómo.</item>
-        <item>Algunos teléfonos tienen otra lista de inicio automático o de apps en segundo plano en los ajustes o en la app de seguridad. Ninguna app puede leer esas listas, así que comprueba ahí que LinkScrub y Shizuku estén permitidos.</item>
+        <item>Algunos teléfonos tienen otra lista de inicio automático o de apps en segundo plano en los ajustes o en la app de seguridad. Ninguna app puede leer esas listas, así que comprueba ahí que LinkSweeper y Shizuku estén permitidos.</item>
         <item>Las herramientas de limpieza o de congelación pueden detener ambas apps. Añádelas a la lista de excepciones.</item>
     </string-array>
     <string name="wishes">Lista de deseos</string>
@@ -555,7 +556,7 @@
     <string name="share_nobody">alguien sin nombre</string>
     <string name="share_n">Reglas: %1$d</string>
     <string name="share_found">Reglas encontradas: %1$d</string>
-    <string name="share_unchecked">Escritas por otras personas y sin revisar por LinkScrub. Estas reglas solo pueden quitar parámetros. No pueden llevar un enlace a otro sitio, pero una mala regla puede impedir que se abra una página.</string>
+    <string name="share_unchecked">Escritas por otras personas y sin revisar por LinkSweeper. Estas reglas solo pueden quitar parámetros. No pueden llevar un enlace a otro sitio, pero una mala regla puede impedir que se abra una página.</string>
     <string name="share_left">Líneas omitidas por no ser reglas válidas: %1$d</string>
     <string name="share_again">Ya tienes reglas de %1$s. Se sustituirán.</string>
     <string name="share_none">No has elegido nada</string>
@@ -603,7 +604,7 @@
     <string name="card_line">Copia un enlace, olvida el rastreo</string>
     <string name="card_save">Guardar en la galería</string>
     <string name="card_share">Compartir</string>
-    <string name="card_saved">Guardada en Pictures/LinkScrub</string>
+    <string name="card_saved">Guardada en Pictures/LinkSweeper</string>
     <string name="card_failed">No se ha podido guardar la imagen</string>
     <string name="card_text">La imagen solo muestra recuentos, nunca un enlace. Desactiva las plataformas que prefieras no mostrar. Al compartirla también se guarda en la galería.</string>
     <string-array name="card_spans">
@@ -614,7 +615,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="one">%d enlace</item><item quantity="many">%d enlaces</item><item quantity="other">%d enlaces</item></plurals>
     <string name="shell_title">El aviso después de cada copia</string>
-    <string name="shell_text">Android te avisa cuando una app lee el portapapeles. La escucha de LinkScrub lo lee con permisos de shell, así que después de copiar el sistema puede decir que algo se ha pegado en «Shell». Es esta app buscando enlaces, y nada sale de tu teléfono.\n\nEl aviso se puede desactivar en los controles de privacidad del sistema («Mostrar acceso al portapapeles» en Android puro). Eso lo oculta para todas las apps, así que ya no verías cuándo otra app lee tu portapapeles. Recomendamos dejarlo activado.</string>
+    <string name="shell_text">Android te avisa cuando una app lee el portapapeles. La escucha de LinkSweeper lo lee con permisos de shell, así que después de copiar el sistema puede decir que algo se ha pegado en «Shell». Es esta app buscando enlaces, y nada sale de tu teléfono.\n\nEl aviso se puede desactivar en los controles de privacidad del sistema («Mostrar acceso al portapapeles» en Android puro). Eso lo oculta para todas las apps, así que ya no verías cuándo otra app lee tu portapapeles. Recomendamos dejarlo activado.</string>
     <string name="item_short">Enlace corto</string>
     <string name="item_redirect">Redirección</string>
     <string name="item_path">Parte de la dirección</string>
@@ -645,7 +646,7 @@
     <string name="app_failed">No se ha podido comprobar. Inténtalo más tarde.</string>
     <string name="app_offline">El modo local está activado, así que no se puede comprobar.</string>
     <string name="auto_title">Limpiar sin preguntar</string>
-    <string name="auto_text">En las plataformas que actives, LinkScrub cambia enseguida el enlace copiado por el limpio y te lo dice con un aviso breve, donde puedes deshacerlo. El texto que rodea al enlace no cambia. Se te seguirá preguntando si un enlace parece peligroso, es corto o solo se puede limpiar en parte.</string>
+    <string name="auto_text">En las plataformas que actives, LinkSweeper cambia enseguida el enlace copiado por el limpio y te lo dice con un aviso breve, donde puedes deshacerlo. El texto que rodea al enlace no cambia. Se te seguirá preguntando si un enlace parece peligroso, es corto o solo se puede limpiar en parte.</string>
     <string name="auto_off">Preguntar siempre</string>
     <string name="auto_undo">Deshacer</string>
     <string name="auto_undone">Se ha recuperado el enlace original</string>
@@ -667,10 +668,10 @@
     <string name="pack_done">Personaje importado</string>
     <string name="root_use">Usar root en lugar de Shizuku</string>
     <string name="root_text">Para teléfonos que ya tienen root. Tu gestor de root inicia la escucha del portapapeles, así que Shizuku no hace falta ni hay que iniciarlo tras reiniciar. La escucha renuncia a root enseguida y sigue con los mismos permisos que con Shizuku. Está desactivado salvo que lo actives; si Shizuku te funciona, no ganas nada con esto.</string>
-    <string name="root_ask">Tu gestor de root preguntará ahora si LinkScrub puede usar root. Con root una app puede cambiar cualquier cosa del teléfono, así que permítelo solo si confías en esta app. LinkScrub lo usa para una única orden que inicia la escucha. Puedes retirarlo en el gestor de root cuando quieras.</string>
+    <string name="root_ask">Tu gestor de root preguntará ahora si LinkSweeper puede usar root. Con root una app puede cambiar cualquier cosa del teléfono, así que permítelo solo si confías en esta app. LinkSweeper lo usa para una única orden que inicia la escucha. Puedes retirarlo en el gestor de root cuando quieras.</string>
     <string name="root_title">Root</string>
     <string name="root_ok">Solo se usa para iniciar la escucha.</string>
     <string name="root_waiting">Esperando a tu gestor de root…</string>
-    <string name="root_refused">Se ha denegado root o no está disponible. Permite LinkScrub en tu gestor de root e inténtalo de nuevo, o vuelve a Shizuku.</string>
+    <string name="root_refused">Se ha denegado root o no está disponible. Permite LinkSweeper en tu gestor de root e inténtalo de nuevo, o vuelve a Shizuku.</string>
     <string name="root_again">Intentar de nuevo</string>
 </resources>

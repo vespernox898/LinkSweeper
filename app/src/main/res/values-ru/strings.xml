@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinkSweeper</string>
+    <string name="back">Назад</string>
+    <string name="never">Никогда</string>
+    <string name="just_now">Только что</string>
+    <string name="on">Вкл.</string>
+    <string name="off">Выкл.</string>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено</string>
+    <string name="delete">Удалить</string>
+    <string name="got_it">Понятно</string>
+    <string name="loading">Загрузка…</string>
+    <string name="list_sep">", "</string>
+    <string name="time">Время</string>
+    <string name="welcome_update">Как обновлять правила?</string>
+    <string name="welcome_update_text">Платформы время от времени меняют свои ссылки. Выбор можно изменить позже.</string>
+    <string name="manual">Только вручную</string>
+    <string name="auto_daily">Каждый день</string>
+    <string name="mode_local">На устройстве</string>
+    <string name="mode_offline">Полностью офлайн</string>
+    <string name="net_idle">Нет подключения</string>
+    <string name="net_busy">Подключение</string>
+    <string name="net_done">Было подключение</string>
+    <string name="net_updating">Обновление правил…</string>
+    <string name="setup_title">Завершите настройку</string>
+    <string name="setup_no_shizuku">Shizuku не запущен. Он нужен LinkSweeper, чтобы замечать копирование. Запустите Shizuku и вернитесь сюда.</string>
+    <string name="setup_shizuku">Разрешите доступ к Shizuku, чтобы LinkSweeper замечал скопированные ссылки.</string>
+    <string name="allow_shizuku">Разрешить Shizuku</string>
+    <string name="setup_connecting">Запуск слежения за буфером обмена…</string>
+    <string name="setup_overlay">Разрешите показ поверх других приложений, чтобы после копирования появлялась карточка.</string>
+    <string name="allow_overlay">Разрешить показ поверх окон</string>
+    <string name="stats_today">Удалено меток слежения сегодня</string>
+    <string name="stats_empty">Скопируйте ссылку со слежением, и счёт начнётся</string>
+    <string name="group_identity">Метки отправителя и устройства</string>
+    <string name="group_source">Источник перехода</string>
+    <string name="group_affiliate">Партнёрские метки</string>
+    <string name="group_other">Другое</string>
+    <string name="history">История</string>
+    <string name="see_all">Показать все</string>
+    <string name="history_empty">Очищенных ссылок пока нет. Здесь будут храниться только они, и только на этом телефоне.</string>
+    <string name="history_text">Хранятся только очищенные ссылки и только на этом телефоне. Нажмите на ссылку, чтобы скопировать её.</string>
+    <string name="entry">%1$s, удалено: %2$d, %3$s</string>
+    <string name="entry_partial">%1$s, очищено частично, %3$s</string>
+    <string name="delete_all">Удалить всё</string>
+    <string name="delete_all_ask">Удалить всю историю? Это действие нельзя отменить.</string>
+    <string name="keep_history">Вести историю</string>
+    <string name="auto_delete">Удалять автоматически</string>
+    <string name="local_mode">Локальный режим</string>
+    <string name="local_on_text">Полностью офлайн. Всё, что работает на самом телефоне, продолжает работать. Правила обновить нельзя, поэтому, если платформа изменит ссылки, часть из них может очищаться не полностью. Короткие ссылки не раскрываются. Чтобы обновить правила, выключите локальный режим.</string>
+    <string name="local_off_text">Подключается, только когда вы нажимаете «Обновить» или «Раскрыть», загружаете рейтинг пожеланий или значки платформ, проверяете новую версию, а также в заданное вами время обновления.</string>
+    <string name="try_link">Проверить ссылку</string>
+    <string name="try_text">Вставьте ссылку или текст с ней, чтобы увидеть, что будет удалено.</string>
+    <string name="check">Проверить</string>
+    <string name="try_nothing">Слежение не найдено</string>
+    <string name="settings">Настройки</string>
+    <string name="style">Стиль</string>
+    <string name="night">Светлая или тёмная тема</string>
+    <string name="sources">Источники правил</string>
+    <string name="custom">Мои правила</string>
+    <string name="excluded">Приложения без проверки</string>
+    <string name="show_stats">Показывать счёт за сегодня на главной</string>
+    <string name="reset_stats">Сбросить статистику</string>
+    <string name="reset_stats_ask">Обнулить все счётчики?</string>
+    <string name="privacy">Конфиденциальность</string>
+    <string name="last_network">Последнее подключение</string>
+    <string name="advanced">Дополнительно</string>
+    <string name="expand">Показать</string>
+    <string name="collapse">Скрыть</string>
+    <string name="about">О приложении</string>
+    <string name="developer">Разработчик</string>
+    <string name="license">Лицензия</string>
+    <string name="adapted">%s, с изменениями</string>
+    <string name="about_links">Ссылки открываются в браузере.</string>
+    <string name="no_browser">Браузер не найден</string>
+    <string name="update_center">Центр обновлений</string>
+    <string name="app_version">Версия приложения</string>
+    <string name="builtin_rules">Встроенные правила сайтов</string>
+    <string name="with_app">Обновляются вместе с приложением</string>
+    <string name="update_now">Обновить сейчас</string>
+    <string name="auto_update">Автоматическое обновление</string>
+    <string name="auto_time">Время</string>
+    <string name="auto_notify">Уведомлять о результате</string>
+    <string name="auto_next">Следующее: около %s. Экономия заряда может немного его задержать.</string>
+    <string name="paused_local">Приостановлено в локальном режиме</string>
+    <string name="auto_channel">Обновления правил</string>
+    <string name="update_ok">Правила обновлены</string>
+    <string name="update_ok_detail">Нажмите, чтобы увидеть изменения</string>
+    <string name="update_failed">Не удалось обновить правила</string>
+    <string name="run_auto">Автоматически</string>
+    <string name="run_manual">Вручную</string>
+    <string name="run_failed">Сбой: %1$s, причина: %2$s. Действуют прежние правила.</string>
+    <string name="run_same">Уже последняя версия, изменений нет</string>
+    <string name="added_n">Добавлено: %d</string>
+    <string name="removed_n">Удалено: %d</string>
+    <string name="general">Все сайты</string>
+    <string name="updated_at">Обновлено %s</string>
+    <string name="failed_at">Сбой %s</string>
+    <string name="bundled">%s, из состава приложения</string>
+    <string name="from_source">Источник</string>
+    <string name="entry_name">Запись в файле правил</string>
+    <string name="address">Адрес</string>
+    <string name="updated">Обновлено</string>
+    <string name="no_file">Ещё не загружено</string>
+    <string name="rule_param">Удаляет параметр: %s</string>
+    <string name="rule_exception">Исключение: такие ссылки не изменяются</string>
+    <string name="rule_redirect">Извлекает настоящий адрес из ссылки-перенаправления</string>
+    <string name="rule_raw">Удаляет эту часть адреса</string>
+    <string name="rule_site">К каким ссылкам относится запись</string>
+    <string name="hash_verified">Совпадает с опубликованным значением</string>
+    <string name="hash_local">Вычислено на этом телефоне</string>
+    <string name="hash_verified_text">ClearURLs публикует SHA-256 своего файла правил. Он сверяется при каждом обновлении; файл с другим значением отклоняется.</string>
+    <string name="hash_local_text">Это значение вычислено по файлу на телефоне. С опубликованным значением оно не сверялось.</string>
+    <string name="err_hash">SHA-256 не совпадает с опубликованным значением</string>
+    <string name="sources_text">Добавляйте наборы правил в формате ClearURLs, как источники программ.</string>
+    <string name="sites_n">Сайтов: %d</string>
+    <string name="source_add">Добавить источник</string>
+    <string name="source_warn">Добавляйте только источники, которым доверяете. Такие правила могут удалять параметры, но не могут направить ссылку на другой сайт.</string>
+    <string name="source_offline">Чтобы добавить источник, выключите локальный режим.</string>
+    <string name="source_https">Адрес должен начинаться с https://</string>
+    <string name="source_exists">Уже добавлен</string>
+    <string name="source_bad">Не удалось добавить: нет подключения или это не набор правил ClearURLs</string>
+    <string name="source_delete_ask">Удалить этот источник и его правила?</string>
+    <string name="custom_text">Одно правило в строке. Ваши правила важнее встроенных.\nexample.com: a, b*\u0020 удаляет эти параметры\nexample.com: keep id\u0020 удаляет всё, кроме id</string>
+    <string name="excluded_text">Текст, скопированный в этих приложениях, не читается. Текст, который приложение помечает как конфиденциальный, пропускается всегда.</string>
+    <string name="pop_link_of">Ссылка: %s</string>
+    <string name="pop_short">Короткая ссылка: %s</string>
+    <string name="pop_short_sub">Слежение скрыто за ссылкой</string>
+    <string name="pop_code_taobao">Кодовая фраза Taobao</string>
+    <string name="pop_code_douyin">Кодовая фраза Douyin</string>
+    <string name="pop_code_sub">В тексте нет ссылки</string>
+    <string name="pop_code_text">Превратить кодовую фразу в ссылку может только сама платформа, поэтому фраза оставлена как есть.</string>
+    <string name="pop_after">После очистки</string>
+    <string name="pop_seen">Найдена ссылка</string>
+    <string name="pop_partial">Параметр xsec_token сохранён: без него запись может не открыться. По нему всё ещё можно узнать, кто поделился.</string>
+    <string name="only_link">Только ссылка</string>
+    <string name="whole_text">Весь текст</string>
+    <string name="pop_short_text">Для очистки нужно один раз спросить у %s, куда ведёт ссылка. Там увидят ваш IP-адрес и время, но не остальной скопированный текст.</string>
+    <string name="pop_short_offline">Включён локальный режим, короткие ссылки не раскрываются.</string>
+    <string name="leave">Оставить</string>
+    <string name="expand_once">Подключиться и раскрыть</string>
+    <string name="expanding">Раскрываем…</string>
+    <string name="expand_failed">Не удалось раскрыть. Возможно, ссылка устарела или нет подключения.</string>
+    <string name="copy_clean">Скопировать чистую</string>
+    <string name="copy_clean_many">Скопировать чистые</string>
+    <string name="copied">Скопировано</string>
+    <string name="pop_foot">Буфер обмена не изменится, пока вы не нажмёте кнопку</string>
+    <string name="pop_foot_net">Без нажатия кнопки нет ни подключения, ни изменений в буфере</string>
+    <string name="kind_sharer">метка отправителя</string>
+    <string name="kind_device">данные устройства</string>
+    <string name="kind_session">метка этой отправки</string>
+    <string name="kind_click">метка рекламного клика</string>
+    <string name="kind_source">откуда поделились</string>
+    <string name="kind_affiliate">партнёрская метка</string>
+    <string name="kind_other">лишний параметр</string>
+    <plurals name="pop_found">
+        <item quantity="one">Найдена %d метка слежения</item>
+        <item quantity="few">Найдены %d метки слежения</item>
+        <item quantity="many">Найдено %d меток слежения</item>
+        <item quantity="other">Найдено %d метки слежения</item>
+    </plurals>
+    <string-array name="styles">
+        <item>Жидкое стекло</item>
+        <item>Стандартный</item>
+        <item>Минимализм</item>
+        <item>В духе Xiaomi</item>
+        <item>В духе Samsung</item>
+        <item>В духе Microsoft</item>
+        <item>Кодовый шторм</item>
+        <item>Гравитация</item>
+        <item>Чистильщик</item>
+        <item>Рождество</item>
+    </string-array>
+    <string-array name="nights">
+        <item>Системная</item>
+        <item>Светлая</item>
+        <item>Тёмная</item>
+    </string-array>
+    <string-array name="freqs">
+        <item>Выкл.</item>
+        <item>Каждый день</item>
+        <item>Каждую неделю</item>
+        <item>Каждый месяц</item>
+    </string-array>
+    <string-array name="history_days">
+        <item>Через 1 день</item>
+        <item>Через 7 дней</item>
+        <item>Через 30 дней</item>
+        <item>Никогда</item>
+    </string-array>
+    <string-array name="privacy_points">
+        <item>Скопированный текст проверяется на этом телефоне и никуда не отправляется.</item>
+        <item>В истории хранятся только очищенные ссылки и названия удалённых параметров, но не их значения. Исходная ссылка и остальной текст не сохраняются.</item>
+        <item>Слежение за буфером работает с правами shell. Его запускает Shizuku или, если вы так выберете, ваш root-менеджер. Дальше передаётся только текст со ссылкой или кодовой фразой.</item>
+        <item>Буфер обмена меняется только по вашему нажатию либо для платформ, которым вы разрешили очистку без вопроса.</item>
+        <item>LinkSweeper подключается к сети в шести случаях: вы нажимаете «Обновить» или добавляете источник, проверяете новую версию приложения, нажимаете «Раскрыть», загружаете рейтинг пожеланий, загружаете значки платформ либо наступило время автоматического обновления. При обновлении правил загружаются и значки платформ, всегда для всего открытого списка и никогда из-за скопированной ссылки; это можно выключить. Локальный режим блокирует все шесть случаев.</item>
+        <item>При раскрытии короткой ссылки платформа видит ваш IP-адрес и время.</item>
+        <item>Статистика ведётся на этом телефоне. Системное резервное копирование для приложения выключено; файл копии появляется, только если вы сохраните его сами.</item>
+        <item>Назначение параметра определяется по его названию, поэтому описание не всегда точное.</item>
+        <item>Камера используется, только когда вы решаете сканировать QR-код. Изображения читаются на устройстве и не сохраняются. Без этого разрешения всё остальное работает.</item>
+        <item>Проверка через VirusTotal, Google или Kaspersky открывает браузер. Эти сервисы увидят ссылку или её сайт и ваш IP-адрес.</item>
+    </string-array>
+    <string name="consent_title">Прежде чем начать</string>
+    <string name="agree">Согласиться и включить</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="consent">Согласие</string>
+    <string name="consent_off">Проверка ссылок выключена</string>
+    <string name="consent_off_text">LinkSweeper не читает буфер обмена, пока вы не согласитесь.</string>
+    <string name="consent_review">Прочитать и включить</string>
+    <string name="withdraw">Отозвать</string>
+    <string name="withdraw_ask">Отозвать согласие? LinkSweeper перестанет читать буфер обмена и приостановит обновления по расписанию. История останется, пока вы её не удалите.</string>
+    <string name="paused_consent">Приостановлено: не включено</string>
+    <string name="disclaimer">Отказ от ответственности</string>
+    <string-array name="consent_points">
+        <item>LinkSweeper читает то, что вы копируете, в том числе в фоне, чтобы находить ссылки и слежение в них. Это происходит на устройстве, скопированное никуда не отправляется.</item>
+        <item>Хранятся только очищенные ссылки и счётчики, на этом устройстве. Историю можно выключить, а то и другое очистить.</item>
+        <item>Приложение подключается к интернету только для обновления правил либо когда вы нажимаете, чтобы раскрыть короткую ссылку, загрузить список пожеланий или значки платформ или проверить новую версию.</item>
+        <item>Часть слежения может остаться, а очищенная ссылка может не открыться.</item>
+        <item>Программа предоставляется «как есть». Соблюдайте применимые к вам законы; вы используете её на свой риск.</item>
+    </string-array>
+    <string-array name="disclaimer_points">
+        <item>Это независимый проект с открытым исходным кодом, который помогает удалять данные слежения из копируемых ссылок. Настоящее уведомление дополняет права, предоставленные лицензией GNU General Public License v3.0 (GPL-3.0), но не заменяет и не ограничивает их. При противоречии действует лицензия.</item>
+        <item>Отсутствие гарантий. Программа предоставляется «как есть» и «по мере доступности», без каких-либо явных или подразумеваемых гарантий, включая гарантии товарной пригодности, пригодности для определённой цели, точности и ненарушения прав. Очищенные ссылки могут перестать работать, часть данных слежения может остаться.</item>
+        <item>Предупреждения о безопасности. Предупреждения о рискованных ссылках основаны только на адресе. Они могут быть ошибочными, а ссылка без предупреждения не обязательно безопасна.</item>
+        <item>Ограничение ответственности. В максимальной степени, допускаемой применимым правом, авторы и участники не несут ответственности за претензии, ущерб, потерю данных, ограничение учётной записи и иные последствия, связанные с программой или её использованием.</item>
+        <item>Ваша ответственность. Вы сами решаете, как использовать программу, и отвечаете за соблюдение применимых к вам законов и условий используемых сервисов.</item>
+        <item>Конфиденциальность. Очистка ссылок выполняется на устройстве. Программа подключается к интернету только для обновления правил, раскрытия коротких ссылок, загрузки списка пожеланий или значков платформ и проверки новой версии, как описано в приложении. Сайты, к которым она обращается, могут видеть ваш IP-адрес.</item>
+        <item>Сторонние правила. Добавленные вами источники правил ведут другие люди. Проверяйте их перед использованием.</item>
+        <item>Товарные знаки. Названия продуктов и логотипы принадлежат их владельцам. Проект не связан с ними, не спонсируется и не одобрен ими.</item>
+        <item>Не юридическая консультация. Ничто в этом проекте не является юридической консультацией.</item>
+        <item>Обязательные права. Ничто здесь не исключает ответственность или права потребителей, которые нельзя исключить по применимому праву. Если какая-либо часть недействительна, остальные сохраняют силу.</item>
+        <item>Преимущественную силу имеет английская версия.</item>
+    </string-array>
+    <string name="language">Язык</string>
+    <string name="follow_system">Как в системе</string>
+    <string name="changelog">Что нового</string>
+    <string name="first_version">Первая версия</string>
+    <string-array name="changes_0_1_0">
+        <item>Карточка после копирования ссылки: что за вами следит и чистая копия в одно нажатие. Для выбранных платформ очистка возможна без вопроса, с отменой.</item>
+        <item>Предупреждения о ссылках, которые похожи на другой сайт или записывают, кто их открыл. Проверка идёт на устройстве.</item>
+        <item>Раскрытие коротких ссылок, QR-коды, выбор слов из текста и плитка быстрых настроек с последними чистыми ссылками.</item>
+        <item>Статистика с несколькими видами графиков, история с поиском и картинка, которой можно поделиться. Всё остаётся на устройстве.</item>
+        <item>Центр обновлений с проверкой SHA-256 и обновлением по расписанию, свои правила, правила других людей и список поддерживаемых платформ.</item>
+        <item>Десять стилей, персонажи, которых можно нарисовать самому, и семь языков.</item>
+        <item>Резервная копия и восстановление, локальный режим, запуск слежения через Shizuku или root.</item>
+    </string-array>
+    <string name="tab_home">Главная</string>
+    <string name="tab_stats">Счёт</string>
+    <string name="tab_history">История</string>
+    <string name="master">Проверка ссылок</string>
+    <string name="master_on">Проверка идёт</string>
+    <string name="master_off">Пауза. Буфер обмена не читается.</string>
+    <string name="place">Место карточки</string>
+    <string name="place_try">Показать пример</string>
+    <string name="copy">Копировать</string>
+    <string name="expand_short">Раскрыть</string>
+    <string-array name="places">
+        <item>Остров</item>
+        <item>Сверху</item>
+        <item>Снизу</item>
+    </string-array>
+    <string name="stats_removed">Удалено меток слежения</string>
+    <string name="stats_links">Ссылок: %,d</string>
+    <string name="stats_none">За этот период ничего не удалено</string>
+    <string-array name="ranges">
+        <item>Сегодня</item>
+        <item>7 дней</item>
+        <item>30 дней</item>
+        <item>Всё</item>
+    </string-array>
+    <string name="master_wait">Ещё не подключено</string>
+    <string name="last_check">проверка: %s</string>
+    <string name="wrap">Раскрываться вокруг камеры</string>
+    <string name="wrap_label">LinkSweeper: карточка поверх строки состояния</string>
+    <string name="wrap_service">Позволяет карточке LinkSweeper перекрывать строку состояния и раскрываться вокруг выреза камеры. Служба не читает экран и не получает сведений о ваших действиях в других приложениях. Её можно выключить в любое время.</string>
+    <string name="wrap_gain_title">Что это даёт</string>
+    <string name="wrap_cost_title">Что нужно знать заранее</string>
+    <string name="wrap_on">Понятно, открыть специальные возможности</string>
+    <string name="wrap_off">Выключить</string>
+    <string-array name="wrap_gain">
+        <item>Карточка вырастает из выреза камеры, перекрывает строку состояния и раскрывается оттуда.</item>
+        <item>Без этого карточка тоже работает, но появляется чуть ниже строки состояния.</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>Используется служба специальных возможностей. Android показывает для всех таких служб одно и то же строгое предупреждение, в том числе о том, что служба может управлять устройством.</item>
+        <item>Эта служба не запрашивает чтение экрана и сведения о ваших действиях в других приложениях. Она нужна только для показа карточки, а код открыт.</item>
+        <item>Некоторые банковские, платёжные и игровые приложения предупреждают или не запускаются, пока включена любая служба специальных возможностей.</item>
+        <item>Если переключатель недоступен, откройте сведения о приложении LinkSweeper, нажмите меню вверху и разрешите ограниченные настройки.</item>
+        <item>Дополнительная защита в Android 17 выключает такие службы.</item>
+        <item>По умолчанию выключено, решать вам. Выключить можно здесь или в настройках системы в любое время.</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="one">%d метка</item>
+        <item quantity="few">%d метки</item>
+        <item quantity="many">%d меток</item>
+        <item quantity="other">%d метки</item>
+    </plurals>
+    <string name="app_icon">Значок приложения</string>
+    <string name="app_icon_text">Значок меняется на главном экране и в списке приложений. Это может занять несколько секунд.</string>
+    <string name="app_icon_ask">Использовать этот значок? Старый может исчезнуть с главного экрана, и новый придётся поставить заново.</string>
+    <string name="app_icon_use">Использовать</string>
+    <string-array name="icon_names">
+        <item>Спираль</item>
+        <item>Два звена</item>
+        <item>Обрезанный хвост</item>
+        <item>Щит</item>
+        <item>Капля</item>
+        <item>Двойная спираль</item>
+    </string-array>
+    <string name="backdrop">Фон</string>
+    <string-array name="backdrops">
+        <item>Чистый</item>
+        <item>Яркий</item>
+    </string-array>
+    <string name="recent">Недавние</string>
+    <string name="recent_empty">Здесь появятся очищенные ссылки. Нажмите на ссылку, чтобы скопировать её снова.</string>
+    <string name="coffee">Угостить автора кофе</string>
+    <string name="coffee_soon">Скоро</string>
+    <string name="scan_camera">Сканировать QR-код камерой</string>
+    <string name="scan_album">Прочитать QR-код с картинки</string>
+    <string name="scan_text">Коды читаются на устройстве, картинки не сохраняются. Камера необязательна и запрашивается, только когда вы ею пользуетесь.</string>
+    <string name="scan_hint">Поместите QR-код в рамку</string>
+    <string name="scan_torch">Свет</string>
+    <string name="scan_denied">Без доступа к камере сканирование недоступно. Всё остальное работает, а код можно прочитать с картинки.</string>
+    <string name="scan_none">На картинке нет QR-кода</string>
+    <string name="scan_failed">Не удалось открыть камеру</string>
+    <string name="result">Результат</string>
+    <string name="result_text">Это не ссылка.</string>
+    <string name="result_code">Содержит кодовую фразу</string>
+    <string name="result_open_card">Показать слежение и скопировать</string>
+    <string name="copy_text">Скопировать содержимое</string>
+    <string name="hint_short_title">Короткая ссылка</string>
+    <string name="safe_none">В адресе ничего необычного</string>
+    <string name="safe_note">Проверяется на устройстве и только по адресу. Если ничего не найдено, это не значит, что ссылка безопасна.</string>
+    <string name="open_browser">Открыть в браузере</string>
+    <string name="open_ask">Ссылка выглядит рискованной. Всё равно открыть?</string>
+    <string name="open_anyway">Всё равно открыть</string>
+    <string name="deep">Проверить: %s</string>
+    <string name="deep_ask">%s откроется в браузере и увидит ссылку или её сайт и ваш IP-адрес. Не продолжайте, если ссылка личная.</string>
+    <string name="deep_yes">Продолжить</string>
+    <plurals name="safe_some">
+        <item quantity="one">%d замечание</item>
+        <item quantity="few">%d замечания</item>
+        <item quantity="many">%d замечаний</item>
+        <item quantity="other">%d замечания</item>
+    </plurals>
+    <string-array name="hints">
+        <item formatted="false">Известно, что %s записывает IP-адрес и устройство тех, кто открывает ссылку.</item>
+        <item formatted="false">Имя похоже на %s, но это другой адрес.</item>
+        <item formatted="false">В адресе %s смешаны буквы разных алфавитов. Так часто подделывают сайты.</item>
+        <item formatted="false">Перед знаком @ есть текст. Настоящий сайт: %s.</item>
+        <item formatted="false">Ссылка скачивает файл, который можно установить: %s</item>
+        <item formatted="false">Вместо имени в адресе число (%s).</item>
+        <item formatted="false">%s — короткая ссылка. Куда она ведёт, не видно.</item>
+        <item formatted="false">Соединение не зашифровано (http).</item>
+    </string-array>
+    <string name="by_platform">По платформам</string>
+    <string name="colour_hint">Нажмите на платформу, чтобы изменить её цвет.</string>
+    <string-array name="colour_names">
+        <item>Синий</item>
+        <item>Оранжевый</item>
+        <item>Бирюзовый</item>
+        <item>Жёлтый</item>
+        <item>Розовый</item>
+        <item>Зелёный</item>
+        <item>Фиолетовый</item>
+        <item>Красный</item>
+    </string-array>
+    <string name="clip_after">Убирать скопированные здесь ссылки из буфера</string>
+    <string-array name="clip_times">
+        <item>Выкл.</item>
+        <item>1 минута</item>
+        <item>5 минут</item>
+    </string-array>
+    <string name="clip_text">Многие приложения читают буфер обмена при открытии. Удаляется только то, что поместил туда LinkSweeper; если вы успели скопировать другое, оно останется. История буфера в клавиатуре хранится отдельно и не затрагивается.</string>
+    <string name="clip_now">Очистить буфер обмена сейчас</string>
+    <string name="clip_done">Буфер обмена очищен</string>
+    <plurals name="pop_clear">
+        <item quantity="one">Очистить буфер примерно через %d минуту</item>
+        <item quantity="few">Очистить буфер примерно через %d минуты</item>
+        <item quantity="many">Очистить буфер примерно через %d минут</item>
+        <item quantity="other">Очистить буфер примерно через %d минуты</item>
+    </plurals>
+    <string name="pop_from">из %s</string>
+    <string name="code_text">Падающие слова — названия настоящих параметров слежения. Шторм останавливается в режиме экономии заряда и при выключенной анимации системы.</string>
+    <string name="risk_logger">Осторожно: запись IP</string>
+    <string name="risk_fake">Осторожно: возможна подделка</string>
+    <string name="risk_short">Осторожно</string>
+    <string name="risk_sub">Слежения нет, но адрес подозрительный</string>
+    <string name="risk_look">Смотреть</string>
+    <string name="risk_site">На самом деле ссылка ведёт на</string>
+    <string name="risk_advice">Не вводите там пароли, коды и платёжные данные. Вывод сделан только по адресу и может быть ошибочным.</string>
+    <string name="risk_trust">С сайтом всё в порядке, больше не предупреждать</string>
+    <string name="trusted">Сайты без предупреждений</string>
+    <string name="trusted_ask">Снова предупреждать об этих сайтах?</string>
+    <string name="trusted_reset">Предупреждать</string>
+    <string name="bang">Выбрать слова</string>
+    <string name="bang_menu">Выбрать слова</string>
+    <string name="bang_empty">Нет текста для разбора. Сначала скопируйте его или выделите в любом приложении и нажмите «Выбрать слова».</string>
+    <string name="bang_hint">Нажимайте на слова или проведите по нескольким</string>
+    <string name="bang_all">Выбрать все</string>
+    <string name="bang_none">Сбросить</string>
+    <string name="bang_copied">Скопировано</string>
+    <string name="bang_long">Длинный текст: показаны первые части, %d</string>
+    <string-array name="bang_modes">
+        <item>Слова</item>
+        <item>Символы</item>
+    </string-array>
+    <string name="haptics">Виброотклик</string>
+    <string name="haptics_text">Зависит от вибрации при касании в настройках системы: если она выключена, здесь тоже ничего не вибрирует.</string>
+    <string-array name="haptic_levels">
+        <item>Выкл.</item>
+        <item>Слабый</item>
+        <item>Средний</item>
+        <item>Сильный</item>
+    </string-array>
+    <string name="gravity_text">За каждую очищенную сегодня ссылку падает кубик со значком приложения. Наклоняйте, поворачивайте или встряхивайте телефон, и кубики последуют за ним. Датчик движения читается, только пока открыт этот экран, и ничего не сохраняется. При экономии заряда и выключенной анимации системы кубики неподвижны.</string>
+    <string name="sweeper_text">При открытии приложения за каждую очищенную сегодня ссылку падает кубик, и приходит Чистильщик с пылесосом. Некоторые надписи в этом стиле живее; предупреждения и тексты о конфиденциальности не меняются. При экономии заряда и выключенной анимации системы всё неподвижно.\n\nЕсли для карточки выбран «Остров», Чистильщик висит на верёвке у камеры и рассказывает, что нашёл. Он качается вместе с телефоном, и его можно подтолкнуть. Датчик движения читается, только пока он на экране, и ничего не сохраняется. Предупреждения показываются обычной карточкой.</string>
+    <string name="sweep_none">Сегодня пока чисто</string>
+    <string name="fun_master_on">Чистильщик на обходе</string>
+    <string name="fun_master_off">Смена окончена, буфер обмена не читается</string>
+    <string name="fun_stats_today">Хвостов убрано сегодня</string>
+    <string name="fun_history">Убрано</string>
+    <string name="fun_recent_empty">На полу ни пылинки. Здесь появятся очищенные ссылки; нажмите, чтобы скопировать снова.</string>
+    <string name="fun_copied">Убрано и скопировано</string>
+    <string name="fun_copy_clean">Убрать и скопировать</string>
+    <string name="fun_leave">Пусть живёт</string>
+    <string name="fun_pop_after">После уборки</string>
+    <plurals name="fun_pop_found">
+        <item quantity="one">Пойман %d хвостик</item>
+        <item quantity="few">Поймано %d хвостика</item>
+        <item quantity="many">Поймано %d хвостиков</item>
+        <item quantity="other">Поймано %d хвостика</item>
+    </plurals>
+    <plurals name="sweep_done">
+        <item quantity="one">Готово! Сегодня убрана %d ссылка</item>
+        <item quantity="few">Готово! Сегодня убраны %d ссылки</item>
+        <item quantity="many">Готово! Сегодня убрано %d ссылок</item>
+        <item quantity="other">Готово! Сегодня убрано %d ссылки</item>
+    </plurals>
+    <string name="glow">Цвет экрана</string>
+    <string-array name="glows">
+        <item>Зелёный</item>
+        <item>Янтарный</item>
+        <item>Холодный белый</item>
+    </string-array>
+    <string name="back_title">Проверка работы в фоне</string>
+    <string name="back_good">В порядке</string>
+    <string name="back_bad">Нет</string>
+    <string name="back_look">Взгляните</string>
+    <string name="back_missing">Не хватает: %d</string>
+    <string name="back_doubtful">Проверить: %d</string>
+    <string name="back_text">Что нужно LinkSweeper, чтобы замечать копирование, и что может ему помешать. Эта страница только показывает и ничего не меняет.</string>
+    <string name="back_need">Необходимо</string>
+    <string name="back_more">Может помешать</string>
+    <string name="back_know">Полезно знать</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">Запущен.</string>
+    <string name="back_grant">Разрешение Shizuku</string>
+    <string name="back_grant_ok">Есть.</string>
+    <string name="back_listen">Слежение за буфером</string>
+    <string name="back_listen_ok">Подключено и ждёт следующего копирования.</string>
+    <string name="back_overlay">Показ поверх других приложений</string>
+    <string name="back_overlay_ok">Разрешён, карточка может появляться.</string>
+    <string name="back_limit">Работа в фоне</string>
+    <string name="back_limit_ok">Система не ограничивает приложение.</string>
+    <string name="back_limit_on">Система ограничивает приложение в фоне, поэтому карточка может опоздать или не появиться. Разрешите работу в фоне в разделе батареи в настройках приложения.</string>
+    <string name="back_battery">Оптимизация батареи</string>
+    <string name="back_battery_ok">Не применяется, задачи по расписанию выполняются вовремя.</string>
+    <string name="back_battery_on">Применяется, это обычная настройка. Карточка, как правило, работает, но обновление правил может опаздывать. Если заметите задержки, выберите «Без ограничений» в разделе батареи в настройках приложения.</string>
+    <string name="back_stops">Принудительная остановка</string>
+    <string name="back_stops_ok">Ни разу за последние 7 дней, насколько помнит система.</string>
+    <string name="back_stops_on">Остановок за последние 7 дней: %1$d, последняя %2$s. Пока работает слежение, карточка появится при следующем копировании, но очистка буфера по времени и плановые обновления правил каждый раз отменяются до нового запуска приложения.</string>
+    <string name="back_brevent">Установлен Brevent, он может так останавливать приложения. Если это не входило в ваши планы, разрешите в нём LinkSweeper и Shizuku.</string>
+    <string name="back_open">Открыть настройки приложения</string>
+    <string-array name="back_notes">
+        <item>После перезагрузки телефона Shizuku, возможно, придётся запустить заново. Как это сделать, показано в самом Shizuku.</item>
+        <item>На некоторых телефонах есть отдельный список автозапуска или фоновых приложений в настройках или приложении безопасности. Прочитать его не может ни одно приложение, поэтому проверьте сами, что LinkSweeper и Shizuku разрешены.</item>
+        <item>Программы очистки и заморозки могут останавливать оба приложения. Добавьте их в исключения.</item>
+    </string-array>
+    <string name="wishes">Пожелания</string>
+    <string name="wishes_text">Посмотрите, чего хотят другие, или добавьте своё пожелание. Список загружается с GitHub только по нажатию кнопки; GitHub при этом видит ваш IP-адрес. Голосование и добавление открываются в браузере и требуют учётной записи GitHub. Чтобы проголосовать, поставьте палец вверх под первой записью.</string>
+    <string name="wishes_load">Загрузить рейтинг</string>
+    <string name="wishes_again">Загрузить снова</string>
+    <string name="wishes_loading">Загрузка…</string>
+    <string name="wishes_new">Добавить пожелание</string>
+    <string name="wishes_none">Пожеланий пока нет</string>
+    <string name="wishes_failed">Не удалось загрузить список. Повторите через минуту.</string>
+    <string name="wishes_local">Включён локальный режим, рейтинг загрузить нельзя.</string>
+    <string name="up_plain">Правила</string>
+    <string name="up_due">Обновить</string>
+    <string name="up_news">Что нового</string>
+    <string name="up_running">Обновление…</string>
+    <string name="backup">Резервная копия</string>
+    <string name="backup_save">Сохранить копию</string>
+    <string name="backup_save_text">Настройки, свои правила, источники правил, исключённые приложения, доверенные сайты и статистика сохраняются в один файл. Место выбираете вы. Приложение никуда его не отправляет.</string>
+    <string name="backup_history">Включить историю</string>
+    <string name="backup_history_text">В истории есть очищенные вами ссылки. Файл не зашифрован, его прочитает любой, кто его получит.</string>
+    <string name="backup_restore">Восстановить</string>
+    <string name="backup_restore_text">Выберите файл копии. Вы увидите его содержимое до любых изменений.</string>
+    <string name="backup_pick">Выбрать файл</string>
+    <string name="backup_undo">Отменить последнее восстановление</string>
+    <string name="backup_undo_ask">Вернуть всё как было до последнего восстановления? Изменения, сделанные после него, пропадут.</string>
+    <string name="backup_undone">Восстановление отменено</string>
+    <string name="backup_not">В копию не входят согласие, разрешения, значок приложения и язык: на каждом телефоне они свои. Загруженные правила тоже не входят; после восстановления нажмите «Обновить». Если локальный режим включён, он останется включённым.</string>
+    <string name="backup_saved">Копия сохранена и проверена</string>
+    <string name="backup_failed">Не удалось сохранить копию. Попробуйте другую папку.</string>
+    <string name="backup_unreadable">Это не подходящий файл копии. Ничего не изменено.</string>
+    <string name="backup_newer">Копия создана более новой версией приложения. Сначала обновите приложение. Ничего не изменено.</string>
+    <string name="backup_restore_ask">Восстановить эту копию?</string>
+    <string name="backup_from">Сохранено: %1$s</string>
+    <string name="backup_none">не включено</string>
+    <string name="backup_replace">Текущие настройки, правила и статистика будут заменены. Отменить это можно в течение 24 часов.</string>
+    <string name="backup_restored">Копия восстановлена</string>
+    <string name="colon">": "</string>
+    <string name="stats_total">Всего удалено меток</string>
+    <string name="xmas_master_on">Санта на дежурстве</string>
+    <string name="xmas_master_off">Санта отдыхает, буфер обмена не читается</string>
+    <string name="xmas_stats_today">Хвостов собрано сегодня</string>
+    <string name="xmas_history">В мешке</string>
+    <string name="xmas_recent_empty">Мешок пока пуст. Здесь появятся очищенные ссылки; нажмите, чтобы скопировать снова.</string>
+    <string name="xmas_copied">Упаковано и скопировано</string>
+    <string name="xmas_copy_clean">Очистить и скопировать</string>
+    <string name="xmas_leave">Оставить</string>
+    <string name="xmas_pop_after">Чистая ссылка</string>
+    <string name="xmas_none">Мешок пока пуст</string>
+    <string name="xmas_text">При открытии приложения за каждую очищенную сегодня ссылку падает кубик, и Санта собирает их в сани. Некоторые надписи в этом стиле живее; предупреждения и тексты о конфиденциальности не меняются. При экономии заряда и выключенной анимации системы всё неподвижно.\n\nЕсли для карточки выбран «Остров», вырез камеры становится дымоходом: Санта вылезает сапогами вперёд, качается на гирлянде и рассказывает, что нашёл. Датчик движения читается, только пока он на экране, и ничего не сохраняется. Предупреждения показываются обычной карточкой.</string>
+    <plurals name="xmas_pop_found">
+        <item quantity="one">Найден %d хвостик</item>
+        <item quantity="few">Найдено %d хвостика</item>
+        <item quantity="many">Найдено %d хвостиков</item>
+        <item quantity="other">Найдено %d хвостика</item>
+    </plurals>
+    <plurals name="xmas_done">
+        <item quantity="one">Сегодня в мешке %d ссылка</item>
+        <item quantity="few">Сегодня в мешке %d ссылки</item>
+        <item quantity="many">Сегодня в мешке %d ссылок</item>
+        <item quantity="other">Сегодня в мешке %d ссылки</item>
+    </plurals>
+    <string name="cover">Поддерживаемые платформы</string>
+    <string name="cover_text">Список строится по действующим правилам и меняется с каждым обновлением. На остальных сайтах всё равно удаляются общие параметры, например utm_source.</string>
+    <string name="cover_find">Поиск, например YouTube</string>
+    <string name="cover_count">Платформ и сайтов: %1$d\nПравила: %2$s</string>
+    <string name="cover_own">Свои правила</string>
+    <string name="cover_other">Другие сайты</string>
+    <string name="cover_hops">Перенаправления, которые можно развернуть</string>
+    <string name="cover_from_own">Своё правило</string>
+    <string name="cover_from_hop">Находит настоящий адрес</string>
+    <string name="cover_fresh">Только что обновлено</string>
+    <string name="cover_from_n">%1$s, шаблонов: %2$d</string>
+    <string name="share_out">Поделиться моими правилами</string>
+    <string name="share_in">Добавить чужие правила</string>
+    <string name="share_out_text">Выберите, чем поделиться. Это обычный текстовый файл: только правила и введённое вами имя.</string>
+    <string name="share_in_text">Выберите файл правил или вставьте присланный текст. Вы увидите каждое правило до его применения.</string>
+    <string name="share_name">Имя для показа (необязательно)</string>
+    <string name="share_file">Сохранить в файл</string>
+    <string name="share_send">Отправить текстом</string>
+    <string name="share_paste">Вставить текст</string>
+    <string name="share_look">Посмотреть</string>
+    <string name="share_take">Применить выбранные правила</string>
+    <string name="share_from">Автор: %1$s</string>
+    <string name="share_nobody">без имени</string>
+    <string name="share_n">Правил: %1$d</string>
+    <string name="share_found">Найдено правил: %1$d</string>
+    <string name="share_unchecked">Написаны другими людьми и не проверены LinkSweeper. Эти правила могут только удалять параметры. Направить ссылку в другое место они не могут, но из-за плохого правила страница может не открыться.</string>
+    <string name="share_left">Пропущено строк, которые не являются правилами: %1$d</string>
+    <string name="share_again">У вас уже есть правила этого автора: %1$s. Они будут заменены.</string>
+    <string name="share_none">Ничего не выбрано</string>
+    <string name="share_nothing">Подходящих правил нет</string>
+    <string name="share_empty">Вы ещё не написали ни одного правила. Добавьте его на предыдущей странице.</string>
+    <string name="share_full">Слишком много. Сначала удалите часть.</string>
+    <string name="share_saved">Правила сохранены</string>
+    <string name="share_taken">Правила добавлены</string>
+    <string name="share_delete">Удалить эти правила?</string>
+    <string name="share_keep">Оставляет только %1$s</string>
+    <string name="share_remove">Удаляет %1$s</string>
+    <string name="share_all">Удаляет все параметры. Страницы могут перестать открываться.</string>
+    <string name="icons_text">У установленных приложений показан их значок, у остальных — буква. Кнопка загружает недостающие значки с DuckDuckGo и несколько с самих платформ. Они видят ваш IP-адрес, но ничего о том, что вы копируете. Затем значки хранятся на телефоне. Новые загружаются при обновлении правил и никогда при копировании ссылки.</string>
+    <string name="icons_local">Включён локальный режим, значки загрузить нельзя.</string>
+    <string name="icons_load">Загрузить значки</string>
+    <string name="icons_loading">Загрузка: %1$d / %2$d</string>
+    <string name="icons_done">Загружено значков: %1$d</string>
+    <string name="icons_failed">Не удалось загрузить значки. Проверьте подключение.</string>
+    <string name="icons_auto">Загружать значки вместе с правилами</string>
+    <string name="advanced_note">Большинству это менять не нужно. Неверное правило может сломать ссылку, а сброшенную статистику не вернуть.</string>
+    <string name="list_dot">", "</string>
+    <string name="site_does">Что происходит со ссылками</string>
+    <string name="site_all">удаляются все параметры</string>
+    <string name="site_keep">остаются только %1$s, остальное удаляется</string>
+    <string name="site_content">Ссылки на запись, видео или товар: %1$s.</string>
+    <string name="site_any">Все ссылки: %1$s.</string>
+    <string name="site_mine"> (ваше правило)</string>
+    <string name="site_listed">Удаляется по названию параметров: %1$d, список ниже.</string>
+    <string name="site_short">Короткие ссылки: %1$s. Параметры видны только после нажатия «Раскрыть».</string>
+    <string name="site_unwraps">Ссылки-перенаправления заменяются настоящим адресом.</string>
+    <string name="site_path">Слежение, записанное в самом адресе, вырезается.</string>
+    <string name="site_general">Кроме того, для всех сайтов действуют общие правила (%1$d), например utm_source.</string>
+    <string name="site_params">Удаляемые параметры</string>
+    <string name="site_params_text">* означает любой текст, ? — необязательный символ. Заголовки определены по названию и не всегда точны.</string>
+    <string name="site_seen">Удалено из ваших ссылок</string>
+    <string name="site_seen_text">По истории на этом телефоне. Пусто, если история выключена или очищена.</string>
+    <string name="site_changes">Изменения правил</string>
+    <string name="site_no_changes">Правила для этого сайта не менялись с установки приложения.</string>
+    <string name="site_own_updates">Правила, написанные для приложения, меняются с его обновлениями.</string>
+    <string name="rank_title">В среднем скрыто в одной ссылке</string>
+    <string name="rank_value">меток: %1$s</string>
+    <string name="card_make">Создать картинку</string>
+    <string name="card_title">Скрыто в моих ссылках</string>
+    <string name="card_sum">меток слежения удалено, ссылок: %1$d</string>
+    <string name="card_line">Копируйте ссылки без слежения</string>
+    <string name="card_save">Сохранить в галерею</string>
+    <string name="card_share">Поделиться</string>
+    <string name="card_saved">Сохранено в Pictures/LinkSweeper</string>
+    <string name="card_failed">Не удалось сохранить картинку</string>
+    <string name="card_text">На картинке только числа, без ссылок. Выключите платформы, которые не хотите показывать. При отправке картинка также сохраняется в галерею.</string>
+    <string-array name="card_spans">
+        <item>Сегодня</item>
+        <item>Последние 7 дней</item>
+        <item>Последние 30 дней</item>
+        <item>За всё время</item>
+    </string-array>
+    <plurals name="rank_from">
+        <item quantity="one">%d ссылка</item>
+        <item quantity="few">%d ссылки</item>
+        <item quantity="many">%d ссылок</item>
+        <item quantity="other">%d ссылки</item>
+    </plurals>
+    <string name="shell_title">Сообщение после копирования</string>
+    <string name="shell_text">Android сообщает, когда приложение читает буфер обмена. LinkSweeper читает его с правами shell, поэтому после копирования система может написать, что текст вставлен в «Shell». Это приложение проверяет ссылки, и ничего не покидает телефон.\n\nСообщение можно выключить в настройках конфиденциальности системы (в обычном Android — «Показывать доступ к буферу обмена»). Но оно исчезнет для всех приложений, и вы не увидите, когда буфер читает кто-то другой. Советуем оставить его включённым.</string>
+    <string name="item_short">Короткая ссылка</string>
+    <string name="item_redirect">Перенаправление</string>
+    <string name="item_path">Часть адреса</string>
+    <string name="shell_open">Открыть настройки конфиденциальности</string>
+    <string name="chart_look">Вид графика</string>
+    <string name="chart_time">По времени</string>
+    <string name="chart_share">По платформам</string>
+    <string-array name="chart_times">
+        <item>Столбцы</item>
+        <item>Линия</item>
+        <item>Область</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>Кольцо</item>
+        <item>Полосы</item>
+    </string-array>
+    <string name="find_link">Поиск ссылок</string>
+    <string name="filter_platform">Платформа</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_none">Ничего не найдено.</string>
+    <string name="news_title">Обновлено до %s</string>
+    <string name="news_open">Что нового</string>
+    <string name="dismiss">Скрыть</string>
+    <string name="app_check">Проверить новую версию</string>
+    <string name="app_checking">Проверка…</string>
+    <string name="app_latest">У вас последняя версия</string>
+    <string name="app_newer">Доступна версия %s</string>
+    <string name="app_failed">Не удалось проверить. Повторите позже.</string>
+    <string name="app_offline">Включён локальный режим, проверка недоступна.</string>
+    <string name="auto_title">Очищать без вопроса</string>
+    <string name="auto_text">Для включённых здесь платформ LinkSweeper сразу заменяет скопированную ссылку чистой и показывает короткое сообщение, где это можно отменить. Текст вокруг ссылки не меняется. Вопрос всё равно появится, если ссылка выглядит рискованной, короткая или очищена лишь частично.</string>
+    <string name="auto_off">Спрашивать каждый раз</string>
+    <string name="auto_undo">Отменить</string>
+    <string name="auto_undone">Исходная ссылка возвращена</string>
+    <string name="recent_title">Последние чистые ссылки</string>
+    <string name="recent_text">Добавляет плитку в быстрые настройки. Нажмите её в любом приложении, и сверху появятся пять последних чистых ссылок, которые можно скопировать снова. Показываются только ссылки из истории, а не всё, что вы копировали.</string>
+    <string name="recent_add">Добавить в быстрые настройки</string>
+    <string name="recent_how">Откройте быстрые настройки, нажмите «Изменить» и перетащите плитку «Последние чистые ссылки».</string>
+    <string name="recent_none">Чистых ссылок пока нет.</string>
+    <plurals name="auto_done">
+        <item quantity="one">Удалена %d метка</item>
+        <item quantity="few">Удалены %d метки</item>
+        <item quantity="many">Удалено %d меток</item>
+        <item quantity="other">Удалено %d метки</item>
+    </plurals>
+    <string name="pack_title">Свой персонаж</string>
+    <string name="pack_by">%1$s, рисунок: %2$s</string>
+    <string name="pack_text">Набор персонажа — это zip-файл с картинками, именем и двумя короткими фразами. Персонаж собирает кубики на главной и висит у камеры в карточке. Набор не может запускать код, выходить в сеть, менять кнопки и предупреждения. Импортируйте только картинки, которые вам можно использовать. Как сделать набор, описано на странице проекта.</string>
+    <string name="pack_import">Импортировать персонажа</string>
+    <string name="pack_replace">Импортировать другого</string>
+    <string name="pack_remove">Убрать</string>
+    <string name="pack_remove_ask">Убрать этого персонажа из приложения? Импортированный файл останется на месте.</string>
+    <string name="pack_bad">Этот набор использовать нельзя</string>
+    <string name="pack_unreadable">Не удалось прочитать файл.</string>
+    <string name="pack_done">Персонаж импортирован</string>
+    <string name="root_use">Root вместо Shizuku</string>
+    <string name="root_text">Для телефонов, на которых уже есть root. Слежение за буфером запускает ваш root-менеджер, поэтому Shizuku не нужен и его не придётся запускать после перезагрузки. Слежение сразу отказывается от root и работает с теми же правами, что и через Shizuku. Выключено, пока вы не включите; если Shizuku вас устраивает, выигрыша нет.</string>
+    <string name="root_ask">Сейчас root-менеджер спросит, можно ли LinkSweeper использовать root. С root приложение может изменить на телефоне что угодно, поэтому разрешайте, только если доверяете ему. LinkSweeper выполняет одну команду, которая запускает слежение. Отозвать разрешение можно в root-менеджере в любое время.</string>
+    <string name="root_title">Root</string>
+    <string name="root_ok">Используется только для запуска слежения.</string>
+    <string name="root_waiting">Ожидание root-менеджера…</string>
+    <string name="root_refused">В root отказано, или он недоступен. Разрешите LinkSweeper в root-менеджере и повторите либо вернитесь к Shizuku.</string>
+    <string name="root_again">Повторить</string>
+</resources>

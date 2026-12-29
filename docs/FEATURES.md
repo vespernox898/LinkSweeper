@@ -1,4 +1,4 @@
-# What LinkScrub does, and why it works that way
+# What LinkSweeper does, and why it works that way
 
 English | [简体中文](FEATURES.zh-CN.md)
 
@@ -11,7 +11,7 @@ before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=exampl
 after   https://www.youtube.com/watch?v=aaaaaaaaaaa
 ```
 
-Many share buttons add an ID to the link. Whoever runs the site can use it to tell who shared the link and who opened it. LinkScrub removes that part at the moment you copy, before you paste it anywhere.
+Many share buttons add an ID to the link. Whoever runs the site can use it to tell who shared the link and who opened it. LinkSweeper removes that part at the moment you copy, before you paste it anywhere.
 
 ## The card
 
@@ -25,7 +25,7 @@ Many share buttons add an ID to the link. Whoever runs the site can use it to te
 
 **It stays quiet otherwise.** Text without a link is ignored, and so is a link with nothing to remove, unless the address itself is dangerous.
 
-**It understands share text.** Many apps copy a whole paragraph with the link somewhere inside, sometimes without `https://`. LinkScrub finds it, and lets you take the link alone or the full text with the link cleaned.
+**It understands share text.** Many apps copy a whole paragraph with the link somewhere inside, sometimes without `https://`. LinkSweeper finds it, and lets you take the link alone or the full text with the link cleaned.
 
 **It is honest about limits.** Some parameters are needed to open the page; they are kept, and the card says so. Some passphrases hold no link at all; they are left alone, and the card says that too.
 
@@ -41,7 +41,7 @@ The app lists every supported platform with its icon and a search field. The lis
 
 ## Short links
 
-A short link hides its tracking behind a redirect, and only the platform knows where it leads. Asking means that the platform sees your IP address. So LinkScrub tells you this and asks only when you tap, once per tap.
+A short link hides its tracking behind a redirect, and only the platform knows where it leads. Asking means that the platform sees your IP address. So LinkSweeper tells you this and asks only when you tap, once per tap.
 
 ## Risky links
 
@@ -57,7 +57,7 @@ Scan with the camera or pick a picture. You see the content before anything open
 
 ## Clipboard care
 
-Many apps look at the clipboard when they open. LinkScrub can clear the links you copied from it after one or five minutes, or at once. The timer checks first that the content is still its own, so something you copied later is not lost.
+Many apps look at the clipboard when they open. LinkSweeper can clear the links you copied from it after one or five minutes, or at once. The timer checks first that the content is still its own, so something you copied later is not lost.
 
 ## Pick words
 
@@ -115,13 +115,13 @@ Small things: buttons, switches and the bar can be felt under the finger, at a s
 
 ## Consent first
 
-LinkScrub reads the clipboard in the background, which is a lot to ask. On first start it explains this and does nothing until you agree. You can decline and still look around, and you can withdraw later.
+LinkSweeper reads the clipboard in the background, which is a lot to ask. On first start it explains this and does nothing until you agree. You can decline and still look around, and you can withdraw later.
 
 ## Background check
 
-Background apps get stopped for many reasons, and the usual result is that nothing happens and nobody knows why. One page lists what LinkScrub needs, such as Shizuku and permission to show the card, and what may get in the way: background limits, battery optimisation, and how often it was stopped by force in the last seven days. Each line says what it means in practice. The page only looks. Buttons lead to the system settings, where you decide.
+Background apps get stopped for many reasons, and the usual result is that nothing happens and nobody knows why. One page lists what LinkSweeper needs, such as Shizuku and permission to show the card, and what may get in the way: background limits, battery optimisation, and how often it was stopped by force in the last seven days. Each line says what it means in practice. The page only looks. Buttons lead to the system settings, where you decide.
 
-The page also explains the notice Android may show after each copy, saying that something was pasted to “Shell”: that is the listener of LinkScrub checking for links.
+The page also explains the notice Android may show after each copy, saying that something was pasted to “Shell”: that is the listener of LinkSweeper checking for links.
 
 ## Wish list
 

@@ -11,7 +11,7 @@ public class RuleShareTest {
     }
 
     @Test public void writesWhatItReads() {
-        RuleShare.File f = RuleShare.parse("\uFEFF# LinkScrub rules\r\n# by:  小明\u202E \r\n\r\nExample.com:ref,  share_*\r\nshop.example.org: keep id\nexample.com: ref, share_*\n");
+        RuleShare.File f = RuleShare.parse("\uFEFF# LinkSweeper rules\r\n# by:  小明\u202E \r\n\r\nExample.com:ref,  share_*\r\nshop.example.org: keep id\nexample.com: ref, share_*\n");
         assertEquals("小明", f.by());
         assertEquals(2, f.rules().size());
         assertEquals(0, f.skipped());

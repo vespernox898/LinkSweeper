@@ -87,7 +87,7 @@ final class Island extends FrameLayout {
         w.gravity = Gravity.TOP | Gravity.LEFT;
         w.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
         w.setFitInsetsTypes(0);
-        w.setTitle("LinkScrub");
+        w.setTitle("LinkSweeper");
         // The system would slide the window after every resize; what is inside already moves by itself
         if (android.os.Build.VERSION.SDK_INT >= 34) { w.setCanPlayMoveAnimation(false); return w; }
         try { // same switch, not public before Android 14

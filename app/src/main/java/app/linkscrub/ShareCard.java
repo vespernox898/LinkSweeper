@@ -125,9 +125,9 @@ final class ShareCard {
     static Uri save(Context x, Bitmap b) throws IOException {
         ContentResolver r = x.getContentResolver();
         ContentValues v = new ContentValues();
-        v.put(MediaStore.Images.Media.DISPLAY_NAME, "LinkScrub-" + System.currentTimeMillis() + ".png");
+        v.put(MediaStore.Images.Media.DISPLAY_NAME, "LinkSweeper-" + System.currentTimeMillis() + ".png");
         v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
-        v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/LinkScrub");
+        v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/LinkSweeper");
         v.put(MediaStore.Images.Media.IS_PENDING, 1);
         Uri u = r.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
         if (u == null) throw new IOException("no gallery");

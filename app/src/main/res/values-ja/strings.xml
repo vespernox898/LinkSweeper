@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translated. Corrections by native speakers are welcome. -->
 <resources>
+    <string name="app_name">LinkSweeper</string>
     <string name="back">戻る</string>
     <string name="never">なし</string>
     <string name="just_now">たった今</string>
@@ -159,7 +160,7 @@
     <string name="not_now">今はしない</string>
     <string name="consent">同意</string>
     <string name="consent_off">リンクの確認はオフです</string>
-    <string name="consent_off_text">同意するまで、LinkScrub はクリップボードを読み取りません。</string>
+    <string name="consent_off_text">同意するまで、LinkSweeper はクリップボードを読み取りません。</string>
     <string name="consent_review">内容を見てオンにする</string>
     <string name="withdraw">同意を撤回</string>
     <string name="withdraw_ask">同意を撤回しますか？クリップボードの読み取りを止め、自動更新を停止します。履歴は削除するまで残ります。</string>
@@ -227,7 +228,7 @@
         <item>SMZDM</item>
     </string-array>
     <string-array name="consent_points">
-        <item>LinkScrub は、リンクとその中の追跡情報を見つけるために、コピーした内容を読み取ります（バックグラウンドでも）。確認は端末内で行い、コピーした内容はアップロードしません。</item>
+        <item>LinkSweeper は、リンクとその中の追跡情報を見つけるために、コピーした内容を読み取ります（バックグラウンドでも）。確認は端末内で行い、コピーした内容はアップロードしません。</item>
         <item>処理後のリンクと件数だけを端末内に保存します。履歴はオフにでき、どちらも消去できます。</item>
         <item>接続するのは、ルールの更新時と、短縮リンクの展開や、要望ランキング・アイコンの読み込み、新しいバージョンの確認をタップしたときだけです。</item>
         <item>追跡情報が残ることや、処理後のリンクが開けないことがあります。</item>
@@ -254,7 +255,7 @@
         <item>短縮リンクの展開、QR コードの読み取り、文章からの単語の選択、最近のリンクを出すクイック設定タイル。</item>
         <item>複数のグラフを選べる統計、検索できる履歴、共有用の画像。データは端末内だけに保存します。</item>
         <item>SHA-256 の照合と自動更新を備えた更新センター、自分のルール、他の人のルール、対応サービスの一覧。</item>
-        <item>10 種類のスタイル、自分で描けるキャラクター、6 つの言語。</item>
+        <item>10 種類のスタイル、自分で描けるキャラクター、7 つの言語。</item>
         <item>バックアップと復元、ローカルモード、Shizuku または root で起動する監視機能。</item>
     </string-array>
     <string name="tab_home">ホーム</string>
@@ -284,8 +285,8 @@
     <string name="master_wait">まだ接続していません</string>
     <string name="last_check">前回の確認 %s</string>
     <string name="wrap">カメラ穴を包む</string>
-    <string name="wrap_label">LinkScrub：ステータスバーの上に表示</string>
-    <string name="wrap_service">LinkScrub のポップアップをステータスバーの上に表示し、カメラ穴から広げられるようにします。画面の内容は読み取らず、他のアプリでの操作も受け取りません。いつでもオフにできます。</string>
+    <string name="wrap_label">LinkSweeper：ステータスバーの上に表示</string>
+    <string name="wrap_service">LinkSweeper のポップアップをステータスバーの上に表示し、カメラ穴から広げられるようにします。画面の内容は読み取らず、他のアプリでの操作も受け取りません。いつでもオフにできます。</string>
     <string name="wrap_gain_title">できること</string>
     <string name="wrap_cost_title">オンにする前に</string>
     <string name="wrap_on">理解しました。ユーザー補助の設定を開く</string>
@@ -298,7 +299,7 @@
         <item>ユーザー補助サービスを使います。Android はすべてのユーザー補助サービスに、端末を操作できるという同じ強い警告を表示します。</item>
         <item>このサービスは画面の読み取りも、他のアプリでの操作の受信も要求していません。ポップアップの表示だけに使い、コードは公開されています。</item>
         <item>銀行、決済、ゲームのアプリには、ユーザー補助サービスがオンだと警告を出すものや動かないものがあります。</item>
-        <item>スイッチが灰色の場合は、LinkScrub のアプリ情報を開き、右上のメニューから制限付き設定を許可してください。</item>
+        <item>スイッチが灰色の場合は、LinkSweeper のアプリ情報を開き、右上のメニューから制限付き設定を許可してください。</item>
         <item>Android 17 の高度な保護機能は、この種のサービスをオフにします。</item>
         <item>初期設定はオフです。使うかどうかはあなたが決め、ここかシステム設定でいつでもオフにできます。</item>
     </string-array>
@@ -380,7 +381,7 @@
         <item>1 分後</item>
         <item>5 分後</item>
     </string-array>
-    <string name="clip_text">多くのアプリは開いたときにクリップボードを読み取ります。消去するのは LinkScrub が入れた内容だけで、その後に別のものをコピーした場合はそのまま残ります。キーボードが保存する履歴は消去できません。</string>
+    <string name="clip_text">多くのアプリは開いたときにクリップボードを読み取ります。消去するのは LinkSweeper が入れた内容だけで、その後に別のものをコピーした場合はそのまま残ります。キーボードが保存する履歴は消去できません。</string>
     <string name="clip_now">クリップボードを今すぐ消去</string>
     <string name="clip_done">クリップボードを消去しました</string>
     <plurals name="pop_clear">
@@ -470,11 +471,11 @@
     <string name="back_stops">強制停止</string>
     <string name="back_stops_ok">システムに残る記録では、過去 7 日間に強制停止されていません。</string>
     <string name="back_stops_on">過去 7 日間に %1$d 回強制停止されました。最後は %2$s です。監視が動いていれば次のコピーでカードは表示されますが、停止のたびに、クリップボードの自動消去とルールの自動更新は、アプリが再び起動するまで取り消されます。</string>
-    <string name="back_brevent">Brevent がインストールされており、このようにアプリを停止できます。意図しない場合は、Brevent で LinkScrub と Shizuku を許可してください。</string>
+    <string name="back_brevent">Brevent がインストールされており、このようにアプリを停止できます。意図しない場合は、Brevent で LinkSweeper と Shizuku を許可してください。</string>
     <string name="back_open">アプリ設定を開く</string>
     <string-array name="back_notes">
         <item>端末の再起動後は、Shizuku を起動し直す必要がある場合があります。手順は Shizuku のアプリ内にあります。</item>
-        <item>一部の端末では、設定やセキュリティアプリに自動起動やバックグラウンドの一覧があります。アプリからは読み取れないため、LinkScrub と Shizuku が許可されているか確認してください。</item>
+        <item>一部の端末では、設定やセキュリティアプリに自動起動やバックグラウンドの一覧があります。アプリからは読み取れないため、LinkSweeper と Shizuku が許可されているか確認してください。</item>
         <item>掃除や凍結を行うツールは両方のアプリを停止することがあります。例外に追加してください。</item>
     </string-array>
     <string name="wishes">要望リスト</string>
@@ -555,7 +556,7 @@
     <string name="share_nobody">名前なし</string>
     <string name="share_n">%1$d 件</string>
     <string name="share_found">%1$d 件のルール</string>
-    <string name="share_unchecked">他の人が書いたもので、LinkScrub は確認していません。パラメータを取り除くだけで、別の場所へ誘導することはできませんが、誤ったルールではページが開かなくなることがあります。</string>
+    <string name="share_unchecked">他の人が書いたもので、LinkSweeper は確認していません。パラメータを取り除くだけで、別の場所へ誘導することはできませんが、誤ったルールではページが開かなくなることがあります。</string>
     <string name="share_left">有効なルールではないため除いた行：%1$d</string>
     <string name="share_again">%1$s のルールは置き換えられます。</string>
     <string name="share_none">何も選ばれていません</string>
@@ -603,7 +604,7 @@
     <string name="card_line">リンクをコピー、追跡は削除</string>
     <string name="card_save">写真に保存</string>
     <string name="card_share">共有</string>
-    <string name="card_saved">写真の LinkScrub フォルダに保存しました</string>
+    <string name="card_saved">写真の LinkSweeper フォルダに保存しました</string>
     <string name="card_failed">画像を保存できませんでした</string>
     <string name="card_text">画像に載るのは件数だけで、リンクは載りません。見せたくないサービスは下でオフにできます。共有すると写真にも保存されます。</string>
     <string-array name="card_spans">
@@ -614,7 +615,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="other">リンク %d 件</item></plurals>
     <string name="shell_title">コピーのたびに出るシステムの通知</string>
-    <string name="shell_text">アプリがクリップボードを読み取ると、Android が知らせます。LinkScrub の監視機能は shell 権限で読み取るため、コピーのあとに「Shell」に貼り付けたという通知が出ることがあります。これはこのアプリがリンクを調べているもので、内容は端末の外に出ません。\n\n通知はシステムのプライバシー設定でオフにできます。ただし、すべてのアプリの通知が消え、ほかのアプリが読み取ったときもわからなくなります。オンのままにすることをおすすめします。</string>
+    <string name="shell_text">アプリがクリップボードを読み取ると、Android が知らせます。LinkSweeper の監視機能は shell 権限で読み取るため、コピーのあとに「Shell」に貼り付けたという通知が出ることがあります。これはこのアプリがリンクを調べているもので、内容は端末の外に出ません。\n\n通知はシステムのプライバシー設定でオフにできます。ただし、すべてのアプリの通知が消え、ほかのアプリが読み取ったときもわからなくなります。オンのままにすることをおすすめします。</string>
     <string name="item_short">短縮リンク</string>
     <string name="item_redirect">転送用アドレス</string>
     <string name="item_path">アドレスの一部</string>
@@ -667,10 +668,10 @@
     <string name="pack_done">キャラクターを読み込みました</string>
     <string name="root_use">Shizuku の代わりに root を使う</string>
     <string name="root_text">すでに root 化した端末向けです。root 管理アプリがクリップボードの監視を起動するので、Shizuku は不要になり、再起動のたびに起動し直す必要もありません。監視プロセスは起動後すぐに root を手放し、その後の権限は Shizuku の場合と同じです。初期設定はオフです。Shizuku で問題なく動いていれば、オンにする必要はありません。</string>
-    <string name="root_ask">このあと root 管理アプリが、LinkScrub に root を許可するか確認します。root があればアプリは端末のすべてを変更できるため、このアプリを信頼できる場合だけ許可してください。LinkScrub は監視を起動するコマンド 1 つにだけ使います。許可は root 管理アプリでいつでも取り消せます。</string>
+    <string name="root_ask">このあと root 管理アプリが、LinkSweeper に root を許可するか確認します。root があればアプリは端末のすべてを変更できるため、このアプリを信頼できる場合だけ許可してください。LinkSweeper は監視を起動するコマンド 1 つにだけ使います。許可は root 管理アプリでいつでも取り消せます。</string>
     <string name="root_title">root 権限</string>
     <string name="root_ok">監視の起動にだけ使います。</string>
     <string name="root_waiting">root 管理アプリの応答を待っています…</string>
-    <string name="root_refused">root が拒否されたか、利用できません。root 管理アプリで LinkScrub を許可してもう一度試すか、Shizuku に戻してください。</string>
+    <string name="root_refused">root が拒否されたか、利用できません。root 管理アプリで LinkSweeper を許可してもう一度試すか、Shizuku に戻してください。</string>
     <string name="root_again">もう一度試す</string>
 </resources>

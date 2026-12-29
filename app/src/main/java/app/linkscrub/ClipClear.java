@@ -34,7 +34,7 @@ final class ClipClear {
         if (app.daemon == null) { if (app.store.root()) app.connectRoot(true); else app.connect(); }
         app.main.postDelayed(() -> app.work.execute(() -> {
             try { if (app.store.clearAfter() > 0 && app.daemon != null && app.daemon.isOurs()) now(app); }
-            catch (Exception e) { android.util.Log.w("LinkScrub", "clipboard not cleared: " + e.getClass().getSimpleName()); }
+            catch (Exception e) { android.util.Log.w("LinkSweeper", "clipboard not cleared: " + e.getClass().getSimpleName()); }
             if (done != null) done.run();
         }), app.daemon == null ? 2_000 : 0);
     }

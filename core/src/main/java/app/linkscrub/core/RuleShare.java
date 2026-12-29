@@ -17,7 +17,7 @@ import org.json.JSONObject;
  */
 public final class RuleShare {
     public static final int MOST_RULES = 500, MOST_TEXT = 200_000, MOST_GROUPS = 50;
-    private static final String HEAD = "# LinkScrub rules", BY = "# by: ";
+    private static final String HEAD = "# LinkSweeper rules", BY = "# by: ";
     private static final Pattern HOST = Pattern.compile("(?=.{4,253}$)[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]*[\\p{L}\\p{N}])?(?:\\.[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]*[\\p{L}\\p{N}])?)+");
     /** Endings under which anyone can have a site; a rule for one of them would hit thousands. */
     private static final Pattern ENDING = Pattern.compile("(?:co|com|net|org|gov|edu|ac|or|ne|go)\\.[a-z]{2}");

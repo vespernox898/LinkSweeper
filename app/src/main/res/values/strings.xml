@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">LinkScrub</string>
+    <string name="app_name">LinkSweeper</string>
     <string name="back">Back</string>
     <string name="never">Never</string>
     <string name="just_now">Just now</string>
@@ -25,8 +25,8 @@
     <string name="net_done">Connected once</string>
     <string name="net_updating">Updating rules…</string>
     <string name="setup_title">Finish setup</string>
-    <string name="setup_no_shizuku">Shizuku is not running. LinkScrub needs it to notice when you copy something. Start Shizuku, then come back.</string>
-    <string name="setup_shizuku">Allow Shizuku access so LinkScrub can notice when you copy a link.</string>
+    <string name="setup_no_shizuku">Shizuku is not running. LinkSweeper needs it to notice when you copy something. Start Shizuku, then come back.</string>
+    <string name="setup_shizuku">Allow Shizuku access so LinkSweeper can notice when you copy a link.</string>
     <string name="allow_shizuku">Allow Shizuku</string>
     <string name="setup_connecting">Starting the clipboard listener…</string>
     <string name="setup_overlay">Allow display over other apps so the card can appear after you copy.</string>
@@ -192,7 +192,7 @@
         <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
         <item>The listener runs with shell rights, started by Shizuku or, if you choose so, by your root manager, and passes on only text that contains a link or a passphrase.</item>
         <item>The clipboard changes only when you tap, or for the platforms you set to be cleaned without asking.</item>
-        <item>LinkScrub connects in six cases: you tap Update or add a source, you check for a new version of the app, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. A rule update also fetches platform icons, always for the whole public list and never because of a link you copied; you can switch that off. Local mode blocks all six.</item>
+        <item>LinkSweeper connects in six cases: you tap Update or add a source, you check for a new version of the app, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. A rule update also fetches platform icons, always for the whole public list and never because of a link you copied; you can switch that off. Local mode blocks all six.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app; a backup file exists only if you save one yourself.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
@@ -234,14 +234,14 @@
     <string name="not_now">Not now</string>
     <string name="consent">Consent</string>
     <string name="consent_off">Link checking is off</string>
-    <string name="consent_off_text">LinkScrub does not read the clipboard until you agree.</string>
+    <string name="consent_off_text">LinkSweeper does not read the clipboard until you agree.</string>
     <string name="consent_review">Review and turn on</string>
     <string name="withdraw">Withdraw</string>
-    <string name="withdraw_ask">Withdraw consent? LinkScrub stops reading the clipboard and pauses scheduled updates. Your history stays until you delete it.</string>
+    <string name="withdraw_ask">Withdraw consent? LinkSweeper stops reading the clipboard and pauses scheduled updates. Your history stays until you delete it.</string>
     <string name="paused_consent">Paused: not turned on</string>
     <string name="disclaimer">Disclaimer</string>
     <string-array name="consent_points">
-        <item>LinkScrub reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
+        <item>LinkSweeper reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
         <item>Only cleaned links and counts are kept, on this device. You can turn the history off and clear both.</item>
         <item>It connects to the internet only to update rules, or when you tap to look up a short link, load the wish list, load platform icons or check for a new version.</item>
         <item>Some tracking may remain, and a cleaned link may not open.</item>
@@ -270,6 +270,7 @@
         <item>ja</item>
         <item>ko</item>
         <item>es</item>
+        <item>ru</item>
     </string-array>
     <string-array name="language_names" translatable="false">
         <item></item>
@@ -279,6 +280,7 @@
         <item>日本語</item>
         <item>한국어</item>
         <item>Español</item>
+        <item>Русский</item>
     </string-array>
     <string name="changelog">What is new</string>
     <string name="first_version">First version</string>
@@ -288,7 +290,7 @@
         <item>Short link lookup, QR codes, picking words from text, and a quick settings tile for recent clean links.</item>
         <item>Statistics with several chart styles, a searchable history, and a picture to share. All of it stays on this device.</item>
         <item>Update center with SHA-256 checks and scheduled updates, own rules, rules from others, and a list of supported platforms.</item>
-        <item>Ten looks, characters you can draw yourself, and six languages.</item>
+        <item>Ten looks, characters you can draw yourself, and seven languages.</item>
         <item>Backup and restore, local mode, and a listener started by Shizuku or root.</item>
     </string-array>
     <string name="tab_home">Home</string>
@@ -318,8 +320,8 @@
     <string name="master_wait">Not connected yet</string>
     <string name="last_check">last check %s</string>
     <string name="wrap">Grow around the camera hole</string>
-    <string name="wrap_label">LinkScrub: popup over the status bar</string>
-    <string name="wrap_service">Lets the LinkScrub popup cover the status bar so it can grow around the camera hole. It does not read the screen and does not receive what you do in other apps. You can turn it off at any time.</string>
+    <string name="wrap_label">LinkSweeper: popup over the status bar</string>
+    <string name="wrap_service">Lets the LinkSweeper popup cover the status bar so it can grow around the camera hole. It does not read the screen and does not receive what you do in other apps. You can turn it off at any time.</string>
     <string name="wrap_gain_title">What you get</string>
     <string name="wrap_cost_title">What to know first</string>
     <string name="wrap_on">I understand, open accessibility settings</string>
@@ -332,7 +334,7 @@
         <item>This uses an accessibility service. Android shows the same strong warning for every such service, including that it can control the device.</item>
         <item>This one has not asked to read the screen or to receive what you do in other apps. It is only used to show the popup, and the code is open.</item>
         <item>Some banking, payment and game apps warn or refuse to run while any accessibility service is on.</item>
-        <item>If the switch is greyed out, open the app info of LinkScrub, tap the menu at the top and allow restricted settings.</item>
+        <item>If the switch is greyed out, open the app info of LinkSweeper, tap the menu at the top and allow restricted settings.</item>
         <item>Advanced Protection in Android 17 turns services like this off.</item>
         <item>It is off by default and it is your choice. You can turn it off here or in the system settings at any time.</item>
     </string-array>
@@ -416,7 +418,7 @@
         <item>1 minute</item>
         <item>5 minutes</item>
     </string-array>
-    <string name="clip_text">Many apps read the clipboard when you open them. Only what LinkScrub put there is cleared; if you copied something else since, it stays. The history kept by your keyboard is separate and is not touched.</string>
+    <string name="clip_text">Many apps read the clipboard when you open them. Only what LinkSweeper put there is cleared; if you copied something else since, it stays. The history kept by your keyboard is separate and is not touched.</string>
     <string name="clip_now">Clear the clipboard now</string>
     <string name="clip_done">Clipboard cleared</string>
     <plurals name="pop_clear">
@@ -488,7 +490,7 @@
     <string name="back_look">Have a look</string>
     <string name="back_missing">%d missing</string>
     <string name="back_doubtful">%d to look at</string>
-    <string name="back_text">What LinkScrub needs to notice a copy, and what may stop it later. This page only looks; it changes nothing.</string>
+    <string name="back_text">What LinkSweeper needs to notice a copy, and what may stop it later. This page only looks; it changes nothing.</string>
     <string name="back_need">Needed</string>
     <string name="back_more">May get in the way</string>
     <string name="back_know">Good to know</string>
@@ -509,11 +511,11 @@
     <string name="back_stops">Stopped by force</string>
     <string name="back_stops_ok">Not once in the last 7 days, as far as the system remembers.</string>
     <string name="back_stops_on">Times stopped in the last 7 days: %1$d, last on %2$s. The card still opens at the next copy while the listener runs, but timed clearing of the clipboard and scheduled rule updates are cancelled each time, until the app starts again.</string>
-    <string name="back_brevent">Brevent is installed and can stop apps in this way. If you did not intend this, allow LinkScrub and Shizuku in Brevent.</string>
+    <string name="back_brevent">Brevent is installed and can stop apps in this way. If you did not intend this, allow LinkSweeper and Shizuku in Brevent.</string>
     <string name="back_open">Open app settings</string>
     <string-array name="back_notes">
         <item>After a restart of the phone, Shizuku may have to be started again. Its own app shows how.</item>
-        <item>Some phones have an extra list for auto-start or background apps in their settings or security app. No app can read these lists, so please check there that LinkScrub and Shizuku are allowed.</item>
+        <item>Some phones have an extra list for auto-start or background apps in their settings or security app. No app can read these lists, so please check there that LinkSweeper and Shizuku are allowed.</item>
         <item>Cleaner and app freezing tools can stop both apps. Add them to the list of exceptions.</item>
     </string-array>
     <string name="wishes">Wish list</string>
@@ -596,7 +598,7 @@
     <string name="share_nobody">someone unnamed</string>
     <string name="share_n">Rules: %1$d</string>
     <string name="share_found">Rules found: %1$d</string>
-    <string name="share_unchecked">Written by other people and not checked by LinkScrub. These rules can only remove parameters. They cannot send a link elsewhere, but a bad rule may stop a page from opening.</string>
+    <string name="share_unchecked">Written by other people and not checked by LinkSweeper. These rules can only remove parameters. They cannot send a link elsewhere, but a bad rule may stop a page from opening.</string>
     <string name="share_left">Lines left out because they are not valid rules: %1$d</string>
     <string name="share_again">You already have rules from %1$s. They will be replaced.</string>
     <string name="share_none">Nothing is chosen</string>
@@ -644,7 +646,7 @@
     <string name="card_line">Copy a link, drop the tracking</string>
     <string name="card_save">Save to gallery</string>
     <string name="card_share">Share</string>
-    <string name="card_saved">Saved to Pictures/LinkScrub</string>
+    <string name="card_saved">Saved to Pictures/LinkSweeper</string>
     <string name="card_failed">The picture could not be saved</string>
     <string name="card_text">The picture shows counts only, never a link. Switch off any platform you would rather not show. Sharing also saves the picture to your gallery.</string>
     <string-array name="card_spans">
@@ -655,7 +657,7 @@
     </string-array>
     <plurals name="rank_from"><item quantity="one">%d link</item><item quantity="other">%d links</item></plurals>
     <string name="shell_title">The notice after each copy</string>
-    <string name="shell_text">Android tells you when an app reads the clipboard. The listener of LinkScrub reads it with shell rights, so after a copy the system may say that something was pasted to “Shell”. That is this app checking for links, and nothing leaves your phone.\n\nThe notice can be turned off under the system privacy controls (“Show clipboard access” on stock Android). That hides it for every app, so you would no longer see when another app reads your clipboard. We suggest leaving it on.</string>
+    <string name="shell_text">Android tells you when an app reads the clipboard. The listener of LinkSweeper reads it with shell rights, so after a copy the system may say that something was pasted to “Shell”. That is this app checking for links, and nothing leaves your phone.\n\nThe notice can be turned off under the system privacy controls (“Show clipboard access” on stock Android). That hides it for every app, so you would no longer see when another app reads your clipboard. We suggest leaving it on.</string>
     <string name="item_short">Short link</string>
     <string name="item_redirect">Redirect</string>
     <string name="item_path">Part of the address</string>
@@ -686,7 +688,7 @@
     <string name="app_failed">Could not check. Try again later.</string>
     <string name="app_offline">Local mode is on, so the app cannot check.</string>
     <string name="auto_title">Clean without asking</string>
-    <string name="auto_text">For the platforms you switch on, LinkScrub replaces the copied link with the clean one straight away and tells you with a short notice, where you can undo it. Text around the link stays as it is. You are still asked when a link looks risky, is a short link, or could only be cleaned in part.</string>
+    <string name="auto_text">For the platforms you switch on, LinkSweeper replaces the copied link with the clean one straight away and tells you with a short notice, where you can undo it. Text around the link stays as it is. You are still asked when a link looks risky, is a short link, or could only be cleaned in part.</string>
     <string name="auto_off">Ask every time</string>
     <string name="auto_undo">Undo</string>
     <string name="auto_undone">Original link is back</string>
@@ -708,10 +710,10 @@
     <string name="pack_done">Character imported</string>
     <string name="root_use">Use root instead of Shizuku</string>
     <string name="root_text">For phones that are already rooted. Your root manager starts the clipboard listener, so Shizuku is not needed and need not be started again after a restart. The listener gives root up at once and goes on with the same rights as under Shizuku. Off unless you turn it on; if Shizuku works for you, there is nothing to gain.</string>
-    <string name="root_ask">Your root manager will now ask whether LinkScrub may use root. With root an app can change anything on the phone, so allow it only if you trust this app. LinkScrub uses it for one command that starts the listener. You can withdraw it in the root manager at any time.</string>
+    <string name="root_ask">Your root manager will now ask whether LinkSweeper may use root. With root an app can change anything on the phone, so allow it only if you trust this app. LinkSweeper uses it for one command that starts the listener. You can withdraw it in the root manager at any time.</string>
     <string name="root_title">Root</string>
     <string name="root_ok">Used only to start the listener.</string>
     <string name="root_waiting">Waiting for your root manager…</string>
-    <string name="root_refused">Root was refused or is not available. Allow LinkScrub in your root manager and try again, or go back to Shizuku.</string>
+    <string name="root_refused">Root was refused or is not available. Allow LinkSweeper in your root manager and try again, or go back to Shizuku.</string>
     <string name="root_again">Try again</string>
 </resources>
