@@ -1,6 +1,16 @@
-# LinkSweeper
+<p align="center"><img src="docs/images/logo.svg" width="112" alt="LinkSweeper"></p>
 
-English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
+<h1 align="center">LinkSweeper</h1>
+
+<p align="center">English | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-Hant.md">繁體中文</a> | <a href="README.ja.md">日本語</a></p>
+
+<p align="center">
+  <a href="#requirements"><img src="docs/images/badge-android.svg" alt="Android 12 or later"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="Licence: GPL-3.0"></a>
+  <a href="#supported-systems"><img src="docs/images/badge-status.svg" alt="Status: beta"></a>
+  <a href="#privacy"><img src="docs/images/badge-tracking.svg" alt="Ads and analytics: none"></a>
+  <img src="docs/images/badge-languages.svg" alt="Languages: 7">
+</p>
 
 **LinkSweeper checks links for tracking as you copy them. One tap replaces the link with a clean one.** Free, open source, and done on your phone.
 

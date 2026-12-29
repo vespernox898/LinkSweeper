@@ -1,6 +1,16 @@
-# LinkSweeper
+<p align="center"><img src="docs/images/logo.svg" width="112" alt="LinkSweeper"></p>
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | 日本語
+<h1 align="center">LinkSweeper</h1>
+
+<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-Hant.md">繁體中文</a> | 日本語</p>
+
+<p align="center">
+  <a href="#必要なもの"><img src="docs/images/badge-android.svg" alt="Android 12 以降"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="ライセンス：GPL-3.0"></a>
+  <a href="#対応システム"><img src="docs/images/badge-status.svg" alt="状況：ベータ版"></a>
+  <a href="README.md#privacy"><img src="docs/images/badge-tracking.svg" alt="広告と解析：なし"></a>
+  <img src="docs/images/badge-languages.svg" alt="言語：7">
+</p>
 
 *この文章は機械翻訳を含み、日本語を母語とする人の確認を受けていません。修正の提案を歓迎します。*
 

@@ -1,6 +1,16 @@
-# 連結清道夫
+<p align="center"><img src="docs/images/logo.svg" width="112" alt="連結清道夫"></p>
 
-[English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文 | [日本語](README.ja.md)
+<h1 align="center">連結清道夫</h1>
+
+<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | 繁體中文 | <a href="README.ja.md">日本語</a></p>
+
+<p align="center">
+  <a href="#使用條件"><img src="docs/images/badge-android.svg" alt="Android 12 或以上"></a>
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="授權條款：GPL-3.0"></a>
+  <a href="#支援的系統"><img src="docs/images/badge-status.svg" alt="狀態：測試版"></a>
+  <a href="README.md#privacy"><img src="docs/images/badge-tracking.svg" alt="廣告和統計：無"></a>
+  <img src="docs/images/badge-languages.svg" alt="語言：7 種">
+</p>
 
 **連結清道夫在複製連結時檢查其中的追蹤參數，點一下即可換成清理後的連結。** 免費開源，在手機上完成處理。
 
