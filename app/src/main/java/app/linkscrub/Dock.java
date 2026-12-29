@@ -56,6 +56,7 @@ class Dock extends FrameLayout {
             item.addView(mark, new LinearLayout.LayoutParams(t.dp(58), t.dp(32)));
             TextView name = on ? ui.bold(getContext().getString(NAMES[i]), 11.5f) : ui.text(getContext().getString(NAMES[i]), 11.5f, t.muted);
             name.setSingleLine();
+            name.setGravity(Gravity.CENTER);
             item.addView(name);
             item.setSelected(on);
             item.setContentDescription(getContext().getString(NAMES[i]));

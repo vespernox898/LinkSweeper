@@ -361,4 +361,16 @@
         <item>紫色</item>
         <item>紅色</item>
     </string-array>
+    <string name="clip_after">自動清空從這裡複製的連結</string>
+    <string-array name="clip_times">
+        <item>關</item>
+        <item>1 分鐘後</item>
+        <item>5 分鐘後</item>
+    </string-array>
+    <string name="clip_text">很多 App 一打開就會讀剪貼簿。這裡只清掉 LinkScrub 放進去的內容；如果你後來又複製了別的，不會動它。輸入法自己保存的剪貼簿記錄清不到。</string>
+    <string name="clip_now">立即清空剪貼簿</string>
+    <string name="clip_done">剪貼簿已清空</string>
+    <plurals name="pop_clear">
+        <item quantity="other">約 %d 分鐘後清空剪貼簿</item>
+    </plurals>
 </resources>

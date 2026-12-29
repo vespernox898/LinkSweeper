@@ -362,4 +362,16 @@
         <item>紫</item>
         <item>赤</item>
     </string-array>
+    <string name="clip_after">ここでコピーしたリンクを自動で消去</string>
+    <string-array name="clip_times">
+        <item>オフ</item>
+        <item>1 分後</item>
+        <item>5 分後</item>
+    </string-array>
+    <string name="clip_text">多くのアプリは開いたときにクリップボードを読み取ります。消去するのは LinkScrub が入れた内容だけで、その後に別のものをコピーした場合はそのまま残ります。キーボードが保存する履歴は消去できません。</string>
+    <string name="clip_now">クリップボードを今すぐ消去</string>
+    <string name="clip_done">クリップボードを消去しました</string>
+    <plurals name="pop_clear">
+        <item quantity="other">約 %d 分後にクリップボードを消去</item>
+    </plurals>
 </resources>

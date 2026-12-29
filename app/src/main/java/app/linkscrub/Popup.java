@@ -254,6 +254,14 @@ final class Popup implements ComponentCallbacks {
             box.addView(note(ui, t, error != null ? error : app.getString(off ? R.string.pop_short_offline : R.string.pop_short_text, platformOf(ui, shorts))));
         }
 
+        if (!cleaned.isEmpty()) {
+            LinearLayout clear = ui.inset();
+            clear.setPadding(t.dp(13), 0, t.dp(9), 0);
+            int after = Math.max(1, app.store.clearAfter());
+            ui.toggle(clear, app.getResources().getQuantityString(R.plurals.pop_clear, after, after), app.store.clearAfter() > 0, on -> { app.store.clearAfter(on ? after : 0); restartTimer(); });
+            box.addView(clear, ui.margins(-1, -2, 0, 0, 0, 11));
+        }
+
         LinearLayout buttons = ui.line();
         buttons.addView(ui.button(app.getString(R.string.leave), false, this::dismiss), ui.margins(100, -2, 0, 0, 10, 0));
         if (!shorts.isEmpty() && !app.store.localMode()) {
@@ -359,6 +367,7 @@ final class Popup implements ComponentCallbacks {
     static void write(App app, String text) {
         app.store.lastWritten = text;
         app.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("link", text));
+        ClipClear.arm(app);
     }
 
     /** One tap, one lookup per short link in this text. */

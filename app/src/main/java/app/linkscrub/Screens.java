@@ -627,6 +627,14 @@ public final class Screens extends Activity {
         ui.row(w, getString(R.string.place_try), "", app.popup::demo);
         if (Popup.place(app).equals(Popup.ISLAND) && Island.suits(this)) ui.row(w, getString(R.string.wrap), onOff(OverStatusBar.running != null), () -> go(this::wrap));
 
+        LinearLayout b = addCard(false);
+        b.addView(ui.text(getString(R.string.clip_after), 13, t.muted));
+        int[] minutes = {0, 1, 5};
+        int at = store.clearAfter() == 0 ? 0 : store.clearAfter() == 1 ? 1 : 2;
+        b.addView(ui.segments(getResources().getStringArray(R.array.clip_times), at, i -> { store.clearAfter(minutes[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 8));
+        para(b, getString(R.string.clip_text), t.muted);
+        ui.row(b, getString(R.string.clip_now), "", () -> { ClipClear.now(app); toast(R.string.clip_done); });
+
         LinearLayout r = addCard(true);
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
         ui.toggle(r, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);

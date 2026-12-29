@@ -393,4 +393,17 @@
         <item>Violet</item>
         <item>Red</item>
     </string-array>
+    <string name="clip_after">Clear links copied here from the clipboard</string>
+    <string-array name="clip_times">
+        <item>Off</item>
+        <item>1 minute</item>
+        <item>5 minutes</item>
+    </string-array>
+    <string name="clip_text">Many apps read the clipboard when you open them. Only what LinkScrub put there is cleared; if you copied something else since, it stays. The history kept by your keyboard is separate and is not touched.</string>
+    <string name="clip_now">Clear the clipboard now</string>
+    <string name="clip_done">Clipboard cleared</string>
+    <plurals name="pop_clear">
+        <item quantity="one">Clear the clipboard after about %d minute</item>
+        <item quantity="other">Clear the clipboard after about %d minutes</item>
+    </plurals>
 </resources>

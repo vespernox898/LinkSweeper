@@ -50,6 +50,9 @@ final class Store {
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
     boolean vivid() { return p.getBoolean("vivid", false); }
     void vivid(boolean v) { p.edit().putBoolean("vivid", v).apply(); }
+    /** Minutes until a link copied here is cleared from the clipboard; 0 leaves it. */
+    int clearAfter() { return p.getInt("clearAfter", 0); }
+    void clearAfter(int v) { p.edit().putInt("clearAfter", v).apply(); }
     String place() { return p.getString("place", ""); }
     void place(String v) { put("place", v); }
     String night() { return p.getString("night", "system"); }

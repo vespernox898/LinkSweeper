@@ -44,6 +44,13 @@ public final class ClipDaemon extends IClipDaemon.Stub {
 
     @Override public boolean isListening() { return listening; }
 
+    @Override public boolean isOurs() {
+        enforceApp();
+        long id = clearCallingIdentity();
+        try { return clipboard != null && clipboard.getPrimaryClipDescription() != null && BuildConfig.APPLICATION_ID.equals(source()); }
+        finally { restoreCallingIdentity(id); }
+    }
+
     @Override public void start(List<String> excludedPackages, int userId) {
         enforceApp();
         excluded = new HashSet<>(excludedPackages);

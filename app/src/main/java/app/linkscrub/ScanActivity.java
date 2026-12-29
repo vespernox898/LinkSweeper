@@ -47,6 +47,8 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
 
     private TextureView preview;
     private TextView torch;
+    private Theme t;
+    private Ui ui;
     private HandlerThread thread;
     private Handler handler;
     private CameraDevice camera;
@@ -60,8 +62,8 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         asked = b != null;
-        Theme t = Theme.island(this, App.get.store);
-        Ui ui = new Ui(this, t);
+        t = Theme.island(this, App.get.store);
+        ui = new Ui(this, t);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
         preview = new TextureView(this);
@@ -170,7 +172,13 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
         } catch (CameraAccessException | RuntimeException e) { /* the camera was taken away; onDisconnected follows */ }
     }
 
-    private void toggleTorch() { if (session == null) return; light = !light; torch.setSelected(light); repeat(); }
+    private void showTorch() {
+        torch.setSelected(light);
+        torch.setTextColor(light ? t.onAccent : t.fg);
+        torch.setBackground(ui.press(t.shape(light ? t.accent : t.button2, 0, t.radiusButton)));
+    }
+
+    private void toggleTorch() { if (session == null) return; light = !light; showTorch(); repeat(); }
 
     /** Runs on the scan thread. Every other picture gets a slower, more thorough look. */
     private void look(ImageReader r) {
@@ -213,7 +221,7 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
         if (reader != null) { reader.close(); reader = null; }
         if (thread != null) { thread.quitSafely(); thread = null; }
         light = false;
-        torch.setSelected(false);
+        showTorch();
     }
 
     /** Fills the screen without stretching, in any rotation. */

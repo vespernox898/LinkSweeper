@@ -76,6 +76,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <receiver android:name=".ClipClear$Alarm" android:exported="false" />
         <receiver android:name=".AutoUpdate$Alarm" android:exported="false" />
         <service android:name=".AutoUpdate$Job" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- Off unless the user turns it on in the system's accessibility settings. -->

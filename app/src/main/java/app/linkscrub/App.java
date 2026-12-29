@@ -29,7 +29,7 @@ public final class App extends Application {
     Runnable onStatus = () -> { };
     volatile boolean listening;
     private volatile Scrubber scrubber;
-    private IClipDaemon daemon;
+    volatile IClipDaemon daemon;
     private String lastText;
     private long lastTime;
 
