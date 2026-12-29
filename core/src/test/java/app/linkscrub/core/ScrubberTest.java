@@ -115,6 +115,19 @@ public class ScrubberTest {
         assertEquals("\u770B\u8FD9\u4E2Ahttps://x.com/a/status/1\u3002\u5F88\u597D https://b23.tv/xx (https://youtu.be/a).", r.rewrittenText());
     }
 
+    @Test public void russianSites() {
+        cleaned("https://vk.com/club1?ref=group_menu&ref_source=ad&trackcode=abc&w=wall-1_2", "https://vk.com/club1?w=wall-1_2");
+        cleaned("https://m.vk.ru/away.php?to=https%3A%2F%2Fexample.com%2Fa&post=1", "https://example.com/a");
+        cleaned("https://vkvideo.ru/video-1_2?ref_source=x&list=abc", "https://vkvideo.ru/video-1_2?list=abc");
+        for (String t : new String[]{"https://vk.com/write-1?ref=start", "https://vk.me/bot?ref=start", "https://vk.com/app123?ref=a"}) untouched(t); // bots and mini apps read it
+        cleaned("https://www.ozon.ru/product/cup-1/?asb=a&avtc=1&from_sku=2&at=x", "https://www.ozon.ru/product/cup-1/?at=x");
+        cleaned("https://dzen.ru/a/Zabc?from=site&clid=1", "https://dzen.ru/a/Zabc");
+        cleaned("https://yandex.ru/search/?text=cat&search_source=a&suggest_reqid=1", "https://yandex.ru/search/?text=cat");
+        untouched("https://yandex.ru/maps/?ll=37.6,55.7&z=12");
+        for (String t : new String[]{"https://vk.cc/abc12", "https://clck.ru/abc12", "https://ozon.ru/t/abc12"})
+            assertEquals(t, LinkResult.Status.SHORT_LINK, s.scan(t).links().get(0).status());
+    }
+
     @Test public void amap() {
         cleaned("https://uri.amap.com/marker?position=116.4,39.9&name=park&src=mypage&callnative=0", "https://uri.amap.com/marker?position=116.4,39.9&name=park&callnative=0");
         assertEquals(LinkResult.Status.SHORT_LINK, s.scan("https://surl.amap.com/abcd1234").links().get(0).status());

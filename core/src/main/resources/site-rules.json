@@ -1,11 +1,12 @@
 {
   "short": [
-    "(163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|3\\.cn|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|t\\.co|(vm|vt)\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)|([a-z]\\.)?tb\\.cn|p\\.pinduoduo\\.com|fb\\.watch|redd\\.it|spotify\\.link|bit\\.ly|tinyurl\\.com) /.+",
+    "(163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|3\\.cn|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|t\\.co|(vm|vt)\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)|([a-z]\\.)?tb\\.cn|p\\.pinduoduo\\.com|fb\\.watch|redd\\.it|spotify\\.link|bit\\.ly|tinyurl\\.com|vk\\.cc|clck\\.ru) /.+",
     "(m|www)\\.facebook\\.com /share/.+",
     "m\\.gifshow\\.com /s/.+",
     "www\\.instagram\\.com /share/.+",
     "lnkd\\.in /.+",
     "surl\\.amap\\.com /.+",
+    "(www\\.)?ozon\\.ru /t/.+",
     "www\\.tiktok\\.com /t/.+",
     "www\\.reddit\\.com /r/[^/]+/s/.+",
     "search\\.app /.+",
@@ -15,6 +16,7 @@
     ["www\\.douban\\.com", "/link2", "url"],
     ["link\\.zhihu\\.com", "/", "target"],
     ["search\\.app", "/", "link"],
+    ["(.+\\.)?vk\\.(com|ru)", "/away(\\.php)?$", "to"],
     ["(www\\.)?youtube\\.com", "/redirect", "q"],
     ["(www\\.)?google\\.[a-z.]+", "/url", "url|q"]
   ],
@@ -49,6 +51,12 @@
     ["Netflix", "www\\.netflix\\.com", "/(title|watch|[a-z]{2}/title)/", "", null],
     ["Amazon", "(.+\\.)?amazon\\.[a-z.]+", "/(.+/)?(dp|gp/product)/", "", null],
     ["AliExpress", "(.+\\.)?aliexpress\\.(com|ru|us)", "/item/", "", null],
+    ["VK", "(.+\\.)?vk\\.(com|ru)", "/(write|im\\b|app\\d|share)", ".*", null],
+    ["VK", "vk\\.me", null, ".*", null],
+    ["VK", "(.+\\.)?(vk\\.(com|ru)|vkvideo\\.ru)", null, null, "ref|ref_source|track_?code|recom"],
+    ["Ozon", "(.+\\.)?ozon\\.ru", null, null, "origin_referer|__rr|abt_att|asb2?|advert|avt[cest]|from_url|from_sku|partner"],
+    ["Dzen", "(.+\\.)?dzen\\.ru", null, null, "from|clid|cl4url|tst|stid|persistent_id|yredirect"],
+    ["Yandex", "(.+\\.)?(yandex\\.[a-z.]+|ya\\.ru)", null, null, "search_source|search_domain|banerid|suggest_reqid|utm-term"],
     ["Google", "www\\.google\\.[a-z.]+", "/search", "q|tbm|udm|tbs|start", null]
   ]
 }

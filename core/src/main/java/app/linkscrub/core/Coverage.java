@@ -114,6 +114,7 @@ public final class Coverage {
     private static final List<String> SHORT_SUBDOMAINS = List.of("v.douyin.com", "v.kuaishou.com", "vm.tiktok.com", "vt.tiktok.com", "p.pinduoduo.com");
 
     private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"), Map.entry("Amap", "www.amap.com"),
+            Map.entry("VK", "vk.com"), Map.entry("Ozon", "www.ozon.ru"), Map.entry("Dzen", "dzen.ru"), Map.entry("Yandex", "ya.ru"),
             Map.entry("Kuaishou", "www.kuaishou.com"),
             Map.entry("Bilibili", "www.bilibili.com"), Map.entry("Xiaohongshu", "www.xiaohongshu.com"), Map.entry("Zhihu", "www.zhihu.com"),
             Map.entry("JD", "www.jd.com"), Map.entry("NetEase Music", "music.163.com"), Map.entry("Douban", "www.douban.com"),

@@ -19,7 +19,7 @@
 - **整段分享文字也能處理。** 連結夾在文字中間，或者省略了 `https://`，同樣可以辨識，還可以保留前後的文字。
 - **內容不離開手機。** 複製的文字不會上傳，沒有廣告、帳號和統計程式碼。打開本機模式後，所有連網功能都會關閉。
 
-28 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
+32 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
 
 **做不到的事：** 任何規則都不能保證找出所有追蹤參數，少數連結去掉參數後可能無法打開。每次複製後，Android 可能會提示內容已貼到「Shell」，這是 LinkScrub 的監聽程式在檢查連結；可以在系統的隱私權控制項裡關閉這類通知，但會對所有 App 生效。
 

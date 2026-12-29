@@ -19,7 +19,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
 - **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
 
-28 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
+32 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
 
 **What it cannot do:** no rule set finds every kind of tracking, and a few links may stop working without their parameters. See [Limits](#limits).
 
@@ -41,7 +41,7 @@ The short version ends here. For the rest, open [What LinkScrub does, and why it
 | Part | What you will find |
 | --- | --- |
 | [The card](docs/FEATURES.md#the-card) | What it shows, where it appears, and when it stays away |
-| [Platforms](docs/FEATURES.md#platforms) | 28 platforms with own rules, 160 more sites, and every parameter each rule removes |
+| [Platforms](docs/FEATURES.md#platforms) | 32 platforms with own rules, 160 more sites, and every parameter each rule removes |
 | [Short links](docs/FEATURES.md#short-links) | Why they need one request, and what the platform sees |
 | [Risky links](docs/FEATURES.md#risky-links) | Imitated sites, IP loggers and disguised addresses |
 | [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them |

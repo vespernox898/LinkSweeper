@@ -4,7 +4,7 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 
 本页根据 App 自带的规则自动生成（ClearURLs 规则日期：2026-12-21）。App 内也有这份列表，带有图标，并随规则更新而变化。不在列表中的网站，同样会去除 `utm_source` 等通用追踪参数。
 
-## Own rules / 专用规则 (28)
+## Own rules / 专用规则 (32)
 
 | Platform / 平台 | Own rule / 专用规则 | ClearURLs |
 | --- | --- | --- |
@@ -35,9 +35,13 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | Netflix | ✓ | 3 |
 | Amazon | ✓ | 70 |
 | AliExpress | ✓ | 13 |
+| VK | ✓ |  |
+| Ozon | ✓ | 1 |
+| Dzen | ✓ |  |
+| Yandex | ✓ | 2 |
 | Google | ✓ | 38 |
 
-## Other sites / 其他网站 (118)
+## Other sites / 其他网站 (116)
 
 | Site / 网站 | ClearURLs |
 | --- | --- |
@@ -119,7 +123,6 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | nytimes.com | 1 |
 | office-partner.de | 2 |
 | onet.pl | 4 |
-| ozon.ru | 1 |
 | pantip.com | 1 |
 | prvnizpravy.cz | 1 |
 | quizlet | 1 |
@@ -154,12 +157,11 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | wkorea.com | 2 |
 | woot.com | 1 |
 | wps.com | 1 |
-| yandex | 2 |
 | yle.fi | 1 |
 | youku.com | 1 |
 | zillow.com | 1 |
 | zoho.com | 1 |
 
-## Redirects unwrapped / 可提取真实网址的跳转链接 (47)
+## Redirects unwrapped / 可提取真实网址的跳转链接 (46)
 
-adform.net, admitad.com, alabout.com, anonym.to, app.adjust.com, artefact.com, awin1.com, awstrack.me, cc.loginfra.com, ccbill.com, curseforge.com, deviantart.com, digidip.net, doubleclick, dpbolvw.net, duckduckgo, effiliation.com, exactag.com, flexlinkspro.com, gate.sc, getpocket.com, googleadservices, govdelivery.com, hlserve.com, href.li, idealo-partner.com, imgsrc.ru, linksynergy.com, mailpanion.com, mailtrack.io, messenger.com, mozaws.net, mozgcp.net, mysku.ru, partner-ads.com, rutracker.org, signtr.website, skimresources.com, smartredirect.de, srvtrck.com, steamcommunity, t.umblr.com, telekom.de, tradedoubler.com, viglink.com, vk.com, webgains.com
+adform.net, admitad.com, alabout.com, anonym.to, app.adjust.com, artefact.com, awin1.com, awstrack.me, cc.loginfra.com, ccbill.com, curseforge.com, deviantart.com, digidip.net, doubleclick, dpbolvw.net, duckduckgo, effiliation.com, exactag.com, flexlinkspro.com, gate.sc, getpocket.com, googleadservices, govdelivery.com, hlserve.com, href.li, idealo-partner.com, imgsrc.ru, linksynergy.com, mailpanion.com, mailtrack.io, messenger.com, mozaws.net, mozgcp.net, mysku.ru, partner-ads.com, rutracker.org, signtr.website, skimresources.com, smartredirect.de, srvtrck.com, steamcommunity, t.umblr.com, telekom.de, tradedoubler.com, viglink.com, webgains.com
