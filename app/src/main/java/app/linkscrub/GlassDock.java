@@ -16,7 +16,6 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -88,7 +87,7 @@ final class GlassDock extends Dock {
     private float width, left, barWidth, circle;
     // Springs: place, trailing part, lift, wobble and height of the drop
     private float x, v, goal, tx, tv, lift, liftV, wob, wobV, y, yv, pull, light, shown = 1;
-    private boolean held, circleDown, placed, moving;
+    private boolean held, crossed, circleDown, placed, moving;
     private int near;
     private long last;
 
@@ -105,7 +104,7 @@ final class GlassDock extends Dock {
             View target = new View(c);
             target.setContentDescription(names[i]);
             target.setFocusable(true);
-            target.setOnClickListener(w -> { if (index != this.tab) { select(index); pick.accept(index); } });
+            target.setOnClickListener(w -> { if (index != this.tab) { Haptics.tick(); select(index); pick.accept(index); } });
             addView(target);
         }
         label.setTextAlign(Paint.Align.CENTER);
@@ -184,12 +183,13 @@ final class GlassDock extends Dock {
                 held = true;
                 if (tab == 3) { x = tx = clamp(px, middle(0), middle(2)); v = tv = 0; }
                 near = -1;
+                crossed = false;
                 follow(px, py);
             }
             case MotionEvent.ACTION_MOVE -> { if (held) follow(px, py); }
             case MotionEvent.ACTION_UP -> {
-                if (held) { held = false; choose(nearest(goal)); }
-                else if (circleDown && Math.abs(px - circle) <= BAR / 2 + 12 && py > 0) { performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); choose(3); }
+                if (held) { held = false; if (crossed) Haptics.press(); choose(nearest(goal)); }
+                else if (circleDown && Math.abs(px - circle) <= BAR / 2 + 12 && py > 0) { Haptics.tick(); choose(3); }
                 circleDown = false;
             }
             case MotionEvent.ACTION_CANCEL -> { if (held) { held = false; select(tab); } circleDown = false; }
@@ -202,7 +202,7 @@ final class GlassDock extends Dock {
         goal = clamp(px, middle(0), middle(2));
         pull = clamp((py - PAD - BAR / 2) * .16f, -6, 6);
         int n = nearest(goal);
-        if (n != near) { performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); near = n; }
+        if (n != near) { Haptics.tick(); crossed |= near >= 0; near = n; }
         wake();
     }
 

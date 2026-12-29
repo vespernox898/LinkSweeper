@@ -402,4 +402,12 @@
         <item>単語</item>
         <item>文字</item>
     </string-array>
+    <string name="haptics">触覚フィードバック</string>
+    <string name="haptics_text">システム設定のタッチ操作時の振動がオフのときは、ここでも振動しません。</string>
+    <string-array name="haptic_levels">
+        <item>オフ</item>
+        <item>弱</item>
+        <item>中</item>
+        <item>強</item>
+    </string-array>
 </resources>

@@ -401,4 +401,12 @@
         <item>词</item>
         <item>字</item>
     </string-array>
+    <string name="haptics">触觉反馈</string>
+    <string name="haptics_text">系统设置里的触摸振动关闭时，这里也不会振动。</string>
+    <string-array name="haptic_levels">
+        <item>关</item>
+        <item>轻</item>
+        <item>中</item>
+        <item>强</item>
+    </string-array>
 </resources>

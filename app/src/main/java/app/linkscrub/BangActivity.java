@@ -117,7 +117,7 @@ public final class BangActivity extends Activity {
             v.setMinHeight(t.dp(40));
             v.setMaxLines(3);
             v.setPadding(t.dp(10), t.dp(6), t.dp(10), t.dp(6));
-            v.setOnClickListener(x -> { choose(p, !chosen.get(p.start())); mark(); });
+            v.setOnClickListener(x -> { Haptics.tick(); choose(p, !chosen.get(p.start())); mark(); });
             flow.addView(v);
             if (burst) {
                 v.setScaleX(.3f);
@@ -165,7 +165,7 @@ public final class BangActivity extends Activity {
     private final class Flow extends ViewGroup {
         private final int gap, slop;
         private float downX, downY;
-        private int from = -1;
+        private int from = -1, passed = -1;
         private boolean on, dragging;
         private BitSet before;
 
@@ -211,12 +211,15 @@ public final class BangActivity extends Activity {
                     float dx = Math.abs(e.getX() - downX);
                     if (!dragging && from >= 0 && dx > slop && dx > Math.abs(e.getY() - downY)) {
                         dragging = true;
+                        passed = -1;
                         on = !chosen.get(pieces.get(from).start());
                         before = (BitSet) chosen.clone();
                         getParent().requestDisallowInterceptTouchEvent(true);
                     }
                     int to = dragging ? under(e.getX(), e.getY()) : -1;
-                    if (to >= 0) {
+                    if (to >= 0 && to != passed) {
+                        Haptics.tick();
+                        passed = to;
                         chosen.clear();
                         chosen.or(before);
                         for (int i = Math.min(from, to); i <= Math.max(from, to); i++) choose(pieces.get(i), on);

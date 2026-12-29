@@ -154,7 +154,7 @@ public final class Screens extends Activity {
         f.setLayoutParams(new LinearLayout.LayoutParams(t.dp(44), t.dp(44)));
         f.setContentDescription(label);
         f.setBackground(ui.press(null));
-        f.setOnClickListener(v -> click.run());
+        f.setOnClickListener(v -> { Haptics.press(); click.run(); });
         return f;
     }
 
@@ -255,7 +255,7 @@ public final class Screens extends Activity {
         next.setBounds(0, 0, t.dp(12), t.dp(12));
         chip.setCompoundDrawablesRelative(null, null, next, null);
         chip.setCompoundDrawablePadding(t.dp(3));
-        chip.setOnClickListener(v -> go(this::privacy));
+        chip.setOnClickListener(v -> { Haptics.press(); go(this::privacy); });
         head.addView(name);
         head.addView(chip);
         head.addView(new View(this), Ui.weight(1));
@@ -398,7 +398,7 @@ public final class Screens extends Activity {
             if (i < most) {
                 String key = shown.get(i);
                 l.setBackground(ui.press(null));
-                l.setOnClickListener(v -> pickColour(key, shown));
+                l.setOnClickListener(v -> { Haptics.press(); pickColour(key, shown); });
             }
             list.addView(l);
         }
@@ -423,7 +423,7 @@ public final class Screens extends Activity {
             swatch.setBackground(new android.graphics.drawable.InsetDrawable(t.shape(t.platformColors()[i], i == now ? t.fg : 0, 24), t.dp(6)));
             swatch.setContentDescription(names[i]);
             swatch.setSelected(i == now);
-            swatch.setOnClickListener(v -> { store.colour(platform, slot, shown); d.dismiss(); render(); });
+            swatch.setOnClickListener(v -> { Haptics.tick(); store.colour(platform, slot, shown); d.dismiss(); render(); });
             LinearLayout cell = ui.line();
             cell.setGravity(Gravity.CENTER);
             cell.addView(swatch, new LinearLayout.LayoutParams(t.dp(56), t.dp(56)));
@@ -476,7 +476,7 @@ public final class Screens extends Activity {
         l.addView(mid, p);
         l.addView(delete == null ? ui.icon(R.drawable.ic_copy, t.muted, 19) : iconButton(R.drawable.ic_close, getString(R.string.delete), delete));
         l.setBackground(ui.press(null));
-        l.setOnClickListener(v -> { Popup.write(app, e.url()); toast(R.string.copied); });
+        l.setOnClickListener(v -> { Haptics.press(); Popup.write(app, e.url()); toast(R.string.copied); });
         into.addView(l);
     }
 
@@ -631,6 +631,11 @@ public final class Screens extends Activity {
             c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
         }
 
+        LinearLayout touch = addCard(false);
+        touch.addView(ui.text(getString(R.string.haptics), 13, t.muted));
+        touch.addView(ui.segments(getResources().getStringArray(R.array.haptic_levels), store.haptics(), i -> { store.haptics(i); Haptics.press(); render(); }), ui.margins(-1, -2, 0, 6, 0, 8));
+        para(touch, getString(R.string.haptics_text), t.muted);
+
         LinearLayout look = addCard(true);
         ui.row(look, getString(R.string.app_icon), getResources().getStringArray(R.array.icon_names)[currentIcon()], () -> go(this::iconScreen));
 
@@ -743,7 +748,7 @@ public final class Screens extends Activity {
                 c.addView(name, ui.margins(-1, -2, 0, 9, 0, 0));
                 c.setSelected(now);
                 c.setContentDescription(names[k]);
-                c.setOnClickListener(v -> { if (style.equals(Theme.CODE)) Rain.restart(); store.style(style); render(); });
+                c.setOnClickListener(v -> { Haptics.tick(); if (style.equals(Theme.CODE)) Rain.restart(); store.style(style); render(); });
                 l.addView(c, p);
             }
             page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
@@ -773,7 +778,7 @@ public final class Screens extends Activity {
                 c.addView(name);
                 c.setSelected(k == now);
                 c.setContentDescription(names[k]);
-                c.setOnClickListener(x -> { if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon)); });
+                c.setOnClickListener(x -> { Haptics.tick(); if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon)); });
                 LinearLayout.LayoutParams p = Ui.weight(1);
                 p.setMargins(k > i ? t.dp(10) : 0, 0, 0, 0);
                 l.addView(c, p);

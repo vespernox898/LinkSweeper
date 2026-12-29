@@ -434,4 +434,12 @@
         <item>Words</item>
         <item>Characters</item>
     </string-array>
+    <string name="haptics">Touch feedback</string>
+    <string name="haptics_text">Follows the touch vibration switch in the system settings: when that is off, nothing vibrates here either.</string>
+    <string-array name="haptic_levels">
+        <item>Off</item>
+        <item>Light</item>
+        <item>Medium</item>
+        <item>Strong</item>
+    </string-array>
 </resources>

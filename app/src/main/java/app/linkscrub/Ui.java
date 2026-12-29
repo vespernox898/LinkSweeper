@@ -120,7 +120,7 @@ final class Ui {
         v.setBackground(press(t.shape(primary ? t.accent : t.button2, primary ? 0 : t.insetLine, t.radiusButton)));
         v.setMinHeight(t.dp(48));
         v.setPadding(t.dp(14), t.dp(6), t.dp(14), t.dp(6));
-        v.setOnClickListener(x -> click.run());
+        v.setOnClickListener(x -> { Haptics.press(); click.run(); });
         return v;
     }
 
@@ -162,7 +162,7 @@ final class Ui {
             l.addView(end);
             ((LinearLayout.LayoutParams) end.getLayoutParams()).setMarginStart(t.dp(6));
             l.setBackground(press(null));
-            l.setOnClickListener(x -> click.run());
+            l.setOnClickListener(x -> { Haptics.press(); click.run(); });
         }
         into.addView(l);
         return val;
@@ -179,7 +179,7 @@ final class Ui {
         int[][] st = {{android.R.attr.state_checked}, {}};
         s.setThumbTintList(new ColorStateList(st, new int[]{t.accent, t.dark ? 0xFFB5BAC2 : 0xFFFFFFFF}));
         s.setTrackTintList(new ColorStateList(st, new int[]{Theme.faded(t.accent, .5f), Theme.faded(t.fg, .28f)}));
-        s.setOnCheckedChangeListener((b, v) -> change.accept(v));
+        s.setOnCheckedChangeListener((b, v) -> { Haptics.press(); change.accept(v); });
         into.addView(s, new LinearLayout.LayoutParams(-1, -2));
         return s;
     }
@@ -196,7 +196,7 @@ final class Ui {
             v.setGravity(Gravity.CENTER);
             v.setPadding(t.dp(4), t.dp(9), t.dp(4), t.dp(9));
             v.setSelected(on);
-            v.setOnClickListener(x -> { if (!on) pick.accept(index); });
+            v.setOnClickListener(x -> { if (!on) { Haptics.tick(); pick.accept(index); } });
             l.addView(v, weight(1));
         }
         return l;

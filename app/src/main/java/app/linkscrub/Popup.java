@@ -325,7 +325,7 @@ final class Popup implements ComponentCallbacks {
             v.setGravity(Gravity.CENTER);
             v.setMinHeight(t.dp(44));
             v.setBackground(ui.press(null));
-            v.setOnClickListener(x -> trust(risks.keySet()));
+            v.setOnClickListener(x -> { Haptics.press(); trust(risks.keySet()); });
             box.addView(v);
             return box;
         }

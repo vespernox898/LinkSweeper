@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Result of scheduled rule updates. Optional. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Asked for only when the user taps "Scan with camera". Everything else works without it. -->
