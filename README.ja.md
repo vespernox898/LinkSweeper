@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/v/release/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&include_prereleases&label=version&color=2b7a3d" alt="最新バージョン"></a>
   <a href="https://github.com/vespernox898/LinkSweeper/releases"><img src="https://img.shields.io/github/downloads/vespernox898/LinkSweeper/total?style=flat&labelColor=3a3f47&color=1f66c1" alt="ダウンロード数"></a>
-  <a href="https://github.com/vespernox898/LinkSweeper/stargazers"><img src="https://img.shields.io/github/stars/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&color=b45309" alt="スター"></a>
+  <a href="https://github.com/vespernox898/LinkSweeper"><img src="https://img.shields.io/github/stars/vespernox898/LinkSweeper?style=flat&labelColor=3a3f47&color=b45309" alt="スター"></a>
 </p>
 
 *この文章は機械翻訳を含み、日本語を母語とする人の確認を受けていません。修正の提案を歓迎します。*
