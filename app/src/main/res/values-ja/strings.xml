@@ -524,4 +524,15 @@
     <plurals name="xmas_done">
         <item quantity="other">今日は %d 件のリンクを集めました</item>
     </plurals>
+    <string name="cover">対応サイト</string>
+    <string name="cover_text">使用中のルールから作られ、更新のたびに変わります。ここにないサイトでも、utm_source などの共通パラメータは取り除きます。</string>
+    <string name="cover_find">検索（例：YouTube）</string>
+    <string name="cover_count">%1$d のサービスとサイト\nルール：%2$s</string>
+    <string name="cover_own">専用ルールのあるサービス</string>
+    <string name="cover_other">その他のサイト</string>
+    <string name="cover_hops">元の URL を取り出せる転送リンク</string>
+    <string name="cover_from_own">専用ルール</string>
+    <string name="cover_from_hop">元の URL を取り出す</string>
+    <string name="cover_fresh">更新済み</string>
+    <string name="cover_from_n">%1$s %2$d 件</string>
 </resources>

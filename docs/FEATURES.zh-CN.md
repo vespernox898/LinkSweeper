@@ -33,6 +33,8 @@ LinkScrub 只在你点按按钮后修改剪贴板。自动替换虽然可以减�
 
 内置规则覆盖抖音、快手、哔哩哔哩、小红书、微博、知乎、淘宝、京东、拼多多、网易云音乐、豆瓣、什么值得买、X（Twitter）、TikTok、Instagram、Threads、Facebook、YouTube、Reddit、Pinterest、LinkedIn、Spotify、Netflix、亚马逊、速卖通和谷歌。其他网站由 [ClearURLs](https://github.com/ClearURLs/Rules) 的通用规则处理。如果链接把实际网址放在跳转地址中，LinkScrub 会提取出实际网址。
 
+App 内有一页列出全部支持的平台，带有图标，可以搜索。列表根据正在使用的规则生成，随每次更新变化，并标出最近一次更新涉及的平台。[自带规则支持的平台列表](PLATFORMS.md)也可以在本仓库中查看。
+
 ## 短链接
 
 短链接的追踪信息要在跳转之后才能看到，而跳转目标只有平台知道。查询时，平台会获知你的 IP 地址，因此 LinkScrub 会事先说明，并且只在你点按按钮后查询一次。

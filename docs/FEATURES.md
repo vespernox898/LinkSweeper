@@ -33,6 +33,8 @@ The card can open from an island at the camera, as a capsule at the top, or at t
 
 Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taobao, JD.com, Pinduoduo, NetEase Music, Douban, SMZDM, X (Twitter), TikTok, Instagram, Threads, Facebook, YouTube, Reddit, Pinterest, LinkedIn, Spotify, Netflix, Amazon, AliExpress and Google. General rules from [ClearURLs](https://github.com/ClearURLs/Rules) cover many other sites. Links that hide the real address inside a redirect are unwrapped.
 
+The app lists every supported platform with its icon and a search field. The list is made from the rules in use, so it changes with each update, and what the last update touched is marked. [The list for the bundled rules](PLATFORMS.md) is also in this repository.
+
 ## Short links
 
 A short link hides its tracking behind a redirect, and only the platform knows where it leads. Asking means that the platform sees your IP address. So LinkScrub tells you this and asks only when you tap, once per tap.

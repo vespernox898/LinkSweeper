@@ -27,6 +27,7 @@ import android.widget.Toast;
 import app.linkscrub.core.Backup;
 import app.linkscrub.core.LinkResult;
 import app.linkscrub.core.LinkCheck;
+import app.linkscrub.core.Coverage;
 import app.linkscrub.core.Hash;
 import app.linkscrub.core.Kind;
 import app.linkscrub.core.RuleDiff;
@@ -735,6 +736,7 @@ public final class Screens extends Activity {
             ui.row(r, getString(R.string.back_title), now.missing() > 0 ? getString(R.string.back_missing, now.missing()) : now.doubtful() > 0 ? getString(R.string.back_doubtful, now.doubtful()) : getString(R.string.back_good), () -> go(this::background));
         }
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
+        ui.row(r, getString(R.string.cover), "", () -> go(this::coverage));
         ui.toggle(r, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);
         ui.toggle(r, getString(R.string.show_stats), store.showStats(), store::showStats);
         ui.row(r, getString(R.string.backup), "", () -> go(this::backup));
@@ -1040,6 +1042,7 @@ public final class Screens extends Activity {
         for (Store.Source s : store.sources()) {
             ui.row(c, Net.host(s.url()), s.enabled() ? status(runs, s.url(), s.updated()) : getString(R.string.off), () -> go(() -> source(Net.host(s.url()), s.url(), s.updated())));
         }
+        ui.row(c, getString(R.string.cover), "", () -> go(this::coverage));
         TextView b = ui.button(getString(updating ? R.string.net_updating : R.string.update_now), true, this::updateNow);
         boolean can = !updating && !store.localMode();
         b.setEnabled(can);
@@ -1330,6 +1333,82 @@ public final class Screens extends Activity {
         if (d.history() != null) try { links = new org.json.JSONArray(d.history()).length(); } catch (org.json.JSONException ignored) { /* checked */ }
         s.append("\n").append(getString(R.string.history)).append(gap).append(d.history() == null ? getString(R.string.backup_none) : String.valueOf(links));
         return s.append("\n\n").append(getString(R.string.backup_replace)).toString();
+    }
+
+    /** What the rules in use cover, built from the rules themselves. */
+    private void coverage() {
+        title(getString(R.string.cover));
+        LinearLayout top = addCard(false);
+        TextView count = ui.bold(getString(R.string.loading), 16);
+        top.addView(count);
+        para(top, getString(R.string.cover_text), t.muted);
+        EditText find = field(top, getString(R.string.cover_find), "", 1);
+        find.setSingleLine();
+        LinearLayout lists = ui.column();
+        page.addView(lists);
+        Runnable screen = stack.peek();
+        app.work.execute(() -> {
+            List<Coverage.Site> all;
+            Set<String> fresh = new HashSet<>();
+            try {
+                Rules rules = Rules.load(store.officialRules(), store.extraRules(), store.customRules());
+                all = Coverage.of(rules);
+                for (UpdateLog.Run run : UpdateLog.load(store)) {
+                    for (UpdateLog.Result r : run.results()) for (RuleDiff.Change c : r.changes()) { String n = Coverage.name(rules, c.site()); if (n != null) fresh.add(n); }
+                    if (!fresh.isEmpty()) break; // only the newest update that changed something
+                }
+            } catch (Exception e) { all = List.of(); }
+            List<Coverage.Site> sites = all;
+            app.main.post(() -> {
+                if (isDestroyed() || stack.peek() != screen) return;
+                count.setText(getString(R.string.cover_count, sites.size(), store.officialTime() == 0 ? getString(R.string.bundled, Rules.BUNDLED_DATE) : when(store.officialTime())));
+                int[] heads = {R.string.cover_own, R.string.cover_other, R.string.cover_hops};
+                List<View[]> rows = new ArrayList<>();
+                for (int k = 0; k < 3; k++) {
+                    LinearLayout c = null;
+                    for (Coverage.Site s : sites) if ((s.ownRule() ? 0 : s.onlyRedirects() ? 2 : 1) == k) {
+                        if (c == null) { page = lists; c = addCard(false); page = (LinearLayout) lists.getParent(); c.addView(ui.text(getString(heads[k]), 13, t.muted), ui.margins(-1, -2, 0, 0, 0, 4)); }
+                        View row = covered(s, fresh.contains(s.name()));
+                        row.setTag((s.name() + " " + ui.platformName(s.name())).toLowerCase(Locale.ROOT));
+                        c.addView(row);
+                        rows.add(new View[]{row, c});
+                    }
+                }
+                find.addTextChangedListener(new android.text.TextWatcher() {
+                    @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+                    @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+                    @Override public void afterTextChanged(android.text.Editable e) {
+                        String want = e.toString().trim().toLowerCase(Locale.ROOT);
+                        Set<View> used = new HashSet<>();
+                        for (View[] r : rows) {
+                            boolean yes = ((String) r[0].getTag()).contains(want);
+                            r[0].setVisibility(yes ? View.VISIBLE : View.GONE);
+                            if (yes) used.add(r[1]);
+                        }
+                        for (View[] r : rows) r[1].setVisibility(used.contains(r[1]) ? View.VISIBLE : View.GONE);
+                    }
+                });
+            });
+        });
+    }
+
+    private View covered(Coverage.Site s, boolean fresh) {
+        LinearLayout l = ui.line();
+        l.setPadding(0, t.dp(6), 0, t.dp(6));
+        l.addView(ui.platformIcon(s.name(), 34));
+        LinearLayout mid = ui.column();
+        List<String> from = new ArrayList<>();
+        if (s.ownRule()) from.add(getString(R.string.cover_from_own));
+        if (s.official() > 0) from.add(getString(R.string.cover_from_n, "ClearURLs", s.official()));
+        if (s.added() > 0) from.add(getString(R.string.cover_from_n, getString(R.string.sources), s.added()));
+        if (s.custom()) from.add(getString(R.string.custom));
+        if (s.onlyRedirects()) from.add(getString(R.string.cover_from_hop));
+        Ui.add(mid, ui.bold(ui.platformName(s.name()), 15), ui.text(String.join(" · ", from), 12, t.muted));
+        LinearLayout.LayoutParams p = Ui.weight(1);
+        p.setMargins(t.dp(12), 0, t.dp(6), 0);
+        l.addView(mid, p);
+        if (fresh) l.addView(ui.chip(getString(R.string.cover_fresh)));
+        return l;
     }
 
     private void sources() {

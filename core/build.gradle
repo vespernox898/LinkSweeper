@@ -7,4 +7,8 @@ dependencies {
     testImplementation 'org.json:json:20240303'
     testImplementation 'junit:junit:4.13.2'
 }
-test { testLogging { events 'failed'; exceptionFormat 'full' } }
+test {
+    systemProperty 'writeDocs', project.hasProperty('writeDocs')
+    inputs.files('../docs/PLATFORMS.md', '../app/src/main/res/values/strings.xml', '../app/src/main/res/values-zh/strings.xml').optional()
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}

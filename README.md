@@ -14,7 +14,7 @@ LinkScrub notices when you copy a link on Android, shows which tracking paramete
 - English, Simplified and Traditional Chinese, and Japanese. Follows the system language, or pick one in the settings (Android 13 or later). The Japanese text is machine translated and has not been reviewed by a native speaker.
 - Custom rules, extra rule sources, and a list of apps that are never checked.
 
-Every feature is explained in [What LinkScrub does, and why it works that way](docs/FEATURES.md).
+Every feature is explained in [What LinkScrub does, and why it works that way](docs/FEATURES.md). The sites it knows are in [Supported platforms](docs/PLATFORMS.md).
 
 ## Requirements
 

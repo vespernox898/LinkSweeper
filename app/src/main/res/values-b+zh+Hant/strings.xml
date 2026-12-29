@@ -523,4 +523,15 @@
     <plurals name="xmas_done">
         <item quantity="other">今天收了 %d 條連結</item>
     </plurals>
+    <string name="cover">支援的平台</string>
+    <string name="cover_text">這份列表來自正在使用的規則，每次更新後會自動變化。沒有列出的網站，也會去掉 utm_source 這類通用參數。</string>
+    <string name="cover_find">搜尋，例如 抖音</string>
+    <string name="cover_count">共 %1$d 個平台和網站\n規則：%2$s</string>
+    <string name="cover_own">有專用規則的平台</string>
+    <string name="cover_other">其他網站</string>
+    <string name="cover_hops">可以提取真實網址的跳轉連結</string>
+    <string name="cover_from_own">專用規則</string>
+    <string name="cover_from_hop">提取真實網址</string>
+    <string name="cover_fresh">剛更新</string>
+    <string name="cover_from_n">%1$s %2$d 條</string>
 </resources>

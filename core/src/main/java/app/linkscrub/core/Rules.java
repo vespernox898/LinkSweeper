@@ -19,7 +19,7 @@ public final class Rules {
 
     record HostPath(Pattern host, Pattern path) { }
     record Redirect(Pattern host, Pattern path, String[] params) { }
-    record Provider(String name, Pattern url, List<Pattern> params, List<Pattern> raw, List<Pattern> exceptions, List<Pattern> redirects) { }
+    record Provider(String name, boolean official, Pattern url, List<Pattern> params, List<Pattern> raw, List<Pattern> exceptions, List<Pattern> redirects) { }
 
     final List<HostPath> shortLinks = new ArrayList<>();
     final List<Redirect> redirects = new ArrayList<>();
@@ -91,7 +91,7 @@ public final class Rules {
             if (url == null) continue;
             List<Pattern> params = list(p, "rules", trusted);
             params.addAll(list(p, "referralMarketing", trusted));
-            providers.add(new Provider(name, url, params, trusted ? list(p, "rawRules", true) : List.of(),
+            providers.add(new Provider(name, trusted, url, params, trusted ? list(p, "rawRules", true) : List.of(),
                     list(p, "exceptions", trusted), trusted ? list(p, "redirections", true) : List.of()));
         }
         if (providers.size() == before) throw new JSONException("no providers");

@@ -560,4 +560,15 @@
         <item quantity="one">%d link in the sack today</item>
         <item quantity="other">%d links in the sack today</item>
     </plurals>
+    <string name="cover">Supported platforms</string>
+    <string name="cover_text">Made from the rules in use, so it changes with every update. Sites that are not listed still lose common parameters such as utm_source.</string>
+    <string name="cover_find">Search, for example YouTube</string>
+    <string name="cover_count">%1$d platforms and sites\nRules: %2$s</string>
+    <string name="cover_own">Own rules</string>
+    <string name="cover_other">Other sites</string>
+    <string name="cover_hops">Redirects that can be unwrapped</string>
+    <string name="cover_from_own">Own rule</string>
+    <string name="cover_from_hop">Finds the real address</string>
+    <string name="cover_fresh">Just updated</string>
+    <string name="cover_from_n">%1$s: %2$d patterns</string>
 </resources>
