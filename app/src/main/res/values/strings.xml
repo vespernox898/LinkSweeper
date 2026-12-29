@@ -339,4 +339,6 @@
     </string-array>
     <string name="recent">Recent</string>
     <string name="recent_empty">Links you clean appear here. Tap one to copy it again.</string>
+    <string name="coffee">Buy the author a coffee</string>
+    <string name="coffee_soon">Coming soon</string>
 </resources>

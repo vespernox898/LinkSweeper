@@ -586,6 +586,10 @@ public final class Screens extends Activity {
         ui.row(o, "ClearURLs Rules", "LGPL-3.0", () -> open("https://github.com/ClearURLs/Rules"));
         ui.row(o, "Untracker", getString(R.string.adapted, "Apache-2.0"), () -> open("https://github.com/zhanghai/Untracker"));
         ui.row(o, "Shizuku API", "MIT", () -> open("https://github.com/RikkaApps/Shizuku-API"));
+        LinearLayout tip = addCard(true); // no address yet, so the row is only a grey placeholder
+        View soon = (View) ui.row(tip, getString(R.string.coffee), getString(R.string.coffee_soon), null).getParent();
+        soon.setEnabled(false);
+        soon.setAlpha(.45f);
         para(page, getString(R.string.about_links), t.muted);
     }
 

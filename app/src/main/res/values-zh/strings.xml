@@ -308,4 +308,6 @@
     </string-array>
     <string name="recent">最近清理</string>
     <string name="recent_empty">清理过的链接会出现在这里，点一下就能再复制。</string>
+    <string name="coffee">请作者喝杯咖啡</string>
+    <string name="coffee_soon">即将开放</string>
 </resources>
