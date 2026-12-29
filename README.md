@@ -11,6 +11,12 @@ Before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=exampl
 After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 ```
 
+<p>
+  <img src="docs/images/popup.png" width="30%" alt="The card after copying a link">
+  <img src="docs/images/stats.png" width="30%" alt="Statistics by day, kind and platform">
+  <img src="docs/images/styles.png" width="30%" alt="The styles to choose from">
+</p>
+
 ## What it does
 
 - **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkSweeper you copy as usual and the card appears by itself.

@@ -13,6 +13,12 @@
 処理後  https://www.youtube.com/watch?v=aaaaaaaaaaa
 ```
 
+<p>
+  <img src="docs/images/popup.png" width="30%" alt="リンクをコピーした後に表示されるカード">
+  <img src="docs/images/stats.png" width="30%" alt="日付、種類、サービスごとの統計">
+  <img src="docs/images/styles.png" width="30%" alt="選べるスタイル">
+</p>
+
 ## 特長
 
 - **コピーしたときに自動で調べます。** 多くのツールは、共有メニューから呼び出すか、リンクを貼り付けて再びコピーする必要があります。LinkSweeper では、いつもどおりコピーするだけです。

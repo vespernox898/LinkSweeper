@@ -11,6 +11,12 @@
 清理后  https://www.youtube.com/watch?v=aaaaaaaaaaa
 ```
 
+<p>
+  <img src="docs/images/popup.png" width="30%" alt="复制链接后出现的卡片">
+  <img src="docs/images/stats.png" width="30%" alt="按日期、类别和平台统计">
+  <img src="docs/images/styles.png" width="30%" alt="可以选择的样式">
+</p>
+
 ## 主要特点
 
 - **复制时自动检查。** 许多清理工具要从分享菜单进入，或者把链接粘贴进去、清理后再复制出来。使用链接清道夫时，照常复制即可，卡片会自己出现。
