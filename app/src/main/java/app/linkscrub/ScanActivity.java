@@ -215,7 +215,23 @@ public final class ScanActivity extends Activity implements TextureView.SurfaceT
         finish();
     }
 
+    /** Some phones leave the light burning when the camera closes with it on, so it goes out first. */
+    private void darken() {
+        java.util.concurrent.CountDownLatch dark = new java.util.concurrent.CountDownLatch(1);
+        try {
+            request.set(CaptureRequest.FLASH_MODE, CaptureRequest.FLASH_MODE_OFF);
+            session.stopRepeating();
+            session.capture(request.build(), new CameraCaptureSession.CaptureCallback() {
+                @Override public void onCaptureCompleted(CameraCaptureSession s, CaptureRequest r, android.hardware.camera2.TotalCaptureResult result) { dark.countDown(); }
+                @Override public void onCaptureFailed(CameraCaptureSession s, CaptureRequest r, android.hardware.camera2.CaptureFailure f) { dark.countDown(); }
+            }, handler);
+            dark.await(500, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (CameraAccessException | RuntimeException e) { /* the camera is gone already */ }
+        catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
+
     private void close() {
+        if (light && session != null) darken();
         if (session != null) { session.close(); session = null; }
         if (camera != null) { camera.close(); camera = null; }
         if (reader != null) { reader.close(); reader = null; }
