@@ -225,6 +225,7 @@ final class Ui {
 
     private static final Map<String, String[]> PACKAGES = Map.ofEntries(
             Map.entry("Douyin", new String[]{"com.ss.android.ugc.aweme", "com.ss.android.ugc.aweme.lite", "com.ss.android.ugc.aweme.mobile"}),
+            Map.entry("Amap", new String[]{"com.autonavi.minimap"}),
             Map.entry("Kuaishou", new String[]{"com.smile.gifmaker", "com.kuaishou.nebula"}),
             Map.entry("Bilibili", new String[]{"tv.danmaku.bili", "com.bilibili.app.in"}),
             Map.entry("Xiaohongshu", new String[]{"com.xingin.xhs"}), Map.entry("Weibo", new String[]{"com.sina.weibo"}),

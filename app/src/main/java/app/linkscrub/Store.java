@@ -206,6 +206,7 @@ final class Store {
         }
         String today = LocalDate.now().toString();
         Map<String, Integer> count = linksToday();
+        JSONObject perDay = linksByDay();
         for (Entry x : entries) count.merge(x.platform(), 1, Integer::sum);
         e.putString("links_day", today).putString("links_today", new JSONObject(count).toString());
         e.putInt("total", total() + items).putInt("links", links() + cleaned)
@@ -223,6 +224,11 @@ final class Store {
             String oldest = LocalDate.now().minusYears(1).toString();
             for (java.util.Iterator<String> it = days.keys(); it.hasNext(); ) if (it.next().compareTo(oldest) < 0) it.remove();
             e.putString("days_by_platform", days.toString());
+            JSONObject mine = perDay.optJSONObject(today);
+            if (mine == null) perDay.put(today, mine = new JSONObject());
+            for (Entry x : entries) mine.put(x.platform(), mine.optInt(x.platform()) + 1);
+            for (java.util.Iterator<String> it = perDay.keys(); it.hasNext(); ) if (it.next().compareTo(oldest) < 0) it.remove();
+            e.putString("links_by_day", perDay.toString());
             // The same per day for the four groups, with the number of links last; and today's items per hour
             JSONObject kinds = new JSONObject(p.getString("days_by_group", "{}"));
             int[] sums = ints(kinds.optJSONArray(today), groups.length + 1);
@@ -256,6 +262,50 @@ final class Store {
         return m;
     }
 
+    /** Links per day and platform. Versions before this was counted left it to the history. */
+    private JSONObject linksByDay() {
+        String kept = p.getString("links_by_day", null);
+        try {
+            if (kept != null) return new JSONObject(kept);
+            JSONObject o = new JSONObject();
+            for (Entry x : history()) {
+                String d = java.time.Instant.ofEpochMilli(x.time()).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString();
+                JSONObject day = o.optJSONObject(d);
+                if (day == null) o.put(d, day = new JSONObject());
+                day.put(x.platform(), day.optInt(x.platform()) + 1);
+            }
+            return o;
+        } catch (JSONException e) { return new JSONObject(); }
+    }
+
+    /** How much a platform hides in its links. */
+    record Rank(String platform, int items, int links) { float average() { return items / (float) links; } }
+
+    /** Platforms by the average number of items per link, most first. days as in {@link #period}. */
+    List<Rank> ranking(int days) {
+        Map<String, int[]> m = new LinkedHashMap<>();
+        try {
+            JSONObject items = new JSONObject(p.getString("days_by_platform", "{}")), links = linksByDay();
+            LocalDate now = LocalDate.now();
+            for (int back = 0; back < (days == 0 ? 366 : days); back++) {
+                String d = now.minusDays(back).toString();
+                JSONObject a = items.optJSONObject(d), b = links.optJSONObject(d);
+                if (a == null || b == null) continue;
+                for (java.util.Iterator<String> it = b.keys(); it.hasNext(); ) {
+                    String k = it.next();
+                    if (a.optInt(k) == 0 || b.optInt(k) <= 0) continue;
+                    int[] sum = m.computeIfAbsent(k, x -> new int[2]);
+                    sum[0] += a.optInt(k);
+                    sum[1] += b.optInt(k);
+                }
+            }
+        } catch (JSONException ignored) { /* shown as empty */ }
+        List<Rank> out = new ArrayList<>();
+        m.forEach((k, v) -> out.add(new Rank(k, v[0], v[1])));
+        out.sort((a, b) -> Float.compare(b.average(), a.average()));
+        return out;
+    }
+
     int total() { return p.getInt("total", 0); }
     int links() { return p.getInt("links", 0); }
     int today() { return LocalDate.now().toString().equals(p.getString("day", "")) ? p.getInt("today", 0) : 0; }
@@ -273,7 +323,7 @@ final class Store {
     }
 
     void clearStats() {
-        SharedPreferences.Editor e = p.edit().putString("links_day", LocalDate.now().toString()).remove("links_today").remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").remove("hours");
+        SharedPreferences.Editor e = p.edit().putString("links_day", LocalDate.now().toString()).remove("links_today").remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").putString("links_by_day", "{}").remove("hours");
         for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
         e.apply();
         dropUndo();

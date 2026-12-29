@@ -4,7 +4,7 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 
 本页根据 App 自带的规则自动生成（ClearURLs 规则日期：2026-12-21）。App 内也有这份列表，带有图标，并随规则更新而变化。不在列表中的网站，同样会去除 `utm_source` 等通用追踪参数。
 
-## Own rules / 专用规则 (27)
+## Own rules / 专用规则 (28)
 
 | Platform / 平台 | Own rule / 专用规则 | ClearURLs |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | Pinduoduo (拼多多) | ✓ |  |
 | NetEase Music (网易云音乐) | ✓ |  |
 | Douban (豆瓣) | ✓ |  |
+| Amap (高德地图) | ✓ |  |
 | SMZDM (什么值得买) | ✓ |  |
 | X | ✓ | 10 |
 | TikTok | ✓ | 10 |

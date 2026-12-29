@@ -197,6 +197,7 @@
         <item>Checking with VirusTotal, Google or Kaspersky opens the browser. They then see the link or its site, and your IP address.</item>
     </string-array>
     <string-array name="platform_keys" translatable="false">
+        <item>Amap</item>
         <item>Douyin</item>
         <item>Kuaishou</item>
         <item>Bilibili</item>
@@ -211,6 +212,7 @@
         <item>SMZDM</item>
     </string-array>
     <string-array name="platform_names">
+        <item>Amap</item>
         <item>Douyin</item>
         <item>Kuaishou</item>
         <item>Bilibili</item>
@@ -625,4 +627,22 @@
     <string name="site_changes">Rule changes</string>
     <string name="site_no_changes">The rules for this site have not changed since the app was installed.</string>
     <string name="site_own_updates">The rules written for this app change with app updates.</string>
+    <string name="rank_title">Average hidden in each link</string>
+    <string name="rank_value">%1$s items</string>
+    <string name="card_make">Make a picture to share</string>
+    <string name="card_title">Hidden in the links I copied</string>
+    <string name="card_sum">trackers removed from %1$d links</string>
+    <string name="card_line">Copy a link, drop the tracking</string>
+    <string name="card_save">Save to gallery</string>
+    <string name="card_share">Share</string>
+    <string name="card_saved">Saved to Pictures/LinkScrub</string>
+    <string name="card_failed">The picture could not be saved</string>
+    <string name="card_text">The picture shows counts only, never a link. Switch off any platform you would rather not show. Sharing also saves the picture to your gallery.</string>
+    <string-array name="card_spans">
+        <item>Today</item>
+        <item>Last 7 days</item>
+        <item>Last 30 days</item>
+        <item>Since I started</item>
+    </string-array>
+    <plurals name="rank_from"><item quantity="one">%d link</item><item quantity="other">%d links</item></plurals>
 </resources>

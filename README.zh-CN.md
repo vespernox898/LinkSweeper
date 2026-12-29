@@ -19,7 +19,7 @@
 - **整段分享文案也能处理。** 抖音、小红书的链接夹在文字中间，或者省略了 `https://`，同样可以识别，还可以保留前后的文字。
 - **内容不离开手机。** 复制的文字不会上传，没有广告、账号和统计代码。打开本地模式后，所有联网功能都会关闭。
 
-27 个平台有专用规则，包括抖音、快手、B 站、小红书、微博、知乎、淘宝、京东、YouTube、X 等。另有 150 多个网站由 [ClearURLs](https://github.com/ClearURLs/Rules) 规则覆盖，见[完整列表](docs/PLATFORMS.md)。
+28 个平台有专用规则，包括抖音、快手、B 站、小红书、微博、知乎、淘宝、京东、YouTube、X 等。另有 150 多个网站由 [ClearURLs](https://github.com/ClearURLs/Rules) 规则覆盖，见[完整列表](docs/PLATFORMS.md)。
 
 **安装前请了解：** 安卓不允许普通 App 在后台读取剪贴板，因此 LinkScrub 需要配合 [Shizuku](https://shizuku.rikka.app/) 使用。Shizuku 免费，不需要 root；没有 root 的手机，每次重启后通常需要重新启动 Shizuku。
 

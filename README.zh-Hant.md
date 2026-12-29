@@ -19,7 +19,7 @@
 - **整段分享文字也能處理。** 連結夾在文字中間，或者省略了 `https://`，同樣可以辨識，還可以保留前後的文字。
 - **內容不離開手機。** 複製的文字不會上傳，沒有廣告、帳號和統計程式碼。打開本機模式後，所有連網功能都會關閉。
 
-27 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
+28 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
 
 ## 使用條件
 

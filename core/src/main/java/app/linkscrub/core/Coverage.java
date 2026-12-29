@@ -109,7 +109,7 @@ public final class Coverage {
         return out;
     }
 
-    private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"),
+    private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"), Map.entry("Amap", "www.amap.com"),
             Map.entry("Kuaishou", "www.kuaishou.com"),
             Map.entry("Bilibili", "www.bilibili.com"), Map.entry("Xiaohongshu", "www.xiaohongshu.com"), Map.entry("Zhihu", "www.zhihu.com"),
             Map.entry("JD", "www.jd.com"), Map.entry("NetEase Music", "music.163.com"), Map.entry("Douban", "www.douban.com"),

@@ -195,6 +195,7 @@
         <item>用 VirusTotal、Google 或卡巴斯基深入檢查時會打開瀏覽器，對方會看到連結或它的網站，還有你的 IP。</item>
     </string-array>
     <string-array name="platform_names">
+        <item>高德地圖</item>
         <item>抖音</item>
         <item>快手</item>
         <item>B站</item>
@@ -588,4 +589,22 @@
     <string name="site_changes">規則變化</string>
     <string name="site_no_changes">裝上 App 以後，這個網站的規則還沒有變過。</string>
     <string name="site_own_updates">專用規則隨 App 更新。</string>
+    <string name="rank_title">平均每條連結藏了幾項</string>
+    <string name="rank_value">%1$s 項</string>
+    <string name="card_make">產生分享圖</string>
+    <string name="card_title">我複製的連結裡藏著</string>
+    <string name="card_sum">項追蹤，來自 %1$d 條連結，已去掉</string>
+    <string name="card_line">複製連結，追蹤先去掉</string>
+    <string name="card_save">存到相簿</string>
+    <string name="card_share">分享</string>
+    <string name="card_saved">已存到相簿的 LinkScrub 資料夾</string>
+    <string name="card_failed">圖片沒有存成功</string>
+    <string name="card_text">圖片裡只有數量，沒有任何連結。不想讓別人看到的平台，可以在下面關掉。分享時也會在相簿裡存一份。</string>
+    <string-array name="card_spans">
+        <item>今天</item>
+        <item>最近 7 天</item>
+        <item>最近 30 天</item>
+        <item>開始使用以來</item>
+    </string-array>
+    <plurals name="rank_from"><item quantity="other">%d 條連結</item></plurals>
 </resources>

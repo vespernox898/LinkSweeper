@@ -196,7 +196,7 @@ public final class Scrubber {
     static final String[][] SHORT_NAMES = {
             {"b23.tv", "Bilibili"}, {"bili2233.cn", "Bilibili"}, {"xhslink.com", "Xiaohongshu"}, {"xhslink.cn", "Xiaohongshu"},
             {"tb.cn", "Taobao"}, {"t.cn", "Weibo"}, {"t.co", "X"}, {"u.jd.com", "JD"}, {"3.cn", "JD"}, {"163cn.tv", "NetEase Music"},
-            {"redd.it", "Reddit"}, {"fb.watch", "Facebook"}, {"pin.it", "Pinterest"}, {"lnkd.in", "LinkedIn"}, {"spotify.link", "Spotify"},
+            {"surl.amap.com", "Amap"}, {"redd.it", "Reddit"}, {"fb.watch", "Facebook"}, {"pin.it", "Pinterest"}, {"lnkd.in", "LinkedIn"}, {"spotify.link", "Spotify"},
             {"a.co", "Amazon"}, {"amzn.to", "Amazon"}, {"amzn.eu", "Amazon"}, {"amzn.asia", "Amazon"}, {"share.google", "Google"}};
 
     /** Drops sentence punctuation after a link, and a closing bracket that was never opened. */

@@ -410,6 +410,71 @@ public final class Screens extends Activity {
         groups(addCard(false), p.groups());
         if (p.platforms().isEmpty()) return;
         platforms(p.platforms());
+        ranking(store.ranking(Integer.parseInt(range)));
+    }
+
+    /** Which platform hides the most in each link, as opposed to which one is copied from the most. */
+    private void ranking(List<Store.Rank> all) {
+        if (all.isEmpty()) return;
+        LinearLayout c = addCard(false);
+        c.addView(ui.text(getString(R.string.rank_title), 13, t.muted), ui.margins(-1, -2, 0, 0, 0, 6));
+        for (int i = 0; i < Math.min(5, all.size()); i++) {
+            Store.Rank r = all.get(i);
+            LinearLayout l = ui.line();
+            l.setPadding(0, t.dp(6), 0, t.dp(6));
+            l.addView(ui.platformIcon(r.platform(), 34));
+            LinearLayout mid = ui.column();
+            Ui.add(mid, ui.bold(ui.platformName(r.platform()), 15), ui.text(getResources().getQuantityString(R.plurals.rank_from, r.links(), r.links()), 12, t.muted));
+            LinearLayout.LayoutParams p = Ui.weight(1);
+            p.setMargins(t.dp(12), 0, t.dp(6), 0);
+            l.addView(mid, p);
+            l.addView(ui.bold(getString(R.string.rank_value, ShareCard.number(r.average())), 15));
+            c.addView(l);
+        }
+        String span = range;
+        c.addView(ui.button(getString(R.string.card_make), true, () -> { hidden.clear(); go(() -> card(span)); }), ui.margins(-1, -2, 0, 10, 0, 0));
+    }
+
+    /** Platforms the user took off the picture. */
+    private final Set<String> hidden = new HashSet<>();
+
+    /** Preview of the picture; nothing leaves the app until one of the buttons is tapped. */
+    private void card(String span) {
+        title(getString(R.string.card_make));
+        int days = Integer.parseInt(span);
+        Store.Period p = store.period(days);
+        List<Store.Rank> all = store.ranking(days), shown = new ArrayList<>(all);
+        shown.removeIf(r -> hidden.contains(r.platform()));
+        android.graphics.Bitmap b = ShareCard.draw(this, t, store, p.items(), p.links(), getResources().getStringArray(R.array.card_spans)[index(RANGES, span)], shown);
+        ImageView v = new ImageView(this);
+        v.setImageBitmap(b);
+        v.setAdjustViewBounds(true);
+        v.setContentDescription(getString(R.string.card_title));
+        v.setBackground(t.shape(0xFF06070F, 0, 22));
+        v.setClipToOutline(true);
+        page.addView(v, ui.margins(-1, -2, 28, 0, 28, 12));
+        Uri[] kept = {null};
+        LinearLayout two = ui.line();
+        two.addView(ui.button(getString(R.string.card_save), false, () -> { if (keep(b, kept)) toast(R.string.card_saved); }), Ui.weight(1));
+        LinearLayout.LayoutParams right = Ui.weight(1);
+        right.setMargins(t.dp(10), 0, 0, 0);
+        two.addView(ui.button(getString(R.string.card_share), true, () -> {
+            if (!keep(b, kept)) return;
+            Intent i = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, kept[0]).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            i.setClipData(android.content.ClipData.newRawUri("", kept[0]));
+            startActivity(Intent.createChooser(i, getString(R.string.card_share)));
+        }), right);
+        page.addView(two, ui.margins(-1, -2, 0, 0, 0, 10));
+        para(page, getString(R.string.card_text), t.muted);
+        LinearLayout c = addCard(true);
+        for (Store.Rank r : all) ui.toggle(c, ui.platformName(r.platform()), !hidden.contains(r.platform()), on -> { if (on) hidden.remove(r.platform()); else hidden.add(r.platform()); render(); });
+    }
+
+    private boolean keep(android.graphics.Bitmap b, Uri[] kept) {
+        try {
+            if (kept[0] == null) kept[0] = ShareCard.save(this, b);
+            return true;
+        } catch (Exception e) { toast(R.string.card_failed); return false; }
     }
 
     /** Ring and list: the five largest, and the rest together in grey. */

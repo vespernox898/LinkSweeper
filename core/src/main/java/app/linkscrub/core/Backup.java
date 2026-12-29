@@ -46,7 +46,7 @@ public final class Backup {
         KEYS.put("night", oneOf("system|light|dark"));
         KEYS.put("place", oneOf("|island|top|bottom"));
         KEYS.put("auto", oneOf("off|day|week|month"));
-        for (String k : new String[] {"vivid", "history", "stats", "keepText", "autoNotify", "local"}) KEYS.put(k, raw -> (Boolean) raw);
+        for (String k : new String[] {"vivid", "history", "stats", "keepText", "autoNotify", "iconsWithRules", "local"}) KEYS.put(k, raw -> (Boolean) raw);
         KEYS.put("glow", number(2));
         KEYS.put("haptics", number(3));
         KEYS.put("clearAfter", number(60));
@@ -65,11 +65,12 @@ public final class Backup {
         KEYS.put("links_today", raw -> counts(raw).toString());
         KEYS.put("colours", raw -> counts(raw).toString());
         KEYS.put("days_by_platform", raw -> days(raw, false));
+        KEYS.put("links_by_day", raw -> days(raw, false));
         KEYS.put("days_by_group", raw -> days(raw, true));
         KEYS.put("hours", raw -> numbers(raw, 24).toString());
     }
     /** Kept as JSON text in the preferences, but written into the file as what they are. */
-    private static final Set<String> NESTED = Set.of("sources", "shared", "platforms", "links_today", "colours", "days_by_platform", "days_by_group", "hours");
+    private static final Set<String> NESTED = Set.of("sources", "shared", "platforms", "links_today", "colours", "days_by_platform", "links_by_day", "days_by_group", "hours");
 
     private Backup() { }
 

@@ -33,7 +33,9 @@ The card can open from an island at the camera, as a capsule at the top, or at t
 
 Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taobao, JD.com, Pinduoduo, NetEase Music, Douban, SMZDM, X (Twitter), TikTok, Instagram, Threads, Facebook, YouTube, Reddit, Pinterest, LinkedIn, Spotify, Netflix, Amazon, AliExpress and Google. General rules from [ClearURLs](https://github.com/ClearURLs/Rules) cover many other sites. Links that hide the real address inside a redirect are unwrapped.
 
-The app lists every supported platform with its icon and a search field. The list is made from the rules in use, so it changes with each update, and what the last update touched is marked. Installed apps show their own icon; the others can be downloaded with one tap and are kept on the device. No brand icons ship with the app. Tap any platform to see which parameters its rules remove and keep, its short links, what was removed from links you copied, and how its rules changed. [The list for the bundled rules](PLATFORMS.md) is also in this repository.
+The app lists every supported platform with its icon and a search field. The list is made from the rules in use, so it changes with each update, and what the last update touched is marked. Installed apps show their own icon; the others can be downloaded with one tap and are kept on the device. No brand icons ship with the app. Tap any platform to see which parameters its rules remove and keep, its short links, what was removed from links you copied, and how its rules changed.
+
+The statistics page ranks platforms by the average number of items hidden in each link. The numbers can be turned into a picture to save or share. It shows counts only, never a link, and any platform can be left out. [The list for the bundled rules](PLATFORMS.md) is also in this repository.
 
 ## Short links
 

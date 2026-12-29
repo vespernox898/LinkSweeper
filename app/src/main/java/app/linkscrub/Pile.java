@@ -247,8 +247,9 @@ final class Pile extends Drawable implements SensorEventListener {
     private Bitmap face(String key) { return faces.computeIfAbsent(key, this::make); }
 
     /** The app's own icon cut to a square block with a lit edge, or a letter in its chart colour. */
-    private Bitmap make(String key) {
-        int n = Math.round(SIZE * t.density);
+    private Bitmap make(String key) { return block(context, t, key, Math.round(SIZE * t.density)); }
+
+    static Bitmap block(Context context, Theme t, String key, int n) {
         Bitmap b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);

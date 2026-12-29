@@ -15,7 +15,7 @@ public class BackupTest {
     private static Map<String, Object> full() {
         Map<String, Object> m = new HashMap<>();
         m.put("style", "code"); m.put("night", "dark"); m.put("place", "island"); m.put("auto", "week"); m.put("autoMinute", 485);
-        m.put("vivid", true); m.put("history", false); m.put("stats", true); m.put("keepText", false); m.put("autoNotify", false); m.put("local", true);
+        m.put("vivid", true); m.put("history", false); m.put("stats", true); m.put("keepText", false); m.put("autoNotify", false); m.put("iconsWithRules", false); m.put("local", true);
         m.put("glow", 2); m.put("haptics", 0); m.put("clearAfter", 5); m.put("days", 30);
         m.put("custom", "example.com: ref, share_*\n# 中文 \"quoted\"");
         m.put("shared", "[{\"by\":\"Ann\",\"on\":true,\"t\":1700000000000,\"rules\":\"example.net: a\"}]");
@@ -24,7 +24,7 @@ public class BackupTest {
         m.put("total", 40); m.put("links", 9); m.put("today", 3); m.put("g0", 10); m.put("g1", 20); m.put("g2", 5); m.put("g3", 5);
         m.put("day", "2026-01-02"); m.put("links_day", "2026-01-02");
         m.put("platforms", "{\"YouTube\":40}"); m.put("links_today", "{\"YouTube\":1}"); m.put("colours", "{\"YouTube\":1}");
-        m.put("days_by_platform", "{\"2026-01-02\":{\"YouTube\":3}}"); m.put("days_by_group", "{\"2026-01-02\":[1,2,0,0,1]}"); m.put("hours", "[0,3]");
+        m.put("days_by_platform", "{\"2026-01-02\":{\"YouTube\":3}}"); m.put("links_by_day", "{\"2026-01-02\":{\"YouTube\":1}}"); m.put("days_by_group", "{\"2026-01-02\":[1,2,0,0,1]}"); m.put("hours", "[0,3]");
         return m;
     }
 
