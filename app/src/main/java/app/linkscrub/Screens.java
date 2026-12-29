@@ -418,7 +418,7 @@ public final class Screens extends Activity {
         if (!overlay) {
             para(c, getString(R.string.setup_overlay), t.muted);
             c.addView(ui.smallButton(getString(R.string.allow_overlay), () ->
-                    startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())))), ui.margins(-1, -2, 0, 4, 0, 0));
+                    settingsPage(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())))), ui.margins(-1, -2, 0, 4, 0, 0));
         }
     }
 
@@ -987,7 +987,7 @@ public final class Screens extends Activity {
         LinearLayout notice = addCard(false);
         notice.addView(ui.bold(getString(R.string.shell_title), 16));
         para(notice, getString(R.string.shell_text), t.muted);
-        notice.addView(ui.smallButton(getString(R.string.shell_open), () -> startActivity(new Intent(Settings.ACTION_PRIVACY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 6));
+        notice.addView(ui.smallButton(getString(R.string.shell_open), () -> settingsPage(new Intent(Settings.ACTION_PRIVACY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 6));
 
         LinearLayout know = addCard(false);
         know.addView(ui.bold(getString(R.string.back_know), 16));
@@ -1008,7 +1008,12 @@ public final class Screens extends Activity {
         if (!ok && button != 0) into.addView(ui.smallButton(getString(button), action), ui.margins(-1, -2, 0, 4, 0, 6));
     }
 
-    private void system(String page) { startActivity(new Intent(page, Uri.parse("package:" + getPackageName()))); }
+    /** Not every phone has every page; the main settings are always there. */
+    private void settingsPage(Intent i) {
+        try { startActivity(i); } catch (android.content.ActivityNotFoundException | SecurityException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
+    }
+
+    private void system(String page) { settingsPage(new Intent(page, Uri.parse("package:" + getPackageName()))); }
 
     private void wrap() {
         title(getString(R.string.wrap));
@@ -1020,7 +1025,7 @@ public final class Screens extends Activity {
         for (String s : getResources().getStringArray(R.array.wrap_cost)) para(r, s, t.fg);
         boolean on = OverStatusBar.running != null;
         if (on) page.addView(ui.button(getString(R.string.wrap_off), false, () -> { OverStatusBar.running.disableSelf(); render(); }), ui.margins(-1, -2, 0, 4, 0, 0));
-        else page.addView(ui.button(getString(R.string.wrap_on), true, () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 0));
+        else page.addView(ui.button(getString(R.string.wrap_on), true, () -> settingsPage(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 0));
     }
 
     private static final String[] ALIASES = {".MainActivity", ".Icon2", ".Icon3", ".Icon4", ".Icon5", ".Icon6"};
