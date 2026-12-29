@@ -19,7 +19,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
 - **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
 
-26 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
+27 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
 
 **Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts.
 
