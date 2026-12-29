@@ -321,4 +321,16 @@
         <item quantity="one">%d tracker</item>
         <item quantity="other">%d trackers</item>
     </plurals>
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_text">The icon changes on the home screen and in the app list. It can take a few seconds.</string>
+    <string name="app_icon_ask">Use this icon? Your home screen may remove the old icon, and you may need to place the new one again.</string>
+    <string name="app_icon_use">Use</string>
+    <string-array name="icon_names">
+        <item>Spiral</item>
+        <item>Two links</item>
+        <item>Cut tail</item>
+        <item>Shield</item>
+        <item>Drop</item>
+        <item>Twin spiral</item>
+    </string-array>
 </resources>

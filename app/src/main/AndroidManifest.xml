@@ -24,12 +24,44 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+        <activity android:name=".Screens" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" />
+        <!-- One launcher entry per icon; exactly one is enabled. Keep the first name, home screens remember it. -->
+        <activity-alias android:name=".MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher" android:targetActivity=".Screens">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias android:name=".Icon2" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_2" android:targetActivity=".Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Icon3" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_3" android:targetActivity=".Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Icon4" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_4" android:targetActivity=".Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Icon5" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_5" android:targetActivity=".Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Icon6" android:enabled="false" android:exported="true" android:icon="@mipmap/ic_launcher_6" android:targetActivity=".Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <!-- Only shell or root holds DUMP, so no ordinary app can feed text in here. -->
         <receiver android:name=".ClipReceiver" android:exported="true" android:permission="android.permission.DUMP" />
         <receiver android:name=".BootReceiver" android:exported="false">

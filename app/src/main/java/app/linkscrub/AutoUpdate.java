@@ -82,7 +82,7 @@ final class AutoUpdate {
     private static void tell(Context c, List<String> failed) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, c.getString(R.string.auto_channel), NotificationManager.IMPORTANCE_DEFAULT));
-        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, Screens.class), PendingIntent.FLAG_IMMUTABLE);
         nm.notify(1, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_shield).setAutoCancel(true).setContentIntent(open)
                 .setContentTitle(c.getString(failed.isEmpty() ? R.string.update_ok : R.string.update_failed))
                 .setContentText(failed.isEmpty() ? c.getString(R.string.update_ok_detail) : String.join(", ", failed)).build());

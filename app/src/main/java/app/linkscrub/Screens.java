@@ -42,7 +42,7 @@ import java.util.function.IntConsumer;
 import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
-public final class MainActivity extends Activity {
+public final class Screens extends Activity {
     private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
@@ -469,6 +469,9 @@ public final class MainActivity extends Activity {
         c.addView(ui.text(getString(R.string.night), 13, t.muted));
         c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
 
+        LinearLayout look = addCard(true);
+        ui.row(look, getString(R.string.app_icon), getResources().getStringArray(R.array.icon_names)[currentIcon()], () -> go(this::iconScreen));
+
         LinearLayout w = addCard(false);
         w.addView(ui.text(getString(R.string.place), 13, t.muted));
         w.addView(ui.segments(getResources().getStringArray(R.array.places), index(PLACES, Popup.place(app)), i -> { store.place(PLACES[i]); render(); app.popup.demo(); }), ui.margins(-1, -2, 0, 6, 0, 8));
@@ -514,12 +517,61 @@ public final class MainActivity extends Activity {
         else page.addView(ui.button(getString(R.string.wrap_on), true, () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 0));
     }
 
+    private static final String[] ALIASES = {".MainActivity", ".Icon2", ".Icon3", ".Icon4", ".Icon5", ".Icon6"};
+    private static final int[] ICONS = {R.mipmap.ic_launcher, R.mipmap.ic_launcher_2, R.mipmap.ic_launcher_3, R.mipmap.ic_launcher_4, R.mipmap.ic_launcher_5, R.mipmap.ic_launcher_6};
+
+    private android.content.ComponentName alias(int i) { return new android.content.ComponentName(getPackageName(), "app.linkscrub" + ALIASES[i]); }
+
+    private int currentIcon() {
+        for (int i = 1; i < ALIASES.length; i++)
+            if (getPackageManager().getComponentEnabledSetting(alias(i)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return i;
+        return 0;
+    }
+
+    /** Turns the new launcher entry on before the old one goes off, so the app never disappears. */
+    private void useIcon(int icon) {
+        PackageManager pm = getPackageManager();
+        pm.setComponentEnabledSetting(alias(icon), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+        for (int i = 0; i < ALIASES.length; i++)
+            if (i != icon) pm.setComponentEnabledSetting(alias(i), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+    }
+
+    private void iconScreen() {
+        title(getString(R.string.app_icon));
+        para(page, getString(R.string.app_icon_text), t.muted);
+        String[] names = getResources().getStringArray(R.array.icon_names);
+        int now = currentIcon();
+        for (int i = 0; i < ICONS.length; i += 3) {
+            LinearLayout l = ui.line();
+            for (int k = i; k < i + 3; k++) {
+                int icon = k;
+                LinearLayout c = ui.column();
+                c.setGravity(Gravity.CENTER_HORIZONTAL);
+                c.setPadding(t.dp(4), t.dp(14), t.dp(4), t.dp(12));
+                c.setBackground(ui.press(t.shape(t.card, k == now ? t.accent : t.cardLine, t.radiusInset)));
+                ImageView v = new ImageView(this);
+                v.setImageResource(ICONS[k]);
+                c.addView(v, ui.margins(68, 68, 0, 0, 0, 8));
+                TextView name = ui.text(names[k], 13, k == now ? t.accent : t.fg);
+                name.setGravity(Gravity.CENTER);
+                c.addView(name);
+                c.setSelected(k == now);
+                c.setContentDescription(names[k]);
+                c.setOnClickListener(x -> { if (icon != currentIcon()) confirm(R.string.app_icon_ask, R.string.app_icon_use, () -> useIcon(icon)); });
+                LinearLayout.LayoutParams p = Ui.weight(1);
+                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, t.dp(10));
+                l.addView(c, p);
+            }
+            page.addView(l);
+        }
+    }
+
     private void about() {
         title(getString(R.string.about));
         LinearLayout c = addCard(false);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         ImageView icon = new ImageView(this);
-        icon.setImageResource(R.mipmap.ic_launcher);
+        icon.setImageResource(ICONS[currentIcon()]);
         c.addView(icon, ui.margins(76, 76, 0, 8, 0, 10));
         c.addView(ui.bold(getString(R.string.app_name), 21));
         c.addView(ui.text(BuildConfig.VERSION_NAME, 14, t.muted));

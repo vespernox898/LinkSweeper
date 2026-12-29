@@ -291,4 +291,16 @@
     <plurals name="pop_found_short">
         <item quantity="other">追跡 %d 件</item>
     </plurals>
+    <string name="app_icon">アプリのアイコン</string>
+    <string name="app_icon_text">ホーム画面とアプリ一覧のアイコンが変わります。数秒かかることがあります。</string>
+    <string name="app_icon_ask">このアイコンに変えますか？ホーム画面から古いアイコンが消え、置き直しが必要になることがあります。</string>
+    <string name="app_icon_use">変更</string>
+    <string-array name="icon_names">
+        <item>らせん</item>
+        <item>2つのリンク</item>
+        <item>しっぽ切り</item>
+        <item>シールド</item>
+        <item>しずく</item>
+        <item>二重らせん</item>
+    </string-array>
 </resources>

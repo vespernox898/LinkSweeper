@@ -333,5 +333,5 @@ final class Ui {
 
     static void add(ViewGroup g, View... views) { for (View v : views) g.addView(v); }
 
-    static Intent launch(Context c) { return new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); }
+    static Intent launch(Context c) { return new Intent(c, Screens.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); }
 }

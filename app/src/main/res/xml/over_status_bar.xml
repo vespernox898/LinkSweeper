@@ -4,4 +4,4 @@
     android:accessibilityFeedbackType="feedbackGeneric"
     android:canRetrieveWindowContent="false"
     android:description="@string/wrap_service"
-    android:settingsActivity="app.linkscrub.MainActivity" />
+    android:settingsActivity="app.linkscrub.Screens" />

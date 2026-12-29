@@ -290,4 +290,16 @@
     <plurals name="pop_found_short">
         <item quantity="other">%d 项追踪</item>
     </plurals>
+    <string name="app_icon">应用图标</string>
+    <string name="app_icon_text">桌面和应用列表里的图标会一起换，可能要等几秒。</string>
+    <string name="app_icon_ask">换成这个图标？桌面可能会移除旧图标，需要你把新的重新放上去。</string>
+    <string name="app_icon_use">更换</string>
+    <string-array name="icon_names">
+        <item>螺旋去尾</item>
+        <item>双链环</item>
+        <item>剪断尾巴</item>
+        <item>盾牌链接</item>
+        <item>水滴螺旋</item>
+        <item>双螺旋</item>
+    </string-array>
 </resources>
