@@ -270,7 +270,7 @@
         <item>Всё</item>
     </string-array>
     <string name="master_wait">Ещё не подключено</string>
-    <string name="last_check">проверка: %s</string>
+    <string name="last_check">последняя: %s</string>
     <string name="wrap">Раскрываться вокруг камеры</string>
     <string name="wrap_label">LinkSweeper: карточка поверх строки состояния</string>
     <string name="wrap_service">Позволяет карточке LinkSweeper перекрывать строку состояния и раскрываться вокруг выреза камеры. Служба не читает экран и не получает сведений о ваших действиях в других приложениях. Её можно выключить в любое время.</string>
