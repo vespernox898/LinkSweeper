@@ -46,6 +46,7 @@ public final class App extends Application {
         Shizuku.addBinderDeadListener(() -> { if (store.root()) return; listening = false; daemon = null; main.post(() -> onStatus.run()); });
         Shizuku.addRequestPermissionResultListener((code, result) -> connect());
         KeepAliveJob.schedule(this);
+        AutoUpdate.arm(this, store); // a forced stop takes the alarm away
     }
 
     /** Built on first use and after every rule change. Not for the main thread. */

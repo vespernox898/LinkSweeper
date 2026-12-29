@@ -8,12 +8,14 @@ import java.util.regex.Pattern;
 /** Finds links in text and removes tracking from them. Pure computation: no network, no storage. */
 public final class Scrubber {
     private static final int MAX_TEXT = 100_000;
-    private static final String STOP = "\\s<>\"'\\u2018-\\u201F\\u3000-\\u303F\\u3400-\\u9FFF\\uFF00-\\uFFEF";
+    private static final String STOP = "\\s<>\"'\\u2018-\\u201F\\u200B\\u2060\\uFEFF\\u3000-\\u30FF\\u3400-\\u9FFF\\uAC00-\\uD7AF\\uFF00-\\uFFEF";
     /** With a scheme, or a well-known host written without one. */
     private static final Pattern LINK = Pattern.compile(
             "https?://[^" + STOP + "]+|(?<![\\w.@/:%-])(?:v\\.douyin\\.com|(?:www\\.|m\\.)?(?:douyin|iesdouyin|bilibili|xiaohongshu|weibo|zhihu"
                     + "|tiktok|instagram|threads|facebook|youtube|reddit|twitter|x)\\.com|b23\\.tv|xhslink\\.com|v\\.kuaishou\\.com|[a-z]\\.tb\\.cn"
                     + "|youtu\\.be|t\\.co|t\\.cn|v[mt]\\.tiktok\\.com)/[^" + STOP + "]+", Pattern.CASE_INSENSITIVE);
+
+    private static final Pattern DOUYIN = Pattern.compile("(?:.+\\.)?(?:ies)?douyin\\.com");
 
     private final Rules rules;
 
@@ -80,6 +82,14 @@ public final class Scrubber {
         return u != null && isShort(u);
     }
 
+    /** True for the bare front page of the platform that made the short link: where dead short links end up. */
+    public boolean isDeadEnd(String shortLink, String target) {
+        Url from = Url.parse(shortLink), to = Url.parse(target);
+        if (from == null || to == null || to.path.length() > 1 || to.fragment != null) return false;
+        String platform = platform(from);
+        return platform == null || platform.equals(platform(to));
+    }
+
     private boolean isShort(Url u) {
         for (Rules.HostPath s : rules.shortLinks) {
             if (s.host().matcher(u.host).matches() && s.path().matcher(u.path).matches()) return true;
@@ -117,7 +127,7 @@ public final class Scrubber {
 
     /** Some Douyin links carry the content ID in the query; move it to the canonical path before cleaning. */
     private static void normalise(Url u, List<Removed> removed) {
-        if (!u.host.endsWith("douyin.com")) return;
+        if (!DOUYIN.matcher(u.host).matches()) return; // the whole name: anyone can register one that only ends the same
         String modal = u.param("modal_id");
         if (modal != null && modal.matches("\\d+")) {
             u.path = "/video/" + modal;
@@ -201,12 +211,19 @@ public final class Scrubber {
 
     /** Drops sentence punctuation after a link, and a closing bracket that was never opened. */
     private static String trimTail(String s) {
-        int end = s.length();
+        int end = s.length(), round = 0, square = 0; // closing brackets without an opening one
+        for (int i = 0; i < end; i++) switch (s.charAt(i)) {
+            case '(' -> round--;
+            case ')' -> round++;
+            case '[' -> square--;
+            case ']' -> square++;
+            default -> { }
+        }
         while (end > 0) {
             char c = s.charAt(end - 1);
             if (".,;:!?*~".indexOf(c) >= 0) end--;
-            else if (c == ')' && s.substring(0, end).indexOf('(') < 0) end--;
-            else if (c == ']' && s.substring(0, end).indexOf('[') < 0) end--;
+            else if (c == ')' && round > 0) { end--; round--; }
+            else if (c == ']' && square > 0) { end--; square--; }
             else break;
         }
         return s.substring(0, end);

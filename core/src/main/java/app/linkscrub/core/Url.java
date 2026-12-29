@@ -61,6 +61,7 @@ final class Url {
         for (String part : params.split("&", -1)) {
             int eq = part.indexOf('=');
             String name = decode(eq < 0 ? part : part.substring(0, eq));
+            if (name.startsWith("amp;")) name = name.substring(4); // copied out of a page's source
             if (!name.isEmpty() && test.test(name)) {
                 out.add(new Removed(name, eq < 0 ? "" : part.substring(eq + 1), Kind.of(name)));
                 changed = true;

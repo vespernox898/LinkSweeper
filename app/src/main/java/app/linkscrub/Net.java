@@ -45,8 +45,7 @@ final class Net {
         }
         if (s.isShort(at)) throw new IOException("too many redirects");
         // A dead short link usually leads to the bare home page, which is not what was shared.
-        URL end = new URL(at);
-        if (end.getPath().length() < 2 && end.getRef() == null) throw new IOException("dead link");
+        if (s.isDeadEnd(link, at)) throw new IOException("dead link");
         return at;
     }
 

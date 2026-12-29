@@ -200,4 +200,36 @@ public class ScrubberTest {
         assertNull(rules.platformOf("globalRules"));
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", Hash.sha256("abc"));
     }
+
+    @Test public void onlyRealDouyinIsRewritten() throws Exception {
+        Scrubber s = new Scrubber(Rules.load(null, java.util.List.of(), null));
+        assertEquals("https://notdouyin.com/share/video/123", s.clean("https://notdouyin.com/share/video/123", 0, 0).cleaned());
+        assertEquals("https://www.douyin.com/video/123", s.clean("https://www.iesdouyin.com/share/video/123/?share_sign=a", 0, 0).cleaned());
+    }
+
+    @Test public void textRightAfterALink() throws Exception {
+        Scrubber s = new Scrubber(Rules.load(null, java.util.List.of(), null));
+        for (String tail : new String[]{"\u3092\u898B\u3066", "\uB97C \uBCF4\uC138\uC694", "\u200B ok", ")"})
+            assertEquals("https://youtu.be/aaaaaaaaaaa" + tail, s.scan("https://youtu.be/aaaaaaaaaaa?si=abc" + tail).rewrittenText());
+        assertEquals("(https://en.wikipedia.org/wiki/A_(b))", s.scan("(https://en.wikipedia.org/wiki/A_(b)?utm_source=x)").rewrittenText());
+    }
+
+    @Test public void manyBracketsAreQuick() throws Exception {
+        Scrubber s = new Scrubber(Rules.load(null, java.util.List.of(), null));
+        long start = System.nanoTime();
+        s.scan("https://example.com/" + ")".repeat(90_000));
+        assertTrue(System.nanoTime() - start < 2_000_000_000L);
+    }
+
+    @Test public void escapedAmpersands() throws Exception {
+        Scrubber s = new Scrubber(Rules.load(null, java.util.List.of(), null));
+        assertEquals("https://example.com/?a=1", s.clean("https://example.com/?a=1&amp;utm_source=x", 0, 0).cleaned());
+    }
+
+    @Test public void deadShortLinks() throws Exception {
+        Scrubber s = new Scrubber(Rules.load(null, java.util.List.of(), null));
+        assertTrue(s.isDeadEnd("https://b23.tv/abc", "https://www.bilibili.com/?share=1"));
+        assertFalse(s.isDeadEnd("https://t.co/abc", "https://example.com/"));
+        assertFalse(s.isDeadEnd("https://b23.tv/abc", "https://www.bilibili.com/video/BV1"));
+    }
 }
