@@ -689,4 +689,14 @@
     <string name="recent_how">Pull down the quick settings, tap edit and drag in “Recent clean links”.</string>
     <string name="recent_none">No clean links yet.</string>
     <plurals name="auto_done"><item quantity="one">Removed %d tracker</item><item quantity="other">Removed %d trackers</item></plurals>
+    <string name="pack_title">Your own character</string>
+    <string name="pack_by">%1$s, drawn by %2$s</string>
+    <string name="pack_text">A character pack is a zip file with pictures, a name and two short lines. The character collects the blocks on the home page and hangs from the camera hole in the popup. A pack cannot run anything, go online, or change buttons and warnings. Only import pictures you may use. How to make one is described on the project page.</string>
+    <string name="pack_import">Import a character pack</string>
+    <string name="pack_replace">Import another one</string>
+    <string name="pack_remove">Remove</string>
+    <string name="pack_remove_ask">Remove this character from the app? The file you imported stays where it is.</string>
+    <string name="pack_bad">This pack cannot be used</string>
+    <string name="pack_unreadable">The file could not be read.</string>
+    <string name="pack_done">Character imported</string>
 </resources>

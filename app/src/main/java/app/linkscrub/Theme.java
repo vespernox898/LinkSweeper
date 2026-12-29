@@ -9,7 +9,7 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", ONEUI = "oneui", FLUENT = "fluent", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper", CHRISTMAS = "christmas";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", ONEUI = "oneui", FLUENT = "fluent", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper", CHRISTMAS = "christmas", CHARACTER = "character";
 
     final String style;
     final boolean dark, vivid;
@@ -155,7 +155,7 @@ final class Theme {
                 onChip = tint(0xFF7DF5A5);
                 radius = 6; radiusInset = 4; radiusButton = 4; radiusBadge = 4;
             }
-            case GRAVITY -> { // a paper-lined box; cards let the blocks behind them show through a little
+            case GRAVITY, CHARACTER -> { // a paper-lined box; cards let the blocks behind them show through a little
                 bg = dark ? 0xFF1A1C21 : 0xFFF0EADF;
                 fg = dark ? 0xFFF3F1EC : 0xFF211C15;
                 muted = dark ? 0xFFBBB8B0 : 0xFF5C5345;
@@ -275,7 +275,7 @@ final class Theme {
     boolean blocky() { return style.equals(GRAVITY) || crewed(); }
 
     /** Has somebody who collects the blocks and who speaks in the popup. */
-    boolean crewed() { return style.equals(SWEEPER) || style.equals(CHRISTMAS); }
+    boolean crewed() { return style.equals(SWEEPER) || style.equals(CHRISTMAS) || style.equals(CHARACTER); }
 
     Drawable cardShape() { return style.equals(CODE) ? new Terminal.Frame(this, card) : shape(card, cardLine, radius); }
 

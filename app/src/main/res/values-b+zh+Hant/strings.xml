@@ -651,4 +651,14 @@
     <string name="recent_how">請下拉快速設定，點編輯，把「最近的乾淨連結」拖進去。</string>
     <string name="recent_none">還沒有乾淨連結。</string>
     <plurals name="auto_done"><item quantity="other">已去掉 %d 項追蹤</item></plurals>
+    <string name="pack_title">自己的角色</string>
+    <string name="pack_by">%1$s，作者 %2$s</string>
+    <string name="pack_text">角色包是一個 zip 檔案，裡面有圖片、名字和兩句話。角色會在首頁收方塊，彈窗時從相機孔掛下來。角色包不能執行程式，不能連網，也改不了按鈕和警告。請只匯入你有權使用的圖片。製作方法寫在專案頁面上。</string>
+    <string name="pack_import">匯入角色包</string>
+    <string name="pack_replace">換一個角色包</string>
+    <string name="pack_remove">移除</string>
+    <string name="pack_remove_ask">從 App 裡移除這個角色？你匯入的原始檔案不受影響。</string>
+    <string name="pack_bad">這個角色包無法使用</string>
+    <string name="pack_unreadable">檔案讀取失敗。</string>
+    <string name="pack_done">角色已匯入</string>
 </resources>

@@ -47,7 +47,10 @@ final class Store {
     }
 
     // Settings
-    String style() { return p.getString("style", "glass"); }
+    String style() {
+        String s = p.getString("style", "glass");
+        return s.equals(Theme.CHARACTER) && Puppet.pack(App.get) == null ? "gravity" : s; // a backup may name a character that is not here
+    }
     void style(String v) { put("style", v); }
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
     int linksTotalToday() { int n = 0; for (int v : linksToday().values()) n += v; return n; }

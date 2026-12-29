@@ -652,4 +652,14 @@
     <string name="recent_how">クイック設定を開き、編集から「最近のきれいなリンク」を追加してください。</string>
     <string name="recent_none">まだリンクはありません。</string>
     <plurals name="auto_done"><item quantity="other">%d 件を削除しました</item></plurals>
+    <string name="pack_title">自分のキャラクター</string>
+    <string name="pack_by">%1$s（作者：%2$s）</string>
+    <string name="pack_text">キャラクターパックは、画像と名前、短い 2 つのセリフが入った zip ファイルです。ホーム画面でブロックを集め、ポップアップではカメラ穴からぶら下がります。プログラムの実行や通信はできず、ボタンや警告も変えられません。使用が許された画像だけを読み込んでください。作り方はプロジェクトのページにあります。</string>
+    <string name="pack_import">キャラクターパックを読み込む</string>
+    <string name="pack_replace">別のパックを読み込む</string>
+    <string name="pack_remove">削除</string>
+    <string name="pack_remove_ask">このキャラクターをアプリから削除しますか？読み込んだ元のファイルは残ります。</string>
+    <string name="pack_bad">このパックは使えません</string>
+    <string name="pack_unreadable">ファイルを読み取れませんでした。</string>
+    <string name="pack_done">キャラクターを読み込みました</string>
 </resources>

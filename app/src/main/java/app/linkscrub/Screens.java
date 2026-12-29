@@ -34,9 +34,11 @@ import app.linkscrub.core.RuleDiff;
 import app.linkscrub.core.RuleShare;
 import app.linkscrub.core.Rules;
 import app.linkscrub.core.ScanResult;
+import app.linkscrub.core.CharacterPack;
 import app.linkscrub.core.Versions;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
@@ -703,7 +705,7 @@ public final class Screens extends Activity {
         }), ui.margins(-1, -2, 0, 10, 0, 0));
     }
 
-    private static final int SCAN = 1, ALBUM = 2, SAVE = 3, OPEN = 4, RULES_SAVE = 5, RULES_OPEN = 6;
+    private static final int SCAN = 1, ALBUM = 2, SAVE = 3, OPEN = 4, RULES_SAVE = 5, RULES_OPEN = 6, CHARACTER = 7;
     private String outgoing = "", signature = "";
 
     /** The system picker hands over one picture, so no storage permission is needed. */
@@ -742,6 +744,8 @@ public final class Screens extends Activity {
                 String found = text;
                 app.main.post(() -> { if (!isDestroyed()) incoming(found); });
             });
+        } else if (code == CHARACTER && result == RESULT_OK && data != null && data.getData() != null) {
+            readCharacter(data.getData());
         } else if (code == ALBUM && result == RESULT_OK && data != null && data.getData() != null) {
             Uri picture = data.getData();
             app.work.execute(() -> {
@@ -1025,14 +1029,21 @@ public final class Screens extends Activity {
     /** One tile per style, drawn in that style's own colours. */
     private void styleScreen() {
         title(getString(R.string.style));
-        String[] names = getResources().getStringArray(R.array.styles);
-        for (int i = 0; i < STYLES.length; i += 2) {
+        String[] names = getResources().getStringArray(R.array.styles), styles = STYLES;
+        CharacterPack mine = Puppet.pack(this);
+        if (mine != null) {
+            names = Arrays.copyOf(names, STYLES.length + 1);
+            styles = Arrays.copyOf(STYLES, names.length);
+            names[STYLES.length] = mine.name();
+            styles[STYLES.length] = Theme.CHARACTER;
+        }
+        for (int i = 0; i < styles.length; i += 2) {
             LinearLayout l = ui.line();
             for (int k = i; k < i + 2; k++) {
                 LinearLayout.LayoutParams p = Ui.weight(1);
                 p.setMargins(k > i ? t.dp(10) : 0, 0, 0, 0);
-                if (k == STYLES.length) { l.addView(new View(this), p); break; }
-                String style = STYLES[k];
+                if (k == styles.length) { l.addView(new View(this), p); break; }
+                String style = styles[k];
                 boolean now = style.equals(t.style);
                 Theme s = Theme.sample(this, style, t.dark);
                 Ui look = new Ui(this, s);
@@ -1054,6 +1065,7 @@ public final class Screens extends Activity {
                 if (style.equals(Theme.GRAVITY)) card.setRotation(-5);
                 if (style.equals(Theme.SWEEPER)) screen.setForeground(new Sweeper.Portrait(t.density));
                 if (style.equals(Theme.CHRISTMAS)) screen.setForeground(new Santa.Portrait(t.density));
+                if (style.equals(Theme.CHARACTER)) screen.setForeground(new Puppet.Portrait(t.density));
                 screen.addView(card);
                 c.addView(screen);
                 TextView name = ui.text(names[k], 14, now ? t.accent : t.fg);
@@ -1070,6 +1082,44 @@ public final class Screens extends Activity {
         if (t.style.equals(Theme.GRAVITY)) para(addCard(false), getString(R.string.gravity_text), t.muted);
         if (t.style.equals(Theme.SWEEPER)) para(addCard(false), getString(R.string.sweeper_text), t.muted);
         if (t.style.equals(Theme.CHRISTMAS)) para(addCard(false), getString(R.string.xmas_text), t.muted);
+
+        LinearLayout pack = addCard(false);
+        pack.addView(ui.bold(getString(R.string.pack_title), 16));
+        if (mine != null) para(pack, mine.by().isEmpty() ? mine.name() : getString(R.string.pack_by, mine.name(), mine.by()), t.fg);
+        para(pack, getString(R.string.pack_text), t.muted);
+        pack.addView(ui.button(getString(mine == null ? R.string.pack_import : R.string.pack_replace), false, () -> {
+            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), CHARACTER); }
+            catch (android.content.ActivityNotFoundException e) { toast(R.string.backup_unreadable); }
+        }), ui.margins(-1, -2, 0, 10, 0, 0));
+        if (mine != null) pack.addView(ui.button(getString(R.string.pack_remove), false, () -> confirm(R.string.pack_remove_ask, R.string.pack_remove, () -> {
+            if (t.style.equals(Theme.CHARACTER)) store.style(Theme.SWEEPER);
+            Puppet.remove(this);
+            Pile.restart();
+            render();
+        })), ui.margins(-1, -2, 0, 8, 0, 0));
+    }
+
+    /** Takes a pack over once every part of it has been checked, and shows it at once. */
+    private void readCharacter(Uri from) {
+        app.work.execute(() -> {
+            String why = null;
+            try (java.io.InputStream in = getContentResolver().openInputStream(from)) {
+                if (in == null) throw new java.io.IOException("no stream");
+                byte[] all = in.readNBytes(CharacterPack.MOST_BYTES + 1);
+                if (all.length > CharacterPack.MOST_BYTES) throw new CharacterPack.Unusable("larger than 6 MB");
+                Puppet.install(this, all);
+            } catch (CharacterPack.Unusable e) { why = e.getMessage(); }
+            catch (Exception | OutOfMemoryError e) { why = getString(R.string.pack_unreadable); }
+            String problem = why;
+            app.main.post(() -> {
+                if (isDestroyed()) return;
+                if (problem != null) { dialog().setTitle(R.string.pack_bad).setMessage(problem).setPositiveButton(R.string.got_it, null).show(); return; }
+                store.style(Theme.CHARACTER);
+                Pile.restart();
+                toast(R.string.pack_done);
+                render();
+            });
+        });
     }
 
     private void iconScreen() {

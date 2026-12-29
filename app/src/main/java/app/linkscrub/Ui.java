@@ -33,7 +33,7 @@ final class Ui {
     /** Livelier wording in the sweeper look. Warnings, consent and privacy texts always stay as they are. */
     int say(int res) {
         boolean santa = t.style.equals(Theme.CHRISTMAS);
-        if (!t.crewed()) return res;
+        if (!t.crewed() || t.style.equals(Theme.CHARACTER)) return res;
         if (res == R.string.master_on) return santa ? R.string.xmas_master_on : R.string.fun_master_on;
         if (res == R.string.master_off) return santa ? R.string.xmas_master_off : R.string.fun_master_off;
         if (res == R.string.stats_today) return santa ? R.string.xmas_stats_today : R.string.fun_stats_today;

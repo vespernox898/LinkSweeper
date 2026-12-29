@@ -36,7 +36,7 @@ final class Hanger extends View implements SensorEventListener {
     private final WindowManager.LayoutParams window, speech;
     private final FrameLayout bubble;
     private final Theme t;
-    private final boolean santa;
+    private final boolean santa, puppet;
     private final float rope;
     private final RectF hole = new RectF();
     private final int screenWidth;
@@ -59,6 +59,8 @@ final class Hanger extends View implements SensorEventListener {
         super(c);
         this.t = t;
         santa = t.style.equals(Theme.CHRISTMAS);
+        puppet = t.style.equals(Theme.CHARACTER);
+        if (puppet) Puppet.pack(c);
         rope = santa ? 56 : 34; // the chimney hides the first part
         density = c.getResources().getDisplayMetrics().density;
         wm = c.getSystemService(WindowManager.class);
@@ -227,7 +229,7 @@ final class Hanger extends View implements SensorEventListener {
         c.scale(k, k);
         // Waves when he arrives, then lets the arm hang
         float bye = santa ? 3 : 2.2f, wave = Math.min(1, Math.max(0, (bye - age) * 3));
-        if (santa) Santa.hanging(c, legs, wave, age, links); else Sweeper.hanging(c, legs, wave, age, links);
+        if (santa) Santa.hanging(c, legs, wave, age, links); else if (puppet) Puppet.dangling(c, legs, age, FEET); else Sweeper.hanging(c, legs, wave, age, links);
         c.restore();
         if (santa) Santa.chimney(c, leaving ? Math.min(1, in * 3) : Math.min(1, age * 6));
         c.restore();

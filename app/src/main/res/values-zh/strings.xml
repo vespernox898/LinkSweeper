@@ -651,4 +651,14 @@
     <string name="recent_how">请下拉快捷开关，点编辑，把「最近的干净链接」拖进去。</string>
     <string name="recent_none">还没有干净链接。</string>
     <plurals name="auto_done"><item quantity="other">已去掉 %d 项追踪</item></plurals>
+    <string name="pack_title">自己的角色</string>
+    <string name="pack_by">%1$s，作者 %2$s</string>
+    <string name="pack_text">角色包是一个 zip 文件，里面有图片、名字和两句话。角色会在首页收方块，弹窗时从摄像头孔挂下来。角色包不能运行程序，不能联网，也改不了按钮和警告。请只导入你有权使用的图片。制作方法写在项目页面上。</string>
+    <string name="pack_import">导入角色包</string>
+    <string name="pack_replace">换一个角色包</string>
+    <string name="pack_remove">移除</string>
+    <string name="pack_remove_ask">从 App 里移除这个角色？你导入的原文件不受影响。</string>
+    <string name="pack_bad">这个角色包用不了</string>
+    <string name="pack_unreadable">文件读取失败。</string>
+    <string name="pack_done">角色已导入</string>
 </resources>

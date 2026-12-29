@@ -44,7 +44,7 @@ final class Pile extends Drawable implements SensorEventListener {
     private static final String OWN = "";
     /** Shared, so the pile stays as it lies when a screen is rebuilt. */
     private static final Blocks blocks = new Blocks(SIZE);
-    private static final Crew cleaner = new Sweeper(), santa = new Santa();
+    private static final Crew cleaner = new Sweeper(), santa = new Santa(), puppet = new Puppet();
     private static final Map<String, Bitmap> faces = new HashMap<>();
     private static final Random random = new Random();
     private static boolean facesDark;
@@ -71,7 +71,8 @@ final class Pile extends Drawable implements SensorEventListener {
         this.t = t;
         this.links = links;
         sweeps = t.crewed();
-        crew = t.style.equals(Theme.CHRISTMAS) ? santa : cleaner;
+        if (t.style.equals(Theme.CHARACTER)) Puppet.pack(c);
+        crew = t.style.equals(Theme.CHRISTMAS) ? santa : t.style.equals(Theme.CHARACTER) ? puppet : cleaner;
         super.setVisible(false, false); // a view only reports changes, so start hidden to be told when it is shown
         if (facesDark != t.dark) { faces.clear(); facesDark = t.dark; }
         int px = Math.round(SIZE * SHADOW * t.density);
@@ -84,7 +85,7 @@ final class Pile extends Drawable implements SensorEventListener {
     }
 
     /** The next pile falls in again from the top. */
-    static void restart() { blocks.clear(); cleaner.reset(); santa.reset(); }
+    static void restart() { blocks.clear(); cleaner.reset(); santa.reset(); puppet.reset(); }
 
     /** A button of the bar was pressed: the blocks standing over it hop. */
     static void knock(View button) {
@@ -231,6 +232,8 @@ final class Pile extends Drawable implements SensorEventListener {
         if (!crew.done() || !blocks.all.isEmpty()) return;
         int n = crew.count();
         String s = n == 0 ? context.getString(new Ui(context, t).say(R.string.sweep_none)) : context.getResources().getQuantityString(new Ui(context, t).say(R.plurals.sweep_done), n, n);
+        String own = t.style.equals(Theme.CHARACTER) ? Puppet.words(context, n) : null;
+        if (own != null) s = own;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setTextSize(13 * context.getResources().getConfiguration().fontScale);
         float w = p.measureText(s) + 24, mid = Math.min(crew.x, getBounds().width() / t.density - 14 - w / 2), low = crew.floor - crew.tall() - 14;

@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "name": "Broom Bot",
+  "by": "LinkScrub",
+  "height": 96,
+  "fps": 8,
+  "mouth": [
+    32,
+    8
+  ],
+  "frames": {
+    "walk": 8,
+    "work": 6,
+    "rest": 8,
+    "hang": 8
+  },
+  "say": {
+    "en": {
+      "none": "Nothing to sweep yet",
+      "done": "Beep. {n} swept today"
+    },
+    "zh": {
+      "none": "暂时没有要扫的",
+      "done": "嘀，今天扫了 {n} 条"
+    },
+    "zh-Hant": {
+      "none": "暫時沒有要掃的",
+      "done": "嗶，今天掃了 {n} 條"
+    },
+    "ja": {
+      "none": "まだ掃くものがありません",
+      "done": "ピッ。今日は {n} 件"
+    }
+  }
+}

@@ -10,12 +10,13 @@ import android.graphics.drawable.Drawable;
 import app.linkscrub.core.Blocks;
 
 /** The cleaner: walks in with a vacuum on the back, sucks up the blocks one by one, then stands aside. Lengths in dp. */
-final class Sweeper extends Crew {
+class Sweeper extends Crew {
     static final float TALL = 116;
     private static final float REACH = 60, NECK = 8, SPEED = 125;
     private static final int AWAY = 0, WORK = 1, LEAVE = 2, REST = 3;
 
     private int way = 1, mode = AWAY;
+    private boolean walking;
     private float walked, busy, wait, puff, clock;
 
     Sweeper() { x = -80; }
@@ -25,8 +26,11 @@ final class Sweeper extends Crew {
     @Override boolean resting() { return mode == REST && gulps.isEmpty() && puff < .02f; }
     @Override boolean done() { return mode == REST; }
     @Override float tall() { return TALL; }
-    @Override float mouthX() { return x + way * REACH; }
-    @Override float mouthY() { return floor - NECK; }
+    @Override float mouthX() { return x + way * reach(); }
+    @Override float mouthY() { return floor - neck(); }
+    /** Where the blocks go in, seen from the feet. */
+    float reach() { return REACH; }
+    float neck() { return NECK; }
 
     @Override void stand(float width) { x = width * .74f; way = -1; mode = REST; puff = 0; }
 
@@ -35,6 +39,7 @@ final class Sweeper extends Crew {
         clock += seconds;
         swallow(seconds / .24f);
         boolean pulling = false;
+        walking = false;
         if (blocks.all.isEmpty()) {
             if (mode == AWAY || mode == WORK && gulps.isEmpty()) mode = LEAVE;
             if (mode == LEAVE) {
@@ -48,8 +53,8 @@ final class Sweeper extends Crew {
             busy += seconds;
             Blocks.Block next = null;
             for (Blocks.Block b : blocks.all) if (next == null || Math.abs(b.x - mouthX()) < Math.abs(next.x - mouthX())) next = b;
-            float to = next.x - way * (REACH + 14);
-            if (x > 10 && x < width - 10 && (to < 10 || to > width - 10)) { way = -way; to = next.x - way * (REACH + 14); }
+            float far = Math.max(0, reach()) + 14, to = next.x - way * far;
+            if (x > 10 && x < width - 10 && (to < 10 || to > width - 10)) { way = -way; to = next.x - way * far; }
             if (Math.abs(to - x) > 6) go(to, seconds);
             // One that cannot be reached is taken anyway after a while, so the work always ends
             take(blocks.pull(mouthX(), mouthY(), 96, busy > 40 ? 2000 : 38));
@@ -61,6 +66,7 @@ final class Sweeper extends Crew {
     private void go(float to, float seconds) {
         float d = Math.max(-SPEED * seconds, Math.min(SPEED * seconds, to - x));
         x += d;
+        walking = Math.abs(d) > .01f;
         walked += d * way;
     }
 
@@ -78,9 +84,12 @@ final class Sweeper extends Crew {
         c.save();
         c.translate(x, floor);
         c.scale(way, 1);
-        figure(c, walked / 15, puff, Math.min(1, count() / 12f), clock, dust);
+        paint(c, walked, puff, walking, clock, dust);
         c.restore();
     }
+
+    /** Faces right, standing at 0,0. */
+    void paint(Canvas c, float walked, float puff, boolean walking, float clock, int[] dust) { figure(c, walked / 15, puff, Math.min(1, count() / 12f), clock, dust); }
 
     static void limb(Canvas c, int color, float width, float... p) {
         path.rewind();
