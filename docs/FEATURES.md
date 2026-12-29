@@ -1,0 +1,101 @@
+# What LinkScrub does, and why it works that way
+
+A tour of every feature, with the thinking behind it. For a short overview see the [README](../README.md).
+
+## The idea in one picture
+
+```
+before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared
+after   https://www.youtube.com/watch?v=aaaaaaaaaaa
+```
+
+Many share buttons add an ID to the link. Whoever runs the site can use it to tell who shared the link and who opened it. LinkScrub removes that part at the moment you copy, before you paste it anywhere.
+
+## The card
+
+**It comes to you.** Copy a link in any app and a small card appears. There is no share menu to go through and no app to open first.
+
+**It explains itself.** Each parameter is listed with what it is for: sharer ID, device details, ad click ID, affiliate and so on. You also see the cleaned link before you take it, and the app the text came from.
+
+**It never acts alone.** The clipboard changes only when you tap a button. Cleaning silently would be easier, but then you could not know what was changed.
+
+**It stays quiet otherwise.** Text without a link is ignored, and so is a link with nothing to remove, unless the address itself is dangerous.
+
+**It understands share text.** Many apps copy a whole paragraph with the link somewhere inside, sometimes without `https://`. LinkScrub finds it, and lets you take the link alone or the full text with the link cleaned.
+
+**It is honest about limits.** Some parameters are needed to open the page; they are kept, and the card says so. Some passphrases hold no link at all; they are left alone, and the card says that too.
+
+The card can open from an island at the camera, as a capsule at the top, or at the bottom. An optional mode lets it grow out of the camera hole. That needs an accessibility service, so it is off by default, and the page that turns it on lists the drawbacks as plainly as the benefits.
+
+## Platforms
+
+Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taobao, JD.com, Pinduoduo, NetEase Music, Douban, SMZDM, X (Twitter), TikTok, Instagram, Threads, Facebook, YouTube, Reddit, Pinterest, LinkedIn, Spotify, Netflix, Amazon, AliExpress and Google. General rules from [ClearURLs](https://github.com/ClearURLs/Rules) cover many other sites. Links that hide the real address inside a redirect are unwrapped.
+
+## Short links
+
+A short link hides its tracking behind a redirect, and only the platform knows where it leads. Asking means that the platform sees your IP address. So LinkScrub tells you this and asks only when you tap, once per tap.
+
+## Risky links
+
+- **Imitated sites and IP loggers** bring up a warning even when there is no tracking to remove. The card shows where the link really leads. If a site is fine, one tap stops warnings for it, and the settings can bring them back.
+- **Try a link** lists other hints too: mixed alphabets, text before an `@`, installable files, bare IP addresses, short links and unencrypted connections.
+- **A second opinion** from VirusTotal, Google or Kaspersky is one tap away. It opens in the browser, after a note about what that service will see.
+
+All hints are worked out on the device from the address alone. Finding nothing does not mean that a link is safe, and the app says so.
+
+## QR codes
+
+Scan with the camera or pick a picture. You see the content before anything opens. Codes are read on the device, pictures are not saved, and everything else works without the camera permission.
+
+## Clipboard care
+
+Many apps look at the clipboard when they open. LinkScrub can clear the links you copied from it after one or five minutes, or at once. The timer checks first that the content is still its own, so something you copied later is not lost.
+
+## Pick words
+
+Takes a text apart into words, or single characters, so that you can pick the pieces you need by tapping or sliding. It opens from the text selection menu of other apps, from the share sheet, or from the home page. Useful when a chat lets you copy only a whole message.
+
+## Statistics and history
+
+- Items removed today, in 7 days, in 30 days, or in total, with a chart over time, the kinds of tracking, and a ring with the share of each platform. Tap a platform to change its colour.
+- The history keeps cleaned links only. The original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
+- Both stay on the device, and system backup is off for this app.
+
+## Local mode
+
+One switch blocks every connection. All cleaning keeps working; what stops is updating rules and looking up short links, and the app says what that costs.
+
+## Rules you can check
+
+- **Update center:** each rule set shows where it came from, when it changed and its SHA-256. The ClearURLs file is compared with the value its project publishes and refused if it differs. If an update fails, the previous rules stay in use.
+- **What changed:** each update lists the rules added and removed, not just a version number.
+- **Schedule:** off, daily, weekly or monthly, at a time you choose, with a notification if you want one.
+- **Your own rules:** one line each, such as `example.com: a, b*` to remove, or `example.com: keep id` to remove everything else. They come before the built-in rules.
+- **More sources:** add any rule set in ClearURLs format. Added rules can remove parameters but cannot send a link to another site.
+- **Apps not checked:** text from the apps you list is skipped. Text that an app marks as sensitive, as password managers do, is always skipped.
+
+## Seven looks
+
+| Look | What makes it different |
+| --- | --- |
+| Liquid glass | A bar of frosted glass with a drop that follows your thumb, bends what lies under it and settles on the nearest tab. The background can be plain, or softly coloured balls that drift and bounce |
+| Native | Material shapes in the colours of your wallpaper |
+| Minimal | Black, white and one accent |
+| Xiaomi look | The calm cards and spacing known from Xiaomi phones |
+| Code storm | A terminal: a prompt that types itself, a status bar, and removed parameters shown as a diff. The falling words are names of real tracking parameters |
+| Gravity box | One block falls for each link cleaned today, with the icon of its app. The blocks pile up, and roll when you tilt or shake the phone |
+| The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. The wording is livelier too, except in warnings and privacy texts |
+
+All but Code storm come in light and dark. Moving backgrounds stop when they are out of sight, in battery saver, and when system animations are off.
+
+Small things: buttons, switches and the bar can be felt under the finger, at a strength you choose. The status light on the home page beats like a resting heart, 60 times a minute. There are six app icons.
+
+## Consent first
+
+LinkScrub reads the clipboard in the background, which is a lot to ask. On first start it explains this and does nothing until you agree. You can decline and still look around, and you can withdraw later.
+
+## How it works
+
+Android does not let ordinary apps read the clipboard in the background. A small listener therefore runs with shell rights through [Shizuku](https://shizuku.rikka.app/). It passes on only text that contains a link or a passphrase; everything else is dropped there and never reaches the app. Root is not needed.
+
+The cleaning itself is a plain Java module without Android code, in `core`, with its own tests. So are the word splitter, the link hints and the physics of the blocks.
