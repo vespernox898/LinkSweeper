@@ -891,14 +891,69 @@ public final class Screens extends Activity {
         ui.row(o, "Untracker", getString(R.string.adapted, "Apache-2.0"), () -> open("https://github.com/zhanghai/Untracker"));
         ui.row(o, "ZXing", "Apache-2.0", () -> open("https://github.com/zxing/zxing"));
         ui.row(o, "Shizuku API", "MIT", () -> open("https://github.com/RikkaApps/Shizuku-API"));
-        LinearLayout tip = addCard(true); // no address yet, so the row is only a grey placeholder
-        View soon = (View) ui.row(tip, getString(R.string.coffee), getString(R.string.coffee_soon), null).getParent();
-        soon.setEnabled(false);
-        soon.setAlpha(.45f);
+        LinearLayout tip = addCard(true);
+        if (BuildConfig.REPO.isEmpty()) soon(tip, R.string.wishes); else ui.row(tip, getString(R.string.wishes), "", () -> go(this::wishes));
+        soon(tip, R.string.coffee);
         para(page, getString(R.string.about_links), t.muted);
     }
 
     /** Ships with the app, so it also works offline. Newest version first; keep in step with CHANGELOG.md. */
+    /** No address yet, so the row is only a grey placeholder. */
+    private void soon(LinearLayout into, int name) {
+        View row = (View) ui.row(into, getString(name), getString(R.string.coffee_soon), null).getParent();
+        row.setEnabled(false);
+        row.setAlpha(.45f);
+    }
+
+    private List<Net.Wish> wishes;
+    private boolean wishing;
+
+    private void wishes() {
+        title(getString(R.string.wishes));
+        para(page, getString(R.string.wishes_text), t.muted);
+        String repo = "https://github.com/" + BuildConfig.REPO + "/issues/";
+        if (wishes != null) {
+            LinearLayout c = addCard(true);
+            if (wishes.isEmpty()) ui.row(c, getString(R.string.wishes_none), "", null);
+            for (Net.Wish w : wishes) {
+                ui.divider(c);
+                LinearLayout l = ui.line();
+                l.setMinimumHeight(t.dp(52));
+                l.setPadding(0, t.dp(9), 0, t.dp(9));
+                TextView votes = ui.bold("+" + w.votes(), 15), name = ui.text(w.title(), 15, t.fg);
+                votes.setTextColor(t.accent);
+                votes.setMinWidth(t.dp(52));
+                name.setMaxLines(2);
+                name.setEllipsize(TextUtils.TruncateAt.END);
+                l.addView(votes);
+                l.addView(name, Ui.weight(1));
+                l.addView(ui.icon(R.drawable.ic_next, t.muted, 16));
+                l.setBackground(ui.press(null));
+                l.setOnClickListener(v -> { Haptics.press(); open(repo + w.number()); });
+                c.addView(l);
+            }
+        }
+        if (store.localMode()) para(page, getString(R.string.wishes_local), t.danger);
+        else page.addView(ui.button(getString(wishing ? R.string.wishes_loading : wishes == null ? R.string.wishes_load : R.string.wishes_again), wishes == null, this::loadWishes), ui.margins(-1, -2, 0, 0, 0, 10));
+        page.addView(ui.button(getString(R.string.wishes_new), false, () -> open(repo + "new?labels=wish")), ui.margins(-1, -2, 0, 0, 0, 12));
+    }
+
+    private void loadWishes() {
+        if (wishing) return;
+        wishing = true;
+        render();
+        app.work.execute(() -> {
+            List<Net.Wish> got = null;
+            try { got = Net.wishes(store); } catch (Exception e) { android.util.Log.w("LinkScrub", "wishes: " + e.getClass().getSimpleName()); }
+            List<Net.Wish> list = got;
+            app.main.post(() -> {
+                wishing = false;
+                if (list == null) toast(R.string.wishes_failed); else wishes = list;
+                if (!isDestroyed()) render();
+            });
+        });
+    }
+
     private void changelog() {
         title(getString(R.string.changelog));
         LinearLayout c = addCard(false);

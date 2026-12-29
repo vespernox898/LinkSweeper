@@ -114,6 +114,21 @@ final class Net {
         return new Store.Source(url, true, System.currentTimeMillis(), sites);
     }
 
+    /** One open wish: an issue in the public repository. */
+    record Wish(int number, String title, int votes) { }
+
+    /** The open wishes with the most thumbs up. Sends nothing but the question itself, and no account. */
+    static java.util.List<Wish> wishes(Store store) throws Exception {
+        org.json.JSONArray a = new org.json.JSONObject(get("https://api.github.com/search/issues?q=repo:" + BuildConfig.REPO
+                + "+is:issue+is:open+label:wish&sort=reactions-%2B1&order=desc&per_page=30", store)).getJSONArray("items");
+        java.util.List<Wish> out = new java.util.ArrayList<>();
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.getJSONObject(i);
+            out.add(new Wish(o.getInt("number"), o.getString("title"), o.getJSONObject("reactions").getInt("+1")));
+        }
+        return out;
+    }
+
     private static String get(String url, Store store) throws IOException {
         for (int i = 0; i < 4; i++) {
             HttpURLConnection c = open(url, store);

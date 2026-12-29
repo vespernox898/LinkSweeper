@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Short link lookup, once per tap.
 - QR codes from the camera (optional permission) or a picture, read on the device.
 - The card names the app the text was copied from.
+- A wish list, ranked by votes on GitHub and loaded only on request.
 - A background check: what the app needs to notice a copy, and what may stop it, such as battery limits or being stopped by force.
 - Optional clearing of the clipboard after a copy, and a button to clear it at once.
 - Touch feedback for buttons, switches and the bottom bar: off, light, medium or strong.

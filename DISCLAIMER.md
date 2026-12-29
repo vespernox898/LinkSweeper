@@ -10,7 +10,7 @@ This project is an independent, open-source tool that helps you remove tracking 
 
 **Your responsibility.** You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.
 
-**Privacy.** Link cleaning runs on your device. The software connects to the internet only to update rules or expand short links, as described in the app. The sites contacted may see your IP address.
+**Privacy.** Link cleaning runs on your device. The software connects to the internet only to update rules, expand short links or load the wish list, as described in the app. The sites contacted may see your IP address.
 
 **Third-party rules.** Rule sources you add are maintained by others. Review them before use.
 

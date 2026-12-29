@@ -49,7 +49,7 @@
     <string name="auto_delete">Delete automatically</string>
     <string name="local_mode">Local mode</string>
     <string name="local_on_text">Fully offline. Everything that works on this phone keeps working. Rules cannot be updated, so if a platform changes its links, some may not be cleaned completely. Short links cannot be expanded. Turn local mode off to update.</string>
-    <string name="local_off_text">Connects only when you tap Update or Expand, or at the update time you set.</string>
+    <string name="local_off_text">Connects only when you tap Update, Expand or the wish list ranking, or at the update time you set.</string>
     <string name="try_link">Try a link</string>
     <string name="try_text">Paste a link or a share message to see what would be removed.</string>
     <string name="check">Check</string>
@@ -188,7 +188,7 @@
         <item>The text you copy is checked on this phone and never uploaded.</item>
         <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
         <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
-        <item>LinkScrub connects in three cases: you tap Update or add a source, you tap Expand, or automatic updates are on and the time has come. Local mode blocks all three.</item>
+        <item>LinkScrub connects in four cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, or automatic updates are on and the time has come. Local mode blocks all four.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
@@ -237,7 +237,7 @@
     <string-array name="consent_points">
         <item>LinkScrub reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
         <item>Only cleaned links and counts are kept, on this device. You can turn the history off and clear both.</item>
-        <item>It connects to the internet only to update rules, or when you tap to look up a short link.</item>
+        <item>It connects to the internet only to update rules, or when you tap to look up a short link or load the wish list.</item>
         <item>Some tracking may remain, and a cleaned link may not open.</item>
         <item>The software is provided as is. Follow the laws that apply to you; you use it at your own risk.</item>
     </string-array>
@@ -247,7 +247,7 @@
         <item>Safety warnings. Warnings about risky links are based on the address alone. They can be wrong, and a link without a warning is not necessarily safe.</item>
         <item>Limitation of liability. To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claim, damages, data loss, account restriction or other liability arising from the software or its use.</item>
         <item>Your responsibility. You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.</item>
-        <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules or expand short links, as described in the app. The sites contacted may see your IP address.</item>
+        <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules, expand short links or load the wish list, as described in the app. The sites contacted may see your IP address.</item>
         <item>Third-party rules. Rule sources you add are maintained by others. Review them before use.</item>
         <item>Trademarks. Product names and logos belong to their respective owners. This project is not affiliated with, sponsored by or endorsed by them.</item>
         <item>Not legal advice. Nothing in this project is legal advice.</item>
@@ -504,4 +504,13 @@
         <item>Some phones have an extra list for auto-start or background apps in their settings or security app. No app can read these lists, so please check there that LinkScrub and Shizuku are allowed.</item>
         <item>Cleaner and app freezing tools can stop both apps. Add them to the list of exceptions.</item>
     </string-array>
+    <string name="wishes">Wish list</string>
+    <string name="wishes_text">See what others would like, or add a wish. The list is loaded from GitHub only when you tap the button; GitHub then sees your IP address. Voting and adding a wish open the browser and need a GitHub account. To vote, add a thumbs up to the first post.</string>
+    <string name="wishes_load">Load the ranking</string>
+    <string name="wishes_again">Load again</string>
+    <string name="wishes_loading">Loading…</string>
+    <string name="wishes_new">Add a wish</string>
+    <string name="wishes_none">No wishes yet</string>
+    <string name="wishes_failed">Could not load the list. Try again in a minute.</string>
+    <string name="wishes_local">Local mode is on, so the ranking cannot be loaded.</string>
 </resources>

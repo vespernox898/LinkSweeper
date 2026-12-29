@@ -48,7 +48,7 @@
     <string name="auto_delete">自動刪除</string>
     <string name="local_mode">本地模式</string>
     <string name="local_on_text">已完全離線，本機功能照常可用。規則無法更新，平台改了連結格式後，部分連結可能清理不乾淨，短連結也不能展開。要更新規則，請先關閉本地模式。</string>
-    <string name="local_off_text">只有你點了更新或展開，或到了你設定的更新時間，才會連網。</string>
+    <string name="local_off_text">只有你點了更新、展開或載入許願排行，或到了你設定的更新時間，才會連網。</string>
     <string name="try_link">試一條連結</string>
     <string name="try_text">貼上一條連結或分享文案，看看會去掉什麼。</string>
     <string name="check">檢查</string>
@@ -186,7 +186,7 @@
         <item>你複製的文字只在這台手機上檢查，不會上傳。</item>
         <item>清理記錄只儲存清理後的連結和去掉的參數名，不儲存參數內容、原連結和其他文字。</item>
         <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
-        <item>只有三種情況會連網：你點了更新或新增規則源；你點了展開短連結；你開了自動更新並且到了時間。開啟本地模式後，三種都不會發生。</item>
+        <item>只有四種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你開了自動更新並且到了時間。開啟本地模式後，四種都不會發生。</item>
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
         <item>統計只在本機計數。系統備份對這個 App 是關閉的。</item>
         <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
@@ -221,7 +221,7 @@
     <string-array name="consent_points">
         <item>LinkScrub 會讀取你複製的內容（包括在背景時），用來找出連結和裡面的追蹤資訊。檢查只在這台裝置上進行，複製的內容不會上傳。</item>
         <item>只在本機儲存清理後的連結和計數。記錄可以關閉，兩者都可以清空。</item>
-        <item>只在更新規則，或你點了展開短連結時連網。</item>
+        <item>只在更新規則，或你點了展開短連結、載入許願排行時連網。</item>
         <item>部分追蹤可能清理不完全，清理後的連結也可能打不開。</item>
         <item>本軟體按現狀提供。請遵守適用於你的法律，並自行承擔使用風險。</item>
     </string-array>
@@ -231,7 +231,7 @@
         <item>安全提醒。對風險連結的提醒只根據網址判斷，可能有誤。沒有提醒，不代表連結一定安全。</item>
         <item>責任限制。在適用法律允許的最大範圍內，作者和貢獻者不對因本軟體或其使用產生的任何索賠、損害、資料遺失、帳號受限或其他責任負責。</item>
         <item>你的責任。如何使用由你決定。你需要遵守適用於你的法律，以及你所用服務的條款。</item>
-        <item>隱私。連結清理在你的裝置上進行。軟體只在更新規則或展開短連結時連網，具體見 App 內說明。被造訪的網站可能看到你的 IP 位址。</item>
+        <item>隱私。連結清理在你的裝置上進行。軟體只在更新規則、展開短連結或載入許願排行時連網，具體見 App 內說明。被造訪的網站可能看到你的 IP 位址。</item>
         <item>第三方規則。你加入的規則源由他人維護，使用前請自行查看。</item>
         <item>商標。產品名稱和標誌歸各自所有者所有。本專案與它們沒有隸屬、贊助或認可關係。</item>
         <item>非法律意見。本專案中的任何內容都不是法律意見。</item>
@@ -469,4 +469,13 @@
         <item>部分手機在系統設定或安全中心裡另有自動啟動或背景管理名單。應用程式無法讀取這些名單，請自行確認已允許 LinkScrub 和 Shizuku。</item>
         <item>清理和凍結類工具可能停止這兩個應用程式，請將它們加入例外名單。</item>
     </string-array>
+    <string name="wishes">許願清單</string>
+    <string name="wishes_text">查看其他人希望增加的功能，也可以提出自己的願望。只有點了按鈕，才會從 GitHub 載入排行，此時 GitHub 會看到你的 IP 位址。投票和許願在瀏覽器中進行，需要 GitHub 帳號。投票方法：給第一則內容按讚（👍）。</string>
+    <string name="wishes_load">載入排行</string>
+    <string name="wishes_again">重新載入</string>
+    <string name="wishes_loading">正在載入…</string>
+    <string name="wishes_new">許個願</string>
+    <string name="wishes_none">還沒有願望</string>
+    <string name="wishes_failed">載入失敗，請稍後再試。</string>
+    <string name="wishes_local">本地模式已開啟，無法載入排行。</string>
 </resources>
