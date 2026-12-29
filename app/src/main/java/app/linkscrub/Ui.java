@@ -135,7 +135,6 @@ final class Ui {
         into.addView(v, new LinearLayout.LayoutParams(-1, Math.max(1, t.dp(.7f))));
     }
 
-    /** "Label ........ value", tappable when click is given. */
     /** A row that can be tapped ends in an arrow; one that only shows a value does not. */
     TextView row(LinearLayout into, CharSequence label, CharSequence value, Runnable click) {
         return row(into, label, value, click, R.drawable.ic_back, 180);
@@ -268,6 +267,27 @@ final class Ui {
                 x += w + gap;
             }
         }
+    }
+
+    /** One bar per day with its number above and the weekday below. */
+    View week(int[] values) {
+        LinearLayout l = line();
+        l.setGravity(Gravity.BOTTOM);
+        int max = 1;
+        for (int v : values) max = Math.max(max, v);
+        for (int i = 0; i < values.length; i++) {
+            LinearLayout day = column();
+            day.setGravity(Gravity.CENTER_HORIZONTAL);
+            day.addView(text(values[i] == 0 ? "" : String.valueOf(values[i]), 11.5f, t.muted));
+            View bar = new View(c);
+            bar.setBackground(t.shape(values[i] == 0 ? t.line : i == values.length - 1 ? t.accent : Theme.faded(t.accent, .55f), 0, 7));
+            day.addView(bar, margins(26, Math.max(4, Math.round(92f * values[i] / max)), 0, 3, 0, 6));
+            java.time.LocalDate d = java.time.LocalDate.now().minusDays(values.length - 1 - i);
+            TextView name = text(d.getDayOfWeek().getDisplayName(java.time.format.TextStyle.NARROW, c.getResources().getConfiguration().getLocales().get(0)), 12, i == values.length - 1 ? t.fg : t.muted);
+            day.addView(name);
+            l.addView(day, weight(1));
+        }
+        return l;
     }
 
     static void add(ViewGroup g, View... views) { for (View v : views) g.addView(v); }

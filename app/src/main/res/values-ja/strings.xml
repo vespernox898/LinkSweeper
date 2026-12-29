@@ -62,7 +62,7 @@
     <string name="sources">ルールの配信元</string>
     <string name="custom">自分のルール</string>
     <string name="excluded">確認しないアプリ</string>
-    <string name="show_stats">統計を表示</string>
+    <string name="show_stats">ホームに今日の件数を表示</string>
     <string name="reset_stats">統計をリセット</string>
     <string name="reset_stats_ask">すべての数を 0 に戻しますか？</string>
     <string name="privacy">プライバシー</string>
@@ -244,4 +244,11 @@
         <item>更新センター：SHA-256 の照合とルールの自動更新。</item>
         <item>自分のルール、ルールの配信元、3つのスタイル、4つの言語。</item>
     </string-array>
+    <string name="tab_home">ホーム</string>
+    <string name="tab_stats">統計</string>
+    <string name="tab_history">履歴</string>
+    <string name="master">リンクの確認</string>
+    <string name="master_on">コピーしたリンクを確認しています</string>
+    <string name="master_off">停止中です。クリップボードは読み取りません</string>
+    <string name="last_week">過去7日間</string>
 </resources>

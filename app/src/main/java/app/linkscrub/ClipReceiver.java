@@ -9,7 +9,7 @@ public final class ClipReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context context, Intent intent) {
         String text = intent.getStringExtra(App.EXTRA_TEXT);
         if (!App.ACTION_CLIP.equals(intent.getAction()) || text == null) return;
-        boolean allowed = App.get.store.consented();
+        boolean allowed = App.get.store.active();
         // End a listener that is no longer wanted or was left over from another version.
         if (!allowed || intent.getIntExtra(App.EXTRA_VERSION, 0) != BuildConfig.VERSION_CODE) {
             try {

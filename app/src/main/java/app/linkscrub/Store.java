@@ -57,6 +57,10 @@ final class Store {
     void consent(boolean yes) {
         p.edit().putInt("asked", CONSENT).putInt("consent", yes ? CONSENT : 0).putLong("consentTime", yes ? System.currentTimeMillis() : 0).apply();
     }
+    /** The main switch. Off ends the listener, so nothing reads the clipboard. */
+    boolean paused() { return p.getBoolean("paused", false); }
+    void paused(boolean v) { put("paused", v); }
+    boolean active() { return consented() && !paused(); }
     boolean localMode() { return p.getBoolean("local", false); }
     void localMode(boolean v) { put("local", v); }
     boolean keepHistory() { return p.getBoolean("history", true); }
@@ -201,6 +205,19 @@ final class Store {
         SharedPreferences.Editor e = p.edit().remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform");
         for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
         e.apply();
+    }
+
+    /** Items removed on each of the last seven days, oldest first. */
+    int[] week() {
+        int[] out = new int[7];
+        try {
+            JSONObject days = new JSONObject(p.getString("days_by_platform", "{}"));
+            for (int i = 0; i < 7; i++) {
+                JSONObject day = days.optJSONObject(LocalDate.now().minusDays(6 - i).toString());
+                if (day != null) for (java.util.Iterator<String> it = day.keys(); it.hasNext(); ) out[i] += day.optInt(it.next());
+            }
+        } catch (JSONException ignored) { /* empty */ }
+        return out;
     }
 
     // History: cleaned links only

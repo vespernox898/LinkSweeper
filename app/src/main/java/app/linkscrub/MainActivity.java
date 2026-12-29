@@ -51,14 +51,22 @@ public final class MainActivity extends Activity {
     private Ui ui;
     private LinearLayout page;
     private final Deque<Runnable> stack = new ArrayDeque<>();
+    private final Runnable[] tabs = {this::home, this::statsScreen, this::historyScreen, this::settings};
+    private FrameLayout root;
+    private Dock dock;
+    private String dockLook;
+    private int tab;
     private boolean updating, advanced;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         app = App.get;
         store = app.store;
-        stack.push(store.asked() ? this::home : this::welcome);
+        tab = b == null ? 0 : b.getInt("tab");
+        stack.push(store.asked() ? tabs[tab] : this::welcome);
     }
+
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", tab); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -70,7 +78,16 @@ public final class MainActivity extends Activity {
     @Override protected void onPause() { super.onPause(); app.onStatus = () -> { }; }
 
     @Override public void onBackPressed() {
-        if (stack.size() > 1) { stack.pop(); render(); } else super.onBackPressed();
+        if (stack.size() > 1) { stack.pop(); render(); }
+        else if (tab != 0 && stack.peek() == tabs[tab]) show(0);
+        else super.onBackPressed();
+    }
+
+    /** Switches to one of the four main screens. */
+    private void show(int i) {
+        tab = i;
+        stack.clear();
+        go(tabs[i]);
     }
 
     private void go(Runnable screen) { stack.push(screen); render(); }
@@ -87,16 +104,32 @@ public final class MainActivity extends Activity {
         scroll.setBackground(t.screen());
         scroll.setClipToPadding(false);
         scroll.addView(page);
-        scroll.setOnApplyWindowInsetsListener((v, in) -> {
-            android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-            v.setPadding(i.left, i.top, i.right, i.bottom);
-            return in;
-        });
         stack.peek().run();
-        setContentView(scroll);
+        if (root == null) {
+            root = new FrameLayout(this);
+            setContentView(root);
+        } else root.removeViewAt(0);
+        root.addView(scroll, 0, new FrameLayout.LayoutParams(-1, -1));
+        boolean main = stack.peek() == tabs[tab];
+        String look = t.style + t.dark;
+        if (!main || !look.equals(dockLook)) { root.removeView(dock); dock = null; }
+        if (main && dock == null) {
+            dock = Dock.of(this, t, tab, scroll, this::show);
+            dockLook = look;
+            root.addView(dock, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        }
+        if (dock != null) { dock.select(tab); dock.behind(scroll); }
+        root.setOnApplyWindowInsetsListener((v, in) -> { insets(scroll, in); return in; });
+        if (root.getRootWindowInsets() != null) insets(scroll, root.getRootWindowInsets());
         int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
         getWindow().getInsetsController().setSystemBarsAppearance(t.dark ? 0 : light, light);
         if (y > 0) scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    private void insets(ScrollView scroll, WindowInsets in) {
+        android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+        scroll.setPadding(i.left, i.top, i.right, i.bottom + (dock == null ? 0 : dock.room()));
+        if (dock != null) dock.bottomInset(i.bottom);
     }
 
     // Building blocks
@@ -197,8 +230,8 @@ public final class MainActivity extends Activity {
             if (!store.autoUpdate().equals("off")) askNotify();
             app.connect();
         } else app.stopListening();
-        stack.clear();
-        go(this::home);
+        store.paused(false);
+        show(0);
     }
 
     private void disclaimer() {
@@ -233,14 +266,23 @@ public final class MainActivity extends Activity {
         head.addView(up);
         page.addView(head, ui.margins(-1, -2, 0, 0, 0, 10));
 
+        if (store.consented()) {
+            LinearLayout m = addCard(true);
+            ui.toggle(m, getString(R.string.master), store.active(), v -> {
+                store.paused(!v);
+                if (v) app.connect(); else app.stopListening();
+                render();
+            }).setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+            para(m, getString(store.active() ? R.string.master_on : R.string.master_off), t.muted);
+        }
         setup();
-        if (store.showStats()) stats();
+        if (store.showStats()) today();
 
         List<Store.Entry> history = store.history();
         if (!history.isEmpty()) {
             LinearLayout h = addCard(true);
             for (Store.Entry e : history.subList(0, Math.min(3, history.size()))) entry(h, e, null);
-            ui.row(h, getString(R.string.history), getString(R.string.see_all), () -> go(this::historyScreen));
+            ui.row(h, getString(R.string.history), getString(R.string.see_all), () -> show(2));
         }
 
         LinearLayout l = addCard(true);
@@ -251,7 +293,6 @@ public final class MainActivity extends Activity {
         });
         para(l, getString(store.localMode() ? R.string.local_on_text : R.string.local_off_text), store.localMode() ? t.danger : t.muted);
         ui.row(l, getString(R.string.try_link), "", () -> go(this::tryLink));
-        ui.row(l, getString(R.string.settings), "", () -> go(this::settings));
     }
 
     /** Shown only while something is missing. */
@@ -263,6 +304,7 @@ public final class MainActivity extends Activity {
             off.addView(ui.smallButton(getString(R.string.consent_review), () -> go(this::welcome)), ui.margins(-1, -2, 0, 4, 0, 0));
             return;
         }
+        if (store.paused()) return;
         boolean overlay = Settings.canDrawOverlays(this), running = App.shizukuRunning(), granted = App.shizukuGranted();
         if (overlay && granted && app.listening) return;
         LinearLayout c = addCard(false);
@@ -280,14 +322,27 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void stats() {
+    private void statsScreen() {
+        title(getString(R.string.tab_stats));
+        LinearLayout c = today();
+        if (store.total() == 0) return;
+        groups(c);
+        LinearLayout w = addCard(false);
+        w.addView(ui.text(getString(R.string.last_week), 13, t.muted));
+        w.addView(ui.week(store.week()), ui.margins(-1, -2, 0, 8, 0, 0));
+    }
+
+    private LinearLayout today() {
         LinearLayout c = addCard(false);
         c.addView(ui.text(getString(R.string.stats_today), 13, t.muted));
         TextView big = ui.bold(String.format(Locale.getDefault(), "%,d", store.today()), 46);
         big.setIncludeFontPadding(false);
         c.addView(big);
         c.addView(ui.text(store.total() == 0 ? getString(R.string.stats_empty) : getString(R.string.stats_total, store.total(), store.links()), 13.5f, t.muted));
-        if (store.total() == 0) return;
+        return c;
+    }
+
+    private void groups(LinearLayout c) {
         int[] names = {R.string.group_identity, R.string.group_source, R.string.group_affiliate, R.string.group_other}, values = new int[4], colors = t.groupColors();
         for (int i = 0; i < 4; i++) values[i] = store.group(i);
         c.addView(new Ui.Bar(this, values, colors, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 14, 0, 8));

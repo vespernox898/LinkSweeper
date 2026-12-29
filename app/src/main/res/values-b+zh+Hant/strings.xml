@@ -61,7 +61,7 @@
     <string name="sources">規則源</string>
     <string name="custom">自己加的規則</string>
     <string name="excluded">不檢查的 App</string>
-    <string name="show_stats">顯示清理統計</string>
+    <string name="show_stats">在首頁顯示今天的數量</string>
     <string name="reset_stats">清零統計</string>
     <string name="reset_stats_ask">把所有統計清零？</string>
     <string name="privacy">隱私說明</string>
@@ -243,4 +243,11 @@
         <item>更新中心：SHA-256 校驗和定時更新規則。</item>
         <item>自訂規則、規則源、三種風格和四種語言。</item>
     </string-array>
+    <string name="tab_home">首頁</string>
+    <string name="tab_stats">統計</string>
+    <string name="tab_history">記錄</string>
+    <string name="master">連結檢查</string>
+    <string name="master_on">正在檢查你複製的連結</string>
+    <string name="master_off">已暫停，不讀取剪貼簿</string>
+    <string name="last_week">最近七天</string>
 </resources>

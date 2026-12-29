@@ -62,7 +62,7 @@ public final class App extends Application {
     void connect() {
         main.post(() -> {
             try {
-                if (!store.consented()) { listening = false; onStatus.run(); return; }
+                if (!store.active()) { listening = false; onStatus.run(); return; }
                 boolean ok = shizukuGranted();
                 android.util.Log.i("LinkScrub", "connect: granted=" + ok);
                 if (ok) Shizuku.bindUserService(args(), connection);

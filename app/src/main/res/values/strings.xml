@@ -62,7 +62,7 @@
     <string name="sources">Rule sources</string>
     <string name="custom">My rules</string>
     <string name="excluded">Apps not checked</string>
-    <string name="show_stats">Show statistics</string>
+    <string name="show_stats">Show today\'s count on the home screen</string>
     <string name="reset_stats">Reset statistics</string>
     <string name="reset_stats_ask">Set all counters back to zero?</string>
     <string name="privacy">Privacy</string>
@@ -273,4 +273,11 @@
         <item>Update center with SHA-256 checks and scheduled rule updates.</item>
         <item>Custom rules, rule sources, three looks and four languages.</item>
     </string-array>
+    <string name="tab_home">Home</string>
+    <string name="tab_stats">Stats</string>
+    <string name="tab_history">History</string>
+    <string name="master">Link check</string>
+    <string name="master_on">Checking the links you copy</string>
+    <string name="master_off">Paused. The clipboard is not read.</string>
+    <string name="last_week">Last seven days</string>
 </resources>
