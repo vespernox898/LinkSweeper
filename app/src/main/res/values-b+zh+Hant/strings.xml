@@ -613,4 +613,40 @@
     <string name="item_redirect">跳轉網址</string>
     <string name="item_path">網址中的一段</string>
     <string name="shell_open">打開系統的隱私權設定</string>
+    <string name="chart_look">圖表樣式</string>
+    <string name="chart_time">時間變化</string>
+    <string name="chart_share">各平台占比</string>
+    <string-array name="chart_times">
+        <item>長條</item>
+        <item>折線</item>
+        <item>面積</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>圓環</item>
+        <item>橫條</item>
+    </string-array>
+    <string name="find_link">搜尋連結</string>
+    <string name="filter_platform">平台</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_none">沒有符合的記錄。</string>
+    <string name="news_title">已更新至 %s</string>
+    <string name="news_open">看看更新了什麼</string>
+    <string name="dismiss">關閉</string>
+    <string name="app_check">檢查新版本</string>
+    <string name="app_checking">正在檢查…</string>
+    <string name="app_latest">已是最新版本</string>
+    <string name="app_newer">有新版本 %s</string>
+    <string name="app_failed">檢查失敗，請稍後再試。</string>
+    <string name="app_offline">本地模式已開啟，無法檢查。</string>
+    <string name="auto_title">自動清理</string>
+    <string name="auto_text">開啟某個平台後，複製它的連結時會直接換成乾淨的連結，並彈出一則簡短提示，可以當場還原。連結旁邊的文字不變。遇到可疑連結、短連結，或者只能清理一部分的連結，仍然會先問你。</string>
+    <string name="auto_off">每次都問</string>
+    <string name="auto_undo">還原</string>
+    <string name="auto_undone">已還原</string>
+    <string name="recent_title">最近的乾淨連結</string>
+    <string name="recent_text">在快速設定裡加一個按鈕。在任何 App 裡點它，最近五條乾淨連結就會從螢幕頂部彈出來，點一下就能再複製。只顯示清理記錄裡的連結，不會顯示你複製的其他內容。</string>
+    <string name="recent_add">加入快速設定</string>
+    <string name="recent_how">請下拉快速設定，點編輯，把「最近的乾淨連結」拖進去。</string>
+    <string name="recent_none">還沒有乾淨連結。</string>
+    <plurals name="auto_done"><item quantity="other">已去掉 %d 項追蹤</item></plurals>
 </resources>

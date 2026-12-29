@@ -129,6 +129,12 @@ final class Net {
         return out;
     }
 
+    /** The newest published version of this app, such as "0.2.0". */
+    static String latest(Store store) throws Exception {
+        String tag = new org.json.JSONObject(get("https://api.github.com/repos/" + BuildConfig.REPO + "/releases/latest", store)).getString("tag_name");
+        return tag.startsWith("v") ? tag.substring(1) : tag;
+    }
+
     /** One small picture for {@link Icons}. */
     static byte[] icon(String url, Store store) throws IOException { return bytes(url, store, 300_000); }
 

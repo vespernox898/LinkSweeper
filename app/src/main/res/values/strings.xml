@@ -651,4 +651,40 @@
     <string name="item_redirect">Redirect</string>
     <string name="item_path">Part of the address</string>
     <string name="shell_open">Open the system privacy settings</string>
+    <string name="chart_look">Chart style</string>
+    <string name="chart_time">Over time</string>
+    <string name="chart_share">By platform</string>
+    <string-array name="chart_times">
+        <item>Bars</item>
+        <item>Line</item>
+        <item>Area</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>Ring</item>
+        <item>Bars</item>
+    </string-array>
+    <string name="find_link">Search links</string>
+    <string name="filter_platform">Platform</string>
+    <string name="filter_all">All</string>
+    <string name="filter_none">Nothing matches.</string>
+    <string name="news_title">Updated to %s</string>
+    <string name="news_open">See what is new</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="app_check">Check for a new version</string>
+    <string name="app_checking">Checking…</string>
+    <string name="app_latest">You have the latest version</string>
+    <string name="app_newer">%s is available</string>
+    <string name="app_failed">Could not check. Try again later.</string>
+    <string name="app_offline">Local mode is on, so the app cannot check.</string>
+    <string name="auto_title">Clean without asking</string>
+    <string name="auto_text">For the platforms you switch on, LinkScrub replaces the copied link with the clean one straight away and tells you with a short notice, where you can undo it. Text around the link stays as it is. You are still asked when a link looks risky, is a short link, or could only be cleaned in part.</string>
+    <string name="auto_off">Ask every time</string>
+    <string name="auto_undo">Undo</string>
+    <string name="auto_undone">Original link is back</string>
+    <string name="recent_title">Recent clean links</string>
+    <string name="recent_text">Adds a tile to the quick settings. Tap it in any app and your last five clean links drop down from the top of the screen, ready to copy again. Only links from the history are shown, never other things you copied.</string>
+    <string name="recent_add">Add to quick settings</string>
+    <string name="recent_how">Pull down the quick settings, tap edit and drag in “Recent clean links”.</string>
+    <string name="recent_none">No clean links yet.</string>
+    <plurals name="auto_done"><item quantity="one">Removed %d tracker</item><item quantity="other">Removed %d trackers</item></plurals>
 </resources>

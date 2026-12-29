@@ -118,7 +118,15 @@ public final class App extends Application {
         lastText = text;
         lastTime = now;
         store.checkedNow();
-        scan(text, r -> { if (r != null && (r.isInteresting() || !Popup.alarms(this, r).isEmpty()) && !text.equals(store.lastWritten)) popup.show(r, source); onStatus.run(); done.run(); });
+        scan(text, r -> {
+            if (r != null && !text.equals(store.lastWritten)) {
+                boolean risky = !Popup.alarms(this, r).isEmpty();
+                if (!risky && r.mayClean(store.automatic())) popup.clean(r);
+                else if (risky || r.isInteresting()) popup.show(r, source);
+            }
+            onStatus.run();
+            done.run();
+        });
     }
 
     /** Checks text on the worker and answers on the main thread; null when it could not be checked. */

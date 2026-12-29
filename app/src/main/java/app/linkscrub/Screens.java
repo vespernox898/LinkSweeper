@@ -34,6 +34,7 @@ import app.linkscrub.core.RuleDiff;
 import app.linkscrub.core.RuleShare;
 import app.linkscrub.core.Rules;
 import app.linkscrub.core.ScanResult;
+import app.linkscrub.core.Versions;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -341,6 +342,14 @@ public final class Screens extends Activity {
             if (store.showStats()) ui.row(m, getString(ui.say(R.string.stats_today)), String.format(Locale.getDefault(), "%,d", store.today()), () -> show(1));
         }
         setup();
+        if (store.consented() && store.news()) {
+            LinearLayout n = addCard(false);
+            LinearLayout l = ui.line();
+            l.addView(ui.bold(getString(R.string.news_title, BuildConfig.VERSION_NAME), 16), Ui.weight(1));
+            l.addView(iconButton(R.drawable.ic_close, getString(R.string.dismiss), () -> { store.newsSeen(); render(); }));
+            n.addView(l);
+            n.addView(ui.smallButton(getString(R.string.news_open), () -> { store.newsSeen(); go(this::changelog); }), ui.margins(-1, -2, 0, 4, 0, 0));
+        }
 
         List<Store.Entry> history = store.history();
         if (!history.isEmpty()) {
@@ -414,11 +423,19 @@ public final class Screens extends Activity {
         big.setTextColor(t.strong);
         c.addView(big);
         c.addView(ui.text(p.items() == 0 ? getString(store.total() == 0 ? R.string.stats_empty : R.string.stats_none) : getString(R.string.stats_links, p.links()), 13.5f, t.muted));
-        c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, p.items() == 0 ? 56 : 162, 0, 14, 0, 0));
+        c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length), store.chart()), ui.margins(-1, p.items() == 0 ? 56 : 162, 0, 14, 0, 0));
         groups(addCard(false), p.groups());
-        if (p.platforms().isEmpty()) return;
-        platforms(p.platforms());
-        ranking(store.ranking(Integer.parseInt(range)));
+        if (!p.platforms().isEmpty()) {
+            platforms(p.platforms());
+            ranking(store.ranking(Integer.parseInt(range)));
+        }
+        if (store.total() == 0) return;
+        LinearLayout look = addCard(false);
+        look.addView(ui.bold(getString(R.string.chart_look), 15));
+        look.addView(ui.text(getString(R.string.chart_time), 13, t.muted), ui.margins(-1, -2, 0, 10, 0, 6));
+        look.addView(ui.segments(getResources().getStringArray(R.array.chart_times), store.chart(), i -> { store.chart(i); render(); }));
+        look.addView(ui.text(getString(R.string.chart_share), 13, t.muted), ui.margins(-1, -2, 0, 12, 0, 6));
+        look.addView(ui.segments(getResources().getStringArray(R.array.chart_shares), store.share(), i -> { store.share(i); render(); }));
     }
 
     /** Which platform hides the most in each link, as opposed to which one is copied from the most. */
@@ -500,7 +517,8 @@ public final class Screens extends Activity {
         LinearLayout c = addCard(false);
         c.addView(ui.text(getString(R.string.by_platform), 13, t.muted));
         LinearLayout h = ui.line();
-        h.addView(new Ui.Ring(this, t, values, colors, percent(values[0], sum), ui.platformName(shown.get(0))), ui.margins(124, 124, 0, 0, 16, 0));
+        boolean ring = store.share() == 0;
+        if (ring) h.addView(new Ui.Ring(this, t, values, colors, percent(values[0], sum), ui.platformName(shown.get(0))), ui.margins(124, 124, 0, 0, 16, 0));
         LinearLayout list = ui.column();
         for (int i = 0; i < n; i++) {
             LinearLayout l = ui.line();
@@ -519,6 +537,7 @@ public final class Screens extends Activity {
                 l.setOnClickListener(v -> { Haptics.press(); pickColour(key, shown); });
             }
             list.addView(l);
+            if (!ring) list.addView(new Ui.Share(this, colors[i], t.line, values[i] / (float) sum), ui.margins(-1, 8, 0, 0, 0, 8));
         }
         h.addView(list, Ui.weight(1));
         c.addView(h, ui.margins(-1, -2, 0, 10, 0, 0));
@@ -613,12 +632,45 @@ public final class Screens extends Activity {
         List<Store.Entry> all = store.history();
         para(page, getString(all.isEmpty() ? R.string.history_empty : R.string.history_text), t.muted);
         if (!all.isEmpty()) {
-            LinearLayout h = addCard(true);
-            for (Store.Entry e : all) entry(h, e, () -> { List<Store.Entry> now = store.history(); now.remove(e); store.saveHistory(now); render(); });
+            java.util.TreeSet<String> names = new java.util.TreeSet<>();
+            for (Store.Entry e : all) names.add(e.platform());
+            if (onlyPlatform != null && !names.contains(onlyPlatform)) onlyPlatform = null;
+            LinearLayout h = ui.listCard();
+            if (all.size() > 5) {
+                LinearLayout f = addCard(false);
+                EditText in = field(f, getString(R.string.find_link), find, 1);
+                in.addTextChangedListener(new android.text.TextWatcher() {
+                    @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+                    @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+                    @Override public void afterTextChanged(android.text.Editable e) { find = e.toString(); matching(h, all); }
+                });
+                List<String> keys = new ArrayList<>(names);
+                String[] shown = new String[keys.size() + 1];
+                shown[0] = getString(R.string.filter_all);
+                for (int i = 0; i < keys.size(); i++) shown[i + 1] = ui.platformName(keys.get(i));
+                int at = onlyPlatform == null ? 0 : keys.indexOf(onlyPlatform) + 1;
+                if (keys.size() > 1) ui.row(f, getString(R.string.filter_platform), shown[at], () -> choose(R.string.filter_platform, shown, at, i -> onlyPlatform = i == 0 ? null : keys.get(i - 1)));
+            } else find = "";
+            page.addView(h);
+            matching(h, all);
             page.addView(ui.button(getString(R.string.delete_all), false, () -> confirm(R.string.delete_all_ask, R.string.delete_all, store::clearHistory)), ui.margins(-1, -2, 0, 0, 0, 12));
         }
         LinearLayout c = addCard(true);
         historyOptions(c);
+    }
+
+    private String find = "", onlyPlatform;
+
+    /** Looks in the link and in the names of what was removed. */
+    private void matching(LinearLayout h, List<Store.Entry> all) {
+        h.removeAllViews();
+        String s = find.trim().toLowerCase(Locale.ROOT);
+        for (Store.Entry e : all) {
+            if (onlyPlatform != null && !e.platform().equals(onlyPlatform)) continue;
+            if (!s.isEmpty() && !(e.url() + " " + e.removed() + " " + ui.platformName(e.platform())).toLowerCase(Locale.ROOT).contains(s)) continue;
+            entry(h, e, () -> { List<Store.Entry> now = store.history(); now.remove(e); store.saveHistory(now); render(); });
+        }
+        if (h.getChildCount() == 0) para(h, getString(R.string.filter_none), t.muted);
     }
 
     private void historyOptions(LinearLayout c) {
@@ -817,6 +869,11 @@ public final class Screens extends Activity {
         ui.row(w, getString(R.string.place_try), "", app.popup::demo);
         if (Popup.place(app).equals(Popup.ISLAND) && Island.suits(this)) ui.row(w, getString(R.string.wrap), onOff(OverStatusBar.running != null), () -> go(this::wrap));
 
+        LinearLayout q = addCard(true);
+        int chosen = store.automatic().size();
+        ui.row(q, getString(R.string.auto_title), chosen == 0 ? getString(R.string.auto_off) : String.valueOf(chosen), () -> go(this::automatic));
+        ui.row(q, getString(R.string.recent_title), "", () -> go(this::recentLinks));
+
         LinearLayout b = addCard(false);
         b.addView(ui.text(getString(R.string.clip_after), 13, t.muted));
         int[] minutes = {0, 1, 5};
@@ -856,6 +913,34 @@ public final class Screens extends Activity {
         ui.row(p, getString(R.string.privacy), "", () -> go(this::privacy));
         ui.row(p, getString(R.string.disclaimer), "", () -> go(this::disclaimer));
         ui.row(p, getString(R.string.about), BuildConfig.VERSION_NAME, () -> go(this::about));
+    }
+
+    /** Platforms seen so far come first, then the rest of the well-known ones. */
+    private void automatic() {
+        title(getString(R.string.auto_title));
+        para(addCard(false), getString(R.string.auto_text), t.muted);
+        Set<String> all = new java.util.LinkedHashSet<>();
+        for (Map.Entry<String, Integer> e : store.topPlatforms()) all.add(e.getKey());
+        all.addAll(store.automatic());
+        all.addAll(List.of("Douyin", "Bilibili", "Xiaohongshu", "Weibo", "Zhihu", "Taobao", "X", "YouTube", "Instagram", "TikTok", "Reddit", "Facebook", "Spotify"));
+        LinearLayout c = addCard(true);
+        for (String k : all) ui.toggle(c, ui.platformName(k), store.automatic().contains(k), on -> {
+            Set<String> now = new HashSet<>(store.automatic());
+            if (on) now.add(k); else now.remove(k);
+            store.automatic(now);
+        });
+    }
+
+    private void recentLinks() {
+        title(getString(R.string.recent_title));
+        LinearLayout c = addCard(false);
+        para(c, getString(R.string.recent_text), t.muted);
+        c.addView(ui.button(getString(R.string.recent_add), true, () -> {
+            if (android.os.Build.VERSION.SDK_INT < 33) { Toast.makeText(this, R.string.recent_how, Toast.LENGTH_LONG).show(); return; }
+            getSystemService(android.app.StatusBarManager.class).requestAddTileService(new android.content.ComponentName(this, RecentTile.class),
+                    getString(R.string.recent_title), android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_link), getMainExecutor(), code -> { });
+        }), ui.margins(-1, -2, 0, 8, 0, 10));
+        c.addView(ui.button(getString(R.string.place_try), false, app.popup::recent));
     }
 
     /** What the accessibility service gives, what it may cost, and only then the way to turn it on. */
@@ -1028,6 +1113,8 @@ public final class Screens extends Activity {
         c.addView(ui.text(BuildConfig.VERSION_NAME, 14, t.muted));
         LinearLayout l = addCard(true);
         ui.row(l, getString(R.string.changelog), "", () -> go(this::changelog));
+        if (BuildConfig.REPO.isEmpty()) soon(l, R.string.app_check);
+        else ui.row(l, getString(R.string.app_check), appState, this::checkApp);
         TextView maker = ui.row(l, getString(R.string.developer), "vespernox898", () -> open("https://github.com/vespernox898"));
         NameTag tag = new NameTag(maker, "vespernox898", t);
         ((View) maker.getParent()).setOnLongClickListener(v -> { tag.next(); return true; });
@@ -1049,6 +1136,29 @@ public final class Screens extends Activity {
         View row = (View) ui.row(into, getString(name), getString(R.string.coffee_soon), null).getParent();
         row.setEnabled(false);
         row.setAlpha(.45f);
+    }
+
+    private String appState = "";
+
+    /** Asks GitHub for the newest version, only after a tap. Downloading stays with the browser. */
+    private void checkApp() {
+        if (store.localMode()) { toast(R.string.app_offline); return; }
+        if (appState.equals(getString(R.string.app_checking))) return;
+        appState = getString(R.string.app_checking);
+        render();
+        app.net.execute(() -> {
+            String got = null;
+            try { got = Net.latest(store); } catch (Exception e) { android.util.Log.w("LinkScrub", "version: " + e.getClass().getSimpleName()); }
+            String v = got;
+            app.main.post(() -> {
+                boolean newer = v != null && Versions.newer(v, BuildConfig.VERSION_NAME);
+                appState = v == null ? "" : newer ? getString(R.string.app_newer, v) : getString(R.string.app_latest);
+                if (v == null) toast(R.string.app_failed);
+                if (isDestroyed()) return;
+                render();
+                if (newer) open("https://github.com/" + BuildConfig.REPO + "/releases/latest");
+            });
+        });
     }
 
     private List<Net.Wish> wishes;

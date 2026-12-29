@@ -614,4 +614,40 @@
     <string name="item_redirect">転送用アドレス</string>
     <string name="item_path">アドレスの一部</string>
     <string name="shell_open">システムのプライバシー設定を開く</string>
+    <string name="chart_look">グラフの種類</string>
+    <string name="chart_time">時間の推移</string>
+    <string name="chart_share">プラットフォーム別</string>
+    <string-array name="chart_times">
+        <item>棒</item>
+        <item>折れ線</item>
+        <item>面</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>リング</item>
+        <item>横棒</item>
+    </string-array>
+    <string name="find_link">リンクを検索</string>
+    <string name="filter_platform">プラットフォーム</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_none">一致する履歴はありません。</string>
+    <string name="news_title">%s に更新しました</string>
+    <string name="news_open">変更点を見る</string>
+    <string name="dismiss">閉じる</string>
+    <string name="app_check">新しいバージョンを確認</string>
+    <string name="app_checking">確認中…</string>
+    <string name="app_latest">最新のバージョンです</string>
+    <string name="app_newer">%s が利用できます</string>
+    <string name="app_failed">確認できませんでした。後でもう一度お試しください。</string>
+    <string name="app_offline">ローカルモードがオンのため確認できません。</string>
+    <string name="auto_title">確認なしで処理</string>
+    <string name="auto_text">オンにしたプラットフォームでは、コピーしたリンクをすぐにきれいなリンクへ置き換え、短い通知で知らせます。通知から元に戻せます。リンク以外の文章はそのままです。危険そうなリンク、短縮リンク、一部しか処理できないリンクは、これまでどおり確認します。</string>
+    <string name="auto_off">毎回確認</string>
+    <string name="auto_undo">元に戻す</string>
+    <string name="auto_undone">元のリンクに戻しました</string>
+    <string name="recent_title">最近のきれいなリンク</string>
+    <string name="recent_text">クイック設定にタイルを追加します。どのアプリからでもタップすると、最近のきれいなリンク5件が画面上部に表示され、もう一度コピーできます。表示するのは履歴のリンクだけで、ほかにコピーした内容は表示しません。</string>
+    <string name="recent_add">クイック設定に追加</string>
+    <string name="recent_how">クイック設定を開き、編集から「最近のきれいなリンク」を追加してください。</string>
+    <string name="recent_none">まだリンクはありません。</string>
+    <plurals name="auto_done"><item quantity="other">%d 件を削除しました</item></plurals>
 </resources>

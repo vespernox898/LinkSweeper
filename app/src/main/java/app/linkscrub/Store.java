@@ -58,6 +58,19 @@ final class Store {
     /** Minutes until a link copied here is cleared from the clipboard; 0 leaves it. */
     int clearAfter() { return p.getInt("clearAfter", 0); }
     void clearAfter(int v) { p.edit().putInt("clearAfter", v).apply(); }
+    /** Statistics over time: 0 bars, 1 line, 2 area. */
+    int chart() { return p.getInt("chart", 0); }
+    void chart(int v) { p.edit().putInt("chart", v).apply(); }
+    /** Shares by platform: 0 ring, 1 bars. */
+    int share() { return p.getInt("share", 0); }
+    void share(int v) { p.edit().putInt("share", v).apply(); }
+    /** The version whose news the user has seen; a new install starts with its own. */
+    boolean news() {
+        int seen = p.getInt("seenVersion", 0);
+        if (seen == 0) newsSeen();
+        return seen != 0 && seen < BuildConfig.VERSION_CODE;
+    }
+    void newsSeen() { p.edit().putInt("seenVersion", BuildConfig.VERSION_CODE).apply(); }
     String place() { return p.getString("place", ""); }
     void place(String v) { put("place", v); }
     String night() { return p.getString("night", "system"); }
@@ -94,6 +107,9 @@ final class Store {
     /** Sites the user no longer wants to be warned about. */
     Set<String> trusted() { return p.getStringSet("trusted", Set.of()); }
     void trusted(Set<String> v) { p.edit().putStringSet("trusted", v).apply(); }
+    /** Platforms whose links are cleaned without a tap. Empty unless the user adds some. */
+    Set<String> automatic() { return p.getStringSet("automatic", Set.of()); }
+    void automatic(Set<String> v) { p.edit().putStringSet("automatic", v).apply(); }
     String customRules() { return p.getString("custom", ""); }
     void customRules(String v) { put("custom", v); }
 

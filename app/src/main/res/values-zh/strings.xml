@@ -613,4 +613,40 @@
     <string name="item_redirect">跳转地址</string>
     <string name="item_path">网址中的一段</string>
     <string name="shell_open">打开系统的隐私设置</string>
+    <string name="chart_look">图表样式</string>
+    <string name="chart_time">时间变化</string>
+    <string name="chart_share">各平台占比</string>
+    <string-array name="chart_times">
+        <item>柱状</item>
+        <item>折线</item>
+        <item>面积</item>
+    </string-array>
+    <string-array name="chart_shares">
+        <item>圆环</item>
+        <item>横条</item>
+    </string-array>
+    <string name="find_link">搜索链接</string>
+    <string name="filter_platform">平台</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_none">没有符合的记录。</string>
+    <string name="news_title">已更新到 %s</string>
+    <string name="news_open">看看更新了什么</string>
+    <string name="dismiss">关闭</string>
+    <string name="app_check">检查新版本</string>
+    <string name="app_checking">正在检查…</string>
+    <string name="app_latest">已是最新版本</string>
+    <string name="app_newer">有新版本 %s</string>
+    <string name="app_failed">检查失败，请稍后再试。</string>
+    <string name="app_offline">本地模式已打开，无法检查。</string>
+    <string name="auto_title">自动清理</string>
+    <string name="auto_text">打开某个平台后，复制它的链接时会直接换成干净的链接，并弹出一条简短提示，可以当场还原。链接旁边的文字不变。遇到可疑链接、短链接，或者只能清理一部分的链接，仍然会先问你。</string>
+    <string name="auto_off">每次都问</string>
+    <string name="auto_undo">还原</string>
+    <string name="auto_undone">已还原</string>
+    <string name="recent_title">最近的干净链接</string>
+    <string name="recent_text">在快捷开关里加一个按钮。在任何 App 里点它，最近五条干净链接就会从屏幕顶部弹出来，点一下就能再复制。只显示清理记录里的链接，不会显示你复制的其他内容。</string>
+    <string name="recent_add">添加到快捷开关</string>
+    <string name="recent_how">请下拉快捷开关，点编辑，把「最近的干净链接」拖进去。</string>
+    <string name="recent_none">还没有干净链接。</string>
+    <plurals name="auto_done"><item quantity="other">已去掉 %d 项追踪</item></plurals>
 </resources>

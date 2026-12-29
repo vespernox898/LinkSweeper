@@ -48,6 +48,8 @@ public final class Backup {
         KEYS.put("auto", oneOf("off|day|week|month"));
         for (String k : new String[] {"vivid", "history", "stats", "keepText", "autoNotify", "iconsWithRules", "local"}) KEYS.put(k, raw -> (Boolean) raw);
         KEYS.put("glow", number(2));
+        KEYS.put("chart", number(2));
+        KEYS.put("share", number(1));
         KEYS.put("haptics", number(3));
         KEYS.put("clearAfter", number(60));
         KEYS.put("days", number(3650));
@@ -56,6 +58,7 @@ public final class Backup {
         KEYS.put("shared", raw -> RuleShare.store(RuleShare.load(((JSONArray) raw).toString())));
         KEYS.put("excluded", names(PACKAGE));
         KEYS.put("trusted", names(HOST));
+        KEYS.put("automatic", names(Pattern.compile("[^\\p{Cntrl}]{1,253}")));
         KEYS.put("sources", Backup::sources);
         // Counts
         for (String k : new String[] {"total", "links", "today", "g0", "g1", "g2", "g3"}) KEYS.put(k, number(MOST));

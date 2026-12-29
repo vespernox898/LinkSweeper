@@ -11,6 +11,18 @@ public record ScanResult(String text, List<LinkResult> links, Passphrase passphr
         return false;
     }
 
+    /** Whether every link here may be cleaned without asking: chosen platforms only, and nothing left over to decide. */
+    public boolean mayClean(java.util.Set<String> platforms) {
+        boolean any = false;
+        for (LinkResult l : links) {
+            if (l.status() == LinkResult.Status.UNCHANGED) continue;
+            if (l.status() != LinkResult.Status.CLEANED || !l.keptIds().isEmpty()) return false;
+            if (!platforms.contains(l.platform() == null ? l.host() : l.platform())) return false;
+            any = true;
+        }
+        return any && passphrase == Passphrase.NONE;
+    }
+
     /** The original text with only the cleaned links swapped; every other character is untouched. */
     public String rewrittenText() {
         StringBuilder out = new StringBuilder();

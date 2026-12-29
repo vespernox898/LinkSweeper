@@ -332,11 +332,14 @@ final class Ui {
         private final Theme t;
         private final int[] values;
         private final String[] labels;
-        Columns(Context c, Theme t, int[] values, String[] labels) {
+        private final int look;
+        /** @param look 0 bars, 1 line, 2 line with the area below it filled */
+        Columns(Context c, Theme t, int[] values, String[] labels, int look) {
             super(c);
             this.t = t;
             this.values = values;
             this.labels = labels;
+            this.look = look;
             paint.setTextAlign(Paint.Align.CENTER);
             paint.setTextSize(11 * c.getResources().getDisplayMetrics().scaledDensity);
         }
@@ -344,14 +347,58 @@ final class Ui {
             int n = values.length, top = 0;
             for (int i = 0; i < n; i++) if (values[i] > values[top]) top = i;
             float slot = getWidth() / (float) n, w = Math.min(slot * .62f, t.dp(26)), head = t.dp(18), foot = t.dp(20), room = getHeight() - head - foot, r = Math.min(w / 2, t.dp(6));
+            if (look > 0) line(canvas, slot, head, room, Math.max(1, values[top]));
             for (int i = 0; i < n; i++) {
                 float x = slot * (i + .5f), h = values[i] == 0 ? t.dp(3) : Math.max(t.dp(6), room * values[i] / values[top]), y = head + room;
                 paint.setColor(values[i] == 0 ? t.line : t.accent);
-                canvas.drawRoundRect(x - w / 2, y - h, x + w / 2, y, Math.min(r, h / 2), Math.min(r, h / 2), paint);
+                if (look > 0) {
+                    h = room * values[i] / Math.max(1, values[top]);
+                    paint.setColor(t.accent);
+                    if (n <= 7 || i == top && values[i] > 0) canvas.drawCircle(x, y - h, t.dp(4), paint);
+                } else canvas.drawRoundRect(x - w / 2, y - h, x + w / 2, y, Math.min(r, h / 2), Math.min(r, h / 2), paint);
                 paint.setColor(t.muted);
                 if (values[i] > 0 && (n <= 7 || i == top)) canvas.drawText(String.valueOf(values[i]), x, y - h - t.dp(5), paint);
                 if (labels[i] != null) canvas.drawText(labels[i], Math.max(paint.measureText(labels[i]) / 2, Math.min(getWidth() - paint.measureText(labels[i]) / 2, x)), getHeight() - t.dp(4), paint);
             }
+        }
+        private void line(Canvas canvas, float slot, float head, float room, int most) {
+            android.graphics.Path p = new android.graphics.Path();
+            for (int i = 0; i < values.length; i++) {
+                float x = slot * (i + .5f), y = head + room - room * values[i] / most;
+                if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
+            }
+            paint.setColor(t.line);
+            canvas.drawRect(0, head + room, getWidth(), head + room + Math.max(1, t.dp(1)), paint);
+            if (look == 2) {
+                android.graphics.Path area = new android.graphics.Path(p);
+                area.lineTo(slot * (values.length - .5f), head + room);
+                area.lineTo(slot * .5f, head + room);
+                area.close();
+                paint.setColor(Theme.faded(t.accent, .22f));
+                canvas.drawPath(area, paint);
+            }
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(t.dp(2.5f));
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setColor(t.accent);
+            canvas.drawPath(p, paint);
+            paint.setStyle(Paint.Style.FILL);
+        }
+    }
+
+    /** Shares of a whole as bars from one common start, which compare more exactly than a ring. */
+    static final class Share extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int color, rest;
+        private final float part;
+        Share(Context c, int color, int rest, float part) { super(c); this.color = color; this.rest = rest; this.part = part; }
+        @Override protected void onDraw(Canvas canvas) {
+            float h = getHeight(), r = h / 2;
+            paint.setColor(rest);
+            canvas.drawRoundRect(0, 0, getWidth(), h, r, r, paint);
+            paint.setColor(color);
+            canvas.drawRoundRect(0, 0, Math.max(h, getWidth() * part), h, r, r, paint);
         }
     }
 
