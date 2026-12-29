@@ -99,7 +99,7 @@ final class Popup implements ComponentCallbacks {
         Theme t = place.equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
         Ui ui = new Ui(app, t);
         boolean open = error != null || island != null && island.isOpen();
-        if (island == null) island = new Island(app, t, place.equals(ISLAND));
+        if (island == null) island = Island.create(app, t, place.equals(ISLAND));
         island.show(pill(ui, t), content(ui, t), open);
         restartTimer();
     }
@@ -116,28 +116,47 @@ final class Popup implements ComponentCallbacks {
         String text = code ? app.getString(result.passphrase() == Passphrase.TAOBAO ? R.string.pop_code_taobao : R.string.pop_code_douyin)
                 : items > 0 ? app.getResources().getQuantityString(R.plurals.pop_found, items, items)
                 : app.getString(busy ? R.string.expanding : R.string.pop_short, platformOf(ui, shorts));
-        LinearLayout l = pillLine(ui, t, items > 0 ? R.drawable.ic_shield : R.drawable.ic_link, text);
+        int gap = island.holeGap();
+        if (gap > 0 && items > 0) text = app.getResources().getQuantityString(R.plurals.pop_found_short, items, items);
+        LinearLayout l = pillLine(ui, t, items > 0 ? R.drawable.ic_shield : R.drawable.ic_link, text, gap > 0 ? 96 : 230);
+        TextView b = null;
         Runnable act = items > 0 ? this::copy : code || busy || app.store.localMode() ? null : () -> expand(shorts);
         if (act != null) {
-            TextView b = ui.button(app.getString(items > 0 ? R.string.copy : R.string.expand_short), true, act);
+            b = ui.button(app.getString(items > 0 ? R.string.copy : R.string.expand_short), true, act);
             b.setTextSize(13);
             b.setMinHeight(0);
             b.setPadding(t.dp(15), 0, t.dp(15), 0);
             b.setBackground(ui.press(t.shape(t.accent, 0, 99)));
-            l.addView(b, ui.margins(-2, 32, 12, 0, 6, 0));
+            if (gap == 0) l.addView(b, ui.margins(-2, 32, 12, 0, 6, 0));
         }
+        if (gap > 0) l = aroundHole(ui, t, l, b, gap);
         l.setOnTouchListener(new Swipe(-1, () -> { island.open(); restartTimer(); }));
         return l;
     }
 
-    private LinearLayout pillLine(Ui ui, Theme t, int icon, String text) {
+    /** Text left of the hole, button right of it, both sides equally wide so the hole stays in the middle. */
+    private LinearLayout aroundHole(Ui ui, Theme t, View left, View right, int gap) {
+        LinearLayout end = ui.line(), all = ui.line();
+        end.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        if (right != null) end.addView(right, ui.margins(-2, 30, 4, 0, 7, 0));
+        int any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        left.measure(any, any);
+        end.measure(any, any);
+        int side = Math.max(left.getMeasuredWidth(), end.getMeasuredWidth());
+        all.addView(left, new LinearLayout.LayoutParams(side, -1));
+        all.addView(new View(app), new LinearLayout.LayoutParams(gap, 1));
+        all.addView(end, new LinearLayout.LayoutParams(side, -1));
+        return all;
+    }
+
+    private LinearLayout pillLine(Ui ui, Theme t, int icon, String text, int maxWidth) {
         LinearLayout l = ui.line();
         l.setPadding(t.dp(14), 0, 0, 0);
         l.addView(ui.icon(icon, t.accent, 19));
         TextView v = ui.bold(text, 14);
         v.setSingleLine();
         v.setEllipsize(TextUtils.TruncateAt.END);
-        v.setMaxWidth(t.dp(230));
+        v.setMaxWidth(t.dp(maxWidth));
         v.setPadding(t.dp(9), 0, t.dp(6), 0);
         l.addView(v);
         return l;
@@ -171,7 +190,7 @@ final class Popup implements ComponentCallbacks {
 
     private View content(Ui ui, Theme t) {
         LinearLayout box = ui.column();
-        box.setPadding(t.dp(18), t.dp(18), t.dp(18), t.dp(13));
+        box.setPadding(t.dp(18), t.dp(18) + (island == null ? 0 : island.cardInset()), t.dp(18), t.dp(13));
         box.setOnTouchListener(new Swipe(island == null ? 1 : -1, null));
 
         List<LinkResult> cleaned = new ArrayList<>(), shorts = new ArrayList<>();
@@ -322,8 +341,11 @@ final class Popup implements ComponentCallbacks {
         }
         if (island != null) {
             Theme t = place(app).equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
-            LinearLayout done = pillLine(new Ui(app, t), t, R.drawable.ic_check, app.getString(R.string.copied));
-            done.setPadding(t.dp(14), 0, t.dp(12), 0);
+            Ui ui = new Ui(app, t);
+            int gap = island.holeGap();
+            LinearLayout done = pillLine(ui, t, R.drawable.ic_check, app.getString(R.string.copied), gap > 0 ? 96 : 230);
+            done.setPadding(t.dp(14), 0, gap > 0 ? 0 : t.dp(12), 0);
+            if (gap > 0) done = aroundHole(ui, t, done, null, gap);
             island.show(done, null, false);
             app.main.removeCallbacks(close);
             app.main.postDelayed(close, DONE_TIMEOUT);

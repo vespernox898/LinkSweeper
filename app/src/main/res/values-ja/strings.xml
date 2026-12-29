@@ -269,4 +269,26 @@
     </string-array>
     <string name="master_wait">まだ接続していません</string>
     <string name="last_check">前回の確認 %s</string>
+    <string name="wrap">カメラ穴を包む</string>
+    <string name="wrap_label">LinkScrub：ステータスバーの上に表示</string>
+    <string name="wrap_service">LinkScrub のポップアップをステータスバーの上に表示し、カメラ穴から広げられるようにします。画面の内容は読み取らず、他のアプリでの操作も受け取りません。いつでもオフにできます。</string>
+    <string name="wrap_gain_title">できること</string>
+    <string name="wrap_cost_title">オンにする前に</string>
+    <string name="wrap_on">理解しました。ユーザー補助の設定を開く</string>
+    <string name="wrap_off">オフにする</string>
+    <string-array name="wrap_gain">
+        <item>ポップアップがカメラ穴から広がり、ステータスバーの上に表示されます。</item>
+        <item>オフのままでも使えます。その場合はステータスバーの下に表示されます。</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>ユーザー補助サービスを使います。Android はすべてのユーザー補助サービスに、端末を操作できるという同じ強い警告を表示します。</item>
+        <item>このサービスは画面の読み取りも、他のアプリでの操作の受信も要求していません。ポップアップの表示だけに使い、コードは公開されています。</item>
+        <item>銀行、決済、ゲームのアプリには、ユーザー補助サービスがオンだと警告を出すものや動かないものがあります。</item>
+        <item>スイッチが灰色の場合は、LinkScrub のアプリ情報を開き、右上のメニューから制限付き設定を許可してください。</item>
+        <item>Android 17 の高度な保護機能は、この種のサービスをオフにします。</item>
+        <item>初期設定はオフです。使うかどうかはあなたが決め、ここかシステム設定でいつでもオフにできます。</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="other">追跡 %d 件</item>
+    </plurals>
 </resources>

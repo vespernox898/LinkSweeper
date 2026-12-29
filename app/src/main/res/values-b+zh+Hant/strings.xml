@@ -268,4 +268,26 @@
     </string-array>
     <string name="master_wait">還沒有連上監聽</string>
     <string name="last_check">上次檢查 %s</string>
+    <string name="wrap">包住相機孔</string>
+    <string name="wrap_label">LinkScrub：彈窗蓋住狀態列</string>
+    <string name="wrap_service">讓 LinkScrub 的彈窗能蓋住狀態列，從相機孔展開。它不讀取螢幕內容，也不接收你在其他 App 裡的操作。隨時可以關閉。</string>
+    <string name="wrap_gain_title">能換來什麼</string>
+    <string name="wrap_cost_title">開啟前要知道</string>
+    <string name="wrap_on">我了解了，去無障礙設定開啟</string>
+    <string name="wrap_off">關閉</string>
+    <string-array name="wrap_gain">
+        <item>彈窗從相機孔裡長出來，蓋在狀態列上面，再展開。</item>
+        <item>不開也能正常使用，彈窗會停在狀態列下面。</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>這裡用的是無障礙服務。安卓對所有無障礙服務都會給出同樣的強烈警告，包括能控制整台裝置。</item>
+        <item>這個服務沒有申請讀取螢幕內容，也沒有申請接收你在其他 App 裡的操作，只用來顯示彈窗，程式碼是公開的。</item>
+        <item>有些銀行、支付和遊戲 App 發現開著無障礙服務，會警告或拒絕執行。</item>
+        <item>如果開關是灰色的，請打開 LinkScrub 的應用程式資訊，點右上角選單，允許受限制的設定。</item>
+        <item>Android 17 的進階保護模式會關掉這類服務。</item>
+        <item>它預設關閉，開不開由你決定。隨時可以在這裡或系統設定裡關掉。</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="other">%d 項追蹤</item>
+    </plurals>
 </resources>

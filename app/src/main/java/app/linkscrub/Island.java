@@ -32,12 +32,12 @@ final class Island extends FrameLayout {
     private final WindowManager wm;
     private final WindowManager.LayoutParams window;
     private final Theme t;
-    private final boolean fromHole, liquid;
+    private final boolean fromHole, liquid, wraps;
     private final int fill;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG), rim = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path shape = new Path(), neck = new Path();
     private final RectF hole = new RectF(), aim = new RectF(), now = new RectF();
-    private final int screenWidth, screenHeight, topEdge;
+    private final int screenWidth, screenHeight, topEdge, pillHeight, below;
 
     // Springs for centre, top, width, height and corner; the width follows later, which makes the drop fall first
     private final float[] at = new float[5], speed = new float[5], goal = new float[5];
@@ -50,7 +50,12 @@ final class Island extends FrameLayout {
     private long last;
     private Runnable gone;
 
-    Island(Context c, Theme t, boolean fromHole) {
+    static Island create(Context app, Theme t, boolean fromHole) {
+        OverStatusBar over = OverStatusBar.running;
+        return new Island(fromHole && over != null ? over : app, t, fromHole, fromHole && over != null);
+    }
+
+    private Island(Context c, Theme t, boolean fromHole, boolean mayCover) {
         super(c);
         this.t = t;
         this.fromHole = fromHole;
@@ -62,11 +67,14 @@ final class Island extends FrameLayout {
         screenWidth = screen.width();
         screenHeight = screen.height();
         android.graphics.Insets bars = wm.getMaximumWindowMetrics().getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars() | WindowInsets.Type.displayCutout());
-        findHole(c, screenWidth, hole);
-        topEdge = Math.max(bars.top, Math.round(hole.bottom)) + t.dp(4);
+        wraps = findHole(c, screenWidth, hole) && mayCover;
+        int under = Math.max(bars.top, Math.round(hole.bottom)) + t.dp(4);
+        pillHeight = wraps ? Math.max(Math.round(hole.height()) + t.dp(10), Math.min(t.dp(44), Math.round(2 * (hole.centerY() - t.dp(2))))) : t.dp(44);
+        topEdge = wraps ? Math.max(0, Math.round(hole.centerY() - pillHeight / 2f)) : under;
+        below = wraps ? Math.max(0, Math.round(hole.bottom) + t.dp(2) - topEdge) : 0;
         rim.setStyle(Paint.Style.STROKE);
         rim.setStrokeWidth(Math.max(1, t.dp(1)));
-        window = new WindowManager.LayoutParams(1, 1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+        window = new WindowManager.LayoutParams(1, 1, wraps ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY : WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                         | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT);
         window.gravity = Gravity.TOP | Gravity.LEFT;
@@ -117,13 +125,19 @@ final class Island extends FrameLayout {
         addView(pill);
         if (card != null) addView(card);
         int cardWidth = Math.min(screenWidth - t.dp(24), t.dp(460));
-        pill.measure(MeasureSpec.makeMeasureSpec(cardWidth, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(t.dp(44), MeasureSpec.EXACTLY));
+        pill.measure(MeasureSpec.makeMeasureSpec(cardWidth, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(pillHeight, MeasureSpec.EXACTLY));
         if (card != null) card.measure(MeasureSpec.makeMeasureSpec(cardWidth, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(screenHeight - topEdge - t.dp(60), MeasureSpec.AT_MOST));
         if (first) start();
         state = open && card != null ? State.CARD : State.PILL;
         go();
         if (first) wm.addView(this, window);
     }
+
+    /** Width to keep free in the middle of the capsule for the hole, or 0 when the capsule sits below it. */
+    int holeGap() { return wraps ? Math.round(hole.width()) + t.dp(12) : 0; }
+
+    /** Extra space the card needs at its top so nothing hides behind the hole. */
+    int cardInset() { return below; }
 
     boolean isOpen() { return state == State.CARD; }
 
@@ -287,7 +301,7 @@ final class Island extends FrameLayout {
     /** The strand of liquid between the hole and the falling drop; it thins out and breaks. */
     private void neck(Canvas c, float x, float y) {
         float gap = now.top - hole.bottom, reach = t.dp(liquid ? 11 : 5);
-        if (gap >= reach || state == State.CARD) return;
+        if (wraps || gap >= reach || state == State.CARD) return;
         float r = Math.min(hole.width(), hole.height()) / 2;
         c.drawRoundRect(hole.left + x, hole.top + y, hole.right + x, hole.bottom + y, r, r, paint);
         if (!liquid || gap <= -now.height()) return;

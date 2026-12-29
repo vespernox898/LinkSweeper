@@ -268,4 +268,26 @@
     </string-array>
     <string name="master_wait">还没有连上监听</string>
     <string name="last_check">上次检查 %s</string>
+    <string name="wrap">包住摄像头孔</string>
+    <string name="wrap_label">LinkScrub：弹窗盖住状态栏</string>
+    <string name="wrap_service">让 LinkScrub 的弹窗能盖住状态栏，从摄像头孔展开。它不读取屏幕内容，也不接收你在其他 App 里的操作。随时可以关闭。</string>
+    <string name="wrap_gain_title">能换来什么</string>
+    <string name="wrap_cost_title">开之前要知道</string>
+    <string name="wrap_on">我了解了，去无障碍设置打开</string>
+    <string name="wrap_off">关闭</string>
+    <string-array name="wrap_gain">
+        <item>弹窗从摄像头孔里长出来，盖在状态栏上面，再展开。</item>
+        <item>不开也能正常用，弹窗会停在状态栏下面。</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>这里用的是无障碍服务。安卓对所有无障碍服务都会给出同样的强烈警告，包括能控制整台设备。</item>
+        <item>这个服务没有申请读取屏幕内容，也没有申请接收你在其他 App 里的操作，只用来显示弹窗，代码是公开的。</item>
+        <item>有些银行、支付和游戏 App 发现开着无障碍服务，会警告或拒绝运行。</item>
+        <item>如果开关是灰色的，请打开 LinkScrub 的应用信息，点右上角菜单，允许受限制的设置。</item>
+        <item>Android 17 的高级保护模式会关掉这类服务。</item>
+        <item>它默认关闭，开不开由你决定。随时可以在这里或系统设置里关掉。</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="other">%d 项追踪</item>
+    </plurals>
 </resources>

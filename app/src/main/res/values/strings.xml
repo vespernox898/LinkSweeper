@@ -298,4 +298,27 @@
     </string-array>
     <string name="master_wait">Not connected yet</string>
     <string name="last_check">last check %s</string>
+    <string name="wrap">Grow around the camera hole</string>
+    <string name="wrap_label">LinkScrub: popup over the status bar</string>
+    <string name="wrap_service">Lets the LinkScrub popup cover the status bar so it can grow around the camera hole. It does not read the screen and does not receive what you do in other apps. You can turn it off at any time.</string>
+    <string name="wrap_gain_title">What you get</string>
+    <string name="wrap_cost_title">What to know first</string>
+    <string name="wrap_on">I understand, open accessibility settings</string>
+    <string name="wrap_off">Turn off</string>
+    <string-array name="wrap_gain">
+        <item>The popup grows out of the camera hole, covers the status bar and opens from there.</item>
+        <item>Without it the popup still works. It then sits just below the status bar.</item>
+    </string-array>
+    <string-array name="wrap_cost">
+        <item>This uses an accessibility service. Android shows the same strong warning for every such service, including that it can control the device.</item>
+        <item>This one has not asked to read the screen or to receive what you do in other apps. It is only used to show the popup, and the code is open.</item>
+        <item>Some banking, payment and game apps warn or refuse to run while any accessibility service is on.</item>
+        <item>If the switch is greyed out, open the app info of LinkScrub, tap the menu at the top and allow restricted settings.</item>
+        <item>Advanced Protection in Android 17 turns services like this off.</item>
+        <item>It is off by default and it is your choice. You can turn it off here or in the system settings at any time.</item>
+    </string-array>
+    <plurals name="pop_found_short">
+        <item quantity="one">%d tracker</item>
+        <item quantity="other">%d trackers</item>
+    </plurals>
 </resources>

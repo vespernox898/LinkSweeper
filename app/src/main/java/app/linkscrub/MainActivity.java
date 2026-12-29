@@ -471,8 +471,9 @@ public final class MainActivity extends Activity {
 
         LinearLayout w = addCard(false);
         w.addView(ui.text(getString(R.string.place), 13, t.muted));
-        w.addView(ui.segments(getResources().getStringArray(R.array.places), index(PLACES, Popup.place(app)), i -> { store.place(PLACES[i]); render(); app.popup.demo(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+        w.addView(ui.segments(getResources().getStringArray(R.array.places), index(PLACES, Popup.place(app)), i -> { store.place(PLACES[i]); render(); app.popup.demo(); }), ui.margins(-1, -2, 0, 6, 0, 8));
         ui.row(w, getString(R.string.place_try), "", app.popup::demo);
+        if (Popup.place(app).equals(Popup.ISLAND) && Island.suits(this)) ui.row(w, getString(R.string.wrap), onOff(OverStatusBar.running != null), () -> go(this::wrap));
 
         LinearLayout r = addCard(true);
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
@@ -497,6 +498,20 @@ public final class MainActivity extends Activity {
         ui.row(p, getString(R.string.privacy), "", () -> go(this::privacy));
         ui.row(p, getString(R.string.disclaimer), "", () -> go(this::disclaimer));
         ui.row(p, getString(R.string.about), BuildConfig.VERSION_NAME, () -> go(this::about));
+    }
+
+    /** What the accessibility service gives, what it may cost, and only then the way to turn it on. */
+    private void wrap() {
+        title(getString(R.string.wrap));
+        LinearLayout c = addCard(false);
+        c.addView(ui.bold(getString(R.string.wrap_gain_title), 16));
+        for (String s : getResources().getStringArray(R.array.wrap_gain)) para(c, s, t.fg);
+        LinearLayout r = addCard(false);
+        r.addView(ui.bold(getString(R.string.wrap_cost_title), 16));
+        for (String s : getResources().getStringArray(R.array.wrap_cost)) para(r, s, t.fg);
+        boolean on = OverStatusBar.running != null;
+        if (on) page.addView(ui.button(getString(R.string.wrap_off), false, () -> { OverStatusBar.running.disableSelf(); render(); }), ui.margins(-1, -2, 0, 4, 0, 0));
+        else page.addView(ui.button(getString(R.string.wrap_on), true, () -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 0));
     }
 
     private void about() {
