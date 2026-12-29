@@ -35,6 +35,7 @@ import java.util.Random;
  * Gravity box: one block for every link cleaned today, with the icon of its app, in a pile that follows the way the
  * phone is held. It draws only while something moves, and listens to the motion sensor only while it can be seen.
  * In battery saver, or with animations off, the pile simply lies there.
+ * In the sweeper look a cleaner comes and sucks the blocks up; there they just fall down and no sensor is read.
  */
 final class Pile extends Drawable implements SensorEventListener {
     private static final float SIZE = 46, SHADOW = 1.35f;
@@ -42,6 +43,7 @@ final class Pile extends Drawable implements SensorEventListener {
     private static final String OWN = "";
     /** Shared, so the pile stays as it lies when a screen is rebuilt. */
     private static final Blocks blocks = new Blocks(SIZE);
+    private static final Sweeper sweeper = new Sweeper();
     private static final Map<String, Bitmap> faces = new HashMap<>();
     private static final Random random = new Random();
     private static boolean facesDark;
@@ -54,6 +56,7 @@ final class Pile extends Drawable implements SensorEventListener {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG), back = new Paint(Paint.DITHER_FLAG);
     private final RectF spot = new RectF(-SIZE / 2, -SIZE / 2, SIZE / 2, SIZE / 2), under = new RectF(-SIZE / 2 * SHADOW, -SIZE / 2 * SHADOW, SIZE / 2 * SHADOW, SIZE / 2 * SHADOW);
     private final Runnable tick = this::tick;
+    private final boolean sweeps;
     private boolean running, scheduled;
     private long last;
     private int foot;
@@ -63,6 +66,7 @@ final class Pile extends Drawable implements SensorEventListener {
         context = c;
         this.t = t;
         this.links = links;
+        sweeps = t.style.equals(Theme.SWEEPER);
         super.setVisible(false, false); // a view only reports changes, so start hidden to be told when it is shown
         if (facesDark != t.dark) { faces.clear(); facesDark = t.dark; }
         int px = Math.round(SIZE * SHADOW * t.density);
@@ -75,20 +79,23 @@ final class Pile extends Drawable implements SensorEventListener {
     }
 
     /** The next pile falls in again from the top. */
-    static void restart() { blocks.clear(); }
+    static void restart() { blocks.clear(); sweeper.reset(); }
 
     /** Height at the bottom that the bar and the system cover; the pile stands on it. */
     void floor(int px) { foot = px; place(); }
 
     @Override protected void onBoundsChange(Rect b) {
-        back.setShader(new LinearGradient(0, 0, 0, Math.max(1, b.height()), t.bg, t.dark ? 0xFF0C0D10 : 0xFFD9D0BF, Shader.TileMode.CLAMP));
+        back.setShader(new LinearGradient(0, 0, 0, Math.max(1, b.height()), t.bg, shade(t.bg, t.dark ? .5f : .88f), Shader.TileMode.CLAMP));
         place();
     }
+
+    private static int shade(int c, float f) { return Color.rgb((int) (Color.red(c) * f), (int) (Color.green(c) * f), (int) (Color.blue(c) * f)); }
 
     private void place() {
         Rect b = getBounds();
         if (b.isEmpty()) return;
         blocks.size(b.width() / t.density, (b.height() - foot) / t.density);
+        sweeper.floor = (b.height() - foot) / t.density;
         fill();
         if (running) start(); else if (isVisible()) settle();
         invalidateSelf();
@@ -97,13 +104,14 @@ final class Pile extends Drawable implements SensorEventListener {
     /** Adds the blocks that are missing; starts again when there are too many, such as on a new day. */
     private void fill() {
         Map<String, Integer> want = new HashMap<>(), have = new HashMap<>();
-        want.put(OWN, 1);
+        if (!sweeps) want.put(OWN, 1);
         for (int left = MOST - 1, before = 0; left > 0 && left != before; ) { // one each in turn, so that every app gets a place
             before = left;
             for (Map.Entry<String, Integer> e : links.entrySet()) if (left > 0 && want.getOrDefault(e.getKey(), 0) < e.getValue()) { want.merge(e.getKey(), 1, Integer::sum); left--; }
         }
         for (Blocks.Block b : blocks.all) have.merge(b.key, 1, Integer::sum);
-        for (Map.Entry<String, Integer> e : have.entrySet()) if (e.getValue() > want.getOrDefault(e.getKey(), 0)) { blocks.clear(); have.clear(); break; }
+        if (sweeps) sweeper.eaten.forEach((k, n) -> have.merge(k, n, Integer::sum));
+        for (Map.Entry<String, Integer> e : have.entrySet()) if (e.getValue() > want.getOrDefault(e.getKey(), 0)) { restart(); have.clear(); break; }
         List<String> more = new ArrayList<>();
         for (Map.Entry<String, Integer> e : want.entrySet()) for (int i = have.getOrDefault(e.getKey(), 0); i < e.getValue(); i++) more.add(e.getKey());
         if (more.isEmpty()) return;
@@ -112,7 +120,12 @@ final class Pile extends Drawable implements SensorEventListener {
         dropped = SystemClock.uptimeMillis();
     }
 
-    private void settle() { for (int i = 0; i < 1500 && !blocks.asleep(); i++) blocks.step(1 / 60f, 0, 9.8f); }
+    private void settle() {
+        if (sweeps && !getBounds().isEmpty()) sweeper.stand(getBounds().width() / t.density);
+        for (int i = 0; i < 1500 && !blocks.asleep(); i++) blocks.step(1 / 60f, 0, 9.8f);
+    }
+
+    private boolean still() { return blocks.asleep() && (!sweeps || sweeper.resting() && blocks.all.isEmpty()); }
 
     @Override public boolean setVisible(boolean visible, boolean restart) {
         boolean changed = super.setVisible(visible, restart);
@@ -121,7 +134,7 @@ final class Pile extends Drawable implements SensorEventListener {
             running = run;
             SensorManager m = context.getSystemService(SensorManager.class);
             if (run) {
-                Sensor s = m.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+                Sensor s = sweeps ? null : m.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
                 if (s != null) m.registerListener(this, s, SensorManager.SENSOR_DELAY_GAME);
                 start();
             } else {
@@ -152,7 +165,7 @@ final class Pile extends Drawable implements SensorEventListener {
     @Override public void onAccuracyChanged(Sensor s, int accuracy) { }
 
     private void start() {
-        if (scheduled || !running || blocks.asleep()) return;
+        if (scheduled || !running || getBounds().isEmpty() || still()) return;
         scheduled = true;
         last = SystemClock.uptimeMillis();
         scheduleSelf(tick, last + FRAME);
@@ -162,11 +175,12 @@ final class Pile extends Drawable implements SensorEventListener {
         scheduled = false;
         if (!running || getCallback() == null) return;
         long now = SystemClock.uptimeMillis();
-        boolean fall = now - dropped < 3500 && ax * ax + ay * ay < 9; // a phone on a table still gets its pile
+        boolean fall = sweeps || now - dropped < 3500 && ax * ax + ay * ay < 9; // a phone on a table still gets its pile
         blocks.step(Math.min(now - last, 50) / 1000f, fall ? 0 : ax, fall ? 9.8f : ay);
+        if (sweeps) sweeper.step(Math.min(now - last, 50) / 1000f, blocks, getBounds().width() / t.density, (getBounds().height() - foot) / t.density);
         last = now;
         invalidateSelf();
-        if (blocks.asleep()) { restX = ax; restY = ay; return; }
+        if (still()) { restX = ax; restY = ay; return; }
         scheduled = true;
         scheduleSelf(tick, (now + FRAME + FRAME / 2) / FRAME * FRAME);
     }
@@ -183,7 +197,35 @@ final class Pile extends Drawable implements SensorEventListener {
             c.drawBitmap(pass == 0 ? shadow : face(b.key), null, pass == 0 ? under : spot, paint);
             c.restore();
         }
+        if (sweeps) crew(c);
         c.restore();
+    }
+
+    private void crew(Canvas c) {
+        sweeper.draw(c, t.platformColors());
+        for (Sweeper.Gulp g : sweeper.gulps) {
+            float k = g.at * g.at, size = 1 - .85f * k;
+            c.save();
+            c.translate(g.x + (sweeper.mouthX() - g.x) * k, g.y + (sweeper.mouthY() - g.y) * k);
+            c.rotate((float) Math.toDegrees(g.angle) + 160 * k);
+            c.scale(size, size);
+            c.drawBitmap(face(g.key), null, spot, paint);
+            c.restore();
+        }
+        if (!sweeper.done() || !blocks.all.isEmpty()) return;
+        int n = sweeper.count();
+        String s = n == 0 ? context.getString(R.string.sweep_none) : context.getResources().getQuantityString(R.plurals.sweep_done, n, n);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setTextSize(13 * context.getResources().getConfiguration().fontScale);
+        float w = p.measureText(s) + 24, mid = Math.min(sweeper.x, getBounds().width() / t.density - 14 - w / 2), low = sweeper.floor - Sweeper.TALL - 14;
+        p.setColor(t.button2);
+        c.drawRoundRect(mid - w / 2, low - 32, mid + w / 2, low, 14, 14, p);
+        Path tail = new Path();
+        tail.moveTo(sweeper.x - 7, low - 1); tail.lineTo(sweeper.x + 7, low - 1); tail.lineTo(sweeper.x, low + 7); tail.close();
+        c.drawPath(tail, p);
+        p.setColor(t.fg);
+        p.setTextAlign(Paint.Align.CENTER);
+        c.drawText(s, mid, low - 16 - (p.ascent() + p.descent()) / 2, p);
     }
 
     private Bitmap face(String key) { return faces.computeIfAbsent(key, this::make); }

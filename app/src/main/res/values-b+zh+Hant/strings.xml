@@ -163,6 +163,7 @@
         <item>小米風</item>
         <item>代碼風暴</item>
         <item>重力盒子</item>
+        <item>清道夫</item>
     </string-array>
     <string-array name="nights">
         <item>跟隨系統</item>
@@ -411,4 +412,21 @@
         <item>強</item>
     </string-array>
     <string name="gravity_text">今天清理了幾條連結，就會掉下幾個對應 App 的小方塊。傾斜、旋轉或搖一搖手機，它們會跟著滾動。只有打開這個介面時才讀取重力感應，資料不會保存。省電模式或關閉系統動畫時，方塊會靜止。</string>
+    <string name="sweeper_text">打開應用時，今天清理了幾條連結就掉下幾個方塊，清道夫會來把它們吸走。這套外觀的部分文字比較活潑，安全提醒和隱私說明保持原樣。省電模式或關閉系統動畫時，畫面會靜止。</string>
+    <string name="sweep_none">今天還很乾淨</string>
+    <string name="fun_master_on">清道夫巡邏中</string>
+    <string name="fun_master_off">清道夫下班了，不讀取剪貼簿</string>
+    <string name="fun_stats_today">今天掃走的小尾巴</string>
+    <string name="fun_history">清掃戰果</string>
+    <string name="fun_recent_empty">地面很乾淨。清理過的連結會出現在這裡，點一下就能再複製。</string>
+    <string name="fun_copied">掃乾淨了，已複製</string>
+    <string name="fun_copy_clean">掃乾淨並複製</string>
+    <string name="fun_leave">放它走</string>
+    <string name="fun_pop_after">清掃後</string>
+    <plurals name="fun_pop_found">
+        <item quantity="other">逮到 %d 條小尾巴</item>
+    </plurals>
+    <plurals name="sweep_done">
+        <item quantity="other">收工！今天掃了 %d 條連結</item>
+    </plurals>
 </resources>

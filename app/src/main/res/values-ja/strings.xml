@@ -177,6 +177,7 @@
         <item>Xiaomi 風</item>
         <item>コードストーム</item>
         <item>重力ボックス</item>
+        <item>掃除屋</item>
     </string-array>
     <string-array name="nights">
         <item>システム</item>
@@ -412,4 +413,21 @@
         <item>強</item>
     </string-array>
     <string name="gravity_text">今日クリーンにしたリンクの数だけ、そのアプリのブロックが落ちてきます。スマホを傾けたり、回したり、振ったりすると一緒に転がります。モーションセンサーはこの画面を開いている間だけ読み取り、保存はしません。バッテリーセーバー中やアニメーションがオフのときは静止します。</string>
+    <string name="sweeper_text">アプリを開くと、今日クリーンにしたリンクの数だけブロックが落ち、掃除屋が吸い取りに来ます。この外観では一部の文言がくだけた表現になりますが、警告とプライバシーの説明はそのままです。バッテリーセーバー中やアニメーションがオフのときは静止します。</string>
+    <string name="sweep_none">今日はまだきれいです</string>
+    <string name="fun_master_on">掃除屋が巡回中</string>
+    <string name="fun_master_off">掃除屋は休憩中。クリップボードは読みません</string>
+    <string name="fun_stats_today">今日掃除したしっぽ</string>
+    <string name="fun_history">掃除の成果</string>
+    <string name="fun_recent_empty">床はぴかぴかです。クリーンにしたリンクがここに並び、タップで再コピーできます。</string>
+    <string name="fun_copied">掃除してコピーしました</string>
+    <string name="fun_copy_clean">掃除してコピー</string>
+    <string name="fun_leave">見逃す</string>
+    <string name="fun_pop_after">掃除のあと</string>
+    <plurals name="fun_pop_found">
+        <item quantity="other">しっぽを %d 本つかまえました</item>
+    </plurals>
+    <plurals name="sweep_done">
+        <item quantity="other">完了！今日は %d 件掃除しました</item>
+    </plurals>
 </resources>

@@ -45,7 +45,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class Screens extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY, Theme.SWEEPER}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -102,7 +102,7 @@ public final class Screens extends Activity {
         t = Theme.of(this, store);
         ui = new Ui(this, t);
         page = ui.column();
-        boolean box = t.style.equals(Theme.GRAVITY) && stack.peek() == tabs[0]; // leaves the pile some room of its own
+        boolean box = t.blocky() && stack.peek() == tabs[0]; // leaves the pile some room of its own
         page.setPadding(t.dp(16), t.dp(12), t.dp(16), t.dp(box ? 210 : 24));
         ScrollView scroll = new ScrollView(this);
         scroll.setTag(stack.peek());
@@ -288,11 +288,11 @@ public final class Screens extends Activity {
             LinearLayout l = ui.line();
             l.setPadding(0, 0, 0, t.dp(12));
             l.addView(new Ui.Light(this, live ? t.live : on ? 0xFFD9912B : t.muted, live), ui.margins(18, 18, 0, 0, 7, 0));
-            String s = getString(!on ? R.string.master_off : live ? R.string.master_on : R.string.master_wait);
+            String s = getString(ui.say(!on ? R.string.master_off : live ? R.string.master_on : R.string.master_wait));
             if (live && store.checkedAt() > 0) s += getString(R.string.list_sep) + getString(R.string.last_check, when(store.checkedAt()));
             l.addView(ui.text(s, 14, live ? t.live : t.muted), Ui.weight(1));
             m.addView(l);
-            if (store.showStats()) ui.row(m, getString(R.string.stats_today), String.format(Locale.getDefault(), "%,d", store.today()), () -> show(1));
+            if (store.showStats()) ui.row(m, getString(ui.say(R.string.stats_today)), String.format(Locale.getDefault(), "%,d", store.today()), () -> show(1));
         }
         setup();
 
@@ -300,14 +300,14 @@ public final class Screens extends Activity {
         if (!history.isEmpty()) {
             LinearLayout h = addCard(true);
             for (Store.Entry e : history.subList(0, Math.min(5, history.size()))) entry(h, e, null);
-            ui.row(h, getString(R.string.history), getString(R.string.see_all), () -> show(2));
+            ui.row(h, getString(ui.say(R.string.history)), getString(R.string.see_all), () -> show(2));
         } else if (store.active() && store.keepHistory()) {
             LinearLayout h = addCard(true);
             LinearLayout words = ui.column();
             words.setPadding(0, t.dp(16), 0, t.dp(4));
             words.addView(ui.bold(getString(R.string.recent), 16));
             h.addView(words);
-            para(h, getString(R.string.recent_empty), t.muted);
+            para(h, getString(ui.say(R.string.recent_empty)), t.muted);
             ui.row(h, getString(R.string.place_try), "", app.popup::demo);
         }
 
@@ -483,7 +483,7 @@ public final class Screens extends Activity {
         l.addView(mid, p);
         l.addView(delete == null ? ui.icon(R.drawable.ic_copy, t.muted, 19) : iconButton(R.drawable.ic_close, getString(R.string.delete), delete));
         l.setBackground(ui.press(null));
-        l.setOnClickListener(v -> { Haptics.press(); Popup.write(app, e.url()); toast(R.string.copied); });
+        l.setOnClickListener(v -> { Haptics.press(); Popup.write(app, e.url()); toast(ui.say(R.string.copied)); });
         into.addView(l);
     }
 
@@ -765,6 +765,7 @@ public final class Screens extends Activity {
                 pill.setBackground(s.shape(s.accent, 0, s.radiusButton * .5f));
                 card.addView(pill, ui.margins(-1, 18, 0, 8, 0, 0));
                 if (style.equals(Theme.GRAVITY)) card.setRotation(-5);
+                if (style.equals(Theme.SWEEPER)) screen.setForeground(new Sweeper.Portrait(t.density));
                 screen.addView(card);
                 c.addView(screen);
                 TextView name = ui.text(names[k], 14, now ? t.accent : t.fg);
@@ -772,13 +773,14 @@ public final class Screens extends Activity {
                 c.addView(name, ui.margins(-1, -2, 0, 9, 0, 0));
                 c.setSelected(now);
                 c.setContentDescription(names[k]);
-                c.setOnClickListener(v -> { Haptics.tick(); if (style.equals(Theme.CODE)) Rain.restart(); if (style.equals(Theme.GRAVITY)) Pile.restart(); store.style(style); render(); });
+                c.setOnClickListener(v -> { Haptics.tick(); if (style.equals(Theme.CODE)) Rain.restart(); if (s.blocky()) Pile.restart(); store.style(style); render(); });
                 l.addView(c, p);
             }
             page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
         }
         if (t.style.equals(Theme.CODE)) para(page, getString(R.string.code_text), t.muted);
         if (t.style.equals(Theme.GRAVITY)) para(page, getString(R.string.gravity_text), t.muted);
+        if (t.style.equals(Theme.SWEEPER)) para(page, getString(R.string.sweeper_text), t.muted);
     }
 
     private void iconScreen() {

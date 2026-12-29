@@ -165,6 +165,7 @@
         <item>Xiaomi look</item>
         <item>Code storm</item>
         <item>Gravity box</item>
+        <item>The Sweeper</item>
     </string-array>
     <string-array name="nights">
         <item>System</item>
@@ -444,4 +445,23 @@
         <item>Strong</item>
     </string-array>
     <string name="gravity_text">One block falls for each link cleaned today, with the icon of its app. Tilt, turn or shake the phone and the pile follows. The motion sensor is read only while this screen is open, and nothing is stored. The pile lies still in battery saver and when system animations are off.</string>
+    <string name="sweeper_text">When you open the app, one block falls for each link cleaned today, and the Sweeper comes to vacuum them up. Some of the wording is livelier in this look; warnings and privacy texts stay as they are. In battery saver and when system animations are off, everything stands still.</string>
+    <string name="sweep_none">All clean so far today</string>
+    <string name="fun_master_on">The Sweeper is on patrol</string>
+    <string name="fun_master_off">Off duty, the clipboard is not read</string>
+    <string name="fun_stats_today">Tails swept up today</string>
+    <string name="fun_history">Swept up</string>
+    <string name="fun_recent_empty">The floor is spotless. Links you clean will turn up here; tap one to copy it again.</string>
+    <string name="fun_copied">Swept and copied</string>
+    <string name="fun_copy_clean">Sweep and copy</string>
+    <string name="fun_leave">Let it go</string>
+    <string name="fun_pop_after">After sweeping</string>
+    <plurals name="fun_pop_found">
+        <item quantity="one">Caught %d little tail</item>
+        <item quantity="other">Caught %d little tails</item>
+    </plurals>
+    <plurals name="sweep_done">
+        <item quantity="one">Done! %d link swept today</item>
+        <item quantity="other">Done! %d links swept today</item>
+    </plurals>
 </resources>

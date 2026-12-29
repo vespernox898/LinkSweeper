@@ -144,7 +144,7 @@ final class Popup implements ComponentCallbacks {
         }
         boolean code = result.links().isEmpty();
         String text = code ? app.getString(result.passphrase() == Passphrase.TAOBAO ? R.string.pop_code_taobao : R.string.pop_code_douyin)
-                : items > 0 ? app.getResources().getQuantityString(R.plurals.pop_found, items, items)
+                : items > 0 ? app.getResources().getQuantityString(ui.say(R.plurals.pop_found), items, items)
                 : app.getString(busy ? R.string.expanding : R.string.pop_short, platformOf(ui, shorts));
         int gap = island.holeGap();
         if (risk) text = app.getString(gap > 0 ? R.string.risk_short : spies(risks) ? R.string.risk_logger : R.string.risk_fake);
@@ -247,7 +247,7 @@ final class Popup implements ComponentCallbacks {
             title = app.getString(spies(risks) ? R.string.risk_logger : R.string.risk_fake);
             sub = cleaned.isEmpty() ? app.getString(R.string.risk_sub) : app.getResources().getQuantityString(R.plurals.pop_found, items, items);
         } else if (!cleaned.isEmpty()) {
-            title = app.getResources().getQuantityString(R.plurals.pop_found, items, items);
+            title = app.getResources().getQuantityString(ui.say(R.plurals.pop_found), items, items);
             sub = app.getString(R.string.pop_link_of, platform);
         } else {
             title = app.getString(R.string.pop_short, platform);
@@ -284,7 +284,7 @@ final class Popup implements ComponentCallbacks {
             Ui.CappedScroll scroll = new Ui.CappedScroll(app, t.dp(190));
             scroll.addView(list);
             box.addView(scroll, ui.margins(-1, -2, 0, 14, 0, 11));
-            box.addView(linkBox(ui, t, app.getString(R.string.pop_after), cleaned, true));
+            box.addView(linkBox(ui, t, app.getString(ui.say(R.string.pop_after)), cleaned, true));
             if (partial) box.addView(note(ui, t, app.getString(R.string.pop_partial)));
             if (!linkOnly().equals(result.rewrittenText())) {
                 box.addView(ui.segments(new String[]{app.getString(R.string.only_link), app.getString(R.string.whole_text)},
@@ -307,7 +307,7 @@ final class Popup implements ComponentCallbacks {
 
         LinearLayout buttons = ui.line();
         boolean only = cleaned.isEmpty() && shorts.isEmpty(); // nothing to clean, only something to warn about
-        buttons.addView(ui.button(app.getString(only ? R.string.got_it : R.string.leave), false, this::dismiss), ui.margins(100, -2, 0, 0, 10, 0));
+        buttons.addView(ui.button(app.getString(only ? R.string.got_it : risk ? R.string.leave : ui.say(R.string.leave)), false, this::dismiss), ui.margins(100, -2, 0, 0, 10, 0));
         if (only) buttons.addView(ui.button(app.getString(R.string.clip_now), true, () -> { ClipClear.now(app); finish(R.string.clip_done); }), Ui.weight(1));
         if (!shorts.isEmpty() && !app.store.localMode()) {
             TextView b = ui.button(app.getString(busy ? R.string.expanding : R.string.expand_once), cleaned.isEmpty(), () -> expand(shorts));
@@ -317,7 +317,7 @@ final class Popup implements ComponentCallbacks {
             if (!cleaned.isEmpty()) ((LinearLayout.LayoutParams) b.getLayoutParams()).setMarginEnd(t.dp(10));
         }
         if (!cleaned.isEmpty()) {
-            buttons.addView(ui.button(app.getString(cleaned.size() > 1 ? R.string.copy_clean_many : R.string.copy_clean), true, this::copy), Ui.weight(1.3f));
+            buttons.addView(ui.button(app.getString(cleaned.size() > 1 ? R.string.copy_clean_many : risk ? R.string.copy_clean : ui.say(R.string.copy_clean)), true, this::copy), Ui.weight(1.3f));
         }
         box.addView(buttons);
         if (risk) {
@@ -440,7 +440,7 @@ final class Popup implements ComponentCallbacks {
             write(app, app.store.keepText() ? result.rewrittenText() : linkOnly());
             app.store.record(result.links());
         }
-        finish(R.string.copied);
+        finish(new Ui(app, Theme.of(app, app.store)).say(R.string.copied));
     }
 
     /** Says that it is done and closes by itself. */

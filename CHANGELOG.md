@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Optional clearing of the clipboard after a copy, and a button to clear it at once.
 - Touch feedback for buttons, switches and the bottom bar: off, light, medium or strong.
 - The code storm look gained a prompt, framed cards, a terminal style bottom bar and a diff view of removed parts.
+- The Sweeper look: a cleaner vacuums up the blocks of today's links, with livelier wording.
 - Gravity box look: a block for each link cleaned today, in a pile that follows the way the phone is held.
 - Pick words: takes a text apart into words to choose from, from the text selection menu, the share sheet or the home page.
 - A warning when a copied link imitates a known site or is a known IP logger, even without tracking.
@@ -20,5 +21,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.
 - Update center with SHA-256 checks and scheduled rule updates.
 - Custom rules, extra rule sources, and apps that are never checked.
-- Six looks, light and dark, and four languages.
+- Seven looks, light and dark, and four languages.
 - A consent page that can be declined or withdrawn.

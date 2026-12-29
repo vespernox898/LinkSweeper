@@ -30,6 +30,22 @@ final class Ui {
 
     Ui(Context c, Theme t) { this.c = c; this.t = t; }
 
+    /** Livelier wording in the sweeper look. Warnings, consent and privacy texts always stay as they are. */
+    int say(int res) {
+        if (!t.style.equals(Theme.SWEEPER)) return res;
+        if (res == R.string.master_on) return R.string.fun_master_on;
+        if (res == R.string.master_off) return R.string.fun_master_off;
+        if (res == R.string.stats_today) return R.string.fun_stats_today;
+        if (res == R.string.history) return R.string.fun_history;
+        if (res == R.string.recent_empty) return R.string.fun_recent_empty;
+        if (res == R.string.copied) return R.string.fun_copied;
+        if (res == R.string.copy_clean) return R.string.fun_copy_clean;
+        if (res == R.string.leave) return R.string.fun_leave;
+        if (res == R.string.pop_after) return R.string.fun_pop_after;
+        if (res == R.plurals.pop_found) return R.plurals.fun_pop_found;
+        return res;
+    }
+
     LinearLayout column() { LinearLayout l = new LinearLayout(c); l.setOrientation(LinearLayout.VERTICAL); return l; }
 
     LinearLayout line() { LinearLayout l = new LinearLayout(c); l.setGravity(Gravity.CENTER_VERTICAL); return l; }

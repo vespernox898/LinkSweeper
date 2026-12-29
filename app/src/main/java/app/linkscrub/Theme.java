@@ -9,7 +9,7 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper";
 
     final String style;
     final boolean dark, vivid;
@@ -133,6 +133,25 @@ final class Theme {
                 onChip = dark ? 0xFFFFD08A : 0xFF7A4100;
                 radius = 22; radiusInset = 14; radiusButton = 16; radiusBadge = 13;
             }
+            case SWEEPER -> { // night shift, with the green and orange of work clothes
+                bg = dark ? 0xFF141B24 : 0xFFEAF0EE;
+                fg = dark ? 0xFFF0F5F7 : 0xFF15201C;
+                muted = dark ? 0xFFAFBDC9 : 0xFF4C5C55;
+                card = dark ? 0xE01E2834 : 0xE0FFFFFF;
+                cardLine = dark ? 0x24FFFFFF : 0x2430503F;
+                inset = dark ? 0xA62D3A49 : 0xB3E3ECE8;
+                insetLine = line = dark ? 0x1FFFFFFF : 0x2230503F;
+                accent = dark ? 0xFFB6F04A : 0xFF3F6600;
+                onAccent = dark ? 0xFF182400 : 0xFFFFFFFF;
+                button2 = dark ? 0xFF313F4F : 0xFFD9E5E0;
+                selected = dark ? 0xFF4A5B6E : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF2F4218 : 0xFFDDF0BD;
+                onChip = dark ? 0xFFCDF77E : 0xFF2F4D00;
+                radius = 20; radiusInset = 13; radiusButton = 14; radiusBadge = 13;
+            }
             default -> { // glass belongs to the bar and the drop; what they float over is plain, or colourful when chosen
                 bg = pick(0xFF0B0F18, 0xFFEAF0F9, 0xFF000000, 0xFFF2F2F7);
                 fg = pick(0xFFF4F7FC, 0xFF10151D, 0xFFFFFFFF, 0xFF000000);
@@ -180,7 +199,10 @@ final class Theme {
     }
 
     /** Screen background: one plain colour, or the moving one that belongs to the style. */
-    Drawable screen(Context c) { return style.equals(GRAVITY) ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
+    Drawable screen(Context c) { return blocky() ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
+
+    /** Has the pile of blocks at the bottom. */
+    boolean blocky() { return style.equals(GRAVITY) || style.equals(SWEEPER); }
 
     Drawable cardShape() { return style.equals(CODE) ? new Terminal.Frame(this, card) : shape(card, cardLine, radius); }
 

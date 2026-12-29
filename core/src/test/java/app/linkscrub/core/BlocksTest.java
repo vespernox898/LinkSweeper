@@ -79,6 +79,19 @@ public class BlocksTest {
         assertTrue(b.asleep());
     }
 
+    @Test public void canBeSuckedUp() {
+        Blocks b = box(20);
+        run(b, 0, 9.8f, 20);
+        int got = 0;
+        for (int i = 0; i < 3000 && !b.all.isEmpty(); i++) {
+            float x = Math.abs(i * 2f % (2 * W) - W); // there and back along the floor
+            got += b.pull(x, H - 8, 96, 38).size();
+            b.step(1 / 60f, 0, 9.8f);
+        }
+        assertEquals(20, got);
+        assertTrue(b.asleep());
+    }
+
     @Test public void survivesShaking() {
         Blocks b = box(30);
         Random r = new Random(3);

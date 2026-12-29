@@ -63,6 +63,28 @@ public final class Blocks {
         wake();
     }
 
+    /** Draws the two nearest blocks within reach towards a point; those close enough are taken out and returned. */
+    public List<Block> pull(float x, float y, float reach, float near) {
+        List<Block> got = new ArrayList<>();
+        Block first = null, second = null;
+        for (Block b : all) {
+            if (!b.inside) continue;
+            float d = away(b, x, y);
+            if (d < near) got.add(b);
+            else if (d < reach) { if (first == null || d < away(first, x, y)) { second = first; first = b; } else if (second == null || d < away(second, x, y)) second = b; }
+        }
+        for (Block b : new Block[]{first, second}) if (b != null) {
+            float d = away(b, x, y);
+            b.vx += ((x - b.x) / d * 520 - b.vx) * .3f;
+            b.vy += ((y - b.y) / d * 520 - b.vy) * .3f;
+            wake();
+        }
+        if (!got.isEmpty()) { all.removeAll(got); pool.addAll(now); now.clear(); wake(); } // positions in the list changed, and contacts are kept by them
+        return got;
+    }
+
+    private static float away(Block b, float x, float y) { return (float) Math.hypot(b.x - x, b.y - y); }
+
     public void clear() { all.clear(); now.clear(); before.clear(); wake(); }
 
     /** Moves everything on; ax and ay are the pull in m/s² along the screen. */
