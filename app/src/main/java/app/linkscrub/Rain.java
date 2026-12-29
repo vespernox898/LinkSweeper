@@ -19,7 +19,7 @@ import java.util.Random;
  * animations are off.
  */
 final class Rain extends Drawable {
-    private static final int FRAME = 50, TAIL = 15;
+    private static final int FRAME = 66, TAIL = 15;
     private static final char[][] WORDS = words("utm_source ", "fbclid ", "gclid ", "igshid ", "spm_id_from ", "share_token ", "vd_source ", "xsec_token ", "ttclid ", "msclkid ", "mc_eid ", "?si= ");
     private static final Random random = new Random();
     /** Shared, so the storm goes on where it was when a screen is rebuilt. */
@@ -77,10 +77,13 @@ final class Rain extends Drawable {
         if (run != running) {
             running = run;
             unscheduleSelf(tick);
-            if (run) { last = SystemClock.uptimeMillis(); scheduleSelf(tick, last + FRAME); }
+            if (run) { last = SystemClock.uptimeMillis(); scheduleSelf(tick, next(last)); }
         }
         return changed;
     }
+
+    /** The nearest beat about one frame ahead; callbacks may come a little early, which must not add a frame. */
+    private static long next(long now) { return (now + FRAME + FRAME / 2) / FRAME * FRAME; }
 
     private void tick() {
         if (!running || getCallback() == null) { running = false; return; }
@@ -89,7 +92,7 @@ final class Rain extends Drawable {
         last = now;
         for (int i = 0; i < head.length; i++) if ((head[i] += speed[i] * dt) > end) begin(i);
         invalidateSelf();
-        scheduleSelf(tick, now + FRAME);
+        scheduleSelf(tick, next(now));
     }
 
     @Override public void draw(Canvas c) {

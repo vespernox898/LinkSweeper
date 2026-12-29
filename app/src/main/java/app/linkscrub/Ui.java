@@ -309,27 +309,28 @@ final class Ui {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final int color;
         private final boolean live;
-        private android.animation.ValueAnimator pulse;
+        private static final int FRAME = 33;
+        private final Runnable tick = this::tick;
+        private boolean beating;
         private float at;
         Light(Context c, int color, boolean live) { super(c); this.color = color; this.live = live; }
-        @Override protected void onAttachedToWindow() {
-            super.onAttachedToWindow();
-            if (!live || !android.animation.ValueAnimator.areAnimatorsEnabled()) return;
-            pulse = android.animation.ValueAnimator.ofFloat(0, 1);
-            pulse.setDuration(1000); // 60 beats a minute, read from the clock because phones can speed animations up
-            pulse.setInterpolator(new android.view.animation.LinearInterpolator());
-            pulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            pulse.addUpdateListener(a -> { at = android.os.SystemClock.uptimeMillis() % 1000 / 1000f; if (isShown()) invalidate(); });
-            if (getWindowVisibility() == VISIBLE) pulse.start();
+        /** 60 beats a minute read from the clock, drawn 30 times a second in step with the moving backgrounds. */
+        private void tick() {
+            long now = android.os.SystemClock.uptimeMillis();
+            at = now % 1000 / 1000f;
+            invalidate();
+            postDelayed(tick, FRAME - now % FRAME);
         }
-        @Override protected void onWindowVisibilityChanged(int v) {
-            super.onWindowVisibilityChanged(v);
-            if (pulse != null) { if (v == VISIBLE) pulse.start(); else pulse.cancel(); }
+        @Override public void onVisibilityAggregated(boolean visible) {
+            super.onVisibilityAggregated(visible);
+            removeCallbacks(tick);
+            beating = visible && live && android.animation.ValueAnimator.areAnimatorsEnabled();
+            if (beating) tick();
         }
-        @Override protected void onDetachedFromWindow() { if (pulse != null) pulse.cancel(); pulse = null; super.onDetachedFromWindow(); }
+        @Override protected void onDetachedFromWindow() { removeCallbacks(tick); beating = false; super.onDetachedFromWindow(); }
         @Override protected void onDraw(Canvas canvas) {
             float cx = getWidth() / 2f, cy = getHeight() / 2f, r = getWidth() * .2f;
-            if (pulse != null) {
+            if (beating) {
                 paint.setColor(Theme.faded(color, .4f * (1 - at)));
                 canvas.drawCircle(cx, cy, r + (getWidth() / 2f - r) * at, paint);
                 float beat = Math.min(1, bump(.12f, .07f) + .55f * bump(.36f, .08f)); // two sounds, then a rest

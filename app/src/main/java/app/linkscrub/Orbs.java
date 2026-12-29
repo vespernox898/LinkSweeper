@@ -51,10 +51,13 @@ final class Orbs extends Drawable {
         if (run != running) {
             running = run;
             unscheduleSelf(tick);
-            if (run) { last = SystemClock.uptimeMillis(); scheduleSelf(tick, last + FRAME); }
+            if (run) { last = SystemClock.uptimeMillis(); scheduleSelf(tick, next(last)); }
         }
         return changed;
     }
+
+    /** The nearest beat about one frame ahead; callbacks may come a little early, which must not add a frame. */
+    private static long next(long now) { return (now + FRAME + FRAME / 2) / FRAME * FRAME; }
 
     private void tick() {
         if (!running || getCallback() == null) { running = false; return; }
@@ -62,7 +65,7 @@ final class Orbs extends Drawable {
         drift.step(Math.min(now - last, 100) / 1000f);
         last = now;
         invalidateSelf();
-        scheduleSelf(tick, now + FRAME);
+        scheduleSelf(tick, next(now));
     }
 
     @Override public void draw(Canvas c) {
