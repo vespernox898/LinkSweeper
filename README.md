@@ -17,6 +17,8 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
   <img src="docs/images/styles.png" width="30%" alt="The styles to choose from">
 </p>
 
+<img src="docs/images/glass-follow.gif" width="75%" alt="Dragging the drop on the liquid glass bar">
+
 ## What it does
 
 - **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkSweeper you copy as usual and the card appears by itself.

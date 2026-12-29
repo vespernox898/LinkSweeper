@@ -17,6 +17,8 @@
   <img src="docs/images/styles.png" width="30%" alt="可以选择的样式">
 </p>
 
+<img src="docs/images/glass-follow.gif" width="75%" alt="在液态玻璃底栏上拖动水滴">
+
 ## 主要特点
 
 - **复制时自动检查。** 许多清理工具要从分享菜单进入，或者把链接粘贴进去、清理后再复制出来。使用链接清道夫时，照常复制即可，卡片会自己出现。

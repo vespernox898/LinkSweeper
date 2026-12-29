@@ -19,6 +19,8 @@
   <img src="docs/images/styles.png" width="30%" alt="選べるスタイル">
 </p>
 
+<img src="docs/images/glass-follow.gif" width="75%" alt="リキッドグラスのバーでしずくをドラッグする様子">
+
 ## 特長
 
 - **コピーしたときに自動で調べます。** 多くのツールは、共有メニューから呼び出すか、リンクを貼り付けて再びコピーする必要があります。LinkSweeper では、いつもどおりコピーするだけです。

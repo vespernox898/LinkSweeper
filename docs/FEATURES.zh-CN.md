@@ -107,6 +107,23 @@ App 内有一页列出全部支持的平台，带有图标，可以搜索。列�
 | 清道夫 | 一名背着吸尘器的清洁员会走进画面，吸走当天的方块。复制链接后，他会拉着绳子从摄像头孔吊下来，随手机倾斜摆动，并用气泡显示检查结果，气泡会自动移到空间较大的一侧。界面文案较为活泼，警告和隐私说明除外 |
 | 圣诞老人 | 圣诞老人驾着驯鹿雪橇飞来，把当天的方块收进礼物袋。复制链接后，摄像头孔会变成烟囱，他先露出靴子，再抓着一串彩灯荡下来，用气泡显示检查结果。全年均可选用 |
 
+液态玻璃底栏的效果，均为手机实录：
+
+| | |
+| --- | --- |
+| 按住：水滴变大并亮起<br><img src="images/glass-press.gif" width="360" alt="按住：水滴变大并亮起"> | 拖动：经过的图标随之折射变形<br><img src="images/glass-drag.gif" width="360" alt="拖动：经过的图标随之折射变形"> |
+| 深色模式下的拖动<br><img src="images/glass-dark.gif" width="360" alt="深色模式下的拖动"> | 快速划过：水滴拉长、冲过头再弹回（半速播放）<br><img src="images/glass-flick.gif" width="360" alt="快速划过：水滴拉长、冲过头再弹回（半速播放）"> |
+| 未过中点松手：退回原来的选项<br><img src="images/glass-snap-back.gif" width="360" alt="未过中点松手：退回原来的选项"> | 过了中点松手：吸附到下一个选项<br><img src="images/glass-snap-on.gif" width="360" alt="过了中点松手：吸附到下一个选项"> |
+| 滚动：页面从玻璃后方模糊掠过<br><img src="images/glass-scroll.gif" width="360" alt="滚动：页面从玻璃后方模糊掠过"> |  |
+
+两个角色的效果，均为手机实录：
+
+| | |
+| --- | --- |
+| 复制后，清道夫吊着绳子下来说话<br><img src="images/sweeper-drop.gif" width="360" alt="复制后，清道夫吊着绳子下来说话"> | 复制后，圣诞老人从烟囱里下来<br><img src="images/santa-drop.gif" width="360" alt="复制后，圣诞老人从烟囱里下来"> |
+| 清道夫爬回去（慢放）<br><img src="images/sweeper-leave.gif" width="360" alt="清道夫爬回去（慢放）"> | 圣诞老人爬回去（慢放）<br><img src="images/santa-leave.gif" width="360" alt="圣诞老人爬回去（慢放）"> |
+| 清道夫吸走当天的方块<br><img src="images/sweeper-collect.gif" width="360" alt="清道夫吸走当天的方块"> | 圣诞老人把当天的方块收进袋子<br><img src="images/santa-collect.gif" width="360" alt="圣诞老人把当天的方块收进袋子"> |
+
 **自己的角色**：把几张图片、一个名字和两句短文字放进 zip 文件，即可导入自己的角色，由它收走方块，并从摄像头孔吊下来。角色包不能运行程序，不能联网，也不能改动按钮和警告。[制作说明](characters.md)（英文）附有示例。
 
 除代码风暴外，其他外观均支持浅色和深色。界面不在前台、处于省电模式或系统动画关闭时，背景动画会停止。

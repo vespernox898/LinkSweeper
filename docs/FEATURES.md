@@ -107,6 +107,23 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 | The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. After a copy he hangs from the camera hole on a rope, swings as you tilt the phone, and speaks in a bubble that moves to the roomier side. The wording is livelier too, except in warnings and privacy texts |
 | Christmas | Santa flies in with sleigh and reindeer and collects the blocks in his sack. After a copy the camera hole becomes a chimney: he climbs out boots first and swings on a string of lights beside his speech bubble. Available all year |
 
+The bar of the liquid glass look, recorded on a phone:
+
+| | |
+| --- | --- |
+| Press and hold: the drop swells and lights up<br><img src="images/glass-press.gif" width="360" alt="Press and hold: the drop swells and lights up"> | Drag: it bends the icons it passes<br><img src="images/glass-drag.gif" width="360" alt="Drag: it bends the icons it passes"> |
+| The same in dark mode<br><img src="images/glass-dark.gif" width="360" alt="The same in dark mode"> | Flick across: it stretches, overshoots and springs back (half speed)<br><img src="images/glass-flick.gif" width="360" alt="Flick across: it stretches, overshoots and springs back (half speed)"> |
+| Let go early: it returns to the nearest tab<br><img src="images/glass-snap-back.gif" width="360" alt="Let go early: it returns to the nearest tab"> | Let go further on: it settles on the next tab<br><img src="images/glass-snap-on.gif" width="360" alt="Let go further on: it settles on the next tab"> |
+| Scroll: the page blurs behind the glass<br><img src="images/glass-scroll.gif" width="360" alt="Scroll: the page blurs behind the glass"> |  |
+
+The two characters, recorded on a phone:
+
+| | |
+| --- | --- |
+| The Sweeper drops in after a copy and speaks<br><img src="images/sweeper-drop.gif" width="360" alt="The Sweeper drops in after a copy and speaks"> | Santa comes down the chimney after a copy<br><img src="images/santa-drop.gif" width="360" alt="Santa comes down the chimney after a copy"> |
+| The Sweeper climbs back up (slowed down)<br><img src="images/sweeper-leave.gif" width="360" alt="The Sweeper climbs back up (slowed down)"> | Santa climbs back up (slowed down)<br><img src="images/santa-leave.gif" width="360" alt="Santa climbs back up (slowed down)"> |
+| The Sweeper vacuums up today's blocks<br><img src="images/sweeper-collect.gif" width="360" alt="The Sweeper vacuums up today's blocks"> | Santa collects today's blocks in his sack<br><img src="images/santa-collect.gif" width="360" alt="Santa collects today's blocks in his sack"> |
+
 **Your own character:** a zip file with a few pictures, a name and two short lines adds a character of your own, which collects the blocks and hangs from the camera hole. A pack cannot run anything, connect to anything or change buttons and warnings. [How to make one](characters.md), with an example.
 
 All but Code storm come in light and dark. Moving backgrounds stop when they are out of sight, in battery saver, and when system animations are off.
