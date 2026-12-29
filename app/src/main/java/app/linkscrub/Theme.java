@@ -9,11 +9,11 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code";
 
     final String style;
     final boolean dark, vivid;
-    final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger, live;
+    final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger, live, strong;
     final float radius, radiusInset, radiusButton, radiusBadge;
     final float density;
 
@@ -29,8 +29,12 @@ final class Theme {
     /** The island is black like the camera hole it grows from, whatever the light/dark setting says. */
     static Theme island(Context c, Store s) { return new Theme(c, s.style(), true, false); }
 
+    /** Colours of another style, for the preview tiles. */
+    static Theme sample(Context c, String style, boolean dark) { return new Theme(c, style, dark, false); }
+
     private Theme(Context c, String style, boolean dark, boolean vivid) {
         this.style = style;
+        dark |= style.equals(CODE); // green on black only
         this.dark = dark;
         this.vivid = vivid && style.equals(GLASS);
         density = c.getResources().getDisplayMetrics().density;
@@ -71,6 +75,45 @@ final class Theme {
                 onChip = fg;
                 radius = 18; radiusInset = 11; radiusButton = 12; radiusBadge = 11;
             }
+            case XIAOMI -> {
+                bg = dark ? 0xFF000000 : 0xFFF7F7F7;
+                fg = dark ? 0xFFF2F2F2 : 0xFF000000;
+                muted = dark ? 0xFF9A9A9A : 0xFF666666;
+                card = dark ? 0xFF242424 : 0xFFFFFFFF;
+                cardLine = insetLine = 0;
+                inset = dark ? 0xFF2F2F2F : 0xFFF3F3F3;
+                line = dark ? 0xFF393939 : 0xFFE6E6E6;
+                accent = dark ? 0xFF5C9DFF : 0xFF2B6FE0;
+                onAccent = dark ? 0xFF04142B : 0xFFFFFFFF;
+                button2 = dark ? 0xFF434343 : 0xFFF0F0F0;
+                selected = dark ? 0xFF505050 : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF2B3B54 : 0xFFEAF2FF;
+                onChip = dark ? 0xFF9CC2FF : 0xFF1F5FC8;
+                radius = 18; radiusInset = 14; radiusButton = 16; radiusBadge = 14;
+            }
+            case CODE -> {
+                bg = 0xFF020604;
+                fg = 0xFFC4F7D1;
+                muted = 0xFF7CC492;
+                card = 0xE806110A;
+                cardLine = 0x5923D160;
+                inset = 0xFF0B1D12;
+                insetLine = 0x3323D160;
+                line = 0x2E23D160;
+                accent = 0xFF35F07A;
+                onAccent = 0xFF00210B;
+                button2 = 0xFF0E2617;
+                selected = 0xFF17502C;
+                onSelected = 0xFFE2FFEA;
+                badge = accent;
+                onBadge = onAccent;
+                chip = 0xFF0E3A1D;
+                onChip = 0xFF7DF5A5;
+                radius = 6; radiusInset = 4; radiusButton = 4; radiusBadge = 4;
+            }
             default -> { // glass belongs to the bar and the drop; what they float over is plain, or colourful when chosen
                 bg = pick(0xFF0B0F18, 0xFFEAF0F9, 0xFF000000, 0xFFF2F2F7);
                 fg = pick(0xFFF4F7FC, 0xFF10151D, 0xFFFFFFFF, 0xFF000000);
@@ -92,6 +135,7 @@ final class Theme {
                 radius = 30; radiusInset = 18; radiusButton = 24; radiusBadge = 21;
             }
         }
+        strong = style.equals(CODE) ? 0xFFFF6B66 : fg;
     }
 
     private int pick(int vividDark, int vividLight, int plainDark, int plainLight) { return vivid ? (dark ? vividDark : vividLight) : dark ? plainDark : plainLight; }
@@ -106,7 +150,7 @@ final class Theme {
                 : new int[]{0xFF257DE0, 0xFFF47230, 0xFF00B894, 0xFFF2A600, 0xFFEE7FAC, 0xFF008A17, 0xFF6A4CE2, 0xFFEC4647};
     }
 
-    int[] groupColors() { return new int[]{style.equals(MINIMAL) && !dark ? 0xFF131415 : accent, 0xFF2F9E8F, 0xFFD9912B, 0xFF8B8F98}; }
+    int[] groupColors() { return style.equals(CODE) ? new int[]{0xFFFF6B66, 0xFF35F07A, 0xFFE3C341, 0xFF6F8F79} : new int[]{style.equals(MINIMAL) && !dark ? 0xFF131415 : accent, 0xFF2F9E8F, 0xFFD9912B, 0xFF8B8F98}; }
 
     GradientDrawable shape(int fill, int stroke, float radiusDp) {
         GradientDrawable d = new GradientDrawable();
@@ -117,11 +161,11 @@ final class Theme {
     }
 
     /** Screen background: one plain colour, or slow soft balls when the user picked the colourful one. */
-    Drawable screen(Context c) { return vivid ? new Orbs(c, bg, dark) : shape(bg, 0, 0); }
+    Drawable screen(Context c) { return vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
 
     /** Popup background: see-through only where the system can blur what is behind it. */
     Drawable popup(boolean blur) {
-        int fill = !style.equals(GLASS) ? card : blur ? pick(0xA61A2336, 0xA6FFFFFF, 0xB0202022, 0xB8FFFFFF) : pick(0xF51A2336, 0xF7F3F7FD, 0xF51C1C1E, 0xF7FFFFFF);
+        int fill = !style.equals(GLASS) ? card | 0xFF000000 : blur ? pick(0xA61A2336, 0xA6FFFFFF, 0xB0202022, 0xB8FFFFFF) : pick(0xF51A2336, 0xF7F3F7FD, 0xF51C1C1E, 0xF7FFFFFF);
         return shape(fill, cardLine, radius);
     }
 

@@ -162,6 +162,8 @@
         <item>Liquid glass</item>
         <item>Native</item>
         <item>Minimal</item>
+        <item>Xiaomi look</item>
+        <item>Code storm</item>
     </string-array>
     <string-array name="nights">
         <item>System</item>
@@ -407,4 +409,5 @@
         <item quantity="other">Clear the clipboard after about %d minutes</item>
     </plurals>
     <string name="pop_from">from %s</string>
+    <string name="code_text">The falling words are the names of real tracking parameters. The storm stops in battery saver and when system animations are off.</string>
 </resources>

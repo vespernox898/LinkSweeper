@@ -174,6 +174,8 @@
         <item>リキッドガラス</item>
         <item>標準</item>
         <item>ミニマル</item>
+        <item>Xiaomi 風</item>
+        <item>コードストーム</item>
     </string-array>
     <string-array name="nights">
         <item>システム</item>
@@ -375,4 +377,5 @@
         <item quantity="other">約 %d 分後にクリップボードを消去</item>
     </plurals>
     <string name="pop_from">%s から</string>
+    <string name="code_text">流れ落ちる文字は、実際の追跡パラメータの名前です。バッテリーセーバー中やアニメーションがオフのときは止まります。</string>
 </resources>

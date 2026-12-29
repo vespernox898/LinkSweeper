@@ -45,7 +45,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class Screens extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -144,6 +144,7 @@ public final class Screens extends Activity {
         TextView v = ui.bold(s, 25);
         v.setPadding(t.dp(6), 0, 0, 0);
         l.addView(v, Ui.weight(1));
+        if (t.style.equals(Theme.CODE)) Decode.play(v, s);
         page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
     }
 
@@ -348,6 +349,7 @@ public final class Screens extends Activity {
         c.addView(ui.text(getString(R.string.stats_removed), 13, t.muted));
         TextView big = ui.bold(String.format(Locale.getDefault(), "%,d", p.items()), 46);
         big.setIncludeFontPadding(false);
+        big.setTextColor(t.strong);
         c.addView(big);
         c.addView(ui.text(p.items() == 0 ? getString(store.total() == 0 ? R.string.stats_empty : R.string.stats_none) : getString(R.string.stats_links, p.links()), 13.5f, t.muted));
         c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, p.items() == 0 ? 56 : 162, 0, 14, 0, 0));
@@ -609,14 +611,16 @@ public final class Screens extends Activity {
         title(getString(R.string.settings));
         languageRow();
         LinearLayout c = addCard(false);
-        c.addView(ui.text(getString(R.string.style), 13, t.muted));
-        c.addView(ui.segments(getResources().getStringArray(R.array.styles), index(STYLES, store.style()), i -> { store.style(STYLES[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
+        ui.row(c, getString(R.string.style), getResources().getStringArray(R.array.styles)[index(STYLES, store.style())], () -> go(this::styleScreen));
+        c.addView(new View(this), new LinearLayout.LayoutParams(1, t.dp(6)));
         if (t.style.equals(Theme.GLASS)) {
             c.addView(ui.text(getString(R.string.backdrop), 13, t.muted));
             c.addView(ui.segments(getResources().getStringArray(R.array.backdrops), store.vivid() ? 1 : 0, i -> { store.vivid(i == 1); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
         }
-        c.addView(ui.text(getString(R.string.night), 13, t.muted));
-        c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+        if (!t.style.equals(Theme.CODE)) {
+            c.addView(ui.text(getString(R.string.night), 13, t.muted));
+            c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+        }
 
         LinearLayout look = addCard(true);
         ui.row(look, getString(R.string.app_icon), getResources().getStringArray(R.array.icon_names)[currentIcon()], () -> go(this::iconScreen));
@@ -691,6 +695,50 @@ public final class Screens extends Activity {
         pm.setComponentEnabledSetting(alias(icon), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
         for (int i = 0; i < ALIASES.length; i++)
             if (i != icon) pm.setComponentEnabledSetting(alias(i), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+    }
+
+    /** One tile per style, drawn in that style's own colours. */
+    private void styleScreen() {
+        title(getString(R.string.style));
+        String[] names = getResources().getStringArray(R.array.styles);
+        for (int i = 0; i < STYLES.length; i += 2) {
+            LinearLayout l = ui.line();
+            for (int k = i; k < i + 2; k++) {
+                LinearLayout.LayoutParams p = Ui.weight(1);
+                p.setMargins(k > i ? t.dp(10) : 0, 0, 0, t.dp(10));
+                if (k == STYLES.length) { l.addView(new View(this), p); break; }
+                String style = STYLES[k];
+                boolean now = style.equals(t.style);
+                Theme s = Theme.sample(this, style, t.dark);
+                Ui look = new Ui(this, s);
+                LinearLayout c = ui.column();
+                c.setPadding(t.dp(8), t.dp(8), t.dp(8), t.dp(11));
+                c.setBackground(ui.press(t.shape(t.card, now ? t.accent : t.cardLine, t.radiusInset + 4)));
+                LinearLayout screen = ui.column(), card = ui.column();
+                screen.setBackground(s.shape(s.bg, t.line, t.radiusInset));
+                screen.setPadding(t.dp(11), t.dp(11), t.dp(11), t.dp(11));
+                card.setBackground(s.shape(s.card, s.cardLine, s.radius * .55f));
+                card.setPadding(t.dp(11), t.dp(8), t.dp(11), t.dp(10));
+                card.addView(look.text("utm_source", 11, s.muted));
+                TextView big = look.bold("15", 22);
+                big.setTextColor(s.strong);
+                card.addView(big);
+                View pill = new View(this);
+                pill.setBackground(s.shape(s.accent, 0, s.radiusButton * .5f));
+                card.addView(pill, ui.margins(-1, 18, 0, 8, 0, 0));
+                screen.addView(card);
+                c.addView(screen);
+                TextView name = ui.text(names[k], 14, now ? t.accent : t.fg);
+                name.setGravity(Gravity.CENTER);
+                c.addView(name, ui.margins(-1, -2, 0, 9, 0, 0));
+                c.setSelected(now);
+                c.setContentDescription(names[k]);
+                c.setOnClickListener(v -> { if (style.equals(Theme.CODE)) Rain.restart(); store.style(style); render(); });
+                l.addView(c, p);
+            }
+            page.addView(l);
+        }
+        if (t.style.equals(Theme.CODE)) para(page, getString(R.string.code_text), t.muted);
     }
 
     private void iconScreen() {

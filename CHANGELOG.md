@@ -15,5 +15,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.
 - Update center with SHA-256 checks and scheduled rule updates.
 - Custom rules, extra rule sources, and apps that are never checked.
-- Three looks, light and dark, and four languages.
+- Five looks, light and dark, and four languages.
 - A consent page that can be declined or withdrawn.

@@ -8,7 +8,7 @@ LinkScrub notices when you copy a link on Android, shows which tracking paramete
 - Short links can be looked up once, only when you tap the button.
 - Local mode turns off every network feature.
 - Reads QR codes from the camera or a picture, and points out risky addresses, all on the device. The camera permission is optional.
-- Three looks (glass, Material, minimal), light and dark.
+- Five looks (glass, Material, minimal, Xiaomi-like, code storm), light and dark.
 - English, Simplified and Traditional Chinese, and Japanese. Follows the system language, or pick one in the settings (Android 13 or later). The Japanese text is machine translated and has not been reviewed by a native speaker.
 - Custom rules, extra rule sources, and a list of apps that are never checked.
 

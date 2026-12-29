@@ -160,6 +160,8 @@
         <item>液態玻璃</item>
         <item>原生安卓</item>
         <item>極簡</item>
+        <item>小米風</item>
+        <item>代碼風暴</item>
     </string-array>
     <string-array name="nights">
         <item>跟隨系統</item>
@@ -374,4 +376,5 @@
         <item quantity="other">約 %d 分鐘後清空剪貼簿</item>
     </plurals>
     <string name="pop_from">來自 %s</string>
+    <string name="code_text">往下掉的字都是真實的追蹤參數名。省電模式或關閉系統動畫時會停下。</string>
 </resources>

@@ -40,12 +40,13 @@ final class Ui {
         v.setTextSize(sp);
         v.setTextColor(color);
         v.setLineSpacing(0, 1.12f);
+        if (t.style.equals(Theme.CODE)) v.setTypeface(Typeface.MONOSPACE);
         return v;
     }
 
     TextView bold(CharSequence s, float sp) {
         TextView v = text(s, sp, t.fg);
-        v.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        v.setTypeface(Typeface.create(t.style.equals(Theme.CODE) ? "monospace" : "sans-serif-medium", Typeface.BOLD));
         return v;
     }
 
