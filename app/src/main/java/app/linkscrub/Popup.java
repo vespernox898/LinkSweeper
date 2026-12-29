@@ -378,7 +378,9 @@ final class Popup implements ComponentCallbacks {
         ui.divider(list);
         LinearLayout l = ui.line();
         l.setPadding(t.dp(13), t.dp(8), t.dp(13), t.dp(8));
-        TextView name = ui.mono(r.name(), 12.5f);
+        boolean diff = t.style.equals(Theme.CODE);
+        TextView name = ui.mono((diff ? "- " : "") + r.name(), 12.5f);
+        if (diff) name.setTextColor(t.strong);
         name.setSingleLine();
         name.setEllipsize(TextUtils.TruncateAt.END);
         l.addView(name, Ui.weight(1));
@@ -403,7 +405,9 @@ final class Popup implements ComponentCallbacks {
         l.setPadding(t.dp(13), t.dp(9), t.dp(13), t.dp(9));
         l.addView(ui.text(label, 12, t.muted));
         for (LinkResult r : links) {
-            TextView v = ui.mono((clean ? r.cleaned() : r.original()).replaceFirst("^https?://(www\\.)?", ""), 12.5f);
+            boolean diff = clean && t.style.equals(Theme.CODE);
+            TextView v = ui.mono((diff ? "+ " : "") + (clean ? r.cleaned() : r.original()).replaceFirst("^https?://(www\\.)?", ""), 12.5f);
+            if (diff) v.setTextColor(t.accent);
             v.setMaxLines(2);
             v.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             l.addView(v);

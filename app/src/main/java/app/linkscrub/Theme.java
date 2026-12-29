@@ -163,10 +163,12 @@ final class Theme {
     /** Screen background: one plain colour, or slow soft balls when the user picked the colourful one. */
     Drawable screen(Context c) { return vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, bg) : shape(bg, 0, 0); }
 
+    Drawable cardShape() { return style.equals(CODE) ? new Terminal.Frame(this, card) : shape(card, cardLine, radius); }
+
     /** Popup background: see-through only where the system can blur what is behind it. */
     Drawable popup(boolean blur) {
         int fill = !style.equals(GLASS) ? card | 0xFF000000 : blur ? pick(0xA61A2336, 0xA6FFFFFF, 0xB0202022, 0xB8FFFFFF) : pick(0xF51A2336, 0xF7F3F7FD, 0xF51C1C1E, 0xF7FFFFFF);
-        return shape(fill, cardLine, radius);
+        return style.equals(CODE) ? new Terminal.Frame(this, fill) : shape(fill, cardLine, radius);
     }
 
     static boolean canBlur(Context c) { return c.getSystemService(WindowManager.class).isCrossWindowBlurEnabled(); }

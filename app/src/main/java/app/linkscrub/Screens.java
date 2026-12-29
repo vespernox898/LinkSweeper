@@ -137,7 +137,10 @@ public final class Screens extends Activity {
 
     // Building blocks
 
+    private void prompt() { if (t.style.equals(Theme.CODE)) page.addView(Terminal.prompt(ui, t, this, tab, stack.size() == 1)); }
+
     private void title(String s) {
+        prompt();
         LinearLayout l = ui.line();
         l.setMinimumHeight(t.dp(52));
         if (stack.size() > 1) l.addView(iconButton(R.drawable.ic_back, getString(R.string.back), this::onBackPressed));
@@ -245,6 +248,7 @@ public final class Screens extends Activity {
     }
 
     private void home() {
+        prompt();
         LinearLayout head = ui.line();
         head.setMinimumHeight(t.dp(52));
         TextView name = ui.bold(getString(R.string.app_name), 25);
@@ -610,8 +614,24 @@ public final class Screens extends Activity {
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         e.setMinLines(lines);
         e.setGravity(Gravity.TOP);
-        e.setBackground(t.shape(t.inset, t.insetLine, t.radiusInset));
         e.setPadding(t.dp(13), t.dp(11), t.dp(13), t.dp(11));
+        if (t.style.equals(Theme.CODE)) { // a prompt in front of the first line
+            LinearLayout l = ui.line();
+            l.setGravity(Gravity.TOP);
+            l.setBackground(t.shape(t.inset, t.insetLine, t.radiusInset));
+            TextView p = ui.mono("$", 14);
+            p.setTextColor(t.accent);
+            p.setLineSpacing(0, 1);
+            p.setPadding(t.dp(13), t.dp(11), 0, 0);
+            p.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            l.addView(p);
+            e.setBackground(null);
+            e.setPadding(t.dp(9), t.dp(11), t.dp(13), t.dp(11));
+            l.addView(e, Ui.weight(1));
+            into.addView(l, ui.margins(-1, -2, 0, 6, 0, 0));
+            return e;
+        }
+        e.setBackground(t.shape(t.inset, t.insetLine, t.radiusInset));
         into.addView(e, ui.margins(-1, -2, 0, 6, 0, 0));
         return e;
     }

@@ -27,7 +27,7 @@ class Dock extends FrameLayout {
     }
 
     /** Height covered at the bottom of the screen, without the system's own bar. */
-    int room() { return t.dp(68); }
+    int room() { return t.dp(t.style.equals(Theme.CODE) ? 52 : 68); }
 
     /** The view that scrolls under the bar. */
     void behind(View v) { }
@@ -41,6 +41,7 @@ class Dock extends FrameLayout {
     private void fill() {
         removeAllViews();
         setClickable(true);
+        if (t.style.equals(Theme.CODE)) { Terminal.bar(this, new Ui(getContext(), t), t); return; }
         boolean pills = t.style.equals(Theme.NATIVE);
         setBackgroundColor(pills ? t.card : t.bg);
         Ui ui = new Ui(getContext(), t);

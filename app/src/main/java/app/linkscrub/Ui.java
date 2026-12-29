@@ -58,7 +58,7 @@ final class Ui {
 
     LinearLayout card() {
         LinearLayout l = column();
-        l.setBackground(t.shape(t.card, t.cardLine, t.radius));
+        l.setBackground(t.cardShape());
         l.setPadding(t.dp(18), t.dp(16), t.dp(18), t.dp(16));
         l.setLayoutParams(margins(-1, -2, 0, 0, 0, 12));
         return l;
