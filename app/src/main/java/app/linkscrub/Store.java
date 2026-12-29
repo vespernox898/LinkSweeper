@@ -2,6 +2,7 @@ package app.linkscrub;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import app.linkscrub.core.Backup;
 import app.linkscrub.core.Kind;
 import app.linkscrub.core.LinkResult;
 import app.linkscrub.core.Removed;
@@ -252,6 +253,7 @@ final class Store {
         SharedPreferences.Editor e = p.edit().putString("links_day", LocalDate.now().toString()).remove("links_today").remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").remove("hours");
         for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
         e.apply();
+        dropUndo();
     }
 
     private static int[] ints(JSONArray a, int n) {
@@ -355,8 +357,77 @@ final class Store {
         } catch (Exception ignored) { /* nothing else depends on it */ }
     }
 
-    void pruneHistory() { saveHistory(history()); }
-    void clearHistory() { saveHistory(Collections.emptyList()); }
+    void pruneHistory() { undoTime(); saveHistory(history()); }
+    void clearHistory() { dropUndo(); saveHistory(Collections.emptyList()); }
+
+    // Backup
+    private static final String UNDO = "undo.json";
+    private static final long UNDO_FOR = 86_400_000L;
+
+    synchronized String backup(boolean withHistory) {
+        String h = withHistory ? read("history.json") : null;
+        return Backup.write(p.getAll(), withHistory && h == null ? "[]" : h, System.currentTimeMillis());
+    }
+
+    /** Replaces settings, rules and counts. What was there before is kept for a day, so it can be taken back. */
+    synchronized void restore(Backup.Data d) throws Exception {
+        write(UNDO, backup(true));
+        apply(d, false);
+    }
+
+    synchronized void undoRestore() throws Exception {
+        apply(Backup.read(read(UNDO)), true);
+        dropUndo();
+    }
+
+    /** When the last restore happened, or 0 if it can no longer be taken back. */
+    synchronized long undoTime() {
+        File f = new File(dir, UNDO);
+        if (!f.exists()) return 0;
+        long age = System.currentTimeMillis() - f.lastModified();
+        if (age >= 0 && age < UNDO_FOR) return f.lastModified();
+        dropUndo();
+        return 0;
+    }
+
+    /** Also removes rule files that no source in the list uses any more. */
+    private synchronized void dropUndo() {
+        if (!new File(dir, UNDO).delete()) return;
+        Set<String> used = new java.util.HashSet<>();
+        for (Source s : sources()) used.add(name(s.url));
+        File[] all = dir.listFiles((d, n) -> n.startsWith("source-") && n.endsWith(".json") && !used.contains(n));
+        if (all != null) for (File f : all) f.delete();
+    }
+
+    /** One commit, so it is either all there or not at all. */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    private void apply(Backup.Data d, boolean exact) throws Exception {
+        boolean local = localMode();
+        Map<String, Source> known = new LinkedHashMap<>();
+        for (Source s : sources()) known.put(s.url, s);
+        SharedPreferences.Editor e = p.edit();
+        for (String k : Backup.keys()) {
+            Object v = d.values().get(k);
+            if (v == null) e.remove(k);
+            else if (v instanceof Boolean b) e.putBoolean(k, b);
+            else if (v instanceof Integer i) e.putInt(k, i);
+            else if (v instanceof String s) e.putString(k, s);
+            else {
+                Set<String> names = new java.util.HashSet<>();
+                for (Object o : (Set<?>) v) names.add((String) o);
+                e.putStringSet(k, names);
+            }
+        }
+        // A file must not be able to let the app go online again
+        if (local && !exact) e.putBoolean("local", true);
+        if (!e.commit()) throw new java.io.IOException("commit");
+        // Rules themselves are not in the file: a source without them waits for the next update
+        List<Source> l = sources();
+        l.replaceAll(s -> read(name(s.url)) == null ? new Source(s.url, s.enabled, 0, 0) : known.getOrDefault(s.url, s).updated() == s.updated ? s
+                : new Source(s.url, s.enabled, known.getOrDefault(s.url, s).updated(), known.getOrDefault(s.url, s).sites()));
+        sources(l);
+        if (d.history() != null) { write("history.json", d.history()); saveHistory(history()); }
+    }
 
     private void put(String k, String v) { p.edit().putString(k, v).apply(); }
     private void put(String k, boolean v) { p.edit().putBoolean(k, v).apply(); }

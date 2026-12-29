@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - On-device hints about risky links: known IP loggers, imitated names, installable files and more.
 - Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.
 - Update center with SHA-256 checks and scheduled rule updates. Its button on the home page lights up when the rules are old, an update failed or there are changes to read.
+- Backup and restore of settings, rules and statistics in a file you keep, with a look inside before restoring and a day to undo it.
 - Custom rules, extra rule sources, and apps that are never checked.
 - Seven looks, light and dark, and four languages.
 - A consent page that can be declined or withdrawn.

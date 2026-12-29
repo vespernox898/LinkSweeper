@@ -202,7 +202,7 @@
         <item>監視機能は Shizuku を通じて shell 権限で動作し、リンクか合言葉を含む文章だけをアプリに渡します。</item>
         <item>接続するのは次の4つの場合だけです。更新をタップするか配信元を追加したとき、展開をタップしたとき、要望ランキングを読み込んだとき、自動更新がオンで時刻になったとき。ローカルモードではすべて止まります。</item>
         <item>短縮リンクを展開すると、相手に IP アドレスと時刻が伝わります。</item>
-        <item>統計は端末内で数えます。このアプリはシステムバックアップの対象外です。</item>
+        <item>統計は端末内で数えます。このアプリはシステムバックアップの対象外です。バックアップファイルは、自分で保存したときだけ作られます。</item>
         <item>パラメータの意味は名前から判断しているため、説明が正確でない場合があります。</item>
         <item>カメラは QR コードの読み取りを選んだときだけ使います。画像はこの端末で読み取り、保存しません。許可しなくても、ほかの機能は使えます。</item>
         <item>VirusTotal、Google、Kaspersky で調べるとブラウザが開き、相手にはリンクまたはサイト名と、あなたの IP アドレスが見えます。</item>
@@ -483,4 +483,27 @@
     <string name="up_due">ルールを更新</string>
     <string name="up_news">新着あり</string>
     <string name="up_running">更新中…</string>
+    <string name="backup">バックアップと復元</string>
+    <string name="backup_save">バックアップを保存</string>
+    <string name="backup_save_text">設定、自分のルール、ルールの配信元、確認しないアプリ、警告しないサイト、統計を 1 つのファイルに保存します。保存先は自分で選べます。アプリがアップロードすることはありません。</string>
+    <string name="backup_history">履歴を含める</string>
+    <string name="backup_history_text">履歴には、きれいにしたリンクが入っています。ファイルは暗号化されないため、入手した人は中身を読めます。</string>
+    <string name="backup_restore">復元</string>
+    <string name="backup_restore_text">バックアップファイルを選びます。変更の前に、ファイルの中身を表示します。</string>
+    <string name="backup_pick">ファイルを選ぶ</string>
+    <string name="backup_undo">前回の復元を取り消す</string>
+    <string name="backup_undo_ask">前回の復元の前の状態に戻しますか？復元後の変更は失われます。</string>
+    <string name="backup_undone">復元を取り消しました</string>
+    <string name="backup_not">バックアップに含まれないもの：同意、権限、アプリのアイコン、言語。これらは端末ごとに設定します。ダウンロードしたルールも含まれないため、復元後に更新してください。ローカルモードがオンのときは、復元後もオンのままです。</string>
+    <string name="backup_saved">保存し、内容を確認しました</string>
+    <string name="backup_failed">保存できませんでした。別のフォルダーを試してください。</string>
+    <string name="backup_unreadable">このファイルはバックアップとして使えません。何も変更していません。</string>
+    <string name="backup_newer">このバックアップは新しいバージョンのアプリで作られています。先にアプリを更新してください。何も変更していません。</string>
+    <string name="backup_restore_ask">このバックアップを復元しますか？</string>
+    <string name="backup_from">保存日時：%1$s</string>
+    <string name="backup_none">含まれていません</string>
+    <string name="backup_replace">現在の設定、ルール、統計は置き換えられます。24 時間以内なら取り消せます。</string>
+    <string name="backup_restored">復元しました</string>
+    <string name="colon">：</string>
+    <string name="stats_total">取り除いた合計</string>
 </resources>

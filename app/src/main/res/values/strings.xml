@@ -190,7 +190,7 @@
         <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
         <item>LinkScrub connects in four cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, or automatic updates are on and the time has come. Local mode blocks all four.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
-        <item>Statistics are counted on this phone. System backup is off for this app.</item>
+        <item>Statistics are counted on this phone. System backup is off for this app; a backup file exists only if you save one yourself.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
         <item>The camera is used only when you choose to scan a QR code. Pictures are read on this device and are not saved. Without the permission everything else still works.</item>
         <item>Checking with VirusTotal, Google or Kaspersky opens the browser. They then see the link or its site, and your IP address.</item>
@@ -517,4 +517,27 @@
     <string name="up_due">Update rules</string>
     <string name="up_news">What’s new</string>
     <string name="up_running">Updating…</string>
+    <string name="backup">Backup and restore</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_save_text">Your settings, own rules, rule sources, excluded apps, trusted sites and statistics go into one file. You choose where it is stored. The app does not upload it.</string>
+    <string name="backup_history">Include history</string>
+    <string name="backup_history_text">The history contains the links you cleaned. The file is not encrypted, so anyone who gets it can read it.</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_restore_text">Pick a backup file. You see what is in it before anything changes.</string>
+    <string name="backup_pick">Choose a file</string>
+    <string name="backup_undo">Undo the last restore</string>
+    <string name="backup_undo_ask">Go back to how everything was before the last restore? Changes made since then are lost.</string>
+    <string name="backup_undone">Restore undone</string>
+    <string name="backup_not">Not in the backup: your consent, permissions, the app icon and the language, because each phone has its own. Downloaded rules are not included either; tap update after restoring. If local mode is on, it stays on.</string>
+    <string name="backup_saved">Backup saved and checked</string>
+    <string name="backup_failed">The backup could not be saved. Try another folder.</string>
+    <string name="backup_unreadable">This file is not a usable backup. Nothing was changed.</string>
+    <string name="backup_newer">This backup was made by a newer version of the app. Update the app first. Nothing was changed.</string>
+    <string name="backup_restore_ask">Restore this backup?</string>
+    <string name="backup_from">Saved: %1$s</string>
+    <string name="backup_none">not included</string>
+    <string name="backup_replace">Your current settings, rules and statistics will be replaced. You can undo this for 24 hours.</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="colon">": "</string>
+    <string name="stats_total">Items removed in total</string>
 </resources>

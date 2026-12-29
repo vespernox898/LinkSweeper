@@ -188,7 +188,7 @@
         <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
         <item>只有四種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你開了自動更新並且到了時間。開啟本地模式後，四種都不會發生。</item>
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
-        <item>統計只在本機計數。系統備份對這個 App 是關閉的。</item>
+        <item>統計只在本機計數。系統備份對這個 App 是關閉的；只有你自己儲存備份時，才會產生備份檔案。</item>
         <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
         <item>相機只在你選擇掃 QR 碼時使用，畫面只在本機識別，不保存。不給權限，其他功能照常使用。</item>
         <item>用 VirusTotal、Google 或卡巴斯基深入檢查時會打開瀏覽器，對方會看到連結或它的網站，還有你的 IP。</item>
@@ -482,4 +482,27 @@
     <string name="up_due">更新規則</string>
     <string name="up_news">有新內容</string>
     <string name="up_running">更新中…</string>
+    <string name="backup">備份與恢復</string>
+    <string name="backup_save">儲存備份</string>
+    <string name="backup_save_text">把設定、自己加的規則、規則源、不檢查的 App、不再提醒的網站和統計存成一個檔案。存在哪裡由你選，App 不會上傳。</string>
+    <string name="backup_history">包含清理記錄</string>
+    <string name="backup_history_text">清理記錄裡有你清理過的連結。檔案沒有加密，拿到檔案的人都能看到內容。</string>
+    <string name="backup_restore">恢復</string>
+    <string name="backup_restore_text">選擇一個備份檔案。改動之前，會先列出檔案裡有什麼。</string>
+    <string name="backup_pick">選擇檔案</string>
+    <string name="backup_undo">復原上次恢復</string>
+    <string name="backup_undo_ask">要回到上次恢復之前的狀態嗎？恢復之後做的改動會遺失。</string>
+    <string name="backup_undone">已回到恢復之前的狀態</string>
+    <string name="backup_not">備份不包含：你的同意、各項權限、應用程式圖示和語言，這些每台手機各自設定。下載的規則也不包含，恢復後請點一次更新。如果現在開著本地模式，恢復後仍然開著。</string>
+    <string name="backup_saved">備份已儲存，並已檢查</string>
+    <string name="backup_failed">備份沒有儲存成功，請換一個資料夾再試。</string>
+    <string name="backup_unreadable">這個檔案不是可用的備份，沒有改動任何內容。</string>
+    <string name="backup_newer">這個備份來自更新版本的 App，請先更新 App。沒有改動任何內容。</string>
+    <string name="backup_restore_ask">恢復這個備份嗎？</string>
+    <string name="backup_from">備份時間：%1$s</string>
+    <string name="backup_none">不包含</string>
+    <string name="backup_replace">現在的設定、規則和統計會被取代。24 小時內可以復原。</string>
+    <string name="backup_restored">已恢復備份</string>
+    <string name="colon">：</string>
+    <string name="stats_total">累計去掉的追蹤項</string>
 </resources>

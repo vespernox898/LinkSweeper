@@ -63,6 +63,12 @@ Takes a text apart into words, or single characters, so that you can pick the pi
 - The history keeps cleaned links and the names of the removed parameters. Their values, the original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
 - Both stay on the device, and system backup is off for this app.
 
+## Backup and restore
+
+- Settings, custom rules, rule sources, excluded apps, trusted sites and statistics fit into one JSON file that you store where you like. History is left out unless you include it. The file is not encrypted, and the app never uploads it.
+- Before a restore the app lists what the file contains, including every rule source and trusted site. A damaged or altered value refuses the whole file, and nothing changes.
+- A restore can be undone for 24 hours. Consent and permissions are never part of a backup, and a restore never switches local mode off.
+
 ## Local mode
 
 One switch blocks every connection. All cleaning keeps working; what stops is updating rules, looking up short links and loading the wish list, and the app says what that costs.

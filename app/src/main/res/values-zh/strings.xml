@@ -188,7 +188,7 @@
         <item>复制监听通过 Shizuku 以 shell 权限运行，只把含有链接或口令的文字交给 App。</item>
         <item>只有四种情况会联网：你点了更新或添加规则源；你点了展开短链接；你点了加载许愿排行；你开了自动更新并且到了时间。打开本地模式后，四种都不会发生。</item>
         <item>展开短链接时，平台会看到你的 IP 和访问时间。</item>
-        <item>统计只在本机计数。系统备份对这个 App 是关闭的。</item>
+        <item>统计只在本机计数。系统备份对这个 App 是关闭的；只有你自己保存备份时，才会产生备份文件。</item>
         <item>每个参数的含义是按名称判断的，不一定完全准确。</item>
         <item>相机只在你选择扫二维码时使用，画面只在本机识别，不保存。不给权限，其他功能照常使用。</item>
         <item>用 VirusTotal、谷歌或卡巴斯基深入检查时会打开浏览器，对方会看到链接或它的网站，还有你的 IP。</item>
@@ -482,4 +482,27 @@
     <string name="up_due">更新规则</string>
     <string name="up_news">有新内容</string>
     <string name="up_running">更新中…</string>
+    <string name="backup">备份与恢复</string>
+    <string name="backup_save">保存备份</string>
+    <string name="backup_save_text">把设置、自己加的规则、规则源、不检查的 App、不再提醒的网站和统计存成一个文件。存在哪里由你选，App 不会上传。</string>
+    <string name="backup_history">包含清理记录</string>
+    <string name="backup_history_text">清理记录里有你清理过的链接。文件没有加密，拿到文件的人都能看到内容。</string>
+    <string name="backup_restore">恢复</string>
+    <string name="backup_restore_text">选择一个备份文件。改动之前，会先列出文件里有什么。</string>
+    <string name="backup_pick">选择文件</string>
+    <string name="backup_undo">撤销上次恢复</string>
+    <string name="backup_undo_ask">要回到上次恢复之前的状态吗？恢复之后做的改动会丢失。</string>
+    <string name="backup_undone">已撤销恢复</string>
+    <string name="backup_not">备份不包含：你的同意、各项权限、应用图标和语言，这些每台手机各自设置。下载的规则也不包含，恢复后请点一次更新。如果现在开着本地模式，恢复后仍然开着。</string>
+    <string name="backup_saved">备份已保存，并已检查</string>
+    <string name="backup_failed">备份没有保存成功，请换一个文件夹再试。</string>
+    <string name="backup_unreadable">这个文件不是可用的备份，没有改动任何内容。</string>
+    <string name="backup_newer">这个备份来自更新版本的 App，请先更新 App。没有改动任何内容。</string>
+    <string name="backup_restore_ask">恢复这个备份吗？</string>
+    <string name="backup_from">备份时间：%1$s</string>
+    <string name="backup_none">不包含</string>
+    <string name="backup_replace">现在的设置、规则和统计会被替换。24 小时内可以撤销。</string>
+    <string name="backup_restored">已恢复备份</string>
+    <string name="colon">：</string>
+    <string name="stats_total">累计去掉的追踪项</string>
 </resources>

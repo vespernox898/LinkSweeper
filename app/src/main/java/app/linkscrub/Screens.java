@@ -24,6 +24,7 @@ import android.widget.NumberPicker;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import app.linkscrub.core.Backup;
 import app.linkscrub.core.LinkResult;
 import app.linkscrub.core.LinkCheck;
 import app.linkscrub.core.Hash;
@@ -257,6 +258,7 @@ public final class Screens extends Activity {
     private boolean rulesDue() {
         if (store.localMode() || updating) return false;
         List<UpdateLog.Run> runs = UpdateLog.load(store);
+        for (Store.Source s : store.sources()) if (s.enabled() && s.updated() == 0) return true; // restored, not loaded yet
         return System.currentTimeMillis() - store.officialTime() > RULES_OLD || !runs.isEmpty() && !runs.get(0).failed().isEmpty();
     }
 
@@ -573,7 +575,7 @@ public final class Screens extends Activity {
         }), ui.margins(-1, -2, 0, 10, 0, 0));
     }
 
-    private static final int SCAN = 1, ALBUM = 2;
+    private static final int SCAN = 1, ALBUM = 2, SAVE = 3, OPEN = 4;
 
     /** The system picker hands over one picture, so no storage permission is needed. */
     private void album() {
@@ -587,6 +589,10 @@ public final class Screens extends Activity {
                     .setPositiveButton(R.string.scan_album, (d, i) -> album()).show();
             else if (result == ScanActivity.NO_CAMERA) toast(R.string.scan_failed);
             else if (result == RESULT_OK && data != null) checked(data.getStringExtra(ScanActivity.TEXT));
+        } else if (code == SAVE && result == RESULT_OK && data != null && data.getData() != null) {
+            writeBackup(data.getData());
+        } else if (code == OPEN && result == RESULT_OK && data != null && data.getData() != null) {
+            readBackup(data.getData());
         } else if (code == ALBUM && result == RESULT_OK && data != null && data.getData() != null) {
             Uri picture = data.getData();
             app.work.execute(() -> {
@@ -731,6 +737,7 @@ public final class Screens extends Activity {
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
         ui.toggle(r, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);
         ui.toggle(r, getString(R.string.show_stats), store.showStats(), store::showStats);
+        ui.row(r, getString(R.string.backup), "", () -> go(this::backup));
 
         LinearLayout a = addCard(true);
         ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); }, R.drawable.ic_back, advanced ? 90 : 270);
@@ -1209,6 +1216,119 @@ public final class Screens extends Activity {
     }
 
     // Rules the user controls
+
+    /** Kept while the system's file picker is in front. */
+    private static boolean withHistory;
+
+    private void backup() {
+        title(getString(R.string.backup));
+        LinearLayout c = addCard(false);
+        c.addView(ui.bold(getString(R.string.backup_save), 16));
+        para(c, getString(R.string.backup_save_text), t.muted);
+        ui.toggle(c, getString(R.string.backup_history), withHistory, v -> withHistory = v);
+        para(c, getString(R.string.backup_history_text), t.muted);
+        c.addView(ui.button(getString(R.string.backup_save), true, () -> {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
+                    .putExtra(Intent.EXTRA_TITLE, "linkscrub-backup-" + java.time.LocalDate.now() + ".json");
+            try { startActivityForResult(i, SAVE); } catch (android.content.ActivityNotFoundException e) { toast(R.string.backup_failed); }
+        }), ui.margins(-1, -2, 0, 10, 0, 0));
+
+        LinearLayout r = addCard(false);
+        r.addView(ui.bold(getString(R.string.backup_restore), 16));
+        para(r, getString(R.string.backup_restore_text), t.muted);
+        r.addView(ui.button(getString(R.string.backup_pick), false, () -> {
+            // Many file managers do not know .json, so any file can be picked; the content decides
+            try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), OPEN); }
+            catch (android.content.ActivityNotFoundException e) { toast(R.string.backup_unreadable); }
+        }), ui.margins(-1, -2, 0, 10, 0, 0));
+
+        if (store.undoTime() > 0) {
+            LinearLayout u = addCard(true);
+            ui.row(u, getString(R.string.backup_undo), when(store.undoTime()), () -> confirm(R.string.backup_undo_ask, R.string.backup_undo, () -> {
+                try { store.undoRestore(); restored(); toast(R.string.backup_undone); } catch (Exception e) { toast(R.string.backup_unreadable); }
+            }));
+        }
+        LinearLayout n = addCard(false);
+        para(n, getString(R.string.backup_not), t.muted);
+    }
+
+    /** Everything that keeps a copy of a setting has to look again. */
+    private void restored() {
+        app.rulesChanged();
+        app.pushExclusions();
+        AutoUpdate.reschedule(this, store);
+        dockLook = null;
+    }
+
+    private void writeBackup(Uri to) {
+        app.work.execute(() -> {
+            boolean ok = false;
+            try {
+                String text = store.backup(withHistory);
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(to, "wt")) { out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
+                ok = text.equals(readAll(to)); // read back, because a backup that cannot be read is worse than none
+                Backup.read(text);
+            } catch (Exception e) { ok = false; }
+            boolean done = ok;
+            app.main.post(() -> toast(done ? R.string.backup_saved : R.string.backup_failed));
+        });
+    }
+
+    private String readAll(Uri from) throws java.io.IOException {
+        try (java.io.InputStream in = getContentResolver().openInputStream(from)) {
+            if (in == null) throw new java.io.IOException("no stream");
+            java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
+            byte[] b = new byte[65536];
+            for (int n; (n = in.read(b)) > 0; ) {
+                all.write(b, 0, n);
+                if (all.size() > 3 * Backup.MAX_SIZE) throw new java.io.IOException("too large");
+            }
+            return new String(all.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+    }
+
+    /** Shows what is in the file first; nothing changes until the user agrees. */
+    private void readBackup(Uri from) {
+        app.work.execute(() -> {
+            Backup.Data d = null;
+            int problem = R.string.backup_unreadable;
+            try { d = Backup.read(readAll(from)); }
+            catch (Backup.Unusable e) { if (e.newer) problem = R.string.backup_newer; }
+            catch (Exception | OutOfMemoryError ignored) { /* the same message */ }
+            Backup.Data found = d;
+            int why = problem;
+            app.main.post(() -> {
+                if (isDestroyed()) return;
+                if (found == null) dialog().setMessage(why).setPositiveButton(R.string.got_it, null).show();
+                else dialog().setTitle(R.string.backup_restore_ask).setMessage(contents(found)).setNegativeButton(R.string.cancel, null)
+                        .setPositiveButton(R.string.backup_restore, (x, i) -> {
+                            try { store.restore(found); restored(); toast(R.string.backup_restored); } catch (Exception e) { toast(R.string.backup_unreadable); }
+                            render();
+                        }).show();
+            });
+        });
+    }
+
+    private String contents(Backup.Data d) {
+        Map<String, Object> v = d.values();
+        StringBuilder s = new StringBuilder(getString(R.string.backup_from, when(d.time()))).append("\n");
+        String gap = getString(R.string.colon);
+        s.append("\n").append(getString(R.string.custom)).append(gap).append(App.lines((String) v.getOrDefault("custom", "")).size());
+        s.append("\n").append(getString(R.string.sources)).append(gap).append(d.size("sources"));
+        try {
+            org.json.JSONArray a = new org.json.JSONArray((String) v.getOrDefault("sources", "[]"));
+            for (int i = 0; i < a.length(); i++) s.append("\n    ").append(a.getJSONObject(i).getString("url"));
+        } catch (org.json.JSONException ignored) { /* checked when it was read */ }
+        if (v.containsKey("excluded")) s.append("\n").append(getString(R.string.excluded)).append(gap).append(d.size("excluded"));
+        s.append("\n").append(getString(R.string.trusted)).append(gap).append(d.size("trusted"));
+        for (Object site : (Set<?>) v.getOrDefault("trusted", Set.of())) s.append("\n    ").append(site);
+        s.append("\n").append(getString(R.string.auto_update)).append(gap).append(getResources().getStringArray(R.array.freqs)[index(FREQS, (String) v.getOrDefault("auto", "off"))]);
+        s.append("\n").append(getString(R.string.stats_total)).append(gap).append(v.getOrDefault("total", 0));
+        int links = 0;
+        if (d.history() != null) try { links = new org.json.JSONArray(d.history()).length(); } catch (org.json.JSONException ignored) { /* checked */ }
+        s.append("\n").append(getString(R.string.history)).append(gap).append(d.history() == null ? getString(R.string.backup_none) : String.valueOf(links));
+        return s.append("\n\n").append(getString(R.string.backup_replace)).toString();
+    }
 
     private void sources() {
         title(getString(R.string.sources));
