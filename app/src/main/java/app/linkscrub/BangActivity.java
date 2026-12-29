@@ -68,7 +68,7 @@ public final class BangActivity extends Activity {
         sheet.setPadding(t.dp(18), t.dp(16), t.dp(18), t.dp(16));
         LinearLayout head = ui.line();
         head.addView(ui.bold(getString(R.string.bang), 19), Ui.weight(1));
-        head.addView(ui.segments(getResources().getStringArray(R.array.bang_modes), single ? 1 : 0, i -> { single = i == 1; fill(false); }), ui.margins(150, -2, 0, 0, 0, 0));
+        head.addView(ui.segments(getResources().getStringArray(R.array.bang_modes), single ? 1 : 0, i -> { single = i == 1; build(); fill(false); }), ui.margins(150, -2, 0, 0, 0, 0));
         sheet.addView(head, ui.margins(-1, -2, 0, 0, 0, 12));
         flow = new Flow(this, t.dp(7));
         Ui.CappedScroll scroll = new Ui.CappedScroll(this, Math.round(getResources().getDisplayMetrics().heightPixels * .5f));
