@@ -377,4 +377,15 @@
     </plurals>
     <string name="pop_from">來自 %s</string>
     <string name="code_text">往下掉的字都是真實的追蹤參數名。省電模式或關閉系統動畫時會停下。</string>
+    <string name="risk_logger">小心：IP 記錄連結</string>
+    <string name="risk_fake">小心：可能是仿冒網站</string>
+    <string name="risk_short">小心</string>
+    <string name="risk_sub">沒有追蹤參數，但網址可疑</string>
+    <string name="risk_look">查看</string>
+    <string name="risk_site">這條連結實際去往</string>
+    <string name="risk_advice">不要在上面輸入密碼、驗證碼或付款資訊。只按網址判斷，可能有誤。</string>
+    <string name="risk_trust">這個網站沒問題，不再提醒</string>
+    <string name="trusted">不再提醒的網站</string>
+    <string name="trusted_ask">重新提醒這些網站？</string>
+    <string name="trusted_reset">重新提醒</string>
 </resources>

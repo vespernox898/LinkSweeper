@@ -650,6 +650,7 @@ public final class Screens extends Activity {
             ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size()), () -> go(this::custom));
             ui.row(a, getString(R.string.sources), String.valueOf(store.sources().size()), () -> go(this::sources));
             ui.row(a, getString(R.string.excluded), String.valueOf(installedExcluded()), () -> go(this::excluded));
+            if (!store.trusted().isEmpty()) ui.row(a, getString(R.string.trusted), String.valueOf(store.trusted().size()), () -> confirm(R.string.trusted_ask, R.string.trusted_reset, () -> store.trusted(Set.of())));
             autoDelete(a);
             ui.row(a, getString(R.string.reset_stats), "", () -> confirm(R.string.reset_stats_ask, R.string.reset_stats, store::clearStats));
         }

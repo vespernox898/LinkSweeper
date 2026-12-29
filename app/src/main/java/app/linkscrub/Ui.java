@@ -92,10 +92,12 @@ final class Ui {
         return v;
     }
 
-    FrameLayout badge(int res) {
+    FrameLayout badge(int res) { return badge(res, t.badge, t.onBadge); }
+
+    FrameLayout badge(int res, int fill, int ink) {
         FrameLayout f = new FrameLayout(c);
-        f.setBackground(t.shape(t.badge, 0, t.radiusBadge));
-        f.addView(icon(res, t.onBadge, 22), new FrameLayout.LayoutParams(t.dp(22), t.dp(22), Gravity.CENTER));
+        f.setBackground(t.shape(fill, 0, t.radiusBadge));
+        f.addView(icon(res, ink, 22), new FrameLayout.LayoutParams(t.dp(22), t.dp(22), Gravity.CENTER));
         f.setLayoutParams(new LinearLayout.LayoutParams(t.dp(42), t.dp(42)));
         return f;
     }

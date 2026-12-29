@@ -84,6 +84,9 @@ final class Store {
     void historyDays(int v) { p.edit().putInt("days", v).apply(); }
     Set<String> excluded() { return p.getStringSet("excluded", DEFAULT_EXCLUDED); }
     void excluded(Set<String> v) { p.edit().putStringSet("excluded", v).apply(); }
+    /** Sites the user no longer wants to be warned about. */
+    Set<String> trusted() { return p.getStringSet("trusted", Set.of()); }
+    void trusted(Set<String> v) { p.edit().putStringSet("trusted", v).apply(); }
     String customRules() { return p.getString("custom", ""); }
     void customRules(String v) { put("custom", v); }
 

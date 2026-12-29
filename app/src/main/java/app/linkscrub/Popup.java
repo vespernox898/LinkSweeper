@@ -17,14 +17,18 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import app.linkscrub.core.Kind;
+import app.linkscrub.core.LinkCheck;
 import app.linkscrub.core.LinkResult;
 import app.linkscrub.core.Passphrase;
 import app.linkscrub.core.Removed;
 import app.linkscrub.core.ScanResult;
 import app.linkscrub.core.Scrubber;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /** The card shown over other apps after a copy. The clipboard changes only when a copy button is tapped. */
@@ -78,6 +82,24 @@ final class Popup implements ComponentCallbacks {
         });
     }
 
+    /** Links that deceive or spy, by address, each with its reasons; sites the user trusts are left out. */
+    static Map<LinkResult, Map<LinkCheck.Hint, String>> alarms(App app, ScanResult r) {
+        Map<LinkResult, Map<LinkCheck.Hint, String>> out = new java.util.LinkedHashMap<>();
+        Set<String> trusted = app.store.trusted();
+        for (LinkResult l : r.links()) {
+            Map<LinkCheck.Hint, String> hints = new EnumMap<>(LinkCheck.Hint.class);
+            // A redirect link is judged by both ends
+            for (String s : List.of(l.original(), l.cleaned())) if (!trusted.contains(LinkCheck.site(s))) hints.putAll(LinkCheck.alarms(s));
+            if (!hints.isEmpty()) out.put(l, hints);
+        }
+        return out;
+    }
+
+    private static boolean spies(Map<LinkResult, Map<LinkCheck.Hint, String>> risks) {
+        for (Map<LinkCheck.Hint, String> h : risks.values()) if (!h.containsKey(LinkCheck.Hint.LOGGER)) return false;
+        return true;
+    }
+
     private boolean showing() { return dialog != null || island != null; }
 
     void dismiss() { close(true); }
@@ -93,7 +115,7 @@ final class Popup implements ComponentCallbacks {
 
     private void restartTimer() {
         app.main.removeCallbacks(close);
-        if (!busy) app.main.postDelayed(close, island != null && !island.isOpen() ? PILL_TIMEOUT : TIMEOUT);
+        if (!busy) app.main.postDelayed(close, island != null && !island.isOpen() && alarms(app, result).isEmpty() ? PILL_TIMEOUT : TIMEOUT);
     }
 
     @Override public void onConfigurationChanged(Configuration c) { if (showing()) { if (island != null) { island.remove(); island = null; } render(); } }
@@ -112,6 +134,8 @@ final class Popup implements ComponentCallbacks {
 
     /** One line: what was found and the one thing to do about it. A tap anywhere else opens the full card. */
     private View pill(Ui ui, Theme t) {
+        Map<LinkResult, Map<LinkCheck.Hint, String>> risks = alarms(app, result);
+        boolean risk = !risks.isEmpty();
         List<LinkResult> shorts = new ArrayList<>();
         int items = 0;
         for (LinkResult l : result.links()) {
@@ -123,16 +147,18 @@ final class Popup implements ComponentCallbacks {
                 : items > 0 ? app.getResources().getQuantityString(R.plurals.pop_found, items, items)
                 : app.getString(busy ? R.string.expanding : R.string.pop_short, platformOf(ui, shorts));
         int gap = island.holeGap();
-        if (gap > 0 && items > 0) text = app.getResources().getQuantityString(R.plurals.pop_found_short, items, items);
-        LinearLayout l = pillLine(ui, t, items > 0 ? R.drawable.ic_shield : R.drawable.ic_link, text, gap > 0 ? 96 : 230);
+        if (risk) text = app.getString(gap > 0 ? R.string.risk_short : spies(risks) ? R.string.risk_logger : R.string.risk_fake);
+        else if (gap > 0 && items > 0) text = app.getResources().getQuantityString(R.plurals.pop_found_short, items, items);
+        LinearLayout l = pillLine(ui, t, risk ? R.drawable.ic_warn : items > 0 ? R.drawable.ic_shield : R.drawable.ic_link, risk ? t.danger : t.accent, text, gap > 0 ? 96 : 230);
         TextView b = null;
-        Runnable act = items > 0 ? this::copy : code || busy || app.store.localMode() ? null : () -> expand(shorts);
+        Runnable act = risk ? () -> { island.open(); restartTimer(); } : items > 0 ? this::copy : code || busy || app.store.localMode() ? null : () -> expand(shorts);
         if (act != null) {
-            b = ui.button(app.getString(items > 0 ? R.string.copy : R.string.expand_short), true, act);
+            b = ui.button(app.getString(risk ? R.string.risk_look : items > 0 ? R.string.copy : R.string.expand_short), true, act);
             b.setTextSize(13);
             b.setMinHeight(0);
             b.setPadding(t.dp(15), 0, t.dp(15), 0);
-            b.setBackground(ui.press(t.shape(t.accent, 0, 99)));
+            b.setBackground(ui.press(t.shape(risk ? t.danger : t.accent, 0, 99)));
+            if (risk) b.setTextColor(onDanger(t));
             if (gap == 0) l.addView(b, ui.margins(-2, 32, 12, 0, 6, 0));
         }
         if (gap > 0) l = aroundHole(ui, t, l, b, gap);
@@ -155,10 +181,10 @@ final class Popup implements ComponentCallbacks {
         return all;
     }
 
-    private LinearLayout pillLine(Ui ui, Theme t, int icon, String text, int maxWidth) {
+    private LinearLayout pillLine(Ui ui, Theme t, int icon, int color, String text, int maxWidth) {
         LinearLayout l = ui.line();
         l.setPadding(t.dp(14), 0, 0, 0);
-        l.addView(ui.icon(icon, t.accent, 19));
+        l.addView(ui.icon(icon, color, 19));
         TextView v = ui.bold(text, 14);
         v.setSingleLine();
         v.setEllipsize(TextUtils.TruncateAt.END);
@@ -167,6 +193,8 @@ final class Popup implements ComponentCallbacks {
         l.addView(v);
         return l;
     }
+
+    private static int onDanger(Theme t) { return t.dark ? 0xFF3A0B07 : 0xFFFFFFFF; }
 
     private void renderCard() {
         Theme t = Theme.of(app, app.store);
@@ -206,13 +234,18 @@ final class Popup implements ComponentCallbacks {
             if (l.status() == LinkResult.Status.SHORT_LINK) shorts.add(l);
         }
         boolean code = result.links().isEmpty();
-        LinkResult first = code ? null : cleaned.isEmpty() ? shorts.get(0) : cleaned.get(0);
+        Map<LinkResult, Map<LinkCheck.Hint, String>> risks = alarms(app, result);
+        boolean risk = !risks.isEmpty();
+        LinkResult first = code ? null : !cleaned.isEmpty() ? cleaned.get(0) : !shorts.isEmpty() ? shorts.get(0) : result.links().get(0);
         String platform = code ? "" : first.platform() == null ? first.host() : ui.platformName(first.platform());
 
         String title, sub;
         if (code) {
             title = app.getString(result.passphrase() == Passphrase.TAOBAO ? R.string.pop_code_taobao : R.string.pop_code_douyin);
             sub = app.getString(R.string.pop_code_sub);
+        } else if (risk) {
+            title = app.getString(spies(risks) ? R.string.risk_logger : R.string.risk_fake);
+            sub = cleaned.isEmpty() ? app.getString(R.string.risk_sub) : app.getResources().getQuantityString(R.plurals.pop_found, items, items);
         } else if (!cleaned.isEmpty()) {
             title = app.getResources().getQuantityString(R.plurals.pop_found, items, items);
             sub = app.getString(R.string.pop_link_of, platform);
@@ -225,7 +258,7 @@ final class Popup implements ComponentCallbacks {
         LinearLayout head = ui.line();
         LinearLayout names = ui.column();
         Ui.add(names, ui.bold(title, 17), ui.text(sub, 13, t.muted));
-        head.addView(ui.badge(cleaned.isEmpty() ? R.drawable.ic_link : R.drawable.ic_shield));
+        head.addView(risk ? ui.badge(R.drawable.ic_warn, t.danger, onDanger(t)) : ui.badge(cleaned.isEmpty() ? R.drawable.ic_link : R.drawable.ic_shield));
         LinearLayout.LayoutParams np = Ui.weight(1);
         np.setMargins(t.dp(12), 0, t.dp(8), 0);
         head.addView(names, np);
@@ -238,6 +271,8 @@ final class Popup implements ComponentCallbacks {
             box.addView(foot(ui, t, R.string.pop_foot));
             return box;
         }
+
+        if (risk) box.addView(warning(ui, t, risks), ui.margins(-1, -2, 0, 14, 0, cleaned.isEmpty() ? 11 : 0));
 
         if (!cleaned.isEmpty()) {
             LinearLayout list = ui.inset();
@@ -271,7 +306,9 @@ final class Popup implements ComponentCallbacks {
         }
 
         LinearLayout buttons = ui.line();
-        buttons.addView(ui.button(app.getString(R.string.leave), false, this::dismiss), ui.margins(100, -2, 0, 0, 10, 0));
+        boolean only = cleaned.isEmpty() && shorts.isEmpty(); // nothing to clean, only something to warn about
+        buttons.addView(ui.button(app.getString(only ? R.string.got_it : R.string.leave), false, this::dismiss), ui.margins(100, -2, 0, 0, 10, 0));
+        if (only) buttons.addView(ui.button(app.getString(R.string.clip_now), true, () -> { ClipClear.now(app); finish(R.string.clip_done); }), Ui.weight(1));
         if (!shorts.isEmpty() && !app.store.localMode()) {
             TextView b = ui.button(app.getString(busy ? R.string.expanding : R.string.expand_once), cleaned.isEmpty(), () -> expand(shorts));
             b.setEnabled(!busy);
@@ -283,8 +320,44 @@ final class Popup implements ComponentCallbacks {
             buttons.addView(ui.button(app.getString(cleaned.size() > 1 ? R.string.copy_clean_many : R.string.copy_clean), true, this::copy), Ui.weight(1.3f));
         }
         box.addView(buttons);
+        if (risk) {
+            TextView v = ui.text(app.getString(R.string.risk_trust), 13, t.muted);
+            v.setGravity(Gravity.CENTER);
+            v.setMinHeight(t.dp(44));
+            v.setBackground(ui.press(null));
+            v.setOnClickListener(x -> trust(risks.keySet()));
+            box.addView(v);
+            return box;
+        }
         box.addView(foot(ui, t, shorts.isEmpty() || app.store.localMode() ? R.string.pop_foot : R.string.pop_foot_net));
         return box;
+    }
+
+    /** The reasons, and the name of the real site in large letters: that is what an imitation hides. */
+    private View warning(Ui ui, Theme t, Map<LinkResult, Map<LinkCheck.Hint, String>> risks) {
+        String[] words = app.getResources().getStringArray(R.array.hints);
+        LinearLayout l = ui.inset();
+        l.setPadding(t.dp(13), t.dp(10), t.dp(13), t.dp(11));
+        Set<String> sites = new LinkedHashSet<>(), reasons = new LinkedHashSet<>();
+        risks.forEach((link, hints) -> {
+            sites.add(LinkCheck.site(link.cleaned()));
+            hints.forEach((h, about) -> reasons.add(String.format(words[h.ordinal()], about)));
+        });
+        l.addView(ui.text(app.getString(R.string.risk_site), 12, t.muted));
+        TextView site = ui.mono(String.join("\n", sites), 17);
+        site.setMaxLines(3);
+        site.setEllipsize(TextUtils.TruncateAt.END);
+        l.addView(site);
+        for (String s : reasons) l.addView(ui.text(s, 13.5f, t.danger), ui.margins(-1, -2, 0, 7, 0, 0));
+        l.addView(ui.text(app.getString(R.string.risk_advice), 13, t.muted), ui.margins(-1, -2, 0, 7, 0, 0));
+        return l;
+    }
+
+    private void trust(Set<LinkResult> links) {
+        Set<String> now = new HashSet<>(app.store.trusted());
+        for (LinkResult l : links) { now.add(LinkCheck.site(l.original())); now.add(LinkCheck.site(l.cleaned())); }
+        app.store.trusted(now);
+        if (result.isInteresting()) render(); else dismiss();
     }
 
     private String sourceName() {
@@ -363,11 +436,16 @@ final class Popup implements ComponentCallbacks {
             write(app, app.store.keepText() ? result.rewrittenText() : linkOnly());
             app.store.record(result.links());
         }
+        finish(R.string.copied);
+    }
+
+    /** Says that it is done and closes by itself. */
+    private void finish(int message) {
         if (island != null) {
             Theme t = place(app).equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
             Ui ui = new Ui(app, t);
             int gap = island.holeGap();
-            LinearLayout done = pillLine(ui, t, R.drawable.ic_check, app.getString(R.string.copied), gap > 0 ? 96 : 230);
+            LinearLayout done = pillLine(ui, t, R.drawable.ic_check, t.accent, app.getString(message), gap > 0 ? 96 : 230);
             done.setPadding(t.dp(14), 0, gap > 0 ? 0 : t.dp(12), 0);
             if (gap > 0) done = aroundHole(ui, t, done, null, gap);
             island.show(done, null, false);
@@ -375,7 +453,7 @@ final class Popup implements ComponentCallbacks {
             app.main.postDelayed(close, DONE_TIMEOUT);
         } else {
             dismiss();
-            Toast.makeText(app, R.string.copied, Toast.LENGTH_SHORT).show();
+            Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
         }
         app.onStatus.run();
     }

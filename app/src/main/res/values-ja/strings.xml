@@ -378,4 +378,15 @@
     </plurals>
     <string name="pop_from">%s から</string>
     <string name="code_text">流れ落ちる文字は、実際の追跡パラメータの名前です。バッテリーセーバー中やアニメーションがオフのときは止まります。</string>
+    <string name="risk_logger">注意：IP 記録リンク</string>
+    <string name="risk_fake">注意：偽サイトの可能性</string>
+    <string name="risk_short">注意</string>
+    <string name="risk_sub">追跡情報はありませんが、アドレスが不審です</string>
+    <string name="risk_look">見る</string>
+    <string name="risk_site">実際のリンク先</string>
+    <string name="risk_advice">パスワード、認証コード、支払い情報を入力しないでください。アドレスだけで判断しており、誤りの場合もあります。</string>
+    <string name="risk_trust">このサイトは問題ない。今後は警告しない</string>
+    <string name="trusted">警告しないサイト</string>
+    <string name="trusted_ask">これらのサイトを再び警告しますか？</string>
+    <string name="trusted_reset">再び警告する</string>
 </resources>

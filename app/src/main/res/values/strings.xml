@@ -410,4 +410,15 @@
     </plurals>
     <string name="pop_from">from %s</string>
     <string name="code_text">The falling words are the names of real tracking parameters. The storm stops in battery saver and when system animations are off.</string>
+    <string name="risk_logger">Careful: IP logger</string>
+    <string name="risk_fake">Careful: may be a fake site</string>
+    <string name="risk_short">Careful</string>
+    <string name="risk_sub">No tracking found, but the address is suspicious</string>
+    <string name="risk_look">Look</string>
+    <string name="risk_site">The link really leads to</string>
+    <string name="risk_advice">Do not enter passwords, codes or payment details there. This is judged by the address alone and can be wrong.</string>
+    <string name="risk_trust">This site is fine, do not warn again</string>
+    <string name="trusted">Sites without warnings</string>
+    <string name="trusted_ask">Warn about these sites again?</string>
+    <string name="trusted_reset">Warn again</string>
 </resources>
