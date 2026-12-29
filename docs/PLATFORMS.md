@@ -1,12 +1,10 @@
-# Supported platforms / 支持的平台
+# Supported platforms
 
 This page is generated from the rules that ship with the app (ClearURLs copy of 2026-12-21). The app has the same list with icons, and there it follows every rule update. Sites that are missing here still lose common parameters such as `utm_source`.
 
-本页根据 App 自带的规则自动生成（ClearURLs 规则日期：2026-12-21）。App 内也有这份列表，带有图标，并随规则更新而变化。不在列表中的网站，同样会去除 `utm_source` 等通用追踪参数。
+## Own rules (32)
 
-## Own rules / 专用规则 (32)
-
-| Platform / 平台 | Own rule / 专用规则 | ClearURLs |
+| Platform | Own rule | ClearURLs |
 | --- | --- | --- |
 | Douyin (抖音) | ✓ |  |
 | Kuaishou (快手) | ✓ |  |
@@ -41,9 +39,9 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | Yandex | ✓ | 2 |
 | Google | ✓ | 38 |
 
-## Other sites / 其他网站 (116)
+## Other sites (116)
 
-| Site / 网站 | ClearURLs |
+| Site | ClearURLs |
 | --- | --- |
 | 80000hours.org | 1 |
 | 9gag.com | 1 |
@@ -162,6 +160,6 @@ This page is generated from the rules that ship with the app (ClearURLs copy of 
 | zillow.com | 1 |
 | zoho.com | 1 |
 
-## Redirects unwrapped / 可提取真实网址的跳转链接 (46)
+## Redirects unwrapped (46)
 
 adform.net, admitad.com, alabout.com, anonym.to, app.adjust.com, artefact.com, awin1.com, awstrack.me, cc.loginfra.com, ccbill.com, curseforge.com, deviantart.com, digidip.net, doubleclick, dpbolvw.net, duckduckgo, effiliation.com, exactag.com, flexlinkspro.com, gate.sc, getpocket.com, googleadservices, govdelivery.com, hlserve.com, href.li, idealo-partner.com, imgsrc.ru, linksynergy.com, mailpanion.com, mailtrack.io, messenger.com, mozaws.net, mozgcp.net, mysku.ru, partner-ads.com, rutracker.org, signtr.website, skimresources.com, smartredirect.de, srvtrck.com, steamcommunity, t.umblr.com, telekom.de, tradedoubler.com, viglink.com, webgains.com

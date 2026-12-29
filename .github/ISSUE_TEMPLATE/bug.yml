@@ -1,37 +1,36 @@
-name: Something does not work / 功能异常
+name: Something does not work
 description: The card does not appear, a link breaks, or the app behaves oddly
 body:
   - type: markdown
     attributes:
       value: |
         This page is public. Do not paste a link that still has its tracking: replace the values, such as `share_id=XXXX`.
-        此页面公开可见。请不要粘贴仍带有追踪参数的原链接，把参数的值换成 XXXX。
   - type: textarea
     id: what
     attributes:
-      label: What happened, and what did you expect? / 发生了什么，原本应该怎样？
+      label: What happened, and what did you expect?
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: App version / App 版本
+      label: App version
       placeholder: 0.1.0
     validations:
       required: true
   - type: input
     id: system
     attributes:
-      label: Phone maker and Android version / 手机品牌和安卓版本
+      label: Phone maker and Android version
   - type: dropdown
     id: start
     attributes:
-      label: Listener runs with / 监听方式
-      options: [Shizuku, root, Not sure / 不确定]
+      label: Listener runs with
+      options: [Shizuku, root, Not sure]
   - type: checkboxes
     id: private
     attributes:
-      label: Privacy / 隐私
+      label: Privacy
       options:
-        - label: I removed personal data and tracking values. / 我已去掉个人信息和追踪参数的值。
+        - label: I removed personal data and tracking values.
           required: true

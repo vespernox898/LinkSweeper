@@ -1,32 +1,31 @@
-name: Link or rule / 链接或规则
+name: Link or rule
 description: A link that is not cleaned, is cleaned too much, or a new platform
 body:
   - type: markdown
     attributes:
       value: |
         This page is public. Replace the values in the link, such as `share_id=XXXX`.
-        此页面公开可见。请把链接里参数的值换成 XXXX。
   - type: input
     id: app
     attributes:
-      label: Which app or site? / 来自哪个 App 或网站？
+      label: Which app or site?
     validations:
       required: true
   - type: input
     id: link
     attributes:
-      label: The link, with its values replaced / 替换过参数值的链接
+      label: The link, with its values replaced
       placeholder: https://example.com/video/123?share_id=XXXX&t=30
     validations:
       required: true
   - type: textarea
     id: rule
     attributes:
-      label: What should be removed, and what must stay? / 哪些应该去掉，哪些必须保留？
+      label: What should be removed, and what must stay?
   - type: checkboxes
     id: private
     attributes:
-      label: Privacy / 隐私
+      label: Privacy
       options:
-        - label: The link contains no real tracking values. / 链接里没有真实的追踪参数值。
+        - label: The link contains no real tracking values.
           required: true

@@ -1,4 +1,4 @@
-name: Wish / 许愿
+name: Wish
 description: Something you would like the app to do. The app ranks wishes by 👍.
 labels: [wish]
 body:
@@ -6,10 +6,9 @@ body:
     attributes:
       value: |
         Please look whether the wish is already there, and vote for it with 👍 instead. This page is public.
-        请先看看有没有相同的愿望，有的话点 👍 投票即可。此页面公开可见。
   - type: textarea
     id: wish
     attributes:
-      label: What would you like, and when would it help? / 想要什么功能，什么时候会用到？
+      label: What would you like, and when would it help?
     validations:
       required: true

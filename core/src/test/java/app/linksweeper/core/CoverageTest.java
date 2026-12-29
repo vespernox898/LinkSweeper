@@ -89,11 +89,10 @@ public class CoverageTest {
             else if (s.onlyRedirects()) { c++; hops.append(c == 1 ? "" : ", ").append(s.name()); }
             else { b++; other.append("| ").append(s.name()).append(" | ").append(s.official()).append(" |\n"); }
         }
-        return "# Supported platforms / 支持的平台\n\nThis page is generated from the rules that ship with the app (ClearURLs copy of " + Rules.BUNDLED_DATE + "). The app has the same list with icons, and there it follows every rule update. Sites that are missing here still lose common parameters such as `utm_source`.\n\n"
-                + "本页根据 App 自带的规则自动生成（ClearURLs 规则日期：" + Rules.BUNDLED_DATE + "）。App 内也有这份列表，带有图标，并随规则更新而变化。不在列表中的网站，同样会去除 `utm_source` 等通用追踪参数。\n\n"
-                + "## Own rules / 专用规则 (" + a + ")\n\n| Platform / 平台 | Own rule / 专用规则 | ClearURLs |\n| --- | --- | --- |\n" + own
-                + "\n## Other sites / 其他网站 (" + b + ")\n\n| Site / 网站 | ClearURLs |\n| --- | --- |\n" + other
-                + "\n## Redirects unwrapped / 可提取真实网址的跳转链接 (" + c + ")\n\n" + hops + "\n";
+        return "# Supported platforms\n\nThis page is generated from the rules that ship with the app (ClearURLs copy of " + Rules.BUNDLED_DATE + "). The app has the same list with icons, and there it follows every rule update. Sites that are missing here still lose common parameters such as `utm_source`.\n\n"
+                + "## Own rules (" + a + ")\n\n| Platform | Own rule | ClearURLs |\n| --- | --- | --- |\n" + own
+                + "\n## Other sites (" + b + ")\n\n| Site | ClearURLs |\n| --- | --- |\n" + other
+                + "\n## Redirects unwrapped (" + c + ")\n\n" + hops + "\n";
     }
 
     private static List<String> items(String folder, String array) throws Exception {
