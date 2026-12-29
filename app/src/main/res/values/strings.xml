@@ -333,4 +333,9 @@
         <item>Drop</item>
         <item>Twin spiral</item>
     </string-array>
+    <string name="backdrop">Background</string>
+    <string-array name="backdrops">
+        <item>Pure</item>
+        <item>Vivid</item>
+    </string-array>
 </resources>

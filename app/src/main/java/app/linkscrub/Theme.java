@@ -5,6 +5,7 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
@@ -12,7 +13,7 @@ final class Theme {
     static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal";
 
     final String style;
-    final boolean dark;
+    final boolean dark, vivid;
     final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger, live;
     final float radius, radiusInset, radiusButton, radiusBadge;
     final float density;
@@ -23,15 +24,16 @@ final class Theme {
             case "dark" -> true;
             default -> (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         };
-        return new Theme(c, s.style(), dark);
+        return new Theme(c, s.style(), dark, s.vivid());
     }
 
     /** The island is black like the camera hole it grows from, whatever the light/dark setting says. */
-    static Theme island(Context c, Store s) { return new Theme(c, s.style(), true); }
+    static Theme island(Context c, Store s) { return new Theme(c, s.style(), true, false); }
 
-    private Theme(Context c, String style, boolean dark) {
+    private Theme(Context c, String style, boolean dark, boolean vivid) {
         this.style = style;
         this.dark = dark;
+        this.vivid = vivid && style.equals(GLASS);
         density = c.getResources().getDisplayMetrics().density;
         danger = dark ? 0xFFFF8A80 : 0xFFB3261E;
         live = dark ? 0xFF4CD680 : 0xFF0B7A3E;
@@ -70,27 +72,30 @@ final class Theme {
                 onChip = fg;
                 radius = 18; radiusInset = 11; radiusButton = 12; radiusBadge = 11;
             }
-            default -> { // glass belongs to the bar and the drop; what they float over stays plain
-                bg = dark ? 0xFF000000 : 0xFFF2F2F7;
-                fg = dark ? 0xFFFFFFFF : 0xFF000000;
-                muted = dark ? 0xFFA1A1A8 : 0xFF63636A;
-                card = dark ? 0xFF1C1C1E : 0xFFFFFFFF;
-                cardLine = insetLine = 0;
-                inset = dark ? 0xFF2A2A2D : 0xFFF2F2F7;
-                line = dark ? 0x24FFFFFF : 0x1F3C3C43;
+            default -> { // glass belongs to the bar and the drop; what they float over is plain, or colourful when chosen
+                bg = pick(0xFF0B0F18, 0xFFEAF0F9, 0xFF000000, 0xFFF2F2F7);
+                fg = pick(0xFFF4F7FC, 0xFF10151D, 0xFFFFFFFF, 0xFF000000);
+                muted = pick(0xFFD3DCEA, 0xFF2B3646, 0xFFA1A1A8, 0xFF63636A);
+                card = pick(0x80253046, 0xA6FFFFFF, 0xFF1C1C1E, 0xFFFFFFFF);
+                cardLine = pick(0x38FFFFFF, 0xC9FFFFFF, 0, 0);
+                inset = pick(0x14FFFFFF, 0x70FFFFFF, 0xFF2A2A2D, 0xFFF2F2F7);
+                insetLine = pick(0x1FFFFFFF, 0x80FFFFFF, 0, 0);
+                line = pick(0x1CFFFFFF, 0x202A3A55, 0x24FFFFFF, 0x1F3C3C43);
                 accent = dark ? 0xFF4A9DFF : 0xFF0A6BE0;
                 onAccent = dark ? 0xFF04142B : 0xFFFFFFFF;
-                button2 = dark ? 0xFF2C2C2E : 0xFFE9E9EE;
-                selected = dark ? 0xFF5A5A5F : 0xFFFFFFFF;
+                button2 = pick(0x1FFFFFFF, 0x8AFFFFFF, 0xFF2C2C2E, 0xFFE9E9EE);
+                selected = pick(0x38FFFFFF, 0xF0FFFFFF, 0xFF5A5A5F, 0xFFFFFFFF);
                 onSelected = fg;
                 badge = accent;
                 onBadge = onAccent;
-                chip = dark ? 0xFF16301F : 0xFFDDF3E4;
-                onChip = dark ? 0xFF86DDA6 : 0xFF0B6B3A;
+                chip = pick(0x991D5A3A, 0xCCD5F5E2, 0xFF16301F, 0xFFDDF3E4);
+                onChip = pick(0xFF93F0BB, 0xFF0B6B3A, 0xFF86DDA6, 0xFF0B6B3A);
                 radius = 30; radiusInset = 18; radiusButton = 24; radiusBadge = 21;
             }
         }
     }
+
+    private int pick(int vividDark, int vividLight, int plainDark, int plainLight) { return vivid ? (dark ? vividDark : vividLight) : dark ? plainDark : plainLight; }
 
     private static int sys(Context c, int id) { return c.getColor(id); }
 
@@ -106,12 +111,24 @@ final class Theme {
         return d;
     }
 
-    /** Screen background: one plain colour in every style. */
-    Drawable screen() { return shape(bg, 0, 0); }
+    /** Screen background: one plain colour, or soft fixed glows when the user picked the colourful one. */
+    Drawable screen() {
+        if (!vivid) return shape(bg, 0, 0);
+        return new LayerDrawable(new Drawable[]{shape(bg, 0, 0),
+                glow(dark ? 0xFF1C4480 : 0xFFA9D0FF, .1f, .1f), glow(dark ? 0xFF4B2C72 : 0xFFE3C4FF, .95f, .38f), glow(dark ? 0xFF12564E : 0xFFBFF0E4, .2f, .92f)});
+    }
+
+    private GradientDrawable glow(int color, float x, float y) {
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{color, color & 0xFFFFFF});
+        g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
+        g.setGradientCenter(x, y);
+        g.setGradientRadius(360 * density);
+        return g;
+    }
 
     /** Popup background: see-through only where the system can blur what is behind it. */
     Drawable popup(boolean blur) {
-        int fill = !style.equals(GLASS) ? card : blur ? (dark ? 0xB0202022 : 0xB8FFFFFF) : (dark ? 0xF51C1C1E : 0xF7FFFFFF);
+        int fill = !style.equals(GLASS) ? card : blur ? pick(0xA61A2336, 0xA6FFFFFF, 0xB0202022, 0xB8FFFFFF) : pick(0xF51A2336, 0xF7F3F7FD, 0xF51C1C1E, 0xF7FFFFFF);
         return shape(fill, cardLine, radius);
     }
 

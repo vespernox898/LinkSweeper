@@ -112,7 +112,7 @@ public final class Screens extends Activity {
         } else root.removeViewAt(0);
         root.addView(scroll, 0, new FrameLayout.LayoutParams(-1, -1));
         boolean main = stack.peek() == tabs[tab];
-        String look = t.style + t.dark;
+        String look = t.style + t.dark + t.vivid;
         if (!main || !look.equals(dockLook)) { root.removeView(dock); dock = null; }
         if (main && dock == null) {
             dock = Dock.of(this, t, tab, scroll, this::show);
@@ -466,6 +466,10 @@ public final class Screens extends Activity {
         LinearLayout c = addCard(false);
         c.addView(ui.text(getString(R.string.style), 13, t.muted));
         c.addView(ui.segments(getResources().getStringArray(R.array.styles), index(STYLES, store.style()), i -> { store.style(STYLES[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
+        if (t.style.equals(Theme.GLASS)) {
+            c.addView(ui.text(getString(R.string.backdrop), 13, t.muted));
+            c.addView(ui.segments(getResources().getStringArray(R.array.backdrops), store.vivid() ? 1 : 0, i -> { store.vivid(i == 1); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
+        }
         c.addView(ui.text(getString(R.string.night), 13, t.muted));
         c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
 
@@ -539,6 +543,7 @@ public final class Screens extends Activity {
     private void iconScreen() {
         title(getString(R.string.app_icon));
         para(page, getString(R.string.app_icon_text), t.muted);
+        page.addView(new View(this), new LinearLayout.LayoutParams(1, t.dp(10)));
         String[] names = getResources().getStringArray(R.array.icon_names);
         int now = currentIcon();
         for (int i = 0; i < ICONS.length; i += 3) {

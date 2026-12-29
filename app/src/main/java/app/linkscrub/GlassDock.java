@@ -301,7 +301,7 @@ final class GlassDock extends Dock {
         c.scale(1 / density, 1 / density);
         c.drawRenderNode(frost);
         c.restore();
-        c.drawColor(t.dark ? 0xB02A2A2D : 0xB4FFFFFF);
+        c.drawColor(t.vivid ? (t.dark ? 0x9A1B2436 : 0x9CF4F7FC) : t.dark ? 0xB02A2A2D : 0xB4FFFFFF);
         c.restore();
         c.drawPath(shape, rim);
         icons(c, inDrop, 0, 0);

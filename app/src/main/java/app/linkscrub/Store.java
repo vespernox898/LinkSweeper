@@ -48,6 +48,8 @@ final class Store {
     String style() { return p.getString("style", "glass"); }
     void style(String v) { put("style", v); }
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
+    boolean vivid() { return p.getBoolean("vivid", false); }
+    void vivid(boolean v) { p.edit().putBoolean("vivid", v).apply(); }
     String place() { return p.getString("place", ""); }
     void place(String v) { put("place", v); }
     String night() { return p.getString("night", "system"); }

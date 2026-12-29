@@ -302,4 +302,9 @@
         <item>水滴螺旋</item>
         <item>双螺旋</item>
     </string-array>
+    <string name="backdrop">背景</string>
+    <string-array name="backdrops">
+        <item>纯净</item>
+        <item>炫彩</item>
+    </string-array>
 </resources>
