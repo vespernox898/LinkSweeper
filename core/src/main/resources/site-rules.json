@@ -7,7 +7,8 @@
     "lnkd\\.in /.+",
     "www\\.tiktok\\.com /t/.+",
     "www\\.reddit\\.com /r/[^/]+/s/.+",
-    "search\\.app /.+"
+    "search\\.app /.+",
+    "api\\.pinterest\\.com /url_shortener/.+"
   ],
   "redirect": [
     ["www\\.douban\\.com", "/link2", "url"],
@@ -21,7 +22,7 @@
     ["Kuaishou", "(.+\\.)?(chenzhongtech|gifshow|kuaishou)\\.com", "/(fw|short-video|profile|f)/", "photoId", null],
     ["Bilibili", "(.+\\.)?bilibili\\.com", "/(video|bangumi|read|opus|audio|cheese|blackboard|\\d+)", "business_id|business_type|itemsId|lottery_id|p|start_progress|t", null],
     ["Xiaohongshu", "(.+\\.)?xiaohongshu\\.com", "/(explore|discovery|user|goods-detail)", "xsec_token", null],
-    ["Weibo", "(.+\\.)?weibo\\.(com|cn)", null, null, "from|wm|sourceType|featurecode|oid|s_trans|s_channel|launchid|luicode|lfid|isappinstalled|weiboauthoruid|share_from|dt_dapp"],
+    ["Weibo", "(.+\\.)?weibo\\.(com|cn)", null, null, "from|wm|wvr|mod|sourceType|featurecode|oid|s_trans|s_channel|launchid|luicode|lfid|isappinstalled|weiboauthoruid|share_from|dt_dapp"],
     ["Zhihu", "(.+\\.)?zhihu\\.com", null, null, "utm_.*|share_code|s_r|s_s_i|session_id"],
     ["Taobao", "(.+\\.)?(taobao|tmall)\\.com", "/(item|detail|core/detail)", "id|skuId", null],
     ["JD", "item(\\.m)?\\.jd\\.(com|hk)", null, "wareId|skuId", null],

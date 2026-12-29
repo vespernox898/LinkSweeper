@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -21,13 +22,16 @@ final class Net {
     private static final Pattern IN_PAGE = Pattern.compile("(?:var url = '|URL=\"?)(https?://[^'\"<>\\s]+)", Pattern.CASE_INSENSITIVE);
     private static final int MAX_RULES = 5_000_000, MAX_PAGE = 300_000;
 
+    /** The same reduced text every Chrome on Android sends; some sites refuse anything shorter. */
+    private static final String BROWSER = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
+
     private Net() { }
 
     /** Follows a short link until it leaves the known short-link hosts. No cookies, no other text is sent. */
     static String expand(String link, Scrubber s, Store store) throws IOException {
         String at = https(link);
         for (int i = 0; i < 6 && s.isShort(at); i++) {
-            HttpURLConnection c = open(at, store);
+            HttpURLConnection c = answer(at, store);
             try {
                 int code = c.getResponseCode();
                 String next = code >= 300 && code < 400 ? c.getHeaderField("Location") : null;
@@ -40,7 +44,27 @@ final class Net {
             } finally { c.disconnect(); }
         }
         if (s.isShort(at)) throw new IOException("too many redirects");
+        // A dead short link usually leads to the bare home page, which is not what was shared.
+        URL end = new URL(at);
+        if (end.getPath().length() < 2 && end.getRef() == null) throw new IOException("dead link");
         return at;
+    }
+
+    /** Some short-link servers stall now and then, so a silent one is asked again after a few seconds. */
+    private static HttpURLConnection answer(String url, Store store) throws IOException {
+        for (int left = 3; ; left--) {
+            HttpURLConnection c = open(url, store);
+            c.setConnectTimeout(4_000);
+            c.setReadTimeout(4_000);
+            c.setRequestProperty("User-Agent", BROWSER);
+            try {
+                c.getResponseCode();
+                return c;
+            } catch (SocketTimeoutException e) {
+                c.disconnect();
+                if (left == 1) throw e;
+            }
+        }
     }
 
     /** Updates the ClearURLs rules and every enabled extra source, and logs what changed. */

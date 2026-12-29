@@ -55,7 +55,7 @@ public class ScrubberTest {
         cleaned("https://item.taobao.com/item.htm?spm=a.b&id=68&ut_sk=1", "https://item.taobao.com/item.htm?id=68");
         cleaned("https://item.jd.com/100.html?utm_source=a&cu=true", "https://item.jd.com/100.html");
         cleaned("https://mobile.yangkeduo.com/goods.html?goods_id=5&refer_share_uin=a", "https://mobile.yangkeduo.com/goods.html?goods_id=5");
-        cleaned("https://weibo.com/1/Abc?from=page&wm=3", "https://weibo.com/1/Abc");
+        cleaned("https://weibo.com/1/Abc?from=page&wm=3&wvr=6&mod=weibotime", "https://weibo.com/1/Abc");
         cleaned("https://www.zhihu.com/question/1?utm_psn=1&share_code=2", "https://www.zhihu.com/question/1");
         cleaned("https://www.facebook.com/reel/12?mibextid=a", "https://www.facebook.com/reel/12");
         cleaned("https://music.163.com/#/song?id=1&userid=2", "https://music.163.com/#/song?id=1");
