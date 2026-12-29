@@ -1369,6 +1369,12 @@ public final class Screens extends Activity {
         para(top, getString(R.string.cover_text), t.muted);
         EditText find = field(top, getString(R.string.cover_find), "", 1);
         find.setSingleLine();
+        LinearLayout pics = addCard(false);
+        para(pics, getString(store.localMode() ? R.string.icons_local : R.string.icons_text), t.muted);
+        TextView load = ui.button(getString(R.string.icons_load), false, null);
+        load.setEnabled(false);
+        load.setAlpha(.5f);
+        pics.addView(load, ui.margins(-1, -2, 0, 8, 0, 0));
         LinearLayout lists = ui.column();
         page.addView(lists);
         Runnable screen = stack.peek();
@@ -1384,9 +1390,18 @@ public final class Screens extends Activity {
                 }
             } catch (Exception e) { all = List.of(); }
             List<Coverage.Site> sites = all;
+            int have = 0;
+            for (Coverage.Site s : sites) if (Icons.get(this, s.name()) != null) have++; // read here, off the main thread
+            boolean loaded = have > sites.size() / 2;
             app.main.post(() -> {
                 if (isDestroyed() || stack.peek() != screen) return;
                 count.setText(getString(R.string.cover_count, sites.size(), store.officialTime() == 0 ? getString(R.string.bundled, Rules.BUNDLED_DATE) : when(store.officialTime())));
+                if (loaded) { ((LinearLayout) pics.getParent()).removeView(pics); ((LinearLayout) lists.getParent()).addView(pics); }
+                if (!store.localMode() && !iconsLoading) {
+                    load.setEnabled(true);
+                    load.setAlpha(1);
+                    load.setOnClickListener(v -> { Haptics.press(); icons(load, Icons.wanted(sites), screen); });
+                }
                 int[] heads = {R.string.cover_own, R.string.cover_other, R.string.cover_hops};
                 List<View[]> rows = new ArrayList<>();
                 for (int k = 0; k < 3; k++) {
@@ -1415,6 +1430,26 @@ public final class Screens extends Activity {
                 });
             });
         });
+    }
+
+    private boolean iconsLoading;
+
+    private void icons(TextView button, List<Coverage.Site> wanted, Runnable screen) {
+        iconsLoading = true;
+        button.setEnabled(false);
+        button.setText(getString(R.string.icons_loading, 0, wanted.size()));
+        new Thread(() -> {
+            int got = 0;
+            try { got = Icons.load(app, store, wanted, n -> app.main.post(() -> button.setText(getString(R.string.icons_loading, n, wanted.size())))); }
+            catch (InterruptedException ignored) { /* what arrived stays */ }
+            int arrived = got;
+            app.main.post(() -> {
+                iconsLoading = false;
+                if (isDestroyed()) return;
+                Toast.makeText(this, arrived == 0 ? getString(R.string.icons_failed) : getString(R.string.icons_done, arrived), Toast.LENGTH_SHORT).show();
+                if (stack.peek() == screen) render();
+            });
+        }, "icons").start();
     }
 
     private View covered(Coverage.Site s, boolean fresh) {

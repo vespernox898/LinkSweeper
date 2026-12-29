@@ -48,7 +48,7 @@
     <string name="auto_delete">自動刪除</string>
     <string name="local_mode">本地模式</string>
     <string name="local_on_text">已完全離線，本機功能照常可用。規則無法更新，平台改了連結格式後，部分連結可能清理不乾淨，短連結也不能展開。要更新規則，請先關閉本地模式。</string>
-    <string name="local_off_text">只有你點了更新、展開或載入許願排行，或到了你設定的更新時間，才會連網。</string>
+    <string name="local_off_text">只有你點了更新、展開、載入許願排行或平台圖示，或到了你設定的更新時間，才會連網。</string>
     <string name="try_link">試一條連結</string>
     <string name="try_text">貼上一條連結或分享文案，看看會去掉什麼。</string>
     <string name="check">檢查</string>
@@ -187,7 +187,7 @@
         <item>你複製的文字只在這台手機上檢查，不會上傳。</item>
         <item>清理記錄只儲存清理後的連結和去掉的參數名，不儲存參數內容、原連結和其他文字。</item>
         <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
-        <item>只有四種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你開了自動更新並且到了時間。開啟本地模式後，四種都不會發生。</item>
+        <item>只有五種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你點了載入平台圖示；你開了自動更新並且到了時間。開啟本地模式後，五種都不會發生。</item>
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
         <item>統計只在本機計數。系統備份對這個 App 是關閉的；只有你自己儲存備份時，才會產生備份檔案。</item>
         <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
@@ -222,7 +222,7 @@
     <string-array name="consent_points">
         <item>LinkScrub 會讀取你複製的內容（包括在背景時），用來找出連結和裡面的追蹤資訊。檢查只在這台裝置上進行，複製的內容不會上傳。</item>
         <item>只在本機儲存清理後的連結和計數。記錄可以關閉，兩者都可以清空。</item>
-        <item>只在更新規則，或你點了展開短連結、載入許願排行時連網。</item>
+        <item>只在更新規則，或你點了展開短連結、載入許願排行或平台圖示時連網。</item>
         <item>部分追蹤可能清理不完全，清理後的連結也可能打不開。</item>
         <item>本軟體按現狀提供。請遵守適用於你的法律，並自行承擔使用風險。</item>
     </string-array>
@@ -561,4 +561,10 @@
     <string name="share_keep">只保留 %1$s</string>
     <string name="share_remove">去掉 %1$s</string>
     <string name="share_all">去掉全部參數，網頁可能打不開</string>
+    <string name="icons_text">已安裝的 App 顯示自己的圖示，其他顯示首字。點按鈕會從 DuckDuckGo 下載缺少的圖示，少數從平台官網下載。對方會看到你的 IP，但不知道你複製過什麼。圖示下載後存在手機裡。</string>
+    <string name="icons_local">本地模式已開啟，不能下載圖示。</string>
+    <string name="icons_load">載入圖示</string>
+    <string name="icons_loading">正在載入 %1$d / %2$d</string>
+    <string name="icons_done">已載入 %1$d 個圖示</string>
+    <string name="icons_failed">沒有取到圖示，請檢查網路</string>
 </resources>

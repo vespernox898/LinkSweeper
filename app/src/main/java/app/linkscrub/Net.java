@@ -129,12 +129,17 @@ final class Net {
         return out;
     }
 
-    private static String get(String url, Store store) throws IOException {
+    /** One small picture for {@link Icons}. */
+    static byte[] icon(String url, Store store) throws IOException { return bytes(url, store, 300_000); }
+
+    private static String get(String url, Store store) throws IOException { return new String(bytes(url, store, MAX_RULES), StandardCharsets.UTF_8); }
+
+    private static byte[] bytes(String url, Store store, int max) throws IOException {
         for (int i = 0; i < 4; i++) {
             HttpURLConnection c = open(url, store);
             try {
                 int code = c.getResponseCode();
-                if (code == 200) return body(c, MAX_RULES, false);
+                if (code == 200) return bytes(c, max, false);
                 String next = code >= 300 && code < 400 ? c.getHeaderField("Location") : null;
                 if (next == null) throw new IOException("HTTP " + code);
                 url = new URL(new URL(url), next).toString();
@@ -157,7 +162,9 @@ final class Net {
         return c;
     }
 
-    private static String body(HttpURLConnection c, int max, boolean truncate) throws IOException {
+    private static String body(HttpURLConnection c, int max, boolean truncate) throws IOException { return new String(bytes(c, max, truncate), StandardCharsets.UTF_8); }
+
+    private static byte[] bytes(HttpURLConnection c, int max, boolean truncate) throws IOException {
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[16_384];
@@ -165,7 +172,7 @@ final class Net {
                 out.write(buf, 0, n);
                 if (out.size() > max) { if (truncate) break; throw new IOException("too large"); }
             }
-            return new String(out.toByteArray(), StandardCharsets.UTF_8);
+            return out.toByteArray();
         }
     }
 

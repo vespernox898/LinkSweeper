@@ -49,6 +49,7 @@ Copied text is checked on the device and is never uploaded. The app connects onl
 | You tap "Update now", or a schedule you turned on is due | The rule sources listed in the update center |
 | You tap "Look up once" on a short link | That short link and the pages it redirects to |
 | You tap "Load the ranking" in the wish list | `api.github.com` |
+| You tap "Load icons" in the platform list | `icons.duckduckgo.com`, and for a few platforms their own site. Sites from your own or shared rules are never asked for |
 
 Checking a link with VirusTotal, Google or Kaspersky opens your browser after a warning; the app itself sends nothing to them.
 

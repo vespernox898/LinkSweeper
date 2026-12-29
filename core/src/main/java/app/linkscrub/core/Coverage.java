@@ -51,6 +51,22 @@ public final class Coverage {
         return rules.platformOf(site);
     }
 
+    private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Kuaishou", "www.kuaishou.com"),
+            Map.entry("Bilibili", "www.bilibili.com"), Map.entry("Xiaohongshu", "www.xiaohongshu.com"), Map.entry("Zhihu", "www.zhihu.com"),
+            Map.entry("JD", "www.jd.com"), Map.entry("NetEase Music", "music.163.com"), Map.entry("Douban", "www.douban.com"),
+            Map.entry("SMZDM", "www.smzdm.com"), Map.entry("Instagram", "www.instagram.com"), Map.entry("Threads", "www.threads.com"),
+            Map.entry("TikTok", "www.tiktok.com"), Map.entry("hhdotru", "hh.ru"), Map.entry("tweakers", "tweakers.net"),
+            Map.entry("spiegel online", "www.spiegel.de"), Map.entry("twitch", "www.twitch.tv"), Map.entry("googleadservices", "ads.google.com"));
+
+    /** The site to ask for an icon, or null if the name does not say. */
+    public static String domain(String name) {
+        String known = DOMAINS.get(name);
+        if (known != null) return known;
+        String host = name.toLowerCase(Locale.ROOT);
+        if (!host.contains(".")) host += ".com";
+        return host.matches("[a-z0-9-]+(\\.[a-z0-9-]+)+") ? host : null;
+    }
+
     /** Entries that ClearURLs keeps for its own tests. */
     private static boolean leftover(String name) { return name.startsWith("ClearURLsTest") || name.matches("site\\d*\\.com"); }
 }

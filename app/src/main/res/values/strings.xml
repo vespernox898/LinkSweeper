@@ -49,7 +49,7 @@
     <string name="auto_delete">Delete automatically</string>
     <string name="local_mode">Local mode</string>
     <string name="local_on_text">Fully offline. Everything that works on this phone keeps working. Rules cannot be updated, so if a platform changes its links, some may not be cleaned completely. Short links cannot be expanded. Turn local mode off to update.</string>
-    <string name="local_off_text">Connects only when you tap Update, Expand or the wish list ranking, or at the update time you set.</string>
+    <string name="local_off_text">Connects only when you tap Update, Expand, the wish list ranking or platform icons, or at the update time you set.</string>
     <string name="try_link">Try a link</string>
     <string name="try_text">Paste a link or a share message to see what would be removed.</string>
     <string name="check">Check</string>
@@ -189,7 +189,7 @@
         <item>The text you copy is checked on this phone and never uploaded.</item>
         <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
         <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
-        <item>LinkScrub connects in four cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, or automatic updates are on and the time has come. Local mode blocks all four.</item>
+        <item>LinkScrub connects in five cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. Local mode blocks all five.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app; a backup file exists only if you save one yourself.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
@@ -238,7 +238,7 @@
     <string-array name="consent_points">
         <item>LinkScrub reads what you copy, including in the background, to find links and the tracking in them. This happens on this device and nothing you copy is uploaded.</item>
         <item>Only cleaned links and counts are kept, on this device. You can turn the history off and clear both.</item>
-        <item>It connects to the internet only to update rules, or when you tap to look up a short link or load the wish list.</item>
+        <item>It connects to the internet only to update rules, or when you tap to look up a short link, load the wish list or load platform icons.</item>
         <item>Some tracking may remain, and a cleaned link may not open.</item>
         <item>The software is provided as is. Follow the laws that apply to you; you use it at your own risk.</item>
     </string-array>
@@ -598,4 +598,10 @@
     <string name="share_keep">Keeps only %1$s</string>
     <string name="share_remove">Removes %1$s</string>
     <string name="share_all">Removes every parameter. Pages may stop opening.</string>
+    <string name="icons_text">Apps you have installed show their own icon, the others a letter. The button downloads the missing icons from DuckDuckGo, and a few from the platforms themselves. They see your IP address, but nothing about what you copy. The icons are then kept on this phone.</string>
+    <string name="icons_local">Local mode is on, so icons cannot be downloaded.</string>
+    <string name="icons_load">Load icons</string>
+    <string name="icons_loading">Loading %1$d / %2$d</string>
+    <string name="icons_done">Icons loaded: %1$d</string>
+    <string name="icons_failed">Could not load any icons. Check the connection.</string>
 </resources>

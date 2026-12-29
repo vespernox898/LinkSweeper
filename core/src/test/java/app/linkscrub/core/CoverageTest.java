@@ -31,6 +31,14 @@ public class CoverageTest {
         for (String gone : new String[] {"globalRules", "globalrules", "site.com", "amazon", "amazon search", "bilibili.com", "youtube", "linkedin learning", "google", "netflix", "spotify.com", "tb.cn"}) assertNull(gone, find(l, gone));
     }
 
+    @Test public void domains() {
+        assertEquals("www.douyin.com", Coverage.domain("Douyin"));
+        assertEquals("ebay.com", Coverage.domain("ebay"));
+        assertEquals("yle.fi", Coverage.domain("yle.fi"));
+        assertNull(Coverage.domain("alibaba cloud arms"));
+        assertNull(Coverage.domain("a/../b.com"));
+    }
+
     @Test public void followsAnUpdateAndOwnRules() throws Exception {
         String update = "{\"providers\":{\"new-site.example\":{\"urlPattern\":\"new-site\",\"rules\":[\"a\",\"b\"]},\"globalRules\":{\"urlPattern\":\".*\",\"rules\":[\"utm\"]},\"hop.example\":{\"urlPattern\":\"hop\",\"redirections\":[\"x=(.*)\"]}}}";
         String extra = "{\"providers\":{\"added.example\":{\"urlPattern\":\"added\",\"rules\":[\"z\"]}}}";

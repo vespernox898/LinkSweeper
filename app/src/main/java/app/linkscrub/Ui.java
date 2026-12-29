@@ -256,13 +256,23 @@ final class Ui {
         return null;
     }
 
-    /** The installed app's own icon, or a plain letter tile; no brand artwork ships with this app. */
+    /** The installed app's own icon, a downloaded one, or a plain letter tile; no brand artwork ships with this app. */
     View platformIcon(String key, int sizeDp) {
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(t.dp(sizeDp), t.dp(sizeDp));
         android.graphics.drawable.Drawable d = appIcon(key);
         if (d != null) {
             ImageView v = new ImageView(c);
             v.setImageDrawable(d);
+            v.setLayoutParams(size);
+            return v;
+        }
+        android.graphics.Bitmap site = Icons.get(c, key);
+        if (site != null) { // small and often see-through, so it sits on a white tile without being blown up
+            ImageView v = new ImageView(c);
+            v.setImageBitmap(site);
+            int edge = t.dp(sizeDp) / 5;
+            v.setPadding(edge, edge, edge, edge);
+            v.setBackground(t.shape(0xFFFFFFFF, t.line, 11));
             v.setLayoutParams(size);
             return v;
         }
