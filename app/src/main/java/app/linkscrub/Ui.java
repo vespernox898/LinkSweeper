@@ -315,10 +315,10 @@ final class Ui {
             super.onAttachedToWindow();
             if (!live || !android.animation.ValueAnimator.areAnimatorsEnabled()) return;
             pulse = android.animation.ValueAnimator.ofFloat(0, 1);
-            pulse.setDuration(1000); // a calm heart, 60 beats a minute
+            pulse.setDuration(1000); // 60 beats a minute, read from the clock because phones can speed animations up
             pulse.setInterpolator(new android.view.animation.LinearInterpolator());
             pulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            pulse.addUpdateListener(a -> { at = (float) a.getAnimatedValue(); if (isShown()) invalidate(); });
+            pulse.addUpdateListener(a -> { at = android.os.SystemClock.uptimeMillis() % 1000 / 1000f; if (isShown()) invalidate(); });
             if (getWindowVisibility() == VISIBLE) pulse.start();
         }
         @Override protected void onWindowVisibilityChanged(int v) {
