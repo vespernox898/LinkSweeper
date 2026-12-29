@@ -29,6 +29,7 @@ import java.util.Set;
 public final class ClipDaemon extends IClipDaemon.Stub {
     private static final int SHELL_UID = 2000;
     private static final String SHELL = "com.android.shell";
+    private static final long UNUSED_MS = 30_000;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private volatile Set<String> excluded = Set.of();
@@ -40,7 +41,10 @@ public final class ClipDaemon extends IClipDaemon.Stub {
     private String lastText;
     private long lastTime;
 
-    public ClipDaemon() { }
+    /** Two services can each start one of these. The one the app never talks to would idle on as root, so it ends itself. */
+    public ClipDaemon() {
+        main.postDelayed(() -> { if (owner == 0) System.exit(0); }, UNUSED_MS);
+    }
 
     /** Used instead of a service connection when su started this process. */
     void serve(int uid, int userId) {
