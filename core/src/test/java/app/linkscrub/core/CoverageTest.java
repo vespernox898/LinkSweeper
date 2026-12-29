@@ -36,6 +36,7 @@ public class CoverageTest {
         Coverage.Detail d = Coverage.detail(r, "Douyin");
         assertTrue(d.keeps().get(0).content() && d.keeps().get(0).allowed().isEmpty());
         assertEquals(List.of(new Coverage.Param("foo", Coverage.Origin.MINE), new Coverage.Param("bar*", Coverage.Origin.MINE)), d.params());
+        assertEquals(List.of("v.douyin.com"), d.shortLinks());
         d = Coverage.detail(r, "Bilibili");
         assertEquals(List.of("b23.tv", "bili2233.cn"), d.shortLinks());
         assertTrue(d.params().contains(new Coverage.Param("vd_source", Coverage.Origin.CLEARURLS)));

@@ -77,6 +77,7 @@ public final class Coverage {
         for (Rules.Redirect r : rules.redirects) unwraps |= r.host().matcher(java.util.Objects.requireNonNullElse(domain(site), "")).matches();
         List<String> links = new ArrayList<>();
         for (String[] s : Scrubber.SHORT_NAMES) if (s[1].equals(site)) links.add(s[0]);
+        for (String h : SHORT_SUBDOMAINS) if (site.equals(rules.platformOf(h))) links.add(h);
         return new Detail(keeps, new ArrayList<>(params.values()), links, unwraps, cuts);
     }
 
@@ -108,6 +109,9 @@ public final class Coverage {
         }
         return out;
     }
+
+    /** Short links that live under the platform's own domain. */
+    private static final List<String> SHORT_SUBDOMAINS = List.of("v.douyin.com", "v.kuaishou.com", "vm.tiktok.com", "vt.tiktok.com", "p.pinduoduo.com");
 
     private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"), Map.entry("Amap", "www.amap.com"),
             Map.entry("Kuaishou", "www.kuaishou.com"),
