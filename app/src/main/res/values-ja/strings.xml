@@ -479,4 +479,8 @@
     <string name="wishes_none">要望はまだありません</string>
     <string name="wishes_failed">読み込めませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="wishes_local">ローカルモードがオンのため、ランキングを読み込めません。</string>
+    <string name="up_plain">更新</string>
+    <string name="up_due">ルールを更新</string>
+    <string name="up_news">新着あり</string>
+    <string name="up_running">更新中…</string>
 </resources>

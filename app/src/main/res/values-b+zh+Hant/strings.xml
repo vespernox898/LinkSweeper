@@ -478,4 +478,8 @@
     <string name="wishes_none">還沒有願望</string>
     <string name="wishes_failed">載入失敗，請稍後再試。</string>
     <string name="wishes_local">本地模式已開啟，無法載入排行。</string>
+    <string name="up_plain">更新</string>
+    <string name="up_due">更新規則</string>
+    <string name="up_news">有新內容</string>
+    <string name="up_running">更新中…</string>
 </resources>

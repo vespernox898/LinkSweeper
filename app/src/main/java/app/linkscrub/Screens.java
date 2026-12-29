@@ -250,6 +250,47 @@ public final class Screens extends Activity {
         for (String s : getResources().getStringArray(R.array.disclaimer_points)) para(c, s, t.fg);
     }
 
+    /** Rules this old are worth a hint; nothing is looked up to find out. */
+    private static final long RULES_OLD = 14 * 86_400_000L;
+    private boolean nudged;
+
+    private boolean rulesDue() {
+        if (store.localMode() || updating) return false;
+        List<UpdateLog.Run> runs = UpdateLog.load(store);
+        return System.currentTimeMillis() - store.officialTime() > RULES_OLD || !runs.isEmpty() && !runs.get(0).failed().isEmpty();
+    }
+
+    /** The way to the update center: quiet as a rule, in full colour when the rules are old or there is news to read. */
+    private View updatePill() {
+        boolean due = rulesDue(), news = !store.updateSeen(), loud = due || news;
+        int ink = loud ? t.onAccent : t.onChip;
+        LinearLayout l = ui.line();
+        l.setGravity(Gravity.CENTER);
+        l.setPadding(t.dp(11), 0, t.dp(13), 0);
+        l.setBackground(ui.press(t.shape(loud ? t.accent : t.chip, 0, 99)));
+        ImageView icon = ui.icon(R.drawable.ic_update, ink, 16);
+        l.addView(icon);
+        TextView v = ui.bold(getString(updating ? R.string.up_running : news ? R.string.up_news : due ? R.string.up_due : R.string.up_plain), 13);
+        v.setTextColor(ink);
+        v.setSingleLine();
+        v.setPadding(t.dp(6), 0, 0, 0);
+        l.addView(v);
+        l.setContentDescription(getString(R.string.update_center) + ", " + v.getText());
+        l.setOnClickListener(x -> { Haptics.press(); go(this::updates); });
+        l.setLayoutParams(ui.margins(-2, 34, 6, 0, 0, 0));
+        if (updating) icon.animate().rotationBy(3600).setDuration(12_000).setInterpolator(null).start();
+        if (loud && !nudged) { // three soft beats when the app is opened, then it keeps still
+            nudged = true;
+            android.animation.ObjectAnimator beat = android.animation.ObjectAnimator.ofPropertyValuesHolder(l,
+                    android.animation.PropertyValuesHolder.ofFloat(View.SCALE_X, 1, 1.09f, 1), android.animation.PropertyValuesHolder.ofFloat(View.SCALE_Y, 1, 1.09f, 1));
+            beat.setDuration(1000);
+            beat.setRepeatCount(2);
+            beat.setStartDelay(900);
+            beat.start();
+        }
+        return l;
+    }
+
     private void home() {
         prompt();
         LinearLayout head = ui.line();
@@ -266,14 +307,7 @@ public final class Screens extends Activity {
         head.addView(name);
         head.addView(chip);
         head.addView(new View(this), Ui.weight(1));
-        FrameLayout up = (FrameLayout) iconButton(R.drawable.ic_update, getString(R.string.update_center), () -> go(this::updates));
-        if (!store.updateSeen()) {
-            View dot = new View(this);
-            dot.setBackground(t.shape(t.badge, 0, 5));
-            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(t.dp(9), t.dp(9), Gravity.TOP | Gravity.END);
-            p.setMargins(0, t.dp(8), t.dp(8), 0);
-            up.addView(dot, p);
-        }
+        View up = updatePill();
         head.addView(up);
         page.addView(head, ui.margins(-1, -2, 0, 0, 0, 10));
 

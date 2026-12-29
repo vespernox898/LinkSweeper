@@ -70,6 +70,7 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 ## Rules you can check
 
 - **Update center:** each rule set shows where it came from, when it changed and its SHA-256. The ClearURLs file is compared with the value its project publishes and refused if it differs. If an update fails, the previous rules stay in use.
+- **A hint, not a nag:** the button on the home page turns to full colour only when the rules are more than 14 days old, when an update failed, or when there are changes to read. It beats three times when you open the app and then keeps still.
 - **What changed:** each update lists the rules added and removed, not just a version number.
 - **Schedule:** off, daily, weekly or monthly, at a time you choose, with a notification if you want one.
 - **Your own rules:** one line each, such as `example.com: a, b*` to remove, or `example.com: keep id` to remove everything else. They come before the built-in rules.
