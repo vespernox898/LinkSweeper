@@ -242,6 +242,7 @@
     <string-array name="disclaimer_points">
         <item>This project is an independent, open-source tool that helps you remove tracking information from links you copy. This notice supplements, and does not replace or restrict, the rights granted by the GNU General Public License v3.0 (GPL-3.0). If they conflict, the license prevails.</item>
         <item>No warranty. The software is provided \"as is\" and \"as available\", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy and non-infringement. Cleaned links may stop working, and some tracking information may remain.</item>
+        <item>Safety warnings. Warnings about risky links are based on the address alone. They can be wrong, and a link without a warning is not necessarily safe.</item>
         <item>Limitation of liability. To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claim, damages, data loss, account restriction or other liability arising from the software or its use.</item>
         <item>Your responsibility. You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.</item>
         <item>Privacy. Link cleaning runs on your device. The software connects to the internet only to update rules or expand short links, as described in the app. The sites contacted may see your IP address.</item>

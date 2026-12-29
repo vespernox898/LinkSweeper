@@ -4,6 +4,8 @@ This project is an independent, open-source tool that helps you remove tracking 
 
 **No warranty.** The software is provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy and non-infringement. Cleaned links may stop working, and some tracking information may remain.
 
+**Safety warnings.** Warnings about risky links are based on the address alone. They can be wrong, and a link without a warning is not necessarily safe.
+
 **Limitation of liability.** To the maximum extent permitted by applicable law, the authors and contributors are not liable for any claim, damages, data loss, account restriction or other liability arising from the software or its use.
 
 **Your responsibility.** You decide how to use the software. You are responsible for complying with the laws that apply to you and with the terms of the services you use.
