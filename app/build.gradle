@@ -5,14 +5,14 @@ def keyFile = rootProject.file('keystore.properties')
 if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 
 android {
-    namespace 'app.linkscrub'
+    namespace 'app.linksweeper'
     compileSdk 37
     buildToolsVersion '37.0.0'
     defaultConfig {
-        applicationId 'app.linkscrub'
+        applicationId 'app.linksweeper'
         minSdk 31
         targetSdk 36
-        versionCode 81
+        versionCode 82
         versionName '0.1.0'
         // The public repository as owner/name. Empty until there is one; the wish list is then a grey placeholder.
         buildConfigField 'String', 'REPO', "\"${findProperty('repo') ?: ''}\""
