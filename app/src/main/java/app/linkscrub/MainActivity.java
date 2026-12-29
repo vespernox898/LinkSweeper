@@ -213,6 +213,11 @@ public final class MainActivity extends Activity {
         TextView name = ui.bold(getString(R.string.app_name), 25);
         name.setPadding(t.dp(6), 0, t.dp(10), 0);
         TextView chip = ui.chip(getString(updating ? R.string.net_updating : store.localMode() ? R.string.mode_offline : R.string.mode_local));
+        android.graphics.drawable.Drawable next = getDrawable(R.drawable.ic_next).mutate();
+        next.setTint(chip.getCurrentTextColor());
+        next.setBounds(0, 0, t.dp(12), t.dp(12));
+        chip.setCompoundDrawablesRelative(null, null, next, null);
+        chip.setCompoundDrawablePadding(t.dp(3));
         chip.setOnClickListener(v -> go(this::privacy));
         head.addView(name);
         head.addView(chip);
