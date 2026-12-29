@@ -2,24 +2,26 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-**Copy a link. The tracking is already found. One tap, and it is gone.**
+**LinkScrub checks links for tracking as you copy them. One tap replaces the link with a clean one.** Free, open source, and done on your phone.
 
-The links you share often carry a code that tells the platform who sent them and who opened them. LinkScrub catches it at the moment you copy, in whatever app you are using. A small card drops from the top of the screen, shows what was hiding in the link, and hands you a clean one.
+Many apps add an ID to the links you share. The platform can use it to tell who sent a link and who opened it. When you copy such a link, LinkScrub shows a card at the top of the screen with the parameters it found and what each is probably for. You decide whether to replace the link.
 
 ```
 Before  https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared
 After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 ```
 
-## Why you will keep it
+## What it does
 
-- **Nothing to open.** Many link cleaners wait in the share menu, or ask you to paste the link in and copy it out again. Here you copy as you always do, and the card comes to you.
+- **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkScrub you copy as usual and the card appears by itself.
 - **Quiet the rest of the time.** No link, or nothing to remove? Then nothing appears. You only hear from it otherwise when an address looks dangerous or a share code cannot be read.
-- **You see what goes.** Each parameter is named and explained: who shared it, which device, which ad. Your clipboard changes only when you tap.
+- **Explains before it changes anything.** Each parameter is listed with its likely purpose, such as sharer ID, device information or ad click ID. Your clipboard changes only when you tap.
 - **Works on real share text.** It finds the link in the middle of a Douyin or Xiaohongshu message, even without `https://`, and can keep the words around it.
 - **Stays on your phone.** Copied text is never uploaded. There are no ads, accounts or analytics, and one switch turns every connection off.
 
 28 platforms have rules of their own, among them YouTube, X, Instagram, TikTok, Reddit, Amazon, Douyin, Bilibili, Xiaohongshu and Taobao. More than 150 other sites are covered by [ClearURLs](https://github.com/ClearURLs/Rules) rules. [See the full list](docs/PLATFORMS.md).
+
+**What it cannot do:** no rule set finds every kind of tracking, and a few links may stop working without their parameters. See [Limits](#limits).
 
 **Before you install:** Android stops normal apps from reading the clipboard in the background, so LinkScrub needs [Shizuku](https://shizuku.rikka.app/). It is free and works without root. Without root, it usually has to be started again after the phone restarts.
 
