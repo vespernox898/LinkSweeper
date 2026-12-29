@@ -32,17 +32,20 @@ final class Ui {
 
     /** Livelier wording in the sweeper look. Warnings, consent and privacy texts always stay as they are. */
     int say(int res) {
-        if (!t.style.equals(Theme.SWEEPER)) return res;
-        if (res == R.string.master_on) return R.string.fun_master_on;
-        if (res == R.string.master_off) return R.string.fun_master_off;
-        if (res == R.string.stats_today) return R.string.fun_stats_today;
-        if (res == R.string.history) return R.string.fun_history;
-        if (res == R.string.recent_empty) return R.string.fun_recent_empty;
-        if (res == R.string.copied) return R.string.fun_copied;
-        if (res == R.string.copy_clean) return R.string.fun_copy_clean;
-        if (res == R.string.leave) return R.string.fun_leave;
-        if (res == R.string.pop_after) return R.string.fun_pop_after;
-        if (res == R.plurals.pop_found) return R.plurals.fun_pop_found;
+        boolean santa = t.style.equals(Theme.CHRISTMAS);
+        if (!t.crewed()) return res;
+        if (res == R.string.master_on) return santa ? R.string.xmas_master_on : R.string.fun_master_on;
+        if (res == R.string.master_off) return santa ? R.string.xmas_master_off : R.string.fun_master_off;
+        if (res == R.string.stats_today) return santa ? R.string.xmas_stats_today : R.string.fun_stats_today;
+        if (res == R.string.history) return santa ? R.string.xmas_history : R.string.fun_history;
+        if (res == R.string.recent_empty) return santa ? R.string.xmas_recent_empty : R.string.fun_recent_empty;
+        if (res == R.string.copied) return santa ? R.string.xmas_copied : R.string.fun_copied;
+        if (res == R.string.copy_clean) return santa ? R.string.xmas_copy_clean : R.string.fun_copy_clean;
+        if (res == R.string.leave) return santa ? R.string.xmas_leave : R.string.fun_leave;
+        if (res == R.string.pop_after) return santa ? R.string.xmas_pop_after : R.string.fun_pop_after;
+        if (res == R.plurals.pop_found) return santa ? R.plurals.xmas_pop_found : R.plurals.fun_pop_found;
+        if (santa && res == R.string.sweep_none) return R.string.xmas_none;
+        if (santa && res == R.plurals.sweep_done) return R.plurals.xmas_done;
         return res;
     }
 

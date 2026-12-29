@@ -9,7 +9,7 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper", CHRISTMAS = "christmas";
 
     final String style;
     final boolean dark, vivid;
@@ -155,6 +155,25 @@ final class Theme {
                 onChip = dark ? 0xFFCDF77E : 0xFF2F4D00;
                 radius = 20; radiusInset = 13; radiusButton = 14; radiusBadge = 13;
             }
+            case CHRISTMAS -> { // pine and snow; gold at night, because red is for warnings
+                bg = dark ? 0xFF0E1A17 : 0xFFDDE8EE;
+                fg = dark ? 0xFFF5F3EA : 0xFF17231E;
+                muted = dark ? 0xFFB4C3BA : 0xFF465950;
+                card = dark ? 0xE0192A24 : 0xE6FFFFFF;
+                cardLine = dark ? 0x2EF2D28A : 0x2430503F;
+                inset = dark ? 0xA6263B33 : 0xB3E4EDE9;
+                insetLine = line = dark ? 0x1FFFFFFF : 0x2230503F;
+                accent = dark ? 0xFFFFD166 : 0xFF0B6238;
+                onAccent = dark ? 0xFF2A1C00 : 0xFFFFFFFF;
+                button2 = dark ? 0xFF2B4339 : 0xFFF2F6F8;
+                selected = dark ? 0xFF42604F : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF1F4633 : 0xFFCBE8D6;
+                onChip = dark ? 0xFFA9F0C8 : 0xFF0A4A2A;
+                radius = 22; radiusInset = 14; radiusButton = 18; radiusBadge = 13;
+            }
             default -> { // glass belongs to the bar and the drop; what they float over is plain, or colourful when chosen
                 bg = pick(0xFF0B0F18, 0xFFEAF0F9, 0xFF000000, 0xFFF2F2F7);
                 fg = pick(0xFFF4F7FC, 0xFF10151D, 0xFFFFFFFF, 0xFF000000);
@@ -215,7 +234,10 @@ final class Theme {
     Drawable screen(Context c) { return blocky() ? new Pile(c, this, App.get.store.linksToday()) : vivid ? new Orbs(c, bg, dark) : style.equals(CODE) ? new Rain(c, this) : shape(bg, 0, 0); }
 
     /** Has the pile of blocks at the bottom. */
-    boolean blocky() { return style.equals(GRAVITY) || style.equals(SWEEPER); }
+    boolean blocky() { return style.equals(GRAVITY) || crewed(); }
+
+    /** Has somebody who collects the blocks and who speaks in the popup. */
+    boolean crewed() { return style.equals(SWEEPER) || style.equals(CHRISTMAS); }
 
     Drawable cardShape() { return style.equals(CODE) ? new Terminal.Frame(this, card) : shape(card, cardLine, radius); }
 

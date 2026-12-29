@@ -164,6 +164,7 @@
         <item>代码风暴</item>
         <item>重力盒子</item>
         <item>清道夫</item>
+        <item>圣诞老人</item>
     </string-array>
     <string-array name="nights">
         <item>跟随系统</item>
@@ -505,4 +506,21 @@
     <string name="backup_restored">已恢复备份</string>
     <string name="colon">：</string>
     <string name="stats_total">累计去掉的追踪项</string>
+    <string name="xmas_master_on">圣诞老人值班中</string>
+    <string name="xmas_master_off">圣诞老人休息了，不读取剪贴板</string>
+    <string name="xmas_stats_today">今天收走的小尾巴</string>
+    <string name="xmas_history">礼物袋</string>
+    <string name="xmas_recent_empty">袋子还是空的。清理过的链接会出现在这里，点一下就能再复制。</string>
+    <string name="xmas_copied">包装好了，已复制</string>
+    <string name="xmas_copy_clean">清理并复制</string>
+    <string name="xmas_leave">放它走</string>
+    <string name="xmas_pop_after">清理后</string>
+    <string name="xmas_none">袋子还是空的</string>
+    <string name="xmas_text">打开应用时，今天清理了几条链接就掉下几个方块，圣诞老人会驾着雪橇来，把它们收进礼物袋。这套外观的部分文字比较活泼，安全提醒和隐私说明保持原样。省电模式或关闭系统动画时，画面会静止。\n\n弹窗位置选“灵动岛”时，摄像头孔会变成烟囱：圣诞老人先露出靴子，再抓着一串彩灯荡下来，告诉你发现了什么。只在他出现时读取重力感应，数据不会保存。安全警告仍使用普通弹窗。</string>
+    <plurals name="xmas_pop_found">
+        <item quantity="other">找到 %d 条小尾巴</item>
+    </plurals>
+    <plurals name="xmas_done">
+        <item quantity="other">今天收了 %d 条链接</item>
+    </plurals>
 </resources>

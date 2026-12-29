@@ -164,6 +164,7 @@
         <item>代碼風暴</item>
         <item>重力盒子</item>
         <item>清道夫</item>
+        <item>聖誕老人</item>
     </string-array>
     <string-array name="nights">
         <item>跟隨系統</item>
@@ -505,4 +506,21 @@
     <string name="backup_restored">已恢復備份</string>
     <string name="colon">：</string>
     <string name="stats_total">累計去掉的追蹤項</string>
+    <string name="xmas_master_on">聖誕老人值班中</string>
+    <string name="xmas_master_off">聖誕老人休息了，不讀取剪貼簿</string>
+    <string name="xmas_stats_today">今天收走的小尾巴</string>
+    <string name="xmas_history">禮物袋</string>
+    <string name="xmas_recent_empty">袋子還是空的。清理過的連結會出現在這裡，點一下就能再複製。</string>
+    <string name="xmas_copied">包裝好了，已複製</string>
+    <string name="xmas_copy_clean">清理並複製</string>
+    <string name="xmas_leave">放它走</string>
+    <string name="xmas_pop_after">清理後</string>
+    <string name="xmas_none">袋子還是空的</string>
+    <string name="xmas_text">打開應用時，今天清理了幾條連結就掉下幾個方塊，聖誕老人會駕著雪橇來，把它們收進禮物袋。這套外觀的部分文字比較活潑，安全提醒和隱私說明保持原樣。省電模式或關閉系統動畫時，畫面會靜止。\n\n彈窗位置選「靈動島」時，相機孔會變成煙囪：聖誕老人先露出靴子，再抓著一串彩燈盪下來，告訴你發現了什麼。只在他出現時讀取重力感應，資料不會保存。安全警告仍使用一般彈窗。</string>
+    <plurals name="xmas_pop_found">
+        <item quantity="other">找到 %d 條小尾巴</item>
+    </plurals>
+    <plurals name="xmas_done">
+        <item quantity="other">今天收了 %d 條連結</item>
+    </plurals>
 </resources>

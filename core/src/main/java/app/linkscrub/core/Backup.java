@@ -42,7 +42,7 @@ public final class Backup {
 
     private static final Map<String, Check> KEYS = new LinkedHashMap<>();
     static {
-        KEYS.put("style", oneOf("glass|native|minimal|xiaomi|code|gravity|sweeper"));
+        KEYS.put("style", oneOf("glass|native|minimal|xiaomi|code|gravity|sweeper|christmas"));
         KEYS.put("night", oneOf("system|light|dark"));
         KEYS.put("place", oneOf("|island|top|bottom"));
         KEYS.put("auto", oneOf("off|day|week|month"));

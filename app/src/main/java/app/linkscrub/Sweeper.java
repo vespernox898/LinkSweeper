@@ -8,47 +8,32 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
 import app.linkscrub.core.Blocks;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
 
 /** The cleaner: walks in with a vacuum on the back, sucks up the blocks one by one, then stands aside. Lengths in dp. */
-final class Sweeper {
+final class Sweeper extends Crew {
     static final float TALL = 116;
     private static final float REACH = 60, NECK = 8, SPEED = 125;
     private static final int AWAY = 0, WORK = 1, LEAVE = 2, REST = 3;
 
-    /** A block on its way into the pipe. */
-    static final class Gulp {
-        final String key;
-        final float x, y, angle;
-        float at;
-        Gulp(Blocks.Block b) { key = b.key; x = b.x; y = b.y; angle = b.angle; }
-    }
-
-    final Map<String, Integer> eaten = new HashMap<>();
-    final List<Gulp> gulps = new ArrayList<>();
-    float x = -80, floor;
     private int way = 1, mode = AWAY;
     private float walked, busy, wait, puff, clock;
 
-    void reset() { eaten.clear(); gulps.clear(); x = -80; way = 1; mode = AWAY; walked = busy = wait = puff = 0; }
+    Sweeper() { x = -80; }
 
-    boolean resting() { return mode == REST && gulps.isEmpty() && puff < .02f; }
-    boolean done() { return mode == REST; }
-    int count() { int n = 0; for (int v : eaten.values()) n += v; return n; }
-    float mouthX() { return x + way * REACH; }
-    float mouthY() { return floor - NECK; }
+    @Override void reset() { super.reset(); x = -80; way = 1; mode = AWAY; walked = busy = wait = puff = 0; }
 
-    /** Nothing moves: already standing at the side. */
-    void stand(float width) { x = width * .74f; way = -1; mode = REST; puff = 0; }
+    @Override boolean resting() { return mode == REST && gulps.isEmpty() && puff < .02f; }
+    @Override boolean done() { return mode == REST; }
+    @Override float tall() { return TALL; }
+    @Override float mouthX() { return x + way * REACH; }
+    @Override float mouthY() { return floor - NECK; }
 
-    void step(float seconds, Blocks blocks, float width, float floor) {
+    @Override void stand(float width) { x = width * .74f; way = -1; mode = REST; puff = 0; }
+
+    @Override void step(float seconds, Blocks blocks, float width, float floor) {
         this.floor = floor;
         clock += seconds;
-        for (Iterator<Gulp> it = gulps.iterator(); it.hasNext(); ) { Gulp g = it.next(); if ((g.at += seconds / .24f) >= 1) it.remove(); }
+        swallow(seconds / .24f);
         boolean pulling = false;
         if (blocks.all.isEmpty()) {
             if (mode == AWAY || mode == WORK && gulps.isEmpty()) mode = LEAVE;
@@ -67,7 +52,7 @@ final class Sweeper {
             if (x > 10 && x < width - 10 && (to < 10 || to > width - 10)) { way = -way; to = next.x - way * (REACH + 14); }
             if (Math.abs(to - x) > 6) go(to, seconds);
             // One that cannot be reached is taken anyway after a while, so the work always ends
-            for (Blocks.Block b : blocks.pull(mouthX(), mouthY(), 96, busy > 40 ? 2000 : 38)) { gulps.add(new Gulp(b)); eaten.merge(b.key, 1, Integer::sum); }
+            take(blocks.pull(mouthX(), mouthY(), 96, busy > 40 ? 2000 : 38));
             pulling = true;
         }
         puff += ((pulling || !gulps.isEmpty() ? 1 : 0) - puff) * Math.min(1, seconds * 8);
@@ -80,7 +65,7 @@ final class Sweeper {
     }
 
     private static final int SUIT = 0xFFF2762E, SHADE = 0xFFC85A1C, STRIPE = 0xFFE9F7C0, BOOT = 0xFF3A4352, GLOVE = 0xFF4A5568, PIPE = 0xFF8D99AB, HELMET = 0xFFF4F6F8, VISOR = 0xFF17303A, GLINT = 0xFF4FE3EA, TANK = 0xFF5B6879, WINDOW = 0xFF1C2732;
-    private static final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+    static final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Path path = new Path();
     static {
         line.setStyle(Paint.Style.STROKE);
@@ -88,7 +73,7 @@ final class Sweeper {
         line.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    void draw(Canvas c, int[] dust) {
+    @Override void draw(Canvas c, int[] dust, float width) {
         if (mode == AWAY) return;
         c.save();
         c.translate(x, floor);
@@ -97,7 +82,7 @@ final class Sweeper {
         c.restore();
     }
 
-    private static void limb(Canvas c, int color, float width, float... p) {
+    static void limb(Canvas c, int color, float width, float... p) {
         path.rewind();
         path.moveTo(p[0], p[1]);
         for (int i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);

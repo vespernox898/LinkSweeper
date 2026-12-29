@@ -166,6 +166,7 @@
         <item>Code storm</item>
         <item>Gravity box</item>
         <item>The Sweeper</item>
+        <item>Christmas</item>
     </string-array>
     <string-array name="nights">
         <item>System</item>
@@ -540,4 +541,23 @@
     <string name="backup_restored">Backup restored</string>
     <string name="colon">": "</string>
     <string name="stats_total">Items removed in total</string>
+    <string name="xmas_master_on">Santa is on duty</string>
+    <string name="xmas_master_off">Santa is resting, the clipboard is not read</string>
+    <string name="xmas_stats_today">Tails collected today</string>
+    <string name="xmas_history">In the sack</string>
+    <string name="xmas_recent_empty">The sack is still empty. Links you clean will turn up here; tap one to copy it again.</string>
+    <string name="xmas_copied">Wrapped and copied</string>
+    <string name="xmas_copy_clean">Clean and copy</string>
+    <string name="xmas_leave">Leave it</string>
+    <string name="xmas_pop_after">Clean link</string>
+    <string name="xmas_none">The sack is still empty</string>
+    <string name="xmas_text">When you open the app, one block falls for each link cleaned today, and Santa collects them in his sleigh. Some of the wording is livelier in this look; warnings and privacy texts stay as they are. In battery saver and when system animations are off, everything stands still.\n\nWhen the popup is set to the island, the camera hole becomes a chimney: Santa climbs out boots first, swings on a string of lights and tells you what he found. The motion sensor is read only while he is there, and nothing is stored. Warnings keep the usual popup.</string>
+    <plurals name="xmas_pop_found">
+        <item quantity="one">Found %d little tail</item>
+        <item quantity="other">Found %d little tails</item>
+    </plurals>
+    <plurals name="xmas_done">
+        <item quantity="one">%d link in the sack today</item>
+        <item quantity="other">%d links in the sack today</item>
+    </plurals>
 </resources>

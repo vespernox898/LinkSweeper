@@ -131,8 +131,8 @@ final class Popup implements ComponentCallbacks {
     private void render(boolean open) {
         String place = place(app);
         if (place.equals(BOTTOM)) { renderCard(); return; }
-        // The Sweeper says it himself, unless there is a warning to give
-        if (!open && island == null && place.equals(ISLAND) && app.store.style().equals(Theme.SWEEPER) && Hanger.suits(app) && alarms(app, result).isEmpty()) {
+        // The Sweeper or Santa says it himself, unless there is a warning to give
+        if (!open && island == null && place.equals(ISLAND) && Theme.of(app, app.store).crewed() && Hanger.suits(app) && alarms(app, result).isEmpty()) {
             Theme own = Theme.of(app, app.store);
             if (hanger == null) hanger = new Hanger(app, own);
             hanger.say(bubble(new Ui(app, own), own));

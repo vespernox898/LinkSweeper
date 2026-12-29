@@ -25,17 +25,19 @@ import android.widget.FrameLayout;
 /**
  * The Sweeper's own popup: the cleaner hangs on a rope from the camera hole, swings with the phone, and speaks in a
  * bubble on the side that has more room. Two small windows, one for the figure and one for the bubble, so the app
- * underneath keeps most of its touches. Lengths are in dp unless a name says otherwise.
+ * underneath keeps most of its touches. At Christmas the hole is a chimney and Santa comes down it. Lengths are in dp unless a name says otherwise.
  */
 @SuppressLint("ViewConstructor")
 final class Hanger extends View implements SensorEventListener {
-    private static final float ROPE = 34, SIZE = .84f, FEET = 106, HALF = 108, MOST = .62f, SWAP = .13f, EDGE = 8, BESIDE = 40, TAIL = 9;
+    private static final float SIZE = .84f, FEET = 106, HALF = 108, MOST = .62f, SWAP = .13f, EDGE = 8, BESIDE = 40, TAIL = 9;
 
     private final WindowManager wm;
     private final SensorManager sensors;
     private final WindowManager.LayoutParams window, speech;
     private final FrameLayout bubble;
     private final Theme t;
+    private final boolean santa;
+    private final float rope;
     private final RectF hole = new RectF();
     private final int screenWidth;
     private final float density;
@@ -46,6 +48,7 @@ final class Hanger extends View implements SensorEventListener {
     private float ax, ay = 9.8f, age, grabbed;
     private boolean leaving, held, left = true, shown;
     private long last;
+    private final int links = App.get.store.linksTotalToday();
 
     /** Only where the hole is in the middle and things are allowed to move. */
     static boolean suits(Context c) {
@@ -55,6 +58,8 @@ final class Hanger extends View implements SensorEventListener {
     Hanger(Context c, Theme t) {
         super(c);
         this.t = t;
+        santa = t.style.equals(Theme.CHRISTMAS);
+        rope = santa ? 56 : 34; // the chimney hides the first part
         density = c.getResources().getDisplayMetrics().density;
         wm = c.getSystemService(WindowManager.class);
         sensors = c.getSystemService(SensorManager.class);
@@ -62,11 +67,11 @@ final class Hanger extends View implements SensorEventListener {
         Island.findHole(c, screenWidth, hole);
         window = Island.overlay();
         window.width = px(2 * HALF);
-        window.height = px(ROPE + FEET * SIZE + 12);
+        window.height = px(rope + FEET * SIZE + 12);
         window.x = Math.round(hole.centerX() - window.width / 2f);
         window.y = Math.round(hole.bottom);
         speech = Island.overlay();
-        speech.y = window.y + px(ROPE - 14);
+        speech.y = window.y + px(rope - 14);
         bubble = new FrameLayout(c);
         bubble.setBackground(balloon);
     }
@@ -88,7 +93,7 @@ final class Hanger extends View implements SensorEventListener {
         wm.addView(bubble, speech);
         Sensor s = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
         if (s != null) sensors.registerListener(this, s, SensorManager.SENSOR_DELAY_GAME);
-        postDelayed(this::pop, 380);
+        postDelayed(this::pop, santa ? 1050 : 380);
         postInvalidateOnAnimation();
     }
 
@@ -171,6 +176,8 @@ final class Hanger extends View implements SensorEventListener {
         return true;
     }
 
+    private boolean stuck() { return santa && !leaving && age < .75f; }
+
     private void step(float dt) {
         age += dt;
         float pull = (float) Math.hypot(ax, ay);
@@ -190,7 +197,14 @@ final class Hanger extends View implements SensorEventListener {
         }
         legSpin -= (spin - was) * .55f;
         legs = Math.max(-.6f, Math.min(.6f, legs));
-        float to = leaving ? -FEET * SIZE - 6 : ROPE;
+        float to = leaving ? -FEET * SIZE - 6 : rope;
+        if (stuck()) { // only the boots fit through at first
+            to = -64 * SIZE;
+            legs = .34f * (float) Math.sin(age * 24);
+            legSpin = 0;
+            angle = .05f * (float) Math.sin(age * 24);
+            spin = 1.9f;
+        }
         pay += ((to - length) * (leaving ? 90 : 120) - pay * (leaving ? 19 : 15)) * dt;
         length += pay * dt;
         // More room on the side he leans away from
@@ -202,17 +216,20 @@ final class Hanger extends View implements SensorEventListener {
         step(last == 0 ? .008f : Math.max(.001f, Math.min(.034f, (time - last) / 1000f)));
         last = time;
         if (leaving && length <= -FEET * SIZE) { post(this::remove); return; }
-        float in = Math.max(0, Math.min(1, (length + FEET * SIZE) / (ROPE + FEET * SIZE))), k = SIZE * (.35f + .65f * Math.min(1, in * 1.25f));
+        float in = Math.max(0, Math.min(1, (length + FEET * SIZE) / (rope + FEET * SIZE))), k = santa ? SIZE : SIZE * (.35f + .65f * Math.min(1, in * 1.25f));
         c.save();
         c.scale(density, density);
         c.translate(HALF, 0);
+        c.save();
         c.rotate((float) -Math.toDegrees(angle));
-        if (length > 0) Sweeper.rope(c, length + 4);
+        if (length > 0) { if (santa) Santa.lights(c, length + 2, age); else Sweeper.rope(c, length + 4); }
         c.translate(0, length);
         c.scale(k, k);
         // Waves when he arrives, then lets the arm hang
-        float wave = age < 2.2f ? Math.min(1, Math.max(0, (2.2f - age) * 3)) : 0;
-        Sweeper.hanging(c, legs, wave, age, App.get.store.linksTotalToday());
+        float bye = santa ? 3 : 2.2f, wave = Math.min(1, Math.max(0, (bye - age) * 3));
+        if (santa) Santa.hanging(c, legs, wave, age, links); else Sweeper.hanging(c, legs, wave, age, links);
+        c.restore();
+        if (santa) Santa.chimney(c, leaving ? Math.min(1, in * 3) : Math.min(1, age * 6));
         c.restore();
         postInvalidateOnAnimation();
     }

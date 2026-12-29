@@ -46,7 +46,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class Screens extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY, Theme.SWEEPER}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY, Theme.SWEEPER, Theme.CHRISTMAS}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -864,6 +864,7 @@ public final class Screens extends Activity {
                 card.addView(pill, ui.margins(-1, 18, 0, 8, 0, 0));
                 if (style.equals(Theme.GRAVITY)) card.setRotation(-5);
                 if (style.equals(Theme.SWEEPER)) screen.setForeground(new Sweeper.Portrait(t.density));
+                if (style.equals(Theme.CHRISTMAS)) screen.setForeground(new Santa.Portrait(t.density));
                 screen.addView(card);
                 c.addView(screen);
                 TextView name = ui.text(names[k], 14, now ? t.accent : t.fg);
@@ -877,8 +878,9 @@ public final class Screens extends Activity {
             page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));
         }
         if (t.style.equals(Theme.CODE)) para(page, getString(R.string.code_text), t.muted);
-        if (t.style.equals(Theme.GRAVITY)) para(page, getString(R.string.gravity_text), t.muted);
-        if (t.style.equals(Theme.SWEEPER)) para(page, getString(R.string.sweeper_text), t.muted);
+        if (t.style.equals(Theme.GRAVITY)) para(addCard(false), getString(R.string.gravity_text), t.muted);
+        if (t.style.equals(Theme.SWEEPER)) para(addCard(false), getString(R.string.sweeper_text), t.muted);
+        if (t.style.equals(Theme.CHRISTMAS)) para(addCard(false), getString(R.string.xmas_text), t.muted);
     }
 
     private void iconScreen() {

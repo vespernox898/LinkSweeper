@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Touch feedback for buttons, switches and the bottom bar: off, light, medium or strong.
 - The code storm look gained a prompt, framed cards, a terminal style bottom bar, a diff view of removed parts, a history that reads like a log, and amber and cool white screens.
 - The Sweeper look: a cleaner vacuums up the blocks of today's links, with livelier wording. After a copy he hangs from the camera hole on a rope, swings with the phone and speaks in a bubble.
+- The Christmas look: Santa collects the blocks in his sleigh, and climbs out of the camera hole on a string of lights to say what was found.
 - Gravity box look: a block for each link cleaned today, in a pile that follows the way the phone is held and hops when you press the bar below it.
 - Fixed: the light could stay on after leaving the scan page.
 - Pick words: takes a text apart into words to choose from, from the text selection menu, the share sheet or the home page.
@@ -25,5 +26,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Update center with SHA-256 checks and scheduled rule updates. Its button on the home page lights up when the rules are old, an update failed or there are changes to read.
 - Backup and restore of settings, rules and statistics in a file you keep, with a look inside before restoring and a day to undo it.
 - Custom rules, extra rule sources, and apps that are never checked.
-- Seven looks, light and dark, and four languages.
+- Eight looks, light and dark, and four languages.
 - A consent page that can be declined or withdrawn.
