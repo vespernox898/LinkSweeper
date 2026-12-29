@@ -29,22 +29,32 @@ import java.util.Set;
 
 /** The card shown over other apps after a copy. The clipboard changes only when a copy button is tapped. */
 final class Popup implements ComponentCallbacks {
-    private static final long TIMEOUT = 15_000;
+    static final String ISLAND = "island", TOP = "top", BOTTOM = "bottom";
+    private static final long TIMEOUT = 15_000, PILL_TIMEOUT = 7_000, DONE_TIMEOUT = 1_100;
 
     private final App app;
     private Dialog dialog;
+    private Island island;
     private ScanResult result;
     private String error;
     private boolean busy;
     private boolean connected;
+    private boolean demo;
     private final Runnable close = this::dismiss;
+
+    /** The user's choice, or what suits this phone. */
+    static String place(App app) {
+        String s = app.store.place();
+        return !s.isEmpty() ? s : Island.suits(app) ? ISLAND : BOTTOM;
+    }
 
     Popup(App app) { this.app = app; app.registerComponentCallbacks(this); }
 
     void show(ScanResult r) {
         if (!Settings.canDrawOverlays(app)) return;
-        if (dialog != null && result != null && result.text().equals(r.text())) { restartTimer(); return; }
-        dismiss();
+        if (showing() && result != null && result.text().equals(r.text())) { restartTimer(); return; }
+        close(false);
+        demo = false;
         result = r;
         error = null;
         busy = false;
@@ -52,20 +62,88 @@ final class Popup implements ComponentCallbacks {
         render();
     }
 
-    void dismiss() {
+    /** Shows a made-up link so the user can see the chosen place. Its button changes nothing. */
+    void demo() {
+        app.scan("https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared", r -> {
+            if (r == null || !r.isInteresting()) return;
+            close(false);
+            show(r);
+            demo = true;
+        });
+    }
+
+    private boolean showing() { return dialog != null || island != null; }
+
+    void dismiss() { close(true); }
+
+    private void close(boolean animate) {
         app.main.removeCallbacks(close);
         if (dialog != null) { dialog.dismiss(); dialog = null; }
+        if (island != null) {
+            if (animate) island.leave(null); else island.remove();
+            island = null;
+        }
     }
 
     private void restartTimer() {
         app.main.removeCallbacks(close);
-        if (!busy) app.main.postDelayed(close, TIMEOUT);
+        if (!busy) app.main.postDelayed(close, island != null && !island.isOpen() ? PILL_TIMEOUT : TIMEOUT);
     }
 
-    @Override public void onConfigurationChanged(Configuration c) { if (dialog != null) render(); }
+    @Override public void onConfigurationChanged(Configuration c) { if (showing()) { if (island != null) { island.remove(); island = null; } render(); } }
     @Override public void onLowMemory() { }
 
     private void render() {
+        String place = place(app);
+        if (place.equals(BOTTOM)) { renderCard(); return; }
+        Theme t = place.equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
+        Ui ui = new Ui(app, t);
+        boolean open = error != null || island != null && island.isOpen();
+        if (island == null) island = new Island(app, t, place.equals(ISLAND));
+        island.show(pill(ui, t), content(ui, t), open);
+        restartTimer();
+    }
+
+    /** One line: what was found and the one thing to do about it. A tap anywhere else opens the full card. */
+    private View pill(Ui ui, Theme t) {
+        List<LinkResult> shorts = new ArrayList<>();
+        int items = 0;
+        for (LinkResult l : result.links()) {
+            items += l.removed().size();
+            if (l.status() == LinkResult.Status.SHORT_LINK) shorts.add(l);
+        }
+        boolean code = result.links().isEmpty();
+        String text = code ? app.getString(result.passphrase() == Passphrase.TAOBAO ? R.string.pop_code_taobao : R.string.pop_code_douyin)
+                : items > 0 ? app.getResources().getQuantityString(R.plurals.pop_found, items, items)
+                : app.getString(busy ? R.string.expanding : R.string.pop_short, platformOf(ui, shorts));
+        LinearLayout l = pillLine(ui, t, items > 0 ? R.drawable.ic_shield : R.drawable.ic_link, text);
+        Runnable act = items > 0 ? this::copy : code || busy || app.store.localMode() ? null : () -> expand(shorts);
+        if (act != null) {
+            TextView b = ui.button(app.getString(items > 0 ? R.string.copy : R.string.expand_short), true, act);
+            b.setTextSize(13);
+            b.setMinHeight(0);
+            b.setPadding(t.dp(15), 0, t.dp(15), 0);
+            b.setBackground(ui.press(t.shape(t.accent, 0, 99)));
+            l.addView(b, ui.margins(-2, 32, 12, 0, 6, 0));
+        }
+        l.setOnTouchListener(new Swipe(-1, () -> { island.open(); restartTimer(); }));
+        return l;
+    }
+
+    private LinearLayout pillLine(Ui ui, Theme t, int icon, String text) {
+        LinearLayout l = ui.line();
+        l.setPadding(t.dp(14), 0, 0, 0);
+        l.addView(ui.icon(icon, t.accent, 19));
+        TextView v = ui.bold(text, 14);
+        v.setSingleLine();
+        v.setEllipsize(TextUtils.TruncateAt.END);
+        v.setMaxWidth(t.dp(230));
+        v.setPadding(t.dp(9), 0, t.dp(6), 0);
+        l.addView(v);
+        return l;
+    }
+
+    private void renderCard() {
         Theme t = Theme.of(app, app.store);
         Ui ui = new Ui(app, t);
         Dialog old = dialog;
@@ -94,7 +172,7 @@ final class Popup implements ComponentCallbacks {
     private View content(Ui ui, Theme t) {
         LinearLayout box = ui.column();
         box.setPadding(t.dp(18), t.dp(18), t.dp(18), t.dp(13));
-        box.setOnTouchListener(new SwipeDown());
+        box.setOnTouchListener(new Swipe(island == null ? 1 : -1, null));
 
         List<LinkResult> cleaned = new ArrayList<>(), shorts = new ArrayList<>();
         int items = 0;
@@ -238,11 +316,21 @@ final class Popup implements ComponentCallbacks {
     }
 
     private void copy() {
-        String text = app.store.keepText() ? result.rewrittenText() : linkOnly();
-        write(app, text);
-        app.store.record(result.links());
-        dismiss();
-        Toast.makeText(app, R.string.copied, Toast.LENGTH_SHORT).show();
+        if (!demo) {
+            write(app, app.store.keepText() ? result.rewrittenText() : linkOnly());
+            app.store.record(result.links());
+        }
+        if (island != null) {
+            Theme t = place(app).equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
+            LinearLayout done = pillLine(new Ui(app, t), t, R.drawable.ic_check, app.getString(R.string.copied));
+            done.setPadding(t.dp(14), 0, t.dp(12), 0);
+            island.show(done, null, false);
+            app.main.removeCallbacks(close);
+            app.main.postDelayed(close, DONE_TIMEOUT);
+        } else {
+            dismiss();
+            Toast.makeText(app, R.string.copied, Toast.LENGTH_SHORT).show();
+        }
         app.onStatus.run();
     }
 
@@ -272,7 +360,7 @@ final class Popup implements ComponentCallbacks {
             }
             String message = failed;
             app.main.post(() -> {
-                if (dialog == null || result != from) return;
+                if (!showing() || result != from) return;
                 busy = false;
                 error = message;
                 result = new ScanResult(from.text(), out, from.passphrase());
@@ -281,11 +369,19 @@ final class Popup implements ComponentCallbacks {
         });
     }
 
-    private final class SwipeDown implements View.OnTouchListener {
+    /** Swiping towards the edge the popup came from closes it: 1 is down, -1 is up. */
+    private final class Swipe implements View.OnTouchListener {
+        private final int way;
+        private final Runnable tap;
         private float y;
+        Swipe(int way, Runnable tap) { this.way = way; this.tap = tap; }
         @Override public boolean onTouch(View v, MotionEvent e) {
             if (e.getAction() == MotionEvent.ACTION_DOWN) { y = e.getRawY(); restartTimer(); }
-            else if (e.getAction() == MotionEvent.ACTION_UP && e.getRawY() - y > v.getHeight() / 5f) dismiss();
+            else if (e.getAction() == MotionEvent.ACTION_UP) {
+                float moved = (e.getRawY() - y) * way;
+                if (moved > (tap == null ? v.getHeight() / 5f : v.getHeight() / 3f)) dismiss();
+                else if (tap != null && Math.abs(moved) < v.getHeight() / 4f) tap.run();
+            }
             return true;
         }
     }

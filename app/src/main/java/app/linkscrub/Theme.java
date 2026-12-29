@@ -5,7 +5,6 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.LayerDrawable;
 import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
@@ -14,7 +13,7 @@ final class Theme {
 
     final String style;
     final boolean dark;
-    final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger;
+    final int bg, fg, muted, card, cardLine, inset, insetLine, line, accent, onAccent, button2, selected, onSelected, badge, onBadge, chip, onChip, danger, live;
     final float radius, radiusInset, radiusButton, radiusBadge;
     final float density;
 
@@ -27,18 +26,22 @@ final class Theme {
         return new Theme(c, s.style(), dark);
     }
 
+    /** The island is black like the camera hole it grows from, whatever the light/dark setting says. */
+    static Theme island(Context c, Store s) { return new Theme(c, s.style(), true); }
+
     private Theme(Context c, String style, boolean dark) {
         this.style = style;
         this.dark = dark;
         density = c.getResources().getDisplayMetrics().density;
         danger = dark ? 0xFFFF8A80 : 0xFFB3261E;
+        live = dark ? 0xFF4CD680 : 0xFF0B7A3E;
         switch (style) {
             case NATIVE -> {
-                bg = sys(c, dark ? android.R.color.system_neutral1_900 : android.R.color.system_neutral1_10);
+                bg = sys(c, dark ? android.R.color.system_neutral1_1000 : android.R.color.system_neutral1_10);
                 fg = sys(c, dark ? android.R.color.system_neutral1_100 : android.R.color.system_neutral1_900);
                 muted = sys(c, dark ? android.R.color.system_neutral2_200 : android.R.color.system_neutral2_700);
-                card = sys(c, dark ? android.R.color.system_neutral1_800 : android.R.color.system_neutral1_100);
-                inset = sys(c, dark ? android.R.color.system_neutral1_700 : android.R.color.system_neutral1_10);
+                card = sys(c, dark ? android.R.color.system_neutral1_900 : android.R.color.system_neutral1_100);
+                inset = sys(c, dark ? android.R.color.system_neutral1_800 : android.R.color.system_neutral1_10);
                 line = (fg & 0xFFFFFF) | 0x1F000000;
                 cardLine = insetLine = 0;
                 accent = sys(c, dark ? android.R.color.system_accent1_200 : android.R.color.system_accent1_600);
@@ -67,24 +70,23 @@ final class Theme {
                 onChip = fg;
                 radius = 18; radiusInset = 11; radiusButton = 12; radiusBadge = 11;
             }
-            default -> {
-                bg = dark ? 0xFF0B0F18 : 0xFFEAF0F9;
-                fg = dark ? 0xFFF4F7FC : 0xFF10151D;
-                muted = dark ? 0xFFD3DCEA : 0xFF2B3646;
-                card = dark ? 0x80253046 : 0xA6FFFFFF;
-                cardLine = dark ? 0x38FFFFFF : 0xC9FFFFFF;
-                inset = dark ? 0x14FFFFFF : 0x70FFFFFF;
-                insetLine = dark ? 0x1FFFFFFF : 0x80FFFFFF;
-                line = dark ? 0x1CFFFFFF : 0x202A3A55;
+            default -> { // glass belongs to the bar and the drop; what they float over stays plain
+                bg = dark ? 0xFF000000 : 0xFFF2F2F7;
+                fg = dark ? 0xFFFFFFFF : 0xFF000000;
+                muted = dark ? 0xFFA1A1A8 : 0xFF63636A;
+                card = dark ? 0xFF1C1C1E : 0xFFFFFFFF;
+                cardLine = insetLine = 0;
+                inset = dark ? 0xFF2A2A2D : 0xFFF2F2F7;
+                line = dark ? 0x24FFFFFF : 0x1F3C3C43;
                 accent = dark ? 0xFF4A9DFF : 0xFF0A6BE0;
                 onAccent = dark ? 0xFF04142B : 0xFFFFFFFF;
-                button2 = dark ? 0x1FFFFFFF : 0x8AFFFFFF;
-                selected = dark ? 0x38FFFFFF : 0xF0FFFFFF;
+                button2 = dark ? 0xFF2C2C2E : 0xFFE9E9EE;
+                selected = dark ? 0xFF5A5A5F : 0xFFFFFFFF;
                 onSelected = fg;
                 badge = accent;
                 onBadge = onAccent;
-                chip = dark ? 0x991D5A3A : 0xCCD5F5E2;
-                onChip = dark ? 0xFF93F0BB : 0xFF0B6B3A;
+                chip = dark ? 0xFF16301F : 0xFFDDF3E4;
+                onChip = dark ? 0xFF86DDA6 : 0xFF0B6B3A;
                 radius = 30; radiusInset = 18; radiusButton = 24; radiusBadge = 21;
             }
         }
@@ -104,24 +106,12 @@ final class Theme {
         return d;
     }
 
-    /** Screen background. The glass look is a fixed gradient: no live blur, so scrolling costs nothing extra. */
-    Drawable screen() {
-        if (!style.equals(GLASS)) return shape(bg, 0, 0);
-        return new LayerDrawable(new Drawable[]{shape(bg, 0, 0),
-                glow(dark ? 0xFF1C4480 : 0xFFA9D0FF, .1f, .1f), glow(dark ? 0xFF4B2C72 : 0xFFE3C4FF, .95f, .38f), glow(dark ? 0xFF12564E : 0xFFBFF0E4, .2f, .92f)});
-    }
-
-    private GradientDrawable glow(int color, float x, float y) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{color, color & 0xFFFFFF});
-        g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        g.setGradientCenter(x, y);
-        g.setGradientRadius(360 * density);
-        return g;
-    }
+    /** Screen background: one plain colour in every style. */
+    Drawable screen() { return shape(bg, 0, 0); }
 
     /** Popup background: see-through only where the system can blur what is behind it. */
     Drawable popup(boolean blur) {
-        int fill = !style.equals(GLASS) ? card : blur ? (dark ? 0xA61A2336 : 0xA6FFFFFF) : (dark ? 0xF51A2336 : 0xF7F3F7FD);
+        int fill = !style.equals(GLASS) ? card : blur ? (dark ? 0xB0202022 : 0xB8FFFFFF) : (dark ? 0xF51C1C1E : 0xF7FFFFFF);
         return shape(fill, cardLine, radius);
     }
 

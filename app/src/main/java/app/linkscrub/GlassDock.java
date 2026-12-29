@@ -162,7 +162,7 @@ final class GlassDock extends Dock {
         shape.reset();
         shape.addRoundRect(left, PAD, left + barWidth, PAD + BAR, BAR / 2, BAR / 2, Path.Direction.CW);
         shape.addCircle(circle, PAD + BAR / 2, BAR / 2, Path.Direction.CW);
-        rim.setShader(new LinearGradient(0, PAD, 0, PAD + BAR, t.dark ? 0x70FFFFFF : 0xF0FFFFFF, t.dark ? 0x24FFFFFF : 0x90FFFFFF, Shader.TileMode.CLAMP));
+        rim.setShader(new LinearGradient(0, PAD, 0, PAD + BAR, t.dark ? 0x5CFFFFFF : 0x24000000, t.dark ? 0x1EFFFFFF : 0x14000000, Shader.TileMode.CLAMP));
         if (!placed || changed) { placed = true; goal = middle(Math.min(tab, 2)); rest(); }
     }
 
@@ -301,7 +301,7 @@ final class GlassDock extends Dock {
         c.scale(1 / density, 1 / density);
         c.drawRenderNode(frost);
         c.restore();
-        c.drawColor(t.dark ? 0x9A1B2436 : 0x9CF4F7FC);
+        c.drawColor(t.dark ? 0xB02A2A2D : 0xB4FFFFFF);
         c.restore();
         c.drawPath(shape, rim);
         icons(c, inDrop, 0, 0);

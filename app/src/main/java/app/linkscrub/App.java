@@ -109,7 +109,8 @@ public final class App extends Application {
         if (text.equals(lastText) && now - lastTime < 1500) { done.run(); return; }
         lastText = text;
         lastTime = now;
-        scan(text, r -> { if (r != null && r.isInteresting() && !text.equals(store.lastWritten)) popup.show(r); done.run(); });
+        store.checkedNow();
+        scan(text, r -> { if (r != null && r.isInteresting() && !text.equals(store.lastWritten)) popup.show(r); onStatus.run(); done.run(); });
     }
 
     /** Checks text on the worker and answers on the main thread; null when it could not be checked. */

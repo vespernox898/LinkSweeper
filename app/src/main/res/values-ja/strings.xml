@@ -34,7 +34,6 @@
     <string name="stats_today">今日取り除いた追跡項目</string>
     <string name="stats_empty">追跡付きのリンクをコピーすると、ここで数え始めます</string>
     <string name="stats_total">合計 %1$,d 件、リンク %2$,d 本</string>
-    <string name="stats_top">多い順：%s</string>
     <string name="group_identity">共有者と端末のID</string>
     <string name="group_source">流入元の計測</string>
     <string name="group_affiliate">アフィリエイト</string>
@@ -248,7 +247,26 @@
     <string name="tab_stats">統計</string>
     <string name="tab_history">履歴</string>
     <string name="master">リンクの確認</string>
-    <string name="master_on">コピーしたリンクを確認しています</string>
+    <string name="master_on">リアルタイムで確認中</string>
     <string name="master_off">停止中です。クリップボードは読み取りません</string>
-    <string name="last_week">過去7日間</string>
+    <string name="place">表示する位置</string>
+    <string name="place_try">例を見る</string>
+    <string name="copy">コピー</string>
+    <string name="expand_short">展開</string>
+    <string-array name="places">
+        <item>アイランド</item>
+        <item>上部</item>
+        <item>下部</item>
+    </string-array>
+    <string name="stats_removed">削除した追跡項目</string>
+    <string name="stats_links">%,d 件のリンクから</string>
+    <string name="stats_none">この期間に削除した項目はありません</string>
+    <string-array name="ranges">
+        <item>今日</item>
+        <item>7日間</item>
+        <item>30日間</item>
+        <item>すべて</item>
+    </string-array>
+    <string name="master_wait">まだ接続していません</string>
+    <string name="last_check">前回の確認 %s</string>
 </resources>

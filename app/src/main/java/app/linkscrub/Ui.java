@@ -269,25 +269,66 @@ final class Ui {
         }
     }
 
-    /** One bar per day with its number above and the weekday below. */
-    View week(int[] values) {
-        LinearLayout l = line();
-        l.setGravity(Gravity.BOTTOM);
-        int max = 1;
-        for (int v : values) max = Math.max(max, v);
-        for (int i = 0; i < values.length; i++) {
-            LinearLayout day = column();
-            day.setGravity(Gravity.CENTER_HORIZONTAL);
-            day.addView(text(values[i] == 0 ? "" : String.valueOf(values[i]), 11.5f, t.muted));
-            View bar = new View(c);
-            bar.setBackground(t.shape(values[i] == 0 ? t.line : i == values.length - 1 ? t.accent : Theme.faded(t.accent, .55f), 0, 7));
-            day.addView(bar, margins(26, Math.max(4, Math.round(92f * values[i] / max)), 0, 3, 0, 6));
-            java.time.LocalDate d = java.time.LocalDate.now().minusDays(values.length - 1 - i);
-            TextView name = text(d.getDayOfWeek().getDisplayName(java.time.format.TextStyle.NARROW, c.getResources().getConfiguration().getLocales().get(0)), 12, i == values.length - 1 ? t.fg : t.muted);
-            day.addView(name);
-            l.addView(day, weight(1));
+    /** Column chart: one bar per value, a label under some of them, the number above the tallest. */
+    static final class Columns extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Theme t;
+        private final int[] values;
+        private final String[] labels;
+        Columns(Context c, Theme t, int[] values, String[] labels) {
+            super(c);
+            this.t = t;
+            this.values = values;
+            this.labels = labels;
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(11 * c.getResources().getDisplayMetrics().scaledDensity);
         }
-        return l;
+        @Override protected void onDraw(Canvas canvas) {
+            int n = values.length, top = 0;
+            for (int i = 0; i < n; i++) if (values[i] > values[top]) top = i;
+            float slot = getWidth() / (float) n, w = Math.min(slot * .62f, t.dp(26)), head = t.dp(18), foot = t.dp(20), room = getHeight() - head - foot, r = Math.min(w / 2, t.dp(6));
+            for (int i = 0; i < n; i++) {
+                float x = slot * (i + .5f), h = values[i] == 0 ? t.dp(3) : Math.max(t.dp(6), room * values[i] / values[top]), y = head + room;
+                paint.setColor(values[i] == 0 ? t.line : t.accent);
+                canvas.drawRoundRect(x - w / 2, y - h, x + w / 2, y, Math.min(r, h / 2), Math.min(r, h / 2), paint);
+                paint.setColor(t.muted);
+                if (values[i] > 0 && (n <= 7 || i == top)) canvas.drawText(String.valueOf(values[i]), x, y - h - t.dp(5), paint);
+                if (labels[i] != null) canvas.drawText(labels[i], Math.max(paint.measureText(labels[i]) / 2, Math.min(getWidth() - paint.measureText(labels[i]) / 2, x)), getHeight() - t.dp(4), paint);
+            }
+        }
+    }
+
+    /** Status light. It pulses only while something is really running, and stays still when animations are off. */
+    static final class Light extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int color;
+        private final boolean live;
+        private android.animation.ValueAnimator pulse;
+        private float at;
+        Light(Context c, int color, boolean live) { super(c); this.color = color; this.live = live; }
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (!live || !android.animation.ValueAnimator.areAnimatorsEnabled()) return;
+            pulse = android.animation.ValueAnimator.ofFloat(0, 1);
+            pulse.setDuration(1800);
+            pulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            pulse.addUpdateListener(a -> { at = (float) a.getAnimatedValue(); if (isShown()) invalidate(); });
+            if (getWindowVisibility() == VISIBLE) pulse.start();
+        }
+        @Override protected void onWindowVisibilityChanged(int v) {
+            super.onWindowVisibilityChanged(v);
+            if (pulse != null) { if (v == VISIBLE) pulse.start(); else pulse.cancel(); }
+        }
+        @Override protected void onDetachedFromWindow() { if (pulse != null) pulse.cancel(); pulse = null; super.onDetachedFromWindow(); }
+        @Override protected void onDraw(Canvas canvas) {
+            float cx = getWidth() / 2f, cy = getHeight() / 2f, r = getWidth() * .22f;
+            if (pulse != null) {
+                paint.setColor(Theme.faded(color, .45f * (1 - at)));
+                canvas.drawCircle(cx, cy, r + (getWidth() / 2f - r) * at, paint);
+            }
+            paint.setColor(pulse == null ? color : Theme.faded(color, .7f + .3f * (float) Math.cos(at * 2 * Math.PI)));
+            canvas.drawCircle(cx, cy, r, paint);
+        }
     }
 
     static void add(ViewGroup g, View... views) { for (View v : views) g.addView(v); }

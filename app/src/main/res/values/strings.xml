@@ -34,7 +34,6 @@
     <string name="stats_today">Tracking items removed today</string>
     <string name="stats_empty">Copy a link with tracking and the count starts here</string>
     <string name="stats_total">%1$,d in total from %2$,d links</string>
-    <string name="stats_top">Most from: %s</string>
     <string name="group_identity">Sharer and device IDs</string>
     <string name="group_source">Source tracking</string>
     <string name="group_affiliate">Affiliate</string>
@@ -277,7 +276,26 @@
     <string name="tab_stats">Stats</string>
     <string name="tab_history">History</string>
     <string name="master">Link check</string>
-    <string name="master_on">Checking the links you copy</string>
+    <string name="master_on">Checking live</string>
     <string name="master_off">Paused. The clipboard is not read.</string>
-    <string name="last_week">Last seven days</string>
+    <string name="place">Popup position</string>
+    <string name="place_try">Show an example</string>
+    <string name="copy">Copy</string>
+    <string name="expand_short">Expand</string>
+    <string-array name="places">
+        <item>Island</item>
+        <item>Top</item>
+        <item>Bottom</item>
+    </string-array>
+    <string name="stats_removed">Tracking items removed</string>
+    <string name="stats_links">From %,d links</string>
+    <string name="stats_none">Nothing removed in this period</string>
+    <string-array name="ranges">
+        <item>Today</item>
+        <item>7 days</item>
+        <item>30 days</item>
+        <item>All</item>
+    </string-array>
+    <string name="master_wait">Not connected yet</string>
+    <string name="last_check">last check %s</string>
 </resources>

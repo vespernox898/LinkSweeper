@@ -33,7 +33,6 @@
     <string name="stats_today">今天去掉的追蹤項</string>
     <string name="stats_empty">複製一條帶追蹤的連結，就會從這裡開始計數</string>
     <string name="stats_total">累計 %1$,d 項，清理了 %2$,d 條連結</string>
-    <string name="stats_top">最多的平台：%s</string>
     <string name="group_identity">分享者和裝置標識</string>
     <string name="group_source">來源統計</string>
     <string name="group_affiliate">推廣返利</string>
@@ -247,7 +246,26 @@
     <string name="tab_stats">統計</string>
     <string name="tab_history">記錄</string>
     <string name="master">連結檢查</string>
-    <string name="master_on">正在檢查你複製的連結</string>
+    <string name="master_on">即時檢查中</string>
     <string name="master_off">已暫停，不讀取剪貼簿</string>
-    <string name="last_week">最近七天</string>
+    <string name="place">彈窗位置</string>
+    <string name="place_try">看看效果</string>
+    <string name="copy">複製</string>
+    <string name="expand_short">展開</string>
+    <string-array name="places">
+        <item>靈動島</item>
+        <item>頂部膠囊</item>
+        <item>底部卡片</item>
+    </string-array>
+    <string name="stats_removed">去掉的追蹤項</string>
+    <string name="stats_links">來自 %,d 條連結</string>
+    <string name="stats_none">這段時間沒有去掉追蹤</string>
+    <string-array name="ranges">
+        <item>今天</item>
+        <item>7 天</item>
+        <item>30 天</item>
+        <item>全部</item>
+    </string-array>
+    <string name="master_wait">還沒有連上監聽</string>
+    <string name="last_check">上次檢查 %s</string>
 </resources>

@@ -47,6 +47,9 @@ final class Store {
     // Settings
     String style() { return p.getString("style", "glass"); }
     void style(String v) { put("style", v); }
+    /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
+    String place() { return p.getString("place", ""); }
+    void place(String v) { put("place", v); }
     String night() { return p.getString("night", "system"); }
     void night(String v) { put("night", v); }
     /** Raise when the disclosure changes in a way that matters, so users are asked again. */
@@ -60,6 +63,9 @@ final class Store {
     /** The main switch. Off ends the listener, so nothing reads the clipboard. */
     boolean paused() { return p.getBoolean("paused", false); }
     void paused(boolean v) { put("paused", v); }
+    /** When copied text was last looked at; the text itself is not kept. */
+    long checkedAt() { return p.getLong("checkedAt", 0); }
+    void checkedNow() { p.edit().putLong("checkedAt", System.currentTimeMillis()).apply(); }
     boolean active() { return consented() && !paused(); }
     boolean localMode() { return p.getBoolean("local", false); }
     void localMode(boolean v) { put("local", v); }
@@ -176,6 +182,17 @@ final class Store {
             String oldest = LocalDate.now().minusYears(1).toString();
             for (java.util.Iterator<String> it = days.keys(); it.hasNext(); ) if (it.next().compareTo(oldest) < 0) it.remove();
             e.putString("days_by_platform", days.toString());
+            // The same per day for the four groups, with the number of links last; and today's items per hour
+            JSONObject kinds = new JSONObject(p.getString("days_by_group", "{}"));
+            int[] sums = ints(kinds.optJSONArray(today), groups.length + 1);
+            for (int i = 0; i < groups.length; i++) sums[i] += groups[i];
+            sums[groups.length] += cleaned;
+            kinds.put(today, new JSONArray(sums));
+            for (java.util.Iterator<String> it = kinds.keys(); it.hasNext(); ) if (it.next().compareTo(oldest) < 0) it.remove();
+            e.putString("days_by_group", kinds.toString());
+            int[] hours = hours();
+            hours[java.time.LocalTime.now().getHour()] += items;
+            e.putString("hours", new JSONArray(hours).toString());
         } catch (JSONException ignored) { /* keep the other counters */ }
         e.apply();
         if (keepHistory()) {
@@ -202,22 +219,55 @@ final class Store {
     }
 
     void clearStats() {
-        SharedPreferences.Editor e = p.edit().remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform");
+        SharedPreferences.Editor e = p.edit().remove("total").remove("links").remove("today").remove("day").remove("platforms").remove("days_by_platform").remove("days_by_group").remove("hours");
         for (int i = 0; i < Kind.Group.values().length; i++) e.remove("g" + i);
         e.apply();
     }
 
-    /** Items removed on each of the last seven days, oldest first. */
-    int[] week() {
-        int[] out = new int[7];
-        try {
-            JSONObject days = new JSONObject(p.getString("days_by_platform", "{}"));
-            for (int i = 0; i < 7; i++) {
-                JSONObject day = days.optJSONObject(LocalDate.now().minusDays(6 - i).toString());
-                if (day != null) for (java.util.Iterator<String> it = day.keys(); it.hasNext(); ) out[i] += day.optInt(it.next());
-            }
-        } catch (JSONException ignored) { /* empty */ }
+    private static int[] ints(JSONArray a, int n) {
+        int[] out = new int[n];
+        for (int i = 0; a != null && i < n; i++) out[i] = a.optInt(i);
         return out;
+    }
+
+    /** Today's items for each hour. */
+    int[] hours() {
+        if (!LocalDate.now().toString().equals(p.getString("day", ""))) return new int[24];
+        try { return ints(new JSONArray(p.getString("hours", "[]")), 24); } catch (JSONException e) { return new int[24]; }
+    }
+
+    /** Numbers for one period: per platform (largest first), per group, links, and bars for the chart. */
+    record Period(int items, int links, int[] groups, List<Map.Entry<String, Integer>> platforms, int[] bars) { }
+
+    /** days = 1, 7 or 30; 0 means everything since the app was installed, with one bar per month. */
+    Period period(int days) {
+        int n = Kind.Group.values().length;
+        int[] groups = new int[n], bars = new int[days == 0 ? 12 : days];
+        if (days == 0) for (int i = 0; i < n; i++) groups[i] = group(i);
+        Map<String, Integer> platforms = new LinkedHashMap<>();
+        int items = 0, links = 0;
+        LocalDate now = LocalDate.now();
+        try {
+            JSONObject byPlatform = new JSONObject(p.getString("days_by_platform", "{}")), byGroup = new JSONObject(p.getString("days_by_group", "{}"));
+            for (int back = 0; back < (days == 0 ? 366 : days); back++) {
+                LocalDate d = now.minusDays(back);
+                JSONObject day = byPlatform.optJSONObject(d.toString());
+                if (day == null) continue;
+                int sum = 0;
+                for (java.util.Iterator<String> it = day.keys(); it.hasNext(); ) { String k = it.next(); sum += day.optInt(k); platforms.merge(k, day.optInt(k), Integer::sum); }
+                items += sum;
+                int slot = days > 0 ? days - 1 - back : 11 - (int) (java.time.temporal.ChronoUnit.MONTHS.between(d.withDayOfMonth(1), now.withDayOfMonth(1)));
+                if (slot >= 0) bars[slot] += sum;
+                if (days == 0) continue;
+                int[] g = ints(byGroup.optJSONArray(d.toString()), n + 1);
+                for (int i = 0; i < n; i++) groups[i] += g[i];
+                links += g[n];
+            }
+        } catch (JSONException ignored) { /* shown as empty */ }
+        if (days == 0) return new Period(total(), links(), groups, topPlatforms(), bars);
+        List<Map.Entry<String, Integer>> l = new ArrayList<>(platforms.entrySet());
+        l.sort((a, b) -> b.getValue() - a.getValue());
+        return new Period(items, links, groups, l, days == 1 ? hours() : bars);
     }
 
     // History: cleaned links only

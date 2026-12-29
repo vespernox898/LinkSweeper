@@ -43,7 +43,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class MainActivity extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL}, NIGHTS = {"system", "light", "dark"}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -56,6 +56,7 @@ public final class MainActivity extends Activity {
     private Dock dock;
     private String dockLook;
     private int tab;
+    private String range = "7";
     private boolean updating, advanced;
 
     @Override protected void onCreate(Bundle b) {
@@ -273,7 +274,14 @@ public final class MainActivity extends Activity {
                 if (v) app.connect(); else app.stopListening();
                 render();
             }).setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
-            para(m, getString(store.active() ? R.string.master_on : R.string.master_off), t.muted);
+            boolean on = store.active(), live = on && app.listening;
+            LinearLayout l = ui.line();
+            l.setPadding(0, 0, 0, t.dp(12));
+            l.addView(new Ui.Light(this, live ? t.live : on ? 0xFFD9912B : t.muted, live), ui.margins(18, 18, 0, 0, 7, 0));
+            String s = getString(!on ? R.string.master_off : live ? R.string.master_on : R.string.master_wait);
+            if (live && store.checkedAt() > 0) s += getString(R.string.list_sep) + getString(R.string.last_check, when(store.checkedAt()));
+            l.addView(ui.text(s, 14, live ? t.live : t.muted), Ui.weight(1));
+            m.addView(l);
         }
         setup();
         if (store.showStats()) today();
@@ -324,12 +332,34 @@ public final class MainActivity extends Activity {
 
     private void statsScreen() {
         title(getString(R.string.tab_stats));
-        LinearLayout c = today();
-        if (store.total() == 0) return;
-        groups(c);
-        LinearLayout w = addCard(false);
-        w.addView(ui.text(getString(R.string.last_week), 13, t.muted));
-        w.addView(ui.week(store.week()), ui.margins(-1, -2, 0, 8, 0, 0));
+        page.addView(ui.segments(getResources().getStringArray(R.array.ranges), index(RANGES, range), i -> { range = RANGES[i]; render(); }), ui.margins(-1, -2, 0, 0, 0, 12));
+        Store.Period p = store.period(Integer.parseInt(range));
+        LinearLayout c = addCard(false);
+        c.addView(ui.text(getString(R.string.stats_removed), 13, t.muted));
+        TextView big = ui.bold(String.format(Locale.getDefault(), "%,d", p.items()), 46);
+        big.setIncludeFontPadding(false);
+        c.addView(big);
+        c.addView(ui.text(p.items() == 0 ? getString(store.total() == 0 ? R.string.stats_empty : R.string.stats_none) : getString(R.string.stats_links, p.links()), 13.5f, t.muted));
+        if (p.items() == 0) return;
+        c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, 162, 0, 14, 0, 0));
+        groups(addCard(false), p.groups());
+        LinearLayout l = addCard(true);
+        for (Map.Entry<String, Integer> e : p.platforms().subList(0, Math.min(8, p.platforms().size()))) ui.row(l, ui.platformName(e.getKey()), String.valueOf(e.getValue()), null);
+    }
+
+    /** Hours for 24 bars, weekdays for 7, dates for 30, months for 12. */
+    private String[] labels(int n) {
+        String[] out = new String[n];
+        java.time.LocalDate now = java.time.LocalDate.now();
+        Locale locale = getResources().getConfiguration().getLocales().get(0);
+        for (int i = 0; i < n; i++) {
+            java.time.LocalDate d = now.minusDays(n - 1 - i);
+            if (n == 24) out[i] = i % 6 == 0 ? i + ":00" : null;
+            else if (n == 7) out[i] = d.getDayOfWeek().getDisplayName(java.time.format.TextStyle.NARROW, locale);
+            else if (n == 12) out[i] = String.valueOf(now.minusMonths(n - 1 - i).getMonthValue());
+            else out[i] = (n - 1 - i) % 7 == 0 ? d.getMonthValue() + "/" + d.getDayOfMonth() : null;
+        }
+        return out;
     }
 
     private LinearLayout today() {
@@ -342,28 +372,17 @@ public final class MainActivity extends Activity {
         return c;
     }
 
-    private void groups(LinearLayout c) {
-        int[] names = {R.string.group_identity, R.string.group_source, R.string.group_affiliate, R.string.group_other}, values = new int[4], colors = t.groupColors();
-        for (int i = 0; i < 4; i++) values[i] = store.group(i);
-        c.addView(new Ui.Bar(this, values, colors, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 14, 0, 8));
-        for (int i = 0; i < 4; i += 2) {
+    private void groups(LinearLayout c, int[] values) {
+        int[] names = {R.string.group_identity, R.string.group_source, R.string.group_affiliate, R.string.group_other}, colors = t.groupColors();
+        c.addView(new Ui.Bar(this, values, colors, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 2, 0, 8));
+        for (int k = 0; k < 4; k++) {
             LinearLayout l = ui.line();
-            for (int k = i; k < i + 2; k++) {
-                View dot = new View(this);
-                dot.setBackground(t.shape(colors[k], 0, 3));
-                l.addView(dot, ui.margins(9, 9, k > i ? 18 : 0, 0, 7, 0));
-                l.addView(ui.text(getString(names[k]), 13, t.muted), Ui.weight(k == i ? 1.3f : 1));
-                l.addView(ui.bold(String.valueOf(values[k]), 13));
-            }
-            c.addView(l, ui.margins(-1, -2, 0, 3, 0, 0));
-        }
-        List<Map.Entry<String, Integer>> top = store.topPlatforms();
-        if (!top.isEmpty()) {
-            List<String> parts = new ArrayList<>();
-            for (Map.Entry<String, Integer> e : top.subList(0, Math.min(3, top.size()))) parts.add(ui.platformName(e.getKey()) + " " + e.getValue());
-            TextView v = ui.text(getString(R.string.stats_top, String.join(getString(R.string.list_sep), parts)), 13, t.muted);
-            v.setPadding(0, t.dp(8), 0, 0);
-            c.addView(v);
+            View dot = new View(this);
+            dot.setBackground(t.shape(colors[k], 0, 3));
+            l.addView(dot, ui.margins(9, 9, 0, 0, 9, 0));
+            l.addView(ui.text(getString(names[k]), 14, t.fg), Ui.weight(1));
+            l.addView(ui.text(String.valueOf(values[k]), 14, t.muted));
+            c.addView(l, ui.margins(-1, -2, 0, 6, 0, 0));
         }
     }
 
@@ -449,6 +468,11 @@ public final class MainActivity extends Activity {
         c.addView(ui.segments(getResources().getStringArray(R.array.styles), index(STYLES, store.style()), i -> { store.style(STYLES[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 14));
         c.addView(ui.text(getString(R.string.night), 13, t.muted));
         c.addView(ui.segments(getResources().getStringArray(R.array.nights), index(NIGHTS, store.night()), i -> { store.night(NIGHTS[i]); render(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+
+        LinearLayout w = addCard(false);
+        w.addView(ui.text(getString(R.string.place), 13, t.muted));
+        w.addView(ui.segments(getResources().getStringArray(R.array.places), index(PLACES, Popup.place(app)), i -> { store.place(PLACES[i]); render(); app.popup.demo(); }), ui.margins(-1, -2, 0, 6, 0, 0));
+        ui.row(w, getString(R.string.place_try), "", app.popup::demo);
 
         LinearLayout r = addCard(true);
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));

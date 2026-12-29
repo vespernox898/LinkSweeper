@@ -33,7 +33,6 @@
     <string name="stats_today">今天去掉的追踪项</string>
     <string name="stats_empty">复制一条带追踪的链接，就会从这里开始计数</string>
     <string name="stats_total">累计 %1$,d 项，清理了 %2$,d 条链接</string>
-    <string name="stats_top">最多的平台：%s</string>
     <string name="group_identity">分享者和设备标识</string>
     <string name="group_source">来源统计</string>
     <string name="group_affiliate">推广返利</string>
@@ -247,7 +246,26 @@
     <string name="tab_stats">统计</string>
     <string name="tab_history">记录</string>
     <string name="master">链接检查</string>
-    <string name="master_on">正在检查你复制的链接</string>
+    <string name="master_on">实时检查中</string>
     <string name="master_off">已暂停，不读取剪贴板</string>
-    <string name="last_week">最近七天</string>
+    <string name="place">弹窗位置</string>
+    <string name="place_try">看看效果</string>
+    <string name="copy">复制</string>
+    <string name="expand_short">展开</string>
+    <string-array name="places">
+        <item>灵动岛</item>
+        <item>顶部胶囊</item>
+        <item>底部卡片</item>
+    </string-array>
+    <string name="stats_removed">去掉的追踪项</string>
+    <string name="stats_links">来自 %,d 条链接</string>
+    <string name="stats_none">这段时间没有去掉追踪</string>
+    <string-array name="ranges">
+        <item>今天</item>
+        <item>7 天</item>
+        <item>30 天</item>
+        <item>全部</item>
+    </string-array>
+    <string name="master_wait">还没有连上监听</string>
+    <string name="last_check">上次检查 %s</string>
 </resources>
