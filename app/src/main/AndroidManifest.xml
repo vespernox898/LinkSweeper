@@ -7,6 +7,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Result of scheduled rule updates. Optional. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Asked for only when the user taps "Scan with camera". Everything else works without it. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -25,6 +30,7 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity android:name=".Screens" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ScanActivity" android:exported="false" />
         <!-- One launcher entry per icon; exactly one is enabled. Keep the first name, home screens remember it. -->
         <activity-alias android:name=".MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher" android:targetActivity=".Screens">
             <intent-filter>

@@ -186,6 +186,8 @@
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
         <item>統計只在本機計數。系統備份對這個 App 是關閉的。</item>
         <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
+        <item>相機只在你選擇掃 QR 碼時使用，畫面只在本機識別，不保存。不給權限，其他功能照常使用。</item>
+        <item>用 VirusTotal、Google 或卡巴斯基深入檢查時會打開瀏覽器，對方會看到連結或它的網站，還有你的 IP。</item>
     </string-array>
     <string-array name="platform_names">
         <item>抖音</item>
@@ -240,6 +242,7 @@
         <item>短連結展開、本地模式，記錄和統計只存在本機。</item>
         <item>更新中心：SHA-256 校驗和定時更新規則。</item>
         <item>自訂規則、規則源、三種風格和四種語言。</item>
+        <item>用相機或相簿識別 QR 碼，並在本機提示有風險的連結。</item>
     </string-array>
     <string name="tab_home">首頁</string>
     <string name="tab_stats">統計</string>
@@ -310,4 +313,40 @@
     <string name="recent_empty">清理過的連結會出現在這裡，點一下就能再複製。</string>
     <string name="coffee">請作者喝杯咖啡</string>
     <string name="coffee_soon">即將開放</string>
+    <string name="scan_camera">用相機掃 QR 碼</string>
+    <string name="scan_album">從相簿識別 QR 碼</string>
+    <string name="scan_text">QR 碼只在本機識別，圖片不保存。相機權限可給可不給，只在你點掃碼時才問。</string>
+    <string name="scan_hint">把 QR 碼放進框裡</string>
+    <string name="scan_torch">手電筒</string>
+    <string name="scan_denied">沒有相機權限就不能掃碼，其他功能不受影響。也可以改為從相簿識別。</string>
+    <string name="scan_none">這張圖片裡沒有找到 QR 碼</string>
+    <string name="scan_failed">相機打不開</string>
+    <string name="result">檢查結果</string>
+    <string name="result_text">內容不是連結。</string>
+    <string name="result_code">含有口令</string>
+    <string name="result_open_card">查看追蹤並複製</string>
+    <string name="copy_text">複製內容</string>
+    <string name="hint_short_title">短連結</string>
+    <string name="safe_none">網址沒有明顯異常</string>
+    <string name="safe_note">只在本機按網址判斷。沒發現問題，不等於連結一定安全。</string>
+    <string name="open_browser">在瀏覽器打開</string>
+    <string name="open_ask">這條連結看起來有風險，仍要打開嗎？</string>
+    <string name="open_anyway">仍要打開</string>
+    <string name="deep">用 %s 深入檢查</string>
+    <string name="deep_ask">會在瀏覽器打開 %s。對方會看到這條連結或它的網站，還有你的 IP。私密連結請不要繼續。</string>
+    <string name="deep_yes">繼續</string>
+    <plurals name="safe_some">
+        <item quantity="other">有 %d 處要留意</item>
+    </plurals>
+    <!-- Same order as LinkCheck.Hint -->
+    <string-array name="hints">
+        <item formatted="false">%s 是已知的 IP 記錄網站，會記下打開連結的人的 IP 和裝置。</item>
+        <item formatted="false">名字看起來像 %s，但網址不同。</item>
+        <item formatted="false">%s 混用了不同文字的字母，這是仿冒網站常用的手法。</item>
+        <item formatted="false">@ 前面有一段文字，真正的網站是 %s。</item>
+        <item formatted="false">這條連結會下載可安裝的檔案：%s</item>
+        <item formatted="false">網址是一串數字（%s），不是網域名稱。</item>
+        <item formatted="false">%s 是短連結，看不出會跳到哪裡。</item>
+        <item formatted="false">連線沒有加密（http）。</item>
+    </string-array>
 </resources>

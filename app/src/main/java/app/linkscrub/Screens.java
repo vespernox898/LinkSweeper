@@ -24,6 +24,8 @@ import android.widget.NumberPicker;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import app.linkscrub.core.LinkResult;
+import app.linkscrub.core.LinkCheck;
 import app.linkscrub.core.Hash;
 import app.linkscrub.core.Kind;
 import app.linkscrub.core.RuleDiff;
@@ -432,13 +434,93 @@ public final class Screens extends Activity {
 
     private void tryLink() {
         title(getString(R.string.try_link));
+        LinearLayout q = addCard(true);
+        if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) ui.row(q, getString(R.string.scan_camera), "", () -> startActivityForResult(new Intent(this, ScanActivity.class), SCAN));
+        ui.row(q, getString(R.string.scan_album), "", this::album);
+        para(q, getString(R.string.scan_text), t.muted);
         LinearLayout c = addCard(false);
         para(c, getString(R.string.try_text), t.muted);
         EditText in = field(c, "https://", "", 3);
         c.addView(ui.button(getString(R.string.check), true, () -> {
-            String text = in.getText().toString();
-            app.scan(text, r -> { if (r != null && r.isInteresting()) app.popup.show(r); else toast(R.string.try_nothing); });
+            String text = in.getText().toString().trim();
+            if (!text.isEmpty()) checked(text);
         }), ui.margins(-1, -2, 0, 10, 0, 0));
+    }
+
+    private static final int SCAN = 1, ALBUM = 2;
+
+    /** The system picker hands over one picture, so no storage permission is needed. */
+    private void album() {
+        Intent pick = android.os.Build.VERSION.SDK_INT >= 33 ? new Intent(android.provider.MediaStore.ACTION_PICK_IMAGES) : new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE);
+        try { startActivityForResult(pick.setType("image/*"), ALBUM); } catch (android.content.ActivityNotFoundException e) { toast(R.string.scan_none); }
+    }
+
+    @Override protected void onActivityResult(int code, int result, Intent data) {
+        if (code == SCAN) {
+            if (result == ScanActivity.NO_PERMISSION) dialog().setMessage(R.string.scan_denied).setNegativeButton(R.string.got_it, null)
+                    .setPositiveButton(R.string.scan_album, (d, i) -> album()).show();
+            else if (result == ScanActivity.NO_CAMERA) toast(R.string.scan_failed);
+            else if (result == RESULT_OK && data != null) checked(data.getStringExtra(ScanActivity.TEXT));
+        } else if (code == ALBUM && result == RESULT_OK && data != null && data.getData() != null) {
+            Uri picture = data.getData();
+            app.work.execute(() -> {
+                String found = null;
+                try { found = Qr.read(app, picture); } catch (Exception | OutOfMemoryError ignored) { /* reported as nothing found */ }
+                String text = found;
+                app.main.post(() -> { if (isDestroyed()) return; if (text == null || text.isEmpty()) toast(R.string.scan_none); else checked(text); });
+            });
+        }
+    }
+
+    /** Text from a code or the input field. It is only shown; nothing opens by itself. */
+    private void checked(String text) {
+        app.scan(text, r -> { if (!isDestroyed()) go(() -> result(text, r)); });
+    }
+
+    private void result(String text, ScanResult r) {
+        title(getString(R.string.result));
+        List<LinkResult> links = r == null ? List.of() : r.links();
+        LinearLayout c = addCard(false);
+        TextView shown = ui.mono(text, 13);
+        shown.setMaxLines(8);
+        shown.setEllipsize(TextUtils.TruncateAt.END);
+        shown.setTextIsSelectable(true);
+        c.addView(shown);
+        if (links.isEmpty()) para(c, getString(R.string.result_text), t.muted);
+        c.addView(ui.smallButton(getString(R.string.copy_text), () -> { Popup.write(app, text); toast(R.string.copied); }), ui.margins(-1, -2, 0, 8, 0, 0));
+        if (r != null && r.isInteresting()) {
+            int n = 0;
+            for (LinkResult l : links) n += l.removed().size();
+            LinearLayout k = addCard(false);
+            k.addView(ui.bold(n > 0 ? getResources().getQuantityString(R.plurals.pop_found, n, n) : getString(links.isEmpty() ? R.string.result_code : R.string.hint_short_title), 16));
+            k.addView(ui.button(getString(R.string.result_open_card), true, () -> app.popup.show(r)), ui.margins(-1, -2, 0, 10, 0, 0));
+        } else if (!links.isEmpty()) para(addCard(false), getString(R.string.try_nothing), t.muted);
+        for (LinkResult l : links.subList(0, Math.min(3, links.size()))) safety(l, links.size() > 1);
+        if (!links.isEmpty()) para(page, getString(R.string.safe_note), t.muted);
+    }
+
+    private void safety(LinkResult l, boolean several) {
+        Map<LinkCheck.Hint, String> hints = new java.util.EnumMap<>(LinkCheck.check(l.original()));
+        hints.putAll(LinkCheck.check(l.cleaned()));
+        boolean serious = false;
+        for (LinkCheck.Hint h : hints.keySet()) serious |= h.serious;
+        LinearLayout c = addCard(false);
+        if (several) c.addView(ui.text(l.host(), 13, t.muted));
+        c.addView(ui.text(hints.isEmpty() ? getString(R.string.safe_none) : getResources().getQuantityString(R.plurals.safe_some, hints.size(), hints.size()), 16, serious ? t.danger : t.fg));
+        String[] words = getResources().getStringArray(R.array.hints);
+        for (Map.Entry<LinkCheck.Hint, String> h : hints.entrySet()) para(c, String.format(words[h.getKey().ordinal()], h.getValue()), h.getKey().serious ? t.danger : t.muted);
+        String link = l.cleaned(), code = Uri.encode(link);
+        LinearLayout d = addCard(true);
+        boolean risky = serious;
+        ui.row(d, getString(R.string.open_browser), "", () -> { if (risky) confirm(R.string.open_ask, R.string.open_anyway, () -> open(link)); else open(link); });
+        deep(d, "VirusTotal", "https://www.virustotal.com/gui/search/" + Uri.encode(code));
+        deep(d, "Google Safe Browsing", "https://transparencyreport.google.com/safe-browsing/search?url=" + code);
+        deep(d, "Kaspersky OpenTIP", "https://opentip.kaspersky.com/" + Uri.encode(l.host()) + "/");
+    }
+
+    /** Opens another company's checker in the browser, after saying that it will see the link. */
+    private void deep(LinearLayout into, String name, String url) {
+        ui.row(into, getString(R.string.deep, name), "", () -> dialog().setMessage(getString(R.string.deep_ask, name)).setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.deep_yes, (d, i) -> open(url)).show());
     }
 
     private EditText field(LinearLayout into, String hint, String value, int lines) {
@@ -585,6 +667,7 @@ public final class Screens extends Activity {
         LinearLayout o = addCard(true);
         ui.row(o, "ClearURLs Rules", "LGPL-3.0", () -> open("https://github.com/ClearURLs/Rules"));
         ui.row(o, "Untracker", getString(R.string.adapted, "Apache-2.0"), () -> open("https://github.com/zhanghai/Untracker"));
+        ui.row(o, "ZXing", "Apache-2.0", () -> open("https://github.com/zxing/zxing"));
         ui.row(o, "Shizuku API", "MIT", () -> open("https://github.com/RikkaApps/Shizuku-API"));
         LinearLayout tip = addCard(true); // no address yet, so the row is only a grey placeholder
         View soon = (View) ui.row(tip, getString(R.string.coffee), getString(R.string.coffee_soon), null).getParent();

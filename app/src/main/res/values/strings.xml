@@ -188,6 +188,8 @@
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
+        <item>The camera is used only when you choose to scan a QR code. Pictures are read on this device and are not saved. Without the permission everything else still works.</item>
+        <item>Checking with VirusTotal, Google or Kaspersky opens the browser. They then see the link or its site, and your IP address.</item>
     </string-array>
     <string-array name="platform_keys" translatable="false">
         <item>Douyin</item>
@@ -270,6 +272,7 @@
         <item>Short link lookup, local mode, history and statistics on this device.</item>
         <item>Update center with SHA-256 checks and scheduled rule updates.</item>
         <item>Custom rules, rule sources, three looks and four languages.</item>
+        <item>QR codes from the camera or a picture, and on-device hints about risky links.</item>
     </string-array>
     <string name="tab_home">Home</string>
     <string name="tab_stats">Stats</string>
@@ -341,4 +344,41 @@
     <string name="recent_empty">Links you clean appear here. Tap one to copy it again.</string>
     <string name="coffee">Buy the author a coffee</string>
     <string name="coffee_soon">Coming soon</string>
+    <string name="scan_camera">Scan a QR code with the camera</string>
+    <string name="scan_album">Read a QR code from a picture</string>
+    <string name="scan_text">Codes are read on this device and pictures are not saved. The camera is optional and asked for only when you use it.</string>
+    <string name="scan_hint">Place the QR code inside the frame</string>
+    <string name="scan_torch">Light</string>
+    <string name="scan_denied">Without camera permission scanning is not available. Everything else works, and you can read a code from a picture instead.</string>
+    <string name="scan_none">No QR code found in this picture</string>
+    <string name="scan_failed">The camera could not be opened</string>
+    <string name="result">Result</string>
+    <string name="result_text">This is not a link.</string>
+    <string name="result_code">Contains a passphrase</string>
+    <string name="result_open_card">Show tracking and copy</string>
+    <string name="copy_text">Copy the content</string>
+    <string name="hint_short_title">Short link</string>
+    <string name="safe_none">Nothing unusual in the address</string>
+    <string name="safe_note">Judged on this device by the address alone. Finding nothing does not mean a link is safe.</string>
+    <string name="open_browser">Open in browser</string>
+    <string name="open_ask">This link looks risky. Open it anyway?</string>
+    <string name="open_anyway">Open anyway</string>
+    <string name="deep">Check with %s</string>
+    <string name="deep_ask">%s opens in the browser and will see this link or its site, and your IP address. Do not continue if the link is private.</string>
+    <string name="deep_yes">Continue</string>
+    <plurals name="safe_some">
+        <item quantity="one">%d thing to note</item>
+        <item quantity="other">%d things to note</item>
+    </plurals>
+    <!-- Same order as LinkCheck.Hint -->
+    <string-array name="hints">
+        <item formatted="false">%s is known for recording the IP address and device of whoever opens the link.</item>
+        <item formatted="false">The name looks like %s but is a different address.</item>
+        <item formatted="false">%s mixes letters from different scripts, a common way to imitate a site.</item>
+        <item formatted="false">There is text before an @ sign. The real site is %s.</item>
+        <item formatted="false">The link downloads a file that can be installed: %s</item>
+        <item formatted="false">The address is a number (%s) instead of a name.</item>
+        <item formatted="false">%s is a short link. Where it leads is not visible.</item>
+        <item formatted="false">The connection is not encrypted (http).</item>
+    </string-array>
 </resources>

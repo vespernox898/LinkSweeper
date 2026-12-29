@@ -200,6 +200,8 @@
         <item>短縮リンクを展開すると、相手に IP アドレスと時刻が伝わります。</item>
         <item>統計は端末内で数えます。このアプリはシステムバックアップの対象外です。</item>
         <item>パラメータの意味は名前から判断しているため、説明が正確でない場合があります。</item>
+        <item>カメラは QR コードの読み取りを選んだときだけ使います。画像はこの端末で読み取り、保存しません。許可しなくても、ほかの機能は使えます。</item>
+        <item>VirusTotal、Google、Kaspersky で調べるとブラウザが開き、相手にはリンクまたはサイト名と、あなたの IP アドレスが見えます。</item>
     </string-array>
     <string-array name="platform_names">
         <item>Douyin</item>
@@ -241,6 +243,7 @@
         <item>短縮リンクの展開、ローカルモード、端末内だけの履歴と統計。</item>
         <item>更新センター：SHA-256 の照合とルールの自動更新。</item>
         <item>自分のルール、ルールの配信元、3つのスタイル、4つの言語。</item>
+        <item>カメラや画像からの QR コード読み取りと、危険なリンクについての端末内での注意表示。</item>
     </string-array>
     <string name="tab_home">ホーム</string>
     <string name="tab_stats">統計</string>
@@ -311,4 +314,40 @@
     <string name="recent_empty">きれいにしたリンクがここに並びます。タップするともう一度コピーできます。</string>
     <string name="coffee">作者にコーヒーをおごる</string>
     <string name="coffee_soon">近日公開</string>
+    <string name="scan_camera">カメラで QR コードを読み取る</string>
+    <string name="scan_album">画像から QR コードを読み取る</string>
+    <string name="scan_text">QR コードはこの端末だけで読み取り、画像は保存しません。カメラの許可は任意で、使うときにだけ確認します。</string>
+    <string name="scan_hint">QR コードを枠の中に入れてください</string>
+    <string name="scan_torch">ライト</string>
+    <string name="scan_denied">カメラの許可がないため読み取れません。ほかの機能は使えます。画像から読み取ることもできます。</string>
+    <string name="scan_none">この画像に QR コードは見つかりませんでした</string>
+    <string name="scan_failed">カメラを開けませんでした</string>
+    <string name="result">チェック結果</string>
+    <string name="result_text">リンクではありません。</string>
+    <string name="result_code">合言葉が含まれています</string>
+    <string name="result_open_card">追跡を確認してコピー</string>
+    <string name="copy_text">内容をコピー</string>
+    <string name="hint_short_title">短縮リンク</string>
+    <string name="safe_none">アドレスに目立った問題はありません</string>
+    <string name="safe_note">この端末でアドレスだけを見て判断しています。問題が見つからなくても、安全とは限りません。</string>
+    <string name="open_browser">ブラウザで開く</string>
+    <string name="open_ask">このリンクは危険な可能性があります。それでも開きますか？</string>
+    <string name="open_anyway">それでも開く</string>
+    <string name="deep">%s で詳しく調べる</string>
+    <string name="deep_ask">ブラウザで %s を開きます。相手にはこのリンクまたはサイト名と、あなたの IP アドレスが見えます。非公開のリンクでは続けないでください。</string>
+    <string name="deep_yes">続ける</string>
+    <plurals name="safe_some">
+        <item quantity="other">注意点が %d 件あります</item>
+    </plurals>
+    <!-- Same order as LinkCheck.Hint -->
+    <string-array name="hints">
+        <item formatted="false">%s は、開いた人の IP アドレスと端末を記録するサイトとして知られています。</item>
+        <item formatted="false">名前は %s に似ていますが、別のアドレスです。</item>
+        <item formatted="false">%s は異なる文字体系の文字を混ぜています。偽サイトでよく使われる手口です。</item>
+        <item formatted="false">@ の前に文字列があります。実際のサイトは %s です。</item>
+        <item formatted="false">インストールできるファイルをダウンロードします：%s</item>
+        <item formatted="false">アドレスが名前ではなく数字（%s）です。</item>
+        <item formatted="false">%s は短縮リンクで、移動先がわかりません。</item>
+        <item formatted="false">接続が暗号化されていません（http）。</item>
+    </string-array>
 </resources>

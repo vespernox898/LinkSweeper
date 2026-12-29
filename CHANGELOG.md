@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - A card after you copy a link: what tracks you, and a clean copy in one tap.
 - Short link lookup, once per tap.
+- QR codes from the camera (optional permission) or a picture, read on the device.
+- On-device hints about risky links: known IP loggers, imitated names, installable files and more.
 - Local mode, history, and statistics kept on the device.
 - Update center with SHA-256 checks and scheduled rule updates.
 - Custom rules, extra rule sources, and apps that are never checked.

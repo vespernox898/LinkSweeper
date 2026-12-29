@@ -7,6 +7,7 @@ LinkScrub notices when you copy a link on Android, shows which tracking paramete
 - Never changes the clipboard on its own. Text without a link is ignored.
 - Short links can be looked up once, only when you tap the button.
 - Local mode turns off every network feature.
+- Reads QR codes from the camera or a picture, and points out risky addresses, all on the device. The camera permission is optional.
 - Three looks (glass, Material, minimal), light and dark.
 - English, Simplified and Traditional Chinese, and Japanese. Follows the system language, or pick one in the settings (Android 13 or later). The Japanese text is machine translated and has not been reviewed by a native speaker.
 - Custom rules, extra rule sources, and a list of apps that are never checked.
@@ -27,6 +28,8 @@ Copied text is checked on the device and is never uploaded. The app connects onl
 | You tap "Update now", or a schedule you turned on is due | The rule sources listed in the update center |
 | You tap "Look up once" on a short link | That short link and the pages it redirects to |
 
+Checking a link with VirusTotal, Google or Kaspersky opens your browser after a warning; the app itself sends nothing to them.
+
 Nothing connects in local mode. The app keeps cleaned links and counts per day and platform, only on the device. History can be turned off, and both can be cleared. The listener passes on text only when it may contain a link, and skips content that apps mark as sensitive.
 
 ## Rules
@@ -35,6 +38,7 @@ Platform rules are in `core/src/main/resources/site-rules.json`. General rules c
 
 ## Limits
 
+- Hints about risky links come from the address alone. No hint does not mean a link is safe.
 - Some passphrases contain no link. The app says so and leaves them alone.
 - A few parameters are needed to open the page. They are kept, and the card says so.
 - A site can change its link format before the rules catch up.
