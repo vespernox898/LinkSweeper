@@ -31,7 +31,26 @@
 - 八套外观，从液态玻璃到用绳子挂在摄像头孔下面的清道夫，支持浅色和深色。
 - 支持英语、简体中文、繁体中文和日语。日语为机器翻译，尚未经母语者审校。
 
-各项功能的详细介绍见 [LinkScrub 功能介绍与设计说明](docs/FEATURES.zh-CN.md)。
+## 功能详解
+
+以上是简要介绍。完整内容见 [LinkScrub 功能介绍与设计说明](docs/FEATURES.zh-CN.md)，也可以直接打开某一部分：
+
+| 部分 | 内容 |
+| --- | --- |
+| [弹窗](docs/FEATURES.zh-CN.md#弹窗) | 显示什么、出现在哪里、什么时候不出现 |
+| [支持的平台](docs/FEATURES.zh-CN.md#支持的平台) | 28 个平台有专用规则，另有 160 多个网站，可以查看每条规则去掉的参数 |
+| [短链接](docs/FEATURES.zh-CN.md#短链接) | 为什么需要联网一次，平台会看到什么 |
+| [有风险的链接](docs/FEATURES.zh-CN.md#有风险的链接) | 仿冒网站、IP 记录链接和伪装的网址 |
+| [二维码](docs/FEATURES.zh-CN.md#二维码) | 从相机或图片识别，打开前先检查 |
+| [剪贴板清理](docs/FEATURES.zh-CN.md#剪贴板清理) | 一段时间后清空剪贴板 |
+| [文字大爆炸](docs/FEATURES.zh-CN.md#文字大爆炸) | 从长文中挑出需要的词 |
+| [统计和清理记录](docs/FEATURES.zh-CN.md#统计和清理记录) | 走势图、平台排行和可以分享的图片 |
+| [备份与恢复](docs/FEATURES.zh-CN.md#备份与恢复) | 设置和规则存成一个可以直接阅读的文件 |
+| [本地模式](docs/FEATURES.zh-CN.md#本地模式) | 完全不联网 |
+| [规则](docs/FEATURES.zh-CN.md#规则) | 规则来源、SHA-256、每次变化、自定义规则和他人的规则 |
+| [八套外观](docs/FEATURES.zh-CN.md#八套外观) | 从液态玻璃到挂在绳子上的清道夫 |
+| [后台运行检查](docs/FEATURES.zh-CN.md#后台运行检查) | 监听为什么会停，如何处理 |
+| [工作原理](docs/FEATURES.zh-CN.md#工作原理) | 哪些程序在运行，各有什么权限 |
 
 ## 使用条件
 

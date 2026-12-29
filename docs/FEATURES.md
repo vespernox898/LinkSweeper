@@ -35,7 +35,7 @@ Built-in rules cover Douyin, Kuaishou, Bilibili, Xiaohongshu, Weibo, Zhihu, Taob
 
 The app lists every supported platform with its icon and a search field. The list is made from the rules in use, so it changes with each update, and what the last update touched is marked. Installed apps show their own icon; the others can be downloaded with one tap and are kept on the device. No brand icons ship with the app. Tap any platform to see which parameters its rules remove and keep, its short links, what was removed from links you copied, and how its rules changed.
 
-The statistics page ranks platforms by the average number of items hidden in each link. The numbers can be turned into a picture to save or share. It shows counts only, never a link, and any platform can be left out. [The list for the bundled rules](PLATFORMS.md) is also in this repository.
+[The list for the bundled rules](PLATFORMS.md) is also in this repository.
 
 ## Short links
 
@@ -64,6 +64,7 @@ Takes a text apart into words, or single characters, so that you can pick the pi
 ## Statistics and history
 
 - Items removed today, in 7 days, in 30 days, or in total, with a chart over time, the kinds of tracking, and a ring with the share of each platform. Tap a platform to change its colour.
+- Platforms ranked by the average number of items hidden in each link. The numbers can be turned into a picture to save or share. It shows counts only, never a link, and any platform can be left out.
 - The history keeps cleaned links and the names of the removed parameters. Their values, the original link and all other text are never stored. It can be turned off, deleted, or set to delete itself.
 - Both stay on the device, and system backup is off for this app.
 

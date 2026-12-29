@@ -31,6 +31,17 @@
 
 くわしい説明は[英語版](README.md)と[機能の説明（英語）](docs/FEATURES.md)にあります。
 
+| 項目（英語） | 内容 |
+| --- | --- |
+| [The card](docs/FEATURES.md#the-card) | カードの表示内容と、表示されない場合 |
+| [Platforms](docs/FEATURES.md#platforms) | 対応サービスと、ルールごとの削除項目 |
+| [Short links](docs/FEATURES.md#short-links) | 短縮リンク |
+| [Risky links](docs/FEATURES.md#risky-links) | 危険なリンク |
+| [Statistics and history](docs/FEATURES.md#statistics-and-history) | グラフ、サービス別ランキング、共有用の画像 |
+| [Rules you can check](docs/FEATURES.md#rules-you-can-check) | ルールの配信元、SHA-256、自分のルール |
+| [Local mode](docs/FEATURES.md#local-mode) | 完全オフライン |
+| [How it works](docs/FEATURES.md#how-it-works) | しくみと権限 |
+
 ## インストールと確認
 
 このリポジトリからのみインストールし、`apksigner verify --print-certs` で署名を確認してください。正規の証明書の SHA-256 は次のとおりです。

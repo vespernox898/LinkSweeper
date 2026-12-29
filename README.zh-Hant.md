@@ -34,7 +34,21 @@
 - 可以編寫自己的規則並分享給他人，也可以逐條查看後匯入他人的規則。
 - 八套外觀，支援淺色和深色。
 
-詳細說明目前有[英文](docs/FEATURES.md)和[簡體中文](docs/FEATURES.zh-CN.md)兩種。App 本身支援繁體中文。
+## 功能詳解
+
+詳細說明目前有[英文](docs/FEATURES.md)和[簡體中文](docs/FEATURES.zh-CN.md)兩種，下面的連結開啟簡體中文版。App 本身支援繁體中文。
+
+| 部分 | 內容 |
+| --- | --- |
+| [弹窗](docs/FEATURES.zh-CN.md#弹窗) | 彈窗：顯示什麼、出現在哪裡、什麼時候不出現 |
+| [支持的平台](docs/FEATURES.zh-CN.md#支持的平台) | 支援的平台：每條規則去掉哪些參數 |
+| [短链接](docs/FEATURES.zh-CN.md#短链接) | 短連結：為什麼需要連網一次 |
+| [有风险的链接](docs/FEATURES.zh-CN.md#有风险的链接) | 有風險的連結：仿冒網站和 IP 記錄連結 |
+| [统计和清理记录](docs/FEATURES.zh-CN.md#统计和清理记录) | 統計：走勢圖、平台排行和可以分享的圖片 |
+| [规则](docs/FEATURES.zh-CN.md#规则) | 規則：來源、SHA-256、自訂規則和他人的規則 |
+| [本地模式](docs/FEATURES.zh-CN.md#本地模式) | 本地模式：完全不連網 |
+| [八套外观](docs/FEATURES.zh-CN.md#八套外观) | 八套外觀 |
+| [工作原理](docs/FEATURES.zh-CN.md#工作原理) | 運作方式與權限 |
 
 ## 安裝和核對
 

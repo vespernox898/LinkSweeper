@@ -31,7 +31,26 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 - Eight looks, from liquid glass to a cleaner who hangs from the camera hole on a rope. Light and dark.
 - English, Simplified and Traditional Chinese, and Japanese. The Japanese text is machine translated and has not been reviewed by a native speaker.
 
-Every feature is explained in [What LinkScrub does, and why it works that way](docs/FEATURES.md).
+## Every feature in detail
+
+The short version ends here. For the rest, open [What LinkScrub does, and why it works that way](docs/FEATURES.md) or go straight to a part:
+
+| Part | What you will find |
+| --- | --- |
+| [The card](docs/FEATURES.md#the-card) | What it shows, where it appears, and when it stays away |
+| [Platforms](docs/FEATURES.md#platforms) | 28 platforms with own rules, 160 more sites, and every parameter each rule removes |
+| [Short links](docs/FEATURES.md#short-links) | Why they need one request, and what the platform sees |
+| [Risky links](docs/FEATURES.md#risky-links) | Imitated sites, IP loggers and disguised addresses |
+| [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them |
+| [Clipboard care](docs/FEATURES.md#clipboard-care) | Clear the clipboard after a while |
+| [Pick words](docs/FEATURES.md#pick-words) | Take single words out of a long text |
+| [Statistics and history](docs/FEATURES.md#statistics-and-history) | Charts, a ranking of platforms, and a picture to share |
+| [Backup and restore](docs/FEATURES.md#backup-and-restore) | One readable file with your settings and rules |
+| [Local mode](docs/FEATURES.md#local-mode) | No connection at all |
+| [Rules you can check](docs/FEATURES.md#rules-you-can-check) | Sources, SHA-256, every change, your own rules and those of others |
+| [Eight looks](docs/FEATURES.md#eight-looks) | From liquid glass to a cleaner on a rope |
+| [Background check](docs/FEATURES.md#background-check) | Why listening may stop, and what to do |
+| [How it works](docs/FEATURES.md#how-it-works) | What runs where, and with which rights |
 
 ## Requirements
 
