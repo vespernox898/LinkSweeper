@@ -1,5 +1,7 @@
 # LinkScrub
 
+English | [简体中文](README.zh-CN.md)
+
 LinkScrub notices when you copy a link on Android, shows which tracking parameters it carries, and copies a clean version with one tap.
 
 - Works automatically after a copy, also when the link sits inside share text or has no `https://`.
@@ -32,7 +34,7 @@ Copied text is checked on the device and is never uploaded. The app connects onl
 
 Checking a link with VirusTotal, Google or Kaspersky opens your browser after a warning; the app itself sends nothing to them.
 
-Nothing connects in local mode. The app keeps cleaned links and counts per day and platform, only on the device. History can be turned off, and both can be cleared. The listener passes on text only when it may contain a link, and skips content that apps mark as sensitive.
+Nothing connects in local mode. The app keeps cleaned links, the names of removed parameters, and counts per day and platform, only on the device. History can be turned off, and both can be cleared. The listener passes on text only when it may contain a link, and skips content that apps mark as sensitive.
 
 ## Rules
 

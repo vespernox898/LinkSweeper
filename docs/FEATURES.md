@@ -1,5 +1,7 @@
 # What LinkScrub does, and why it works that way
 
+English | [简体中文](FEATURES.zh-CN.md)
+
 A tour of every feature, with the thinking behind it. For a short overview see the [README](../README.md).
 
 ## The idea in one picture
