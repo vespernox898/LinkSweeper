@@ -96,6 +96,10 @@ Small things: buttons, switches and the bar can be felt under the finger, at a s
 
 LinkScrub reads the clipboard in the background, which is a lot to ask. On first start it explains this and does nothing until you agree. You can decline and still look around, and you can withdraw later.
 
+## Background check
+
+Background apps get stopped for many reasons, and the usual result is that nothing happens and nobody knows why. One page lists what LinkScrub needs, such as Shizuku and permission to show the card, and what may get in the way: background limits, battery optimisation, and how often it was stopped by force in the last seven days. Each line says what it means in practice. The page only looks. Buttons lead to the system settings, where you decide.
+
 ## How it works
 
 Android does not let ordinary apps read the clipboard in the background. A small listener therefore runs with shell rights through [Shizuku](https://shizuku.rikka.app/). It passes on only text that contains a link or a passphrase; everything else is dropped there and never reaches the app. Root is not needed.

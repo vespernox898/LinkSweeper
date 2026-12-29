@@ -436,4 +436,38 @@
         <item>アンバー</item>
         <item>クールホワイト</item>
     </string-array>
+    <string name="back_title">バックグラウンドの確認</string>
+    <string name="back_good">正常</string>
+    <string name="back_bad">不足</string>
+    <string name="back_look">要確認</string>
+    <string name="back_missing">%d 件不足</string>
+    <string name="back_doubtful">%d 件要確認</string>
+    <string name="back_text">コピーを検知するために必要な条件と、後で妨げになり得る要因を表示します。このページは確認だけを行い、設定は変更しません。</string>
+    <string name="back_need">必要な条件</string>
+    <string name="back_more">妨げになり得る要因</string>
+    <string name="back_know">補足</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">動作中です。</string>
+    <string name="back_grant">Shizuku の許可</string>
+    <string name="back_grant_ok">許可されています。</string>
+    <string name="back_listen">コピーの監視</string>
+    <string name="back_listen_ok">接続済みです。次のコピーを待っています。</string>
+    <string name="back_overlay">他のアプリの上に重ねて表示</string>
+    <string name="back_overlay_ok">許可されているため、カードを表示できます。</string>
+    <string name="back_limit">バックグラウンドでの使用</string>
+    <string name="back_limit_ok">システムによる制限はありません。</string>
+    <string name="back_limit_on">システムがバックグラウンドでの動作を制限しています。カードが遅れたり、表示されないことがあります。アプリ設定のバッテリー項目で許可してください。</string>
+    <string name="back_battery">電池の最適化</string>
+    <string name="back_battery_ok">最適化の対象外です。予定された処理は時間どおりに動きます。</string>
+    <string name="back_battery_on">最適化されています。これは標準の設定です。カードには通常影響しませんが、ルールの自動更新が遅れることがあります。遅れが気になる場合は、アプリ設定のバッテリー項目で「制限なし」を選んでください。</string>
+    <string name="back_stops">強制停止</string>
+    <string name="back_stops_ok">システムに残る記録では、過去 7 日間に強制停止されていません。</string>
+    <string name="back_stops_on">過去 7 日間に %1$d 回強制停止されました。最後は %2$s です。監視が動いていれば次のコピーでカードは表示されますが、停止のたびに、クリップボードの自動消去とルールの自動更新は、アプリが再び起動するまで取り消されます。</string>
+    <string name="back_brevent">Brevent がインストールされており、このようにアプリを停止できます。意図しない場合は、Brevent で LinkScrub と Shizuku を許可してください。</string>
+    <string name="back_open">アプリ設定を開く</string>
+    <string-array name="back_notes">
+        <item>端末の再起動後は、Shizuku を起動し直す必要がある場合があります。手順は Shizuku のアプリ内にあります。</item>
+        <item>一部の端末では、設定やセキュリティアプリに自動起動やバックグラウンドの一覧があります。アプリからは読み取れないため、LinkScrub と Shizuku が許可されているか確認してください。</item>
+        <item>掃除や凍結を行うツールは両方のアプリを停止することがあります。例外に追加してください。</item>
+    </string-array>
 </resources>

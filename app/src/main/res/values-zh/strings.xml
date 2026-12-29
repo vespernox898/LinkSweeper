@@ -435,4 +435,38 @@
         <item>琥珀</item>
         <item>冷白</item>
     </string-array>
+    <string name="back_title">后台运行检查</string>
+    <string name="back_good">正常</string>
+    <string name="back_bad">缺少</string>
+    <string name="back_look">需留意</string>
+    <string name="back_missing">缺少 %d 项</string>
+    <string name="back_doubtful">%d 项需留意</string>
+    <string name="back_text">这里列出 LinkScrub 识别复制所需的条件，以及之后可能影响它的因素。本页只做检查，不会更改任何设置。</string>
+    <string name="back_need">必需条件</string>
+    <string name="back_more">可能的影响</string>
+    <string name="back_know">其他说明</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">正在运行。</string>
+    <string name="back_grant">Shizuku 授权</string>
+    <string name="back_grant_ok">已允许。</string>
+    <string name="back_listen">复制监听</string>
+    <string name="back_listen_ok">已连接，等待下一次复制。</string>
+    <string name="back_overlay">显示在其他应用上层</string>
+    <string name="back_overlay_ok">已允许，可以显示弹窗。</string>
+    <string name="back_limit">后台使用</string>
+    <string name="back_limit_ok">系统没有限制此应用。</string>
+    <string name="back_limit_on">系统限制了此应用在后台运行，弹窗可能延迟或不出现。请在应用设置的电池选项中允许后台使用。</string>
+    <string name="back_battery">电池优化</string>
+    <string name="back_battery_ok">未受优化，定时任务可以按时运行。</string>
+    <string name="back_battery_on">正在优化，这是系统的默认设置。弹窗通常不受影响，但自动更新规则可能推迟。如果发现延迟，可在应用设置的电池选项中选择“无限制”。</string>
+    <string name="back_stops">被强制停止</string>
+    <string name="back_stops_ok">在系统保留的记录中，最近 7 天没有被强制停止。</string>
+    <string name="back_stops_on">最近 7 天被强制停止 %1$d 次，最近一次是 %2$s。只要监听还在运行，下次复制时弹窗仍会出现。但每次被停止后，定时清空剪贴板和自动更新规则都会取消，直到应用再次启动。</string>
+    <string name="back_brevent">手机上装有黑域，它可以这样停止应用。如果这不是你想要的，请在黑域中允许 LinkScrub 和 Shizuku 运行。</string>
+    <string name="back_open">打开应用设置</string>
+    <string-array name="back_notes">
+        <item>手机重启后，可能需要重新启动 Shizuku，方法见 Shizuku 应用内的说明。</item>
+        <item>部分手机在系统设置或安全中心里另有自启动或后台管理名单。应用无法读取这些名单，请自行确认已允许 LinkScrub 和 Shizuku。</item>
+        <item>清理和冻结类工具可能停止这两个应用，请将它们加入例外名单。</item>
+    </string-array>
 </resources>

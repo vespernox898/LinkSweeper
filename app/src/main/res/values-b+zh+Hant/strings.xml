@@ -435,4 +435,38 @@
         <item>琥珀</item>
         <item>冷白</item>
     </string-array>
+    <string name="back_title">背景執行檢查</string>
+    <string name="back_good">正常</string>
+    <string name="back_bad">缺少</string>
+    <string name="back_look">需留意</string>
+    <string name="back_missing">缺少 %d 項</string>
+    <string name="back_doubtful">%d 項需留意</string>
+    <string name="back_text">這裡列出 LinkScrub 識別複製所需的條件，以及之後可能影響它的因素。本頁只做檢查，不會更改任何設定。</string>
+    <string name="back_need">必要條件</string>
+    <string name="back_more">可能的影響</string>
+    <string name="back_know">其他說明</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">正在執行。</string>
+    <string name="back_grant">Shizuku 授權</string>
+    <string name="back_grant_ok">已允許。</string>
+    <string name="back_listen">複製監聽</string>
+    <string name="back_listen_ok">已連線，等待下一次複製。</string>
+    <string name="back_overlay">顯示在其他應用程式上層</string>
+    <string name="back_overlay_ok">已允許，可以顯示彈窗。</string>
+    <string name="back_limit">背景使用</string>
+    <string name="back_limit_ok">系統沒有限制此應用程式。</string>
+    <string name="back_limit_on">系統限制了此應用程式在背景執行，彈窗可能延遲或不出現。請在應用程式設定的電池選項中允許背景使用。</string>
+    <string name="back_battery">電池最佳化</string>
+    <string name="back_battery_ok">未受最佳化，定時工作可以準時執行。</string>
+    <string name="back_battery_on">正在最佳化，這是系統的預設設定。彈窗通常不受影響，但自動更新規則可能延後。如果發現延遲，可在應用程式設定的電池選項中選擇「無限制」。</string>
+    <string name="back_stops">被強制停止</string>
+    <string name="back_stops_ok">在系統保留的記錄中，最近 7 天沒有被強制停止。</string>
+    <string name="back_stops_on">最近 7 天被強制停止 %1$d 次，最近一次是 %2$s。只要監聽還在執行，下次複製時彈窗仍會出現。但每次被停止後，定時清空剪貼簿和自動更新規則都會取消，直到應用程式再次啟動。</string>
+    <string name="back_brevent">手機上裝有黑域，它可以這樣停止應用程式。如果這不是你想要的，請在黑域中允許 LinkScrub 和 Shizuku 執行。</string>
+    <string name="back_open">打開應用程式設定</string>
+    <string-array name="back_notes">
+        <item>手機重新啟動後，可能需要重新啟動 Shizuku，方法見 Shizuku 應用程式內的說明。</item>
+        <item>部分手機在系統設定或安全中心裡另有自動啟動或背景管理名單。應用程式無法讀取這些名單，請自行確認已允許 LinkScrub 和 Shizuku。</item>
+        <item>清理和凍結類工具可能停止這兩個應用程式，請將它們加入例外名單。</item>
+    </string-array>
 </resources>

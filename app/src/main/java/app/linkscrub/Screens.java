@@ -690,6 +690,10 @@ public final class Screens extends Activity {
         ui.row(b, getString(R.string.clip_now), "", () -> { ClipClear.now(app); toast(R.string.clip_done); });
 
         LinearLayout r = addCard(true);
+        if (store.active()) {
+            Background now = new Background(this);
+            ui.row(r, getString(R.string.back_title), now.missing() > 0 ? getString(R.string.back_missing, now.missing()) : now.doubtful() > 0 ? getString(R.string.back_doubtful, now.doubtful()) : getString(R.string.back_good), () -> go(this::background));
+        }
         ui.row(r, getString(R.string.update_center), autoSummary(), () -> go(this::updates));
         ui.toggle(r, getString(R.string.keep_history), store.keepHistory(), store::keepHistory);
         ui.toggle(r, getString(R.string.show_stats), store.showStats(), store::showStats);
@@ -716,6 +720,46 @@ public final class Screens extends Activity {
     }
 
     /** What the accessibility service gives, what it may cost, and only then the way to turn it on. */
+    private void background() {
+        title(getString(R.string.back_title));
+        Background b = new Background(this);
+        para(page, getString(R.string.back_text), t.muted);
+
+        LinearLayout need = addCard(false);
+        need.addView(ui.bold(getString(R.string.back_need), 16));
+        check(need, R.string.back_service, b.service, true, getString(b.service ? R.string.back_service_ok : R.string.setup_no_shizuku), 0, null);
+        if (b.service) check(need, R.string.back_grant, b.granted, true, getString(b.granted ? R.string.back_grant_ok : R.string.setup_shizuku), R.string.allow_shizuku, () -> Shizuku.requestPermission(1));
+        if (b.granted) check(need, R.string.back_listen, b.listening, true, getString(b.listening ? R.string.back_listen_ok : R.string.setup_connecting), 0, null);
+        check(need, R.string.back_overlay, b.overlay, true, getString(b.overlay ? R.string.back_overlay_ok : R.string.setup_overlay), R.string.allow_overlay, () -> system(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+
+        LinearLayout more = addCard(false);
+        more.addView(ui.bold(getString(R.string.back_more), 16));
+        check(more, R.string.back_limit, !b.restricted && !b.rare, false, getString(b.restricted || b.rare ? R.string.back_limit_on : R.string.back_limit_ok), R.string.back_open, () -> system(Settings.ACTION_APPLICATION_DETAILS_SETTINGS));
+        check(more, R.string.back_battery, b.batteryFree, false, getString(b.batteryFree ? R.string.back_battery_ok : R.string.back_battery_on), R.string.back_open, () -> system(Settings.ACTION_APPLICATION_DETAILS_SETTINGS));
+        String stopped = b.stops == 0 ? getString(R.string.back_stops_ok) : getString(R.string.back_stops_on, b.stops, when(b.lastStop)) + (b.brevent ? "\n" + getString(R.string.back_brevent) : "");
+        check(more, R.string.back_stops, b.stops == 0, false, stopped, 0, null);
+
+        LinearLayout know = addCard(false);
+        know.addView(ui.bold(getString(R.string.back_know), 16));
+        for (String s : getResources().getStringArray(R.array.back_notes)) para(know, s, t.fg);
+    }
+
+    /** One line of the background check: a mark, what was looked at, what it means, and a button if something can be done. */
+    private void check(LinearLayout into, int name, boolean ok, boolean needed, String text, int button, Runnable action) {
+        LinearLayout l = ui.line();
+        int color = ok ? t.live : needed ? t.danger : t.muted;
+        l.addView(ui.icon(ok ? R.drawable.ic_check : R.drawable.ic_warn, color, 18));
+        LinearLayout.LayoutParams p = Ui.weight(1);
+        p.setMargins(t.dp(10), 0, 0, 0);
+        l.addView(ui.text(getString(name), 15, t.fg), p);
+        l.addView(ui.text(getString(ok ? R.string.back_good : needed ? R.string.back_bad : R.string.back_look), 13, color));
+        into.addView(l, ui.margins(-1, -2, 0, 14, 0, 2));
+        para(into, text, t.muted);
+        if (!ok && button != 0) into.addView(ui.smallButton(getString(button), action), ui.margins(-1, -2, 0, 4, 0, 6));
+    }
+
+    private void system(String page) { startActivity(new Intent(page, Uri.parse("package:" + getPackageName()))); }
+
     private void wrap() {
         title(getString(R.string.wrap));
         LinearLayout c = addCard(false);

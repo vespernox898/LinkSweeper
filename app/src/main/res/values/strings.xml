@@ -470,4 +470,38 @@
         <item>Amber</item>
         <item>Cool white</item>
     </string-array>
+    <string name="back_title">Background check</string>
+    <string name="back_good">Fine</string>
+    <string name="back_bad">Missing</string>
+    <string name="back_look">Have a look</string>
+    <string name="back_missing">%d missing</string>
+    <string name="back_doubtful">%d to look at</string>
+    <string name="back_text">What LinkScrub needs to notice a copy, and what may stop it later. This page only looks; it changes nothing.</string>
+    <string name="back_need">Needed</string>
+    <string name="back_more">May get in the way</string>
+    <string name="back_know">Good to know</string>
+    <string name="back_service">Shizuku</string>
+    <string name="back_service_ok">Running.</string>
+    <string name="back_grant">Shizuku permission</string>
+    <string name="back_grant_ok">Allowed.</string>
+    <string name="back_listen">Clipboard listener</string>
+    <string name="back_listen_ok">Connected and waiting for the next copy.</string>
+    <string name="back_overlay">Display over other apps</string>
+    <string name="back_overlay_ok">Allowed, so the card can appear.</string>
+    <string name="back_limit">Background use</string>
+    <string name="back_limit_ok">The system does not restrict this app.</string>
+    <string name="back_limit_on">The system restricts this app in the background, so the card may come late or not at all. Allow background use in the battery section of the app settings.</string>
+    <string name="back_battery">Battery optimisation</string>
+    <string name="back_battery_ok">Not optimised, so scheduled tasks run on time.</string>
+    <string name="back_battery_on">Optimised, which is the normal setting. The card usually still works, but rule updates may run late. If you notice delays, choose \"Unrestricted\" in the battery section of the app settings.</string>
+    <string name="back_stops">Stopped by force</string>
+    <string name="back_stops_ok">Not once in the last 7 days, as far as the system remembers.</string>
+    <string name="back_stops_on">Times stopped in the last 7 days: %1$d, last on %2$s. The card still opens at the next copy while the listener runs, but timed clearing of the clipboard and scheduled rule updates are cancelled each time, until the app starts again.</string>
+    <string name="back_brevent">Brevent is installed and can stop apps in this way. If you did not intend this, allow LinkScrub and Shizuku in Brevent.</string>
+    <string name="back_open">Open app settings</string>
+    <string-array name="back_notes">
+        <item>After a restart of the phone, Shizuku may have to be started again. Its own app shows how.</item>
+        <item>Some phones have an extra list for auto-start or background apps in their settings or security app. No app can read these lists, so please check there that LinkScrub and Shizuku are allowed.</item>
+        <item>Cleaner and app freezing tools can stop both apps. Add them to the list of exceptions.</item>
+    </string-array>
 </resources>

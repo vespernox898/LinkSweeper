@@ -13,5 +13,10 @@ record SiteRule(String platform, Pattern host, Pattern path, Pattern keep, Patte
 
     private static Pattern c(String s) { return Pattern.compile(s, Pattern.CASE_INSENSITIVE); }
 
-    boolean matches(Url u) { return host.matcher(u.host).matches() && (path == null || path.matcher(u.path).lookingAt()); }
+    /** Many sites put the language first, as in /zh-Hant/video/ or /intl-ja/track/. */
+    private static final Pattern LANGUAGE = Pattern.compile("^/(-/)?(intl-)?[a-z]{2}([-_][A-Za-z]{2,4})?(?=/)");
+
+    boolean matches(Url u) {
+        return host.matcher(u.host).matches() && (path == null || path.matcher(u.path).lookingAt() || path.matcher(LANGUAGE.matcher(u.path).replaceFirst("")).lookingAt());
+    }
 }

@@ -40,6 +40,14 @@ public class ScrubberTest {
                 "https://s.taobao.com/search?q=cup", "https://search.bilibili.com/all?keyword=cat", "https://m.weibo.cn/status/123"}) untouched(t);
     }
 
+    @Test public void languageInThePath() {
+        cleaned("https://www.bilibili.com/zh-Hant/video/BV1Ab4y1C7xx?from_spmid=a&from=b&mid=1&p=2&vd_source=abc", "https://www.bilibili.com/zh-Hant/video/BV1Ab4y1C7xx?p=2");
+        cleaned("https://www.douyin.com/zh/video/7412345?from=x&foo=1", "https://www.douyin.com/zh/video/7412345");
+        cleaned("https://www.netflix.com/us-en/title/80100172?s=a&trkid=1&vlang=en", "https://www.netflix.com/us-en/title/80100172");
+        untouched("https://www.bilibili.com/zh-Hant/video/BV1Ab4y1C7xx?p=2");
+        untouched("https://search.bilibili.com/zh-Hant/all?keyword=cat&page=2");
+    }
+
     @Test public void platforms() {
         cleaned("https://www.iesdouyin.com/share/video/6918273131559881997/?region=US&mid=1&u_code=a&did=b&iid=c&with_sec_did=1",
                 "https://www.douyin.com/video/6918273131559881997");
