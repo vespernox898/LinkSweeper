@@ -49,6 +49,7 @@ final class NameTag implements View.OnAttachStateChangeListener {
     private String shown() { return look == GOTHIC ? gothic(name) : name; }
 
     private void settle() {
+        view.setTextSize(look == GOTHIC ? 18 : 14); // blackletter is drawn small
         view.setText(shown());
         width = Math.max(1, view.getPaint().measureText(name) * 1.6f);
         band = new LinearGradient(0, 0, width, 0, colours, null, Shader.TileMode.REPEAT);

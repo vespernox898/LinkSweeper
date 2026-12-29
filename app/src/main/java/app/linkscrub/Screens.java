@@ -513,6 +513,7 @@ public final class Screens extends Activity {
         LinearLayout d = addCard(true);
         boolean risky = serious;
         ui.row(d, getString(R.string.open_browser), "", () -> { if (risky) confirm(R.string.open_ask, R.string.open_anyway, () -> open(link)); else open(link); });
+        if (store.localMode()) return; // these send the link to other companies
         deep(d, "VirusTotal", "https://www.virustotal.com/gui/search/" + Uri.encode(code));
         deep(d, "Google Safe Browsing", "https://transparencyreport.google.com/safe-browsing/search?url=" + code);
         deep(d, "Kaspersky OpenTIP", "https://opentip.kaspersky.com/" + Uri.encode(l.host()) + "/");
