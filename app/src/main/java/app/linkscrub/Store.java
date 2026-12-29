@@ -48,6 +48,7 @@ final class Store {
     String style() { return p.getString("style", "glass"); }
     void style(String v) { put("style", v); }
     /** Where the popup appears: "island", "top" or "bottom"; empty until the user picks one. */
+    int linksTotalToday() { int n = 0; for (int v : linksToday().values()) n += v; return n; }
     int glow() { return p.getInt("glow", 0); }
     void glow(int v) { p.edit().putInt("glow", v).apply(); }
     boolean vivid() { return p.getBoolean("vivid", false); }

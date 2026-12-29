@@ -179,6 +179,74 @@ final class Sweeper {
         }
     }
 
+    /** A twisted rope straight down from 0,0, readable on light and dark. */
+    static void rope(Canvas c, float length) {
+        limb(c, 0xFF6B4A1E, 4, 0, -6, 0, length);
+        limb(c, 0xFFE3B261, 2.4f, 0, -6, 0, length);
+        line.setColor(0xFF9A6E30);
+        line.setStrokeWidth(1);
+        for (float y = 0; y < length - 2; y += 5) c.drawLine(-1.4f, y + 2.4f, 1.4f, y, line);
+    }
+
+    /** Seen from the front, hanging by the left hand, which is at 0,0. The legs swing on their own. */
+    static void hanging(Canvas c, float legs, float wave, float clock, int links) {
+        // Tank behind the back, its hose loose at the side
+        fill.setColor(TANK);
+        c.drawRoundRect(-31, 42, 11, 76, 9, 9, fill);
+        c.save();
+        c.rotate((float) -Math.toDegrees(legs * 1.3f), 8, 70);
+        path.rewind();
+        path.moveTo(8, 66);
+        path.cubicTo(20, 72, 17, 82, 16, 92);
+        line.setColor(0xFF2B3340);
+        line.setStrokeWidth(5);
+        c.drawPath(path, line);
+        limb(c, PIPE, 4.4f, 16, 90, 16, 97);
+        limb(c, 0xFFB6F04A, 2, 11.5f, 99, 20.5f, 99);
+        c.restore();
+        c.save();
+        c.rotate((float) -Math.toDegrees(legs), -10, 72);
+        // One leg hangs, the other is crossed over it
+        limb(c, SHADE, 12, -5, 72, -3, 84, -6, 95);
+        fill.setColor(BOOT);
+        c.drawRoundRect(-13, 95, 1, 105, 5, 5, fill);
+        limb(c, SUIT, 12, -15, 72, -17, 86, -10, 97);
+        limb(c, STRIPE, 3, -17.5f, 91, -8, 89);
+        c.drawRoundRect(-18, 97, -3, 107, 5, 5, fill);
+        c.restore();
+        limb(c, SUIT, 25, -10, 52, -10, 66);
+        limb(c, STRIPE, 3.4f, -22, 63, 2, 63);
+        limb(c, 0xFF2B3340, 3.4f, -18, 42, -18, 60);
+        limb(c, 0xFF2B3340, 3.4f, -2, 42, -2, 60);
+        fill.setColor(WINDOW);
+        c.drawRoundRect(-15, 48, -5, 58, 2.5f, 2.5f, fill);
+        float full = Math.min(1, links / 12f) * 8;
+        fill.setColor(0xFFB6F04A);
+        c.drawRect(-14, 57 - full, -6, 57, fill);
+        // The free arm: up to greet, otherwise on the hip
+        float up = .5f + .5f * (float) Math.sin(clock * 13), ex = mix(-35, -37, wave), ey = mix(60, 47, wave), hx = mix(-23, -41 + 9 * up, wave), hy = mix(70, 29 - 2 * up, wave);
+        limb(c, SUIT, 9.5f, -21, 48, ex, ey, hx, hy);
+        fill.setColor(GLOVE);
+        c.drawCircle(hx, hy, 5.4f, fill);
+        fill.setColor(HELMET);
+        c.drawCircle(-10, 27, 15, fill);
+        fill.setColor(VISOR);
+        c.drawRoundRect(-20.5f, 20, .5f, 34, 7, 7, fill);
+        line.setStrokeWidth(2);
+        line.setColor(GLINT);
+        c.drawLine(-16, 24.5f, -9, 24, line);
+        line.setColor(SUIT);
+        line.setStrokeWidth(3);
+        c.drawArc(-23, 14, 3, 40, 235, 70, false, line);
+        // The arm that holds the rope
+        limb(c, SUIT, 9.5f, 1, 48, 10, 27, 1, 5);
+        limb(c, STRIPE, 3, 1.5f, 13, 8.5f, 10);
+        fill.setColor(GLOVE);
+        c.drawCircle(0, 0, 5.8f, fill);
+    }
+
+    private static float mix(float a, float b, float k) { return a + (b - a) * k; }
+
     /** The figure alone, small, for the style page. */
     static final class Portrait extends Drawable {
         private final float density;

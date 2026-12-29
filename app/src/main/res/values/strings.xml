@@ -445,7 +445,7 @@
         <item>Strong</item>
     </string-array>
     <string name="gravity_text">One block falls for each link cleaned today, with the icon of its app. Tilt, turn or shake the phone and the pile follows. The motion sensor is read only while this screen is open, and nothing is stored. The pile lies still in battery saver and when system animations are off.</string>
-    <string name="sweeper_text">When you open the app, one block falls for each link cleaned today, and the Sweeper comes to vacuum them up. Some of the wording is livelier in this look; warnings and privacy texts stay as they are. In battery saver and when system animations are off, everything stands still.</string>
+    <string name="sweeper_text">When you open the app, one block falls for each link cleaned today, and the Sweeper comes to vacuum them up. Some of the wording is livelier in this look; warnings and privacy texts stay as they are. In battery saver and when system animations are off, everything stands still.\n\nWhen the popup is set to the island, he hangs on a rope from the camera and tells you what he found. He swings with the phone, and you can give him a push. The motion sensor is read only while he is there, and nothing is stored. Warnings keep the usual popup.</string>
     <string name="sweep_none">All clean so far today</string>
     <string name="fun_master_on">The Sweeper is on patrol</string>
     <string name="fun_master_off">Off duty, the clipboard is not read</string>

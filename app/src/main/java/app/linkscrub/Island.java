@@ -74,27 +74,31 @@ final class Island extends FrameLayout {
         below = wraps ? Math.max(0, Math.round(hole.bottom) + t.dp(2) - topEdge) : 0;
         rim.setStyle(Paint.Style.STROKE);
         rim.setStrokeWidth(Math.max(1, t.dp(1)));
-        window = new WindowManager.LayoutParams(1, 1, wraps ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY : WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT);
-        window.gravity = Gravity.TOP | Gravity.LEFT;
-        window.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-        window.setFitInsetsTypes(0);
-        window.setTitle("LinkScrub");
-        noMoveAnimation();
+        window = overlay();
+        window.width = window.height = 1;
+        if (wraps) window.type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY;
     }
 
-    /** The system would slide the window after every resize; the shape inside already moves by itself. */
-    private void noMoveAnimation() {
-        if (android.os.Build.VERSION.SDK_INT >= 34) { window.setCanPlayMoveAnimation(false); return; }
+    /** A window over other apps, placed from the top left corner of the screen. */
+    static WindowManager.LayoutParams overlay() {
+        WindowManager.LayoutParams w = new WindowManager.LayoutParams(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT);
+        w.gravity = Gravity.TOP | Gravity.LEFT;
+        w.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        w.setFitInsetsTypes(0);
+        w.setTitle("LinkScrub");
+        // The system would slide the window after every resize; what is inside already moves by itself
+        if (android.os.Build.VERSION.SDK_INT >= 34) { w.setCanPlayMoveAnimation(false); return w; }
         try { // same switch, not public before Android 14
             java.lang.reflect.Field flags = WindowManager.LayoutParams.class.getField("privateFlags");
-            flags.setInt(window, flags.getInt(window) | 0x40);
+            flags.setInt(w, flags.getInt(w) | 0x40);
         } catch (ReflectiveOperationException ignored) { /* the slide is only cosmetic */ }
+        return w;
     }
 
     /** Fills out with the hole or notch at the top edge; without one it is an empty spot in the middle of that edge. */
-    private static boolean findHole(Context c, int screenWidth, RectF out) {
+    static boolean findHole(Context c, int screenWidth, RectF out) {
         out.set(screenWidth / 2f, 0, screenWidth / 2f, 0);
         DisplayCutout cut = c.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY).getCutout();
         if (cut == null || cut.getBoundingRectTop().isEmpty()) return false;

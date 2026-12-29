@@ -39,6 +39,7 @@ final class Popup implements ComponentCallbacks {
     private final App app;
     private Dialog dialog;
     private Island island;
+    private Hanger hanger;
     private ScanResult result;
     private String error;
     private boolean busy;
@@ -100,7 +101,7 @@ final class Popup implements ComponentCallbacks {
         return true;
     }
 
-    private boolean showing() { return dialog != null || island != null; }
+    private boolean showing() { return dialog != null || island != null || hanger != null; }
 
     void dismiss() { close(true); }
 
@@ -111,25 +112,76 @@ final class Popup implements ComponentCallbacks {
             if (animate) island.leave(null); else island.remove();
             island = null;
         }
+        if (hanger != null) {
+            if (animate) hanger.leave(); else hanger.remove();
+            hanger = null;
+        }
     }
 
     private void restartTimer() {
         app.main.removeCallbacks(close);
-        if (!busy) app.main.postDelayed(close, island != null && !island.isOpen() && alarms(app, result).isEmpty() ? PILL_TIMEOUT : TIMEOUT);
+        if (!busy) app.main.postDelayed(close, (hanger != null || island != null && !island.isOpen()) && alarms(app, result).isEmpty() ? PILL_TIMEOUT : TIMEOUT);
     }
 
-    @Override public void onConfigurationChanged(Configuration c) { if (showing()) { if (island != null) { island.remove(); island = null; } render(); } }
+    @Override public void onConfigurationChanged(Configuration c) { if (showing()) { if (island != null) { island.remove(); island = null; } if (hanger != null) { hanger.remove(); hanger = null; } render(); } }
     @Override public void onLowMemory() { }
 
-    private void render() {
+    private void render() { render(error != null || island != null && island.isOpen()); }
+
+    private void render(boolean open) {
         String place = place(app);
         if (place.equals(BOTTOM)) { renderCard(); return; }
+        // The Sweeper says it himself, unless there is a warning to give
+        if (!open && island == null && place.equals(ISLAND) && app.store.style().equals(Theme.SWEEPER) && Hanger.suits(app) && alarms(app, result).isEmpty()) {
+            Theme own = Theme.of(app, app.store);
+            if (hanger == null) hanger = new Hanger(app, own);
+            hanger.say(bubble(new Ui(app, own), own));
+            restartTimer();
+            return;
+        }
+        if (hanger != null) { hanger.leave(); hanger = null; }
         Theme t = place.equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
         Ui ui = new Ui(app, t);
-        boolean open = error != null || island != null && island.isOpen();
         if (island == null) island = Island.create(app, t, place.equals(ISLAND));
         island.show(pill(ui, t), content(ui, t), open);
         restartTimer();
+    }
+
+    /** What the Sweeper says: the same words as the capsule, one above the other. */
+    private View bubble(Ui ui, Theme t) {
+        List<LinkResult> shorts = new ArrayList<>();
+        int items = 0;
+        for (LinkResult l : result.links()) {
+            items += l.removed().size();
+            if (l.status() == LinkResult.Status.SHORT_LINK) shorts.add(l);
+        }
+        boolean code = result.links().isEmpty();
+        String text = code ? app.getString(result.passphrase() == Passphrase.TAOBAO ? R.string.pop_code_taobao : R.string.pop_code_douyin)
+                : items > 0 ? app.getResources().getQuantityString(ui.say(R.plurals.pop_found), items, items)
+                : app.getString(busy ? R.string.expanding : R.string.pop_short, platformOf(ui, shorts));
+        Runnable act = items > 0 ? this::copy : code || busy || app.store.localMode() ? null : () -> expand(shorts);
+        LinearLayout l = words(ui, t, text);
+        if (act != null) {
+            TextView b = ui.button(app.getString(items > 0 ? R.string.copy : R.string.expand_short), true, act);
+            b.setTextSize(13);
+            b.setMinHeight(0);
+            b.setPadding(t.dp(18), 0, t.dp(18), 0);
+            b.setBackground(ui.press(t.shape(t.accent, 0, 99)));
+            l.addView(b, ui.margins(-2, 32, 0, 8, 0, 0));
+        }
+        l.setOnTouchListener(new Swipe(-1, () -> { render(true); }));
+        return l;
+    }
+
+    private LinearLayout words(Ui ui, Theme t, String text) {
+        LinearLayout l = ui.column();
+        l.setPadding(t.dp(14), t.dp(11), t.dp(14), t.dp(11));
+        TextView v = ui.bold(text, 14);
+        v.setMaxWidth(hanger.room() - t.dp(28));
+        v.setMaxLines(3);
+        v.setEllipsize(TextUtils.TruncateAt.END);
+        l.addView(v, new LinearLayout.LayoutParams(-2, -2));
+        return l;
     }
 
     /** One line: what was found and the one thing to do about it. A tap anywhere else opens the full card. */
@@ -445,7 +497,12 @@ final class Popup implements ComponentCallbacks {
 
     /** Says that it is done and closes by itself. */
     private void finish(int message) {
-        if (island != null) {
+        if (hanger != null) {
+            Theme t = Theme.of(app, app.store);
+            hanger.say(words(new Ui(app, t), t, app.getString(message)));
+            app.main.removeCallbacks(close);
+            app.main.postDelayed(close, DONE_TIMEOUT);
+        } else if (island != null) {
             Theme t = place(app).equals(ISLAND) ? Theme.island(app, app.store) : Theme.of(app, app.store);
             Ui ui = new Ui(app, t);
             int gap = island.holeGap();

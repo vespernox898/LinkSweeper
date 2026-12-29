@@ -86,7 +86,7 @@ One switch blocks every connection. All cleaning keeps working; what stops is up
 | Xiaomi look | The calm cards and spacing known from Xiaomi phones |
 | Code storm | A terminal: a prompt that types itself, a status bar, and removed parameters shown as a diff. The history reads like a log, the falling words are names of real tracking parameters, and the screen glows green, amber or cool white |
 | Gravity box | One block falls for each link cleaned today, with the icon of its app. The blocks pile up, roll when you tilt or shake the phone, and hop when you press the button below them |
-| The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. The wording is livelier too, except in warnings and privacy texts |
+| The Sweeper | A cleaner with a vacuum on the back walks in and sucks up today's blocks. After a copy he hangs from the camera hole on a rope, swings as you tilt the phone, and speaks in a bubble that moves to the roomier side. The wording is livelier too, except in warnings and privacy texts |
 
 All but Code storm come in light and dark. Moving backgrounds stop when they are out of sight, in battery saver, and when system animations are off.
 
