@@ -49,7 +49,7 @@ import rikka.shizuku.Shizuku;
 
 /** All screens. Each one is a method that fills a column; navigation is a stack of those methods. */
 public final class Screens extends Activity {
-    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.CODE, Theme.GRAVITY, Theme.SWEEPER, Theme.CHRISTMAS}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
+    private static final String[] STYLES = {Theme.GLASS, Theme.NATIVE, Theme.MINIMAL, Theme.XIAOMI, Theme.ONEUI, Theme.FLUENT, Theme.CODE, Theme.GRAVITY, Theme.SWEEPER, Theme.CHRISTMAS}, NIGHTS = {"system", "light", "dark"}, RANGES = {"1", "7", "30", "0"}, PLACES = {Popup.ISLAND, Popup.TOP, Popup.BOTTOM}, FREQS = {"off", "day", "week", "month"};
 
     private App app;
     private Store store;
@@ -159,8 +159,9 @@ public final class Screens extends Activity {
         LinearLayout l = ui.line();
         l.setMinimumHeight(t.dp(52));
         if (stack.size() > 1) l.addView(iconButton(R.drawable.ic_back, getString(R.string.back), this::onBackPressed));
-        TextView v = ui.bold(s, 25);
-        v.setPadding(t.dp(6), 0, 0, 0);
+        boolean tall = t.style.equals(Theme.ONEUI) && stack.size() == 1; // pages of the bar start lower, with a large title
+        TextView v = ui.bold(s, tall ? 34 : 25);
+        v.setPadding(t.dp(6), t.dp(tall ? 44 : 0), 0, t.dp(tall ? 12 : 0));
         l.addView(v, Ui.weight(1));
         if (t.style.equals(Theme.CODE)) Decode.play(v, s);
         page.addView(l, ui.margins(-1, -2, 0, 0, 0, 10));

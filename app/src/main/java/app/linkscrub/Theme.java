@@ -9,7 +9,7 @@ import android.view.WindowManager;
 
 /** Colours and shapes for one style in light or dark. Style and light/dark are independent settings. */
 final class Theme {
-    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper", CHRISTMAS = "christmas";
+    static final String GLASS = "glass", NATIVE = "native", MINIMAL = "minimal", XIAOMI = "xiaomi", ONEUI = "oneui", FLUENT = "fluent", CODE = "code", GRAVITY = "gravity", SWEEPER = "sweeper", CHRISTMAS = "christmas";
 
     final String style;
     final boolean dark, vivid;
@@ -96,6 +96,44 @@ final class Theme {
                 chip = dark ? 0xFF2B3B54 : 0xFFEAF2FF;
                 onChip = dark ? 0xFF9CC2FF : 0xFF1F5FC8;
                 radius = 18; radiusInset = 14; radiusButton = 16; radiusBadge = 14;
+            }
+            case ONEUI -> { // big round groups on a quiet page
+                bg = dark ? 0xFF000000 : 0xFFF1F1F4;
+                fg = dark ? 0xFFFAFAFA : 0xFF111113;
+                muted = dark ? 0xFFA0A0A6 : 0xFF606067;
+                card = dark ? 0xFF17171A : 0xFFFCFCFE;
+                cardLine = insetLine = 0;
+                inset = dark ? 0xFF242428 : 0xFFF1F1F4;
+                line = dark ? 0xFF2E2E33 : 0xFFE3E3E8;
+                accent = dark ? 0xFF4C9DFF : 0xFF0B66D6;
+                onAccent = dark ? 0xFF00172F : 0xFFFFFFFF;
+                button2 = dark ? 0xFF303036 : 0xFFE6E6EB;
+                selected = dark ? 0xFF4A4A52 : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF1B3152 : 0xFFDDEBFF;
+                onChip = dark ? 0xFFA6CEFF : 0xFF0A4FA6;
+                radius = 28; radiusInset = 20; radiusButton = 26; radiusBadge = 21;
+            }
+            case FLUENT -> { // small corners and thin outlines
+                bg = dark ? 0xFF202020 : 0xFFF3F3F3;
+                fg = dark ? 0xFFFFFFFF : 0xFF1B1B1B;
+                muted = dark ? 0xFFC5C5C5 : 0xFF5C5C5C;
+                card = dark ? 0xFF2B2B2B : 0xFFFBFBFB;
+                cardLine = dark ? 0xFF3A3A3A : 0xFFE1E1E1;
+                inset = dark ? 0xFF343434 : 0xFFF3F3F3;
+                insetLine = line = dark ? 0xFF3F3F3F : 0xFFE1E1E1;
+                accent = dark ? 0xFF60CDFF : 0xFF005FB8;
+                onAccent = dark ? 0xFF00202E : 0xFFFFFFFF;
+                button2 = dark ? 0xFF3A3A3A : 0xFFEDEDED;
+                selected = dark ? 0xFF505050 : 0xFFFFFFFF;
+                onSelected = fg;
+                badge = accent;
+                onBadge = onAccent;
+                chip = dark ? 0xFF17394A : 0xFFDCECF9;
+                onChip = dark ? 0xFF9ADFFF : 0xFF004A8F;
+                radius = 8; radiusInset = 5; radiusButton = 5; radiusBadge = 6;
             }
             case CODE -> {
                 bg = tint(0xFF020604);

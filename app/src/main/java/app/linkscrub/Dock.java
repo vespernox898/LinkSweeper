@@ -54,6 +54,11 @@ class Dock extends FrameLayout {
             FrameLayout mark = new FrameLayout(getContext());
             if (pills && on) mark.setBackground(t.shape(t.selected, 0, 16));
             mark.addView(ui.icon(ICONS[i], on ? pills ? t.onSelected : t.accent : t.muted, 23), new LayoutParams(t.dp(23), t.dp(23), Gravity.CENTER));
+            if (on && t.style.equals(Theme.FLUENT)) { // a short line under the page that is open
+                View under = new View(getContext());
+                under.setBackground(t.shape(t.accent, 0, 1.5f));
+                mark.addView(under, new LayoutParams(t.dp(18), t.dp(3), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM));
+            }
             item.addView(mark, new LinearLayout.LayoutParams(t.dp(58), t.dp(32)));
             TextView name = on ? ui.bold(getContext().getString(NAMES[i]), 11.5f) : ui.text(getContext().getString(NAMES[i]), 11.5f, t.muted);
             name.setSingleLine();
