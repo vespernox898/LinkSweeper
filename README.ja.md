@@ -2,7 +2,7 @@
 
 <h1 align="center">LinkSweeper</h1>
 
-<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-Hant.md">繁體中文</a> | 日本語</p>
+<p align="center"><a href="README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-Hant.md">繁體中文</a> | 日本語 | <a href="README.ru.md">Русский</a></p>
 
 <p align="center">
   <a href="#必要なもの"><img src="docs/images/badge-android.svg" alt="Android 12 以降"></a>
