@@ -83,6 +83,20 @@ public final class Blocks {
         return got;
     }
 
+    /** A knock on the floor from below: blocks above it hop, less the further away they are. */
+    public void knock(float x) {
+        boolean any = false;
+        for (Block b : all) {
+            float side = b.x - x, d = (float) Math.hypot(side, (floor - half - b.y) * .5f), k = 1 - d / 85;
+            if (k <= 0 || !b.inside) continue;
+            b.vy -= 440 * (float) Math.sqrt(k);
+            b.vx += side * 2.4f;
+            b.spin += Math.max(-1, Math.min(1, side / half)) * 3 + (side < 0 ? -.8f : .8f);
+            any = true;
+        }
+        if (any) wake();
+    }
+
     private static float away(Block b, float x, float y) { return (float) Math.hypot(b.x - x, b.y - y); }
 
     public void clear() { all.clear(); now.clear(); before.clear(); wake(); }

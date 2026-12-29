@@ -23,6 +23,7 @@ import android.hardware.SensorManager;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.view.Surface;
+import android.view.View;
 import app.linkscrub.core.Blocks;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -60,7 +61,9 @@ final class Pile extends Drawable implements SensorEventListener {
     private boolean running, scheduled;
     private long last;
     private int foot;
-    private float ax, ay = 9.8f, restX, restY = 9.8f;
+    /** How the phone is held, kept while screens are rebuilt. */
+    private static float ax, ay = 9.8f, restX, restY = 9.8f;
+    private static java.lang.ref.WeakReference<Pile> shown = new java.lang.ref.WeakReference<>(null);
 
     Pile(Context c, Theme t, Map<String, Integer> links) {
         context = c;
@@ -80,6 +83,16 @@ final class Pile extends Drawable implements SensorEventListener {
 
     /** The next pile falls in again from the top. */
     static void restart() { blocks.clear(); sweeper.reset(); }
+
+    /** A button of the bar was pressed: the blocks standing over it hop. */
+    static void knock(View button) {
+        int[] at = new int[2];
+        button.getLocationInWindow(at);
+        blocks.knock((at[0] + button.getWidth() / 2f) / button.getResources().getDisplayMetrics().density);
+        dropped = SystemClock.uptimeMillis(); // on a table they come down again too
+        Pile p = shown.get();
+        if (p != null) p.start();
+    }
 
     /** Height at the bottom that the bar and the system cover; the pile stands on it. */
     void floor(int px) { foot = px; place(); }
@@ -134,6 +147,7 @@ final class Pile extends Drawable implements SensorEventListener {
             running = run;
             SensorManager m = context.getSystemService(SensorManager.class);
             if (run) {
+                shown = new java.lang.ref.WeakReference<>(this);
                 Sensor s = sweeps ? null : m.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
                 if (s != null) m.registerListener(this, s, SensorManager.SENSOR_DELAY_GAME);
                 start();

@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Touch feedback for buttons, switches and the bottom bar: off, light, medium or strong.
 - The code storm look gained a prompt, framed cards, a terminal style bottom bar, a diff view of removed parts, a history that reads like a log, and amber and cool white screens.
 - The Sweeper look: a cleaner vacuums up the blocks of today's links, with livelier wording.
-- Gravity box look: a block for each link cleaned today, in a pile that follows the way the phone is held.
+- Gravity box look: a block for each link cleaned today, in a pile that follows the way the phone is held and hops when you press the bar below it.
 - Fixed: the light could stay on after leaving the scan page.
 - Pick words: takes a text apart into words to choose from, from the text selection menu, the share sheet or the home page.
 - A warning when a copied link imitates a known site or is a known IP logger, even without tracking.

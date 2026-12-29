@@ -79,6 +79,24 @@ public class BlocksTest {
         assertTrue(b.asleep());
     }
 
+    @Test public void hopsWhenKnocked() {
+        Blocks b = new Blocks(SIZE);
+        b.size(W, H);
+        b.drop("near", .3f, 0);
+        run(b, 0, 9.8f, 20);
+        b.drop("far", .95f, 0);
+        run(b, 0, 9.8f, 20);
+        Blocks.Block near = b.all.get(0), far = b.all.get(1);
+        float from = near.y, still = far.y, top = from;
+        b.knock(near.x + 5);
+        for (int i = 0; i < 60; i++) { b.step(1 / 60f, 0, 9.8f); top = Math.min(top, near.y); assertEquals(still, far.y, 1); }
+        System.out.println("hop of " + (from - top) + " dp");
+        assertTrue(from - top > 25 && from - top < 90);
+        run(b, 0, 9.8f, 20);
+        assertTrue(b.asleep());
+        sound(b);
+    }
+
     @Test public void canBeSuckedUp() {
         Blocks b = box(20);
         run(b, 0, 9.8f, 20);

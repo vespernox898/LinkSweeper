@@ -62,7 +62,7 @@ class Dock extends FrameLayout {
             item.setSelected(on);
             item.setContentDescription(getContext().getString(NAMES[i]));
             item.setBackground(ui.press(null));
-            item.setOnClickListener(v -> { if (index != tab) { Haptics.tick(); select(index); pick.accept(index); } });
+            item.setOnClickListener(v -> { if (t.blocky()) Pile.knock(v); if (index != tab) { Haptics.tick(); select(index); pick.accept(index); } });
             l.addView(item, new LinearLayout.LayoutParams(0, -1, 1));
         }
         addView(l, new LayoutParams(-1, room()));
