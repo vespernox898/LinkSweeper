@@ -569,4 +569,23 @@
     <string name="icons_failed">没有取到图标，请检查网络</string>
     <string name="icons_auto">更新规则时顺带更新图标</string>
     <string name="advanced_note">大多数人不用改这里。规则写错可能让链接打不开，清空的统计无法恢复。</string>
+    <string name="list_dot">、</string>
+    <string name="site_does">它的链接会怎么处理</string>
+    <string name="site_all">参数全部去掉</string>
+    <string name="site_keep">只保留 %1$s，其余去掉</string>
+    <string name="site_content">帖子、视频、商品这类内容页：%1$s。</string>
+    <string name="site_any">所有链接：%1$s。</string>
+    <string name="site_mine">（你的规则）</string>
+    <string name="site_listed">按名称去掉 %1$d 个参数，清单在下面。</string>
+    <string name="site_short">短链接：%1$s。点「展开」后才看得到里面的参数。</string>
+    <string name="site_unwraps">遇到跳转链接，换成背后的真实网址。</string>
+    <string name="site_path">写在网址路径里的追踪内容也会去掉。</string>
+    <string name="site_general">另外还有 %1$d 条通用规则，对所有网站都生效，例如 utm_source。</string>
+    <string name="site_params">会去掉的参数</string>
+    <string name="site_params_text">* 代表任意文字，? 代表前一个字符可有可无。分类是按名称判断的，不一定完全准确。</string>
+    <string name="site_seen">你复制的链接里去掉过</string>
+    <string name="site_seen_text">来自这台手机上的清理记录。关闭或清空记录后不显示。</string>
+    <string name="site_changes">规则变化</string>
+    <string name="site_no_changes">装上 App 以后，这个网站的规则还没有变过。</string>
+    <string name="site_own_updates">专用规则随 App 更新。</string>
 </resources>

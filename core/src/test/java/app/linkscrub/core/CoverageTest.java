@@ -31,6 +31,23 @@ public class CoverageTest {
         for (String gone : new String[] {"globalRules", "globalrules", "site.com", "amazon", "amazon search", "bilibili.com", "youtube", "linkedin learning", "google", "netflix", "spotify.com", "tb.cn"}) assertNull(gone, find(l, gone));
     }
 
+    @Test public void detail() throws Exception {
+        Rules r = Rules.load(null, List.of(), "douyin.com: foo, bar*");
+        Coverage.Detail d = Coverage.detail(r, "Douyin");
+        assertTrue(d.keeps().get(0).content() && d.keeps().get(0).allowed().isEmpty());
+        assertEquals(List.of(new Coverage.Param("foo", Coverage.Origin.MINE), new Coverage.Param("bar*", Coverage.Origin.MINE)), d.params());
+        d = Coverage.detail(r, "Bilibili");
+        assertEquals(List.of("b23.tv", "bili2233.cn"), d.shortLinks());
+        assertTrue(d.params().contains(new Coverage.Param("vd_source", Coverage.Origin.CLEARURLS)));
+        assertTrue(Coverage.detail(r, "Threads").params().contains(new Coverage.Param("igsh(id)?", Coverage.Origin.APP)));
+        assertTrue(Coverage.detail(r, "Amazon").cutsPath());
+        assertTrue(Coverage.detail(r, "YouTube").params().stream().noneMatch(p -> p.name().equals("list")));
+        for (Coverage.Site s : Coverage.of(r)) { // every row can be opened and says something
+            Coverage.Detail x = Coverage.detail(r, s.name());
+            assertTrue(s.name(), !x.keeps().isEmpty() || !x.params().isEmpty() || x.unwraps() || x.cutsPath());
+        }
+    }
+
     @Test public void domains() {
         assertEquals("www.douyin.com", Coverage.domain("Douyin"));
         assertEquals("ebay.com", Coverage.domain("ebay"));

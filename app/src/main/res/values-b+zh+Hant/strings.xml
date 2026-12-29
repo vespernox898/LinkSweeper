@@ -569,4 +569,23 @@
     <string name="icons_failed">沒有取到圖示，請檢查網路</string>
     <string name="icons_auto">更新規則時順帶更新圖示</string>
     <string name="advanced_note">大多數人不用改這裡。規則寫錯可能讓連結打不開，清空的統計無法復原。</string>
+    <string name="list_dot">、</string>
+    <string name="site_does">它的連結會怎麼處理</string>
+    <string name="site_all">參數全部去掉</string>
+    <string name="site_keep">只保留 %1$s，其餘去掉</string>
+    <string name="site_content">貼文、影片、商品這類內容頁：%1$s。</string>
+    <string name="site_any">所有連結：%1$s。</string>
+    <string name="site_mine">（你的規則）</string>
+    <string name="site_listed">按名稱去掉 %1$d 個參數，清單在下面。</string>
+    <string name="site_short">短連結：%1$s。點「展開」後才看得到裡面的參數。</string>
+    <string name="site_unwraps">遇到跳轉連結，換成背後的真實網址。</string>
+    <string name="site_path">寫在網址路徑裡的追蹤內容也會去掉。</string>
+    <string name="site_general">另外還有 %1$d 條通用規則，對所有網站都生效，例如 utm_source。</string>
+    <string name="site_params">會去掉的參數</string>
+    <string name="site_params_text">* 代表任意文字，? 代表前一個字元可有可無。分類是按名稱判斷的，不一定完全準確。</string>
+    <string name="site_seen">你複製的連結裡去掉過</string>
+    <string name="site_seen_text">來自這台手機上的清理記錄。關閉或清空記錄後不顯示。</string>
+    <string name="site_changes">規則變化</string>
+    <string name="site_no_changes">裝上 App 以後，這個網站的規則還沒有變過。</string>
+    <string name="site_own_updates">專用規則隨 App 更新。</string>
 </resources>

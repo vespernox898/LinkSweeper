@@ -51,6 +51,64 @@ public final class Coverage {
         return rules.platformOf(site);
     }
 
+    /** Where a parameter's rule comes from. */
+    public enum Origin { APP, CLEARURLS, ADDED, MINE }
+    /** content: only for links to a post, video or product. allowed: what stays; everything else goes. */
+    public record Keep(boolean content, List<String> allowed, Origin origin) { }
+    public record Param(String name, Origin origin) { }
+    public record Detail(List<Keep> keeps, List<Param> params, List<String> shortLinks, boolean unwraps, boolean cutsPath) { }
+
+    /** Everything the loaded rules do for one site from {@link #of}. */
+    public static Detail detail(Rules rules, String site) {
+        List<Keep> keeps = new ArrayList<>();
+        Map<String, Param> params = new LinkedHashMap<>();
+        List<SiteRule> mine = new ArrayList<>(rules.custom);
+        mine.addAll(rules.shared);
+        for (SiteRule r : rules.sites) if (r.platform().equals(site)) add(r, Origin.APP, keeps, params);
+        for (SiteRule r : mine) if (site.equals(name(rules, r.platform()))) add(r, Origin.MINE, keeps, params);
+        boolean unwraps = false, cuts = false;
+        for (Rules.Provider p : rules.providers) {
+            if (leftover(p.name()) || !site.equals(name(rules, p.name()))) continue;
+            for (java.util.regex.Pattern x : p.params()) put(params, x.pattern(), p.official() ? Origin.CLEARURLS : Origin.ADDED);
+            unwraps |= !p.redirects().isEmpty();
+            cuts |= !p.raw().isEmpty();
+        }
+        for (SiteRule r : rules.sites) if (r.platform().equals(site) && r.path() == null && r.keep() != null) params.keySet().removeIf(n -> r.keep().matcher(n).matches());
+        for (Rules.Redirect r : rules.redirects) unwraps |= r.host().matcher(java.util.Objects.requireNonNullElse(domain(site), "")).matches();
+        List<String> links = new ArrayList<>();
+        for (String[] s : Scrubber.SHORT_NAMES) if (s[1].equals(site)) links.add(s[0]);
+        return new Detail(keeps, new ArrayList<>(params.values()), links, unwraps, cuts);
+    }
+
+    /** How many parameters are removed on every site. */
+    public static int general(Rules rules) {
+        int n = 0;
+        for (Rules.Provider p : rules.providers) if (p.name().equalsIgnoreCase("globalRules")) n += p.params().size();
+        return n;
+    }
+
+    private static void add(SiteRule r, Origin from, List<Keep> keeps, Map<String, Param> params) {
+        if (r.keep() != null) keeps.add(new Keep(r.path() != null, split(r.keep().pattern()), from));
+        else for (String s : split(r.remove().pattern())) put(params, s, from);
+    }
+
+    private static void put(Map<String, Param> to, String pattern, Origin from) {
+        String n = new RuleDiff.Line("rules", pattern.replace("\\Q", "").replace("\\E", "")).readable().replace(".*", "*");
+        to.putIfAbsent(n.toLowerCase(Locale.ROOT), new Param(n, from));
+    }
+
+    /** Splits "a|b(c|d)" at the bars outside brackets. */
+    private static List<String> split(String s) {
+        List<String> out = new ArrayList<>();
+        int depth = 0, from = 0;
+        for (int i = 0; i <= s.length(); i++) {
+            char c = i == s.length() ? '|' : s.charAt(i);
+            if (c == '(') depth++; else if (c == ')') depth--;
+            else if (c == '|' && (depth == 0 || i == s.length())) { if (i > from) out.add(s.substring(from, i)); from = i + 1; }
+        }
+        return out;
+    }
+
     private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"),
             Map.entry("Kuaishou", "www.kuaishou.com"),
             Map.entry("Bilibili", "www.bilibili.com"), Map.entry("Xiaohongshu", "www.xiaohongshu.com"), Map.entry("Zhihu", "www.zhihu.com"),

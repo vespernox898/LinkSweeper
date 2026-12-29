@@ -1412,6 +1412,12 @@ public final class Screens extends Activity {
                     for (Coverage.Site s : sites) if ((s.ownRule() ? 0 : s.onlyRedirects() ? 2 : 1) == k) {
                         if (c == null) { page = lists; c = addCard(false); page = (LinearLayout) lists.getParent(); c.addView(ui.text(getString(heads[k]), 13, t.muted), ui.margins(-1, -2, 0, 0, 0, 4)); }
                         View row = covered(s, fresh.contains(s.name()));
+                        row.setOnClickListener(v -> {
+                            Haptics.press();
+                            listAt = ((ScrollView) lists.getParent().getParent()).getScrollY();
+                            listFind = find.getText().toString();
+                            go(() -> site(s));
+                        });
                         row.setTag((s.name() + " " + ui.platformName(s.name())).toLowerCase(Locale.ROOT));
                         c.addView(row);
                         rows.add(new View[]{row, c});
@@ -1431,11 +1437,107 @@ public final class Screens extends Activity {
                         for (View[] r : rows) r[1].setVisibility(used.contains(r[1]) ? View.VISIBLE : View.GONE);
                     }
                 });
+                if (!listFind.isEmpty()) find.setText(listFind);
+                int at = listAt;
+                if (at > 0) lists.post(() -> { if (lists.getParent() != null && lists.getParent().getParent() instanceof ScrollView v) v.scrollTo(0, at); });
+                listFind = "";
+                listAt = 0;
             });
         });
     }
 
     private boolean iconsLoading;
+    /** Where the platform list was when a site was opened from it. */
+    private int listAt;
+    private String listFind = "";
+
+    /** Everything the rules in use do for one site. Read from the rules each time, so an update shows up by itself. */
+    private void site(Coverage.Site s) {
+        String name = ui.platformName(s.name()), sep = getString(R.string.list_dot);
+        title(name);
+        LinearLayout body = ui.column();
+        page.addView(body);
+        Runnable screen = stack.peek();
+        app.work.execute(() -> {
+            Coverage.Detail d;
+            int general;
+            List<Object[]> changes = new ArrayList<>();
+            Map<String, Integer> seen = new java.util.LinkedHashMap<>();
+            try {
+                Rules rules = Rules.load(store.officialRules(), store.extraRules(), store.customRules(), store.sharedRules());
+                d = Coverage.detail(rules, s.name());
+                general = Coverage.general(rules);
+                for (UpdateLog.Run run : UpdateLog.load(store)) {
+                    List<Object[]> items = new ArrayList<>();
+                    for (UpdateLog.Result r : run.results()) for (RuleDiff.Change c : r.changes()) if (s.name().equals(Coverage.name(rules, c.site()))) items.add(new Object[]{r, c});
+                    if (!items.isEmpty()) changes.add(new Object[]{run.time(), items});
+                }
+            } catch (Exception e) { return; }
+            for (Store.Entry e : store.history()) if (s.name().equals(e.platform())) for (String n : e.removed().split(", ")) if (!n.isEmpty()) seen.merge(n, 1, Integer::sum);
+            Coverage.Detail detail = d;
+            int all = general;
+            app.main.post(() -> {
+                if (isDestroyed() || stack.peek() != screen) return;
+                LinearLayout whole = page;
+                page = body;
+                LinearLayout top = addCard(false);
+                LinearLayout head = ui.line();
+                head.addView(ui.platformIcon(s.name(), 44));
+                LinearLayout.LayoutParams beside = Ui.weight(1);
+                beside.setMargins(t.dp(14), 0, 0, 0);
+                head.addView(ui.bold(getString(R.string.site_does), 16), beside);
+                top.addView(head, ui.margins(-1, -2, 0, 4, 0, 6));
+                for (Coverage.Keep k : detail.keeps()) {
+                    String what = k.allowed().isEmpty() ? getString(R.string.site_all) : getString(R.string.site_keep, String.join(sep, k.allowed()));
+                    para(top, getString(k.content() ? R.string.site_content : R.string.site_any, what) + (k.origin() == Coverage.Origin.MINE ? getString(R.string.site_mine) : ""), t.fg);
+                }
+                if (!detail.params().isEmpty()) para(top, getString(R.string.site_listed, detail.params().size()), t.fg);
+                if (!detail.shortLinks().isEmpty()) para(top, getString(R.string.site_short, String.join(sep, detail.shortLinks())), t.fg);
+                if (detail.unwraps()) para(top, getString(R.string.site_unwraps), t.fg);
+                if (detail.cutsPath()) para(top, getString(R.string.site_path), t.fg);
+                para(top, getString(R.string.site_general, all), t.muted);
+
+                if (!detail.params().isEmpty()) {
+                    LinearLayout c = addCard(false);
+                    c.addView(ui.bold(getString(R.string.site_params), 16));
+                    para(c, getString(R.string.site_params_text), t.muted);
+                    Map<Kind, List<String>> by = new java.util.EnumMap<>(Kind.class);
+                    for (Coverage.Param p : detail.params()) by.computeIfAbsent(Kind.of(p.name().replaceAll("[?*()]", "")), k -> new ArrayList<>()).add(p.name());
+                    by.forEach((k, names) -> names(c, getString(Popup.meaning(k)) + " · " + names.size(), names));
+                }
+                if (!seen.isEmpty()) {
+                    LinearLayout c = addCard(false);
+                    c.addView(ui.bold(getString(R.string.site_seen), 16));
+                    para(c, getString(R.string.site_seen_text), t.muted);
+                    Map<Kind, List<String>> by = new java.util.EnumMap<>(Kind.class);
+                    seen.forEach((n, times) -> by.computeIfAbsent(Kind.of(n), k -> new ArrayList<>()).add(times > 1 ? n + " ×" + times : n));
+                    by.forEach((k, names) -> names(c, getString(Popup.meaning(k)), names));
+                }
+                LinearLayout u = addCard(false);
+                u.addView(ui.bold(getString(R.string.site_changes), 16));
+                if (changes.isEmpty()) para(u, getString(R.string.site_no_changes), t.muted);
+                for (Object[] o : changes) {
+                    @SuppressWarnings("unchecked") List<Object[]> items = (List<Object[]>) o[1];
+                    int add = 0, del = 0;
+                    for (Object[] i : items) { add += ((RuleDiff.Change) i[1]).added().size(); del += ((RuleDiff.Change) i[1]).removed().size(); }
+                    ui.row(u, when((long) o[0]), "+" + add + "  −" + del, () -> go(() -> change(name, items, (long) o[0])));
+                }
+                if (s.ownRule()) para(u, getString(R.string.site_own_updates), t.muted);
+                page = whole;
+            });
+        });
+    }
+
+    private void names(LinearLayout into, String head, List<String> names) {
+        ui.divider(into);
+        TextView h = ui.text(head, 13, t.muted);
+        h.setPadding(0, t.dp(8), 0, t.dp(2));
+        into.addView(h);
+        TextView v = ui.mono(String.join("   ", names), 13.5f);
+        v.setTextIsSelectable(true);
+        v.setPadding(0, 0, 0, t.dp(8));
+        into.addView(v);
+    }
 
     private void icons(TextView button, List<Coverage.Site> wanted, Runnable screen) {
         iconsLoading = true;
@@ -1471,6 +1573,9 @@ public final class Screens extends Activity {
         p.setMargins(t.dp(12), 0, t.dp(6), 0);
         l.addView(mid, p);
         if (fresh) l.addView(ui.chip(getString(R.string.cover_fresh)));
+        ImageView more = ui.icon(R.drawable.ic_next, t.muted, 16);
+        l.addView(more, ui.margins(-2, -2, 8, 0, 0, 0));
+        l.setBackground(ui.press(null));
         return l;
     }
 

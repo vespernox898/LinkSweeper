@@ -570,4 +570,23 @@
     <string name="icons_failed">アイコンを取得できませんでした。接続を確認してください。</string>
     <string name="icons_auto">ルール更新時にアイコンも更新</string>
     <string name="advanced_note">ほとんどの場合、変更は不要です。ルールを間違えるとリンクが開けなくなることがあり、消去した統計は元に戻せません。</string>
+    <string name="list_dot">、</string>
+    <string name="site_does">リンクの処理内容</string>
+    <string name="site_all">パラメータをすべて削除</string>
+    <string name="site_keep">%1$s だけを残し、ほかは削除</string>
+    <string name="site_content">投稿・動画・商品ページのリンク：%1$s。</string>
+    <string name="site_any">すべてのリンク：%1$s。</string>
+    <string name="site_mine">（自分のルール）</string>
+    <string name="site_listed">名前で %1$d 個のパラメータを削除します。一覧は下にあります。</string>
+    <string name="site_short">短縮リンク：%1$s。中のパラメータは「展開」をタップすると分かります。</string>
+    <string name="site_unwraps">転送リンクは、実際のアドレスに置き換えます。</string>
+    <string name="site_path">アドレス自体に書き込まれた追跡情報も取り除きます。</string>
+    <string name="site_general">このほか、utm_source など、すべてのサイトに共通のルールが %1$d 件あります。</string>
+    <string name="site_params">削除するパラメータ</string>
+    <string name="site_params_text">* は任意の文字列、? は直前の文字が省略可能なことを表します。分類は名前から判断しており、正確でない場合があります。</string>
+    <string name="site_seen">コピーしたリンクから削除したもの</string>
+    <string name="site_seen_text">この端末の履歴から表示しています。履歴をオフにするか消去すると表示されません。</string>
+    <string name="site_changes">ルールの変更</string>
+    <string name="site_no_changes">アプリを入れてから、このサイトのルールは変わっていません。</string>
+    <string name="site_own_updates">専用ルールはアプリの更新で変わります。</string>
 </resources>

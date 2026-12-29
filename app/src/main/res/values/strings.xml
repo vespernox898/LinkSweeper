@@ -606,4 +606,23 @@
     <string name="icons_failed">Could not load any icons. Check the connection.</string>
     <string name="icons_auto">Load icons with rule updates</string>
     <string name="advanced_note">Most people can leave these alone. A wrong rule may break a link, and cleared statistics cannot be restored.</string>
+    <string name="list_dot">", "</string>
+    <string name="site_does">What happens to its links</string>
+    <string name="site_all">every parameter is removed</string>
+    <string name="site_keep">only %1$s stay, everything else is removed</string>
+    <string name="site_content">Links to a post, video or product: %1$s.</string>
+    <string name="site_any">All links: %1$s.</string>
+    <string name="site_mine"> (your rule)</string>
+    <string name="site_listed">%1$d parameters are removed by name, listed below.</string>
+    <string name="site_short">Short links: %1$s. The parameters are only visible after you tap Expand.</string>
+    <string name="site_unwraps">Redirect links are replaced by the real address behind them.</string>
+    <string name="site_path">Tracking written into the address itself is cut out.</string>
+    <string name="site_general">On top of that, %1$d general rules apply to every site, such as utm_source.</string>
+    <string name="site_params">Parameters it removes</string>
+    <string name="site_params_text">* stands for any text, ? for an optional character. The headings are judged by the name and may not always be exact.</string>
+    <string name="site_seen">Removed from links you copied</string>
+    <string name="site_seen_text">Read from the history on this phone. Empty when the history is off or cleared.</string>
+    <string name="site_changes">Rule changes</string>
+    <string name="site_no_changes">The rules for this site have not changed since the app was installed.</string>
+    <string name="site_own_updates">The rules written for this app change with app updates.</string>
 </resources>
