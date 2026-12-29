@@ -569,4 +569,5 @@
     <string name="icons_done">%1$d 個のアイコンを読み込みました</string>
     <string name="icons_failed">アイコンを取得できませんでした。接続を確認してください。</string>
     <string name="icons_auto">ルール更新時にアイコンも更新</string>
+    <string name="advanced_note">ほとんどの場合、変更は不要です。ルールを間違えるとリンクが開けなくなることがあり、消去した統計は元に戻せません。</string>
 </resources>

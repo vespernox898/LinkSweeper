@@ -766,6 +766,7 @@ public final class Screens extends Activity {
         LinearLayout a = addCard(true);
         ui.row(a, getString(R.string.advanced), getString(advanced ? R.string.collapse : R.string.expand), () -> { advanced = !advanced; render(); }, R.drawable.ic_back, advanced ? 90 : 270);
         if (advanced) {
+            para(a, getString(R.string.advanced_note), t.muted);
             ui.row(a, getString(R.string.custom), String.valueOf(App.lines(store.customRules()).size() + store.shared().stream().filter(RuleShare.Group::on).mapToInt(g -> g.rules().size()).sum()), () -> go(this::custom));
             ui.row(a, getString(R.string.sources), String.valueOf(store.sources().size()), () -> go(this::sources));
             ui.row(a, getString(R.string.excluded), String.valueOf(installedExcluded()), () -> go(this::excluded));

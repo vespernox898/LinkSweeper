@@ -568,4 +568,5 @@
     <string name="icons_done">已載入 %1$d 個圖示</string>
     <string name="icons_failed">沒有取到圖示，請檢查網路</string>
     <string name="icons_auto">更新規則時順帶更新圖示</string>
+    <string name="advanced_note">大多數人不用改這裡。規則寫錯可能讓連結打不開，清空的統計無法復原。</string>
 </resources>

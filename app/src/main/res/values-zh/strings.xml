@@ -568,4 +568,5 @@
     <string name="icons_done">已加载 %1$d 个图标</string>
     <string name="icons_failed">没有取到图标，请检查网络</string>
     <string name="icons_auto">更新规则时顺带更新图标</string>
+    <string name="advanced_note">大多数人不用改这里。规则写错可能让链接打不开，清空的统计无法恢复。</string>
 </resources>

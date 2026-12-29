@@ -605,4 +605,5 @@
     <string name="icons_done">Icons loaded: %1$d</string>
     <string name="icons_failed">Could not load any icons. Check the connection.</string>
     <string name="icons_auto">Load icons with rule updates</string>
+    <string name="advanced_note">Most people can leave these alone. A wrong rule may break a link, and cleared statistics cannot be restored.</string>
 </resources>
