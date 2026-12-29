@@ -101,7 +101,7 @@ public final class ClipDaemon extends IClipDaemon.Stub {
             if (text.equals(lastText) && now - lastTime < 1_000_000_000L) return; // some apps copy twice
             lastText = text;
             lastTime = now;
-            deliver(text);
+            deliver(text, source);
         } catch (Throwable t) {
             android.util.Log.e("LinkScrub", "clip not handled: " + t.getClass().getSimpleName());
         }
@@ -116,13 +116,13 @@ public final class ClipDaemon extends IClipDaemon.Stub {
     }
 
     /** Explicit broadcast to our own receiver. Reflection because this process is not a registered app. */
-    private void deliver(String text) throws Exception {
+    private void deliver(String text, String source) throws Exception {
         Bundle self = new Bundle();
         self.putBinder(App.EXTRA_DAEMON, asBinder());
         Intent i = new Intent(App.ACTION_CLIP)
                 .setComponent(new ComponentName(BuildConfig.APPLICATION_ID, BuildConfig.APPLICATION_ID + ".ClipReceiver"))
                 .addFlags(Intent.FLAG_RECEIVER_FOREGROUND | Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
-                .putExtras(self).putExtra(App.EXTRA_VERSION, BuildConfig.VERSION_CODE).putExtra(App.EXTRA_TEXT, text);
+                .putExtras(self).putExtra(App.EXTRA_VERSION, BuildConfig.VERSION_CODE).putExtra(App.EXTRA_TEXT, text).putExtra(App.EXTRA_SOURCE, source);
         Object am = Class.forName("android.app.ActivityManager").getMethod("getService").invoke(null);
         for (Method m : Class.forName("android.app.IActivityManager").getMethods()) {
             if (!m.getName().equals("broadcastIntentWithFeature")) continue;

@@ -406,4 +406,5 @@
         <item quantity="one">Clear the clipboard after about %d minute</item>
         <item quantity="other">Clear the clipboard after about %d minutes</item>
     </plurals>
+    <string name="pop_from">from %s</string>
 </resources>

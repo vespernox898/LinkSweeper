@@ -20,6 +20,6 @@ public final class ClipReceiver extends BroadcastReceiver {
             App.get.connect();
         }
         PendingResult result = goAsync();
-        App.get.handle(text, result::finish);
+        App.get.handle(text, intent.getStringExtra(App.EXTRA_SOURCE), result::finish);
     }
 }

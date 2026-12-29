@@ -374,4 +374,5 @@
     <plurals name="pop_clear">
         <item quantity="other">約 %d 分後にクリップボードを消去</item>
     </plurals>
+    <string name="pop_from">%s から</string>
 </resources>

@@ -19,7 +19,7 @@ import rikka.shizuku.Shizuku;
 
 public final class App extends Application {
     static final String ACTION_CLIP = "app.linkscrub.CLIP";
-    static final String EXTRA_TEXT = "text", EXTRA_VERSION = "version", EXTRA_DAEMON = "daemon";
+    static final String EXTRA_TEXT = "text", EXTRA_VERSION = "version", EXTRA_DAEMON = "daemon", EXTRA_SOURCE = "source";
 
     static App get;
     final Handler main = new Handler(Looper.getMainLooper());
@@ -103,14 +103,14 @@ public final class App extends Application {
     }
 
     /** Checks copied text off the main thread and shows the popup only when there is something to say. */
-    void handle(String text, Runnable done) {
+    void handle(String text, String source, Runnable done) {
         long now = android.os.SystemClock.elapsedRealtime();
         // Two Shizuku-compatible services can each run a listener; one copy must give one popup.
         if (text.equals(lastText) && now - lastTime < 1500) { done.run(); return; }
         lastText = text;
         lastTime = now;
         store.checkedNow();
-        scan(text, r -> { if (r != null && r.isInteresting() && !text.equals(store.lastWritten)) popup.show(r); onStatus.run(); done.run(); });
+        scan(text, r -> { if (r != null && r.isInteresting() && !text.equals(store.lastWritten)) popup.show(r, source); onStatus.run(); done.run(); });
     }
 
     /** Checks text on the worker and answers on the main thread; null when it could not be checked. */

@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A card after you copy a link: what tracks you, and a clean copy in one tap.
 - Short link lookup, once per tap.
 - QR codes from the camera (optional permission) or a picture, read on the device.
+- The card names the app the text was copied from.
 - Optional clearing of the clipboard after a copy, and a button to clear it at once.
 - On-device hints about risky links: known IP loggers, imitated names, installable files and more.
 - Local mode, history, and statistics kept on the device, with a share per platform in colours you can change.

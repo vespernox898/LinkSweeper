@@ -40,6 +40,7 @@ final class Popup implements ComponentCallbacks {
     private boolean busy;
     private boolean connected;
     private boolean demo;
+    private String source;
     private final Runnable close = this::dismiss;
 
     /** The user's choice, or what suits this phone. */
@@ -50,11 +51,15 @@ final class Popup implements ComponentCallbacks {
 
     Popup(App app) { this.app = app; app.registerComponentCallbacks(this); }
 
-    void show(ScanResult r) {
+    void show(ScanResult r) { show(r, null); }
+
+    /** The source is the app that put the text on the clipboard, so a copy the user never made can be recognised. */
+    void show(ScanResult r, String from) {
         if (!Settings.canDrawOverlays(app)) return;
         if (showing() && result != null && result.text().equals(r.text())) { restartTimer(); return; }
         close(false);
         demo = false;
+        source = from;
         result = r;
         error = null;
         busy = false;
@@ -67,6 +72,7 @@ final class Popup implements ComponentCallbacks {
         app.scan("https://www.youtube.com/watch?v=aaaaaaaaaaa&si=example&utm_source=example&feature=shared", r -> {
             if (r == null || !r.isInteresting()) return;
             close(false);
+            source = null;
             show(r);
             demo = true;
         });
@@ -214,6 +220,8 @@ final class Popup implements ComponentCallbacks {
             title = app.getString(R.string.pop_short, platform);
             sub = app.getString(R.string.pop_short_sub);
         }
+        String from = sourceName();
+        if (from != null) sub += " \u00B7 " + app.getString(R.string.pop_from, from);
         LinearLayout head = ui.line();
         LinearLayout names = ui.column();
         Ui.add(names, ui.bold(title, 17), ui.text(sub, 13, t.muted));
@@ -277,6 +285,14 @@ final class Popup implements ComponentCallbacks {
         box.addView(buttons);
         box.addView(foot(ui, t, shorts.isEmpty() || app.store.localMode() ? R.string.pop_foot : R.string.pop_foot_net));
         return box;
+    }
+
+    private String sourceName() {
+        if (source == null || demo) return null;
+        try {
+            android.content.pm.PackageManager pm = app.getPackageManager();
+            return pm.getApplicationLabel(pm.getApplicationInfo(source, 0)).toString();
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) { return source; }
     }
 
     private static String platformOf(Ui ui, List<LinkResult> links) {

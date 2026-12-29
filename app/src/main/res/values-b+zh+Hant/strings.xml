@@ -373,4 +373,5 @@
     <plurals name="pop_clear">
         <item quantity="other">約 %d 分鐘後清空剪貼簿</item>
     </plurals>
+    <string name="pop_from">來自 %s</string>
 </resources>
