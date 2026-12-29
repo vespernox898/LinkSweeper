@@ -189,7 +189,7 @@
         <item>The text you copy is checked on this phone and never uploaded.</item>
         <item>Only cleaned links are kept in the history, with the names of the removed parameters but not their values. The original link and all other text are not saved.</item>
         <item>The listener runs with shell rights through Shizuku and passes on only text that contains a link or a passphrase.</item>
-        <item>LinkScrub connects in five cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. Local mode blocks all five.</item>
+        <item>LinkScrub connects in five cases: you tap Update or add a source, you tap Expand, you load the wish list ranking, you load the platform icons, or automatic updates are on and the time has come. A rule update also fetches platform icons, always for the whole public list and never because of a link you copied; you can switch that off. Local mode blocks all five.</item>
         <item>Expanding a short link shows the platform your IP address and the time.</item>
         <item>Statistics are counted on this phone. System backup is off for this app; a backup file exists only if you save one yourself.</item>
         <item>What a parameter reveals is judged by its name, so the description may not always be exact.</item>
@@ -598,10 +598,11 @@
     <string name="share_keep">Keeps only %1$s</string>
     <string name="share_remove">Removes %1$s</string>
     <string name="share_all">Removes every parameter. Pages may stop opening.</string>
-    <string name="icons_text">Apps you have installed show their own icon, the others a letter. The button downloads the missing icons from DuckDuckGo, and a few from the platforms themselves. They see your IP address, but nothing about what you copy. The icons are then kept on this phone.</string>
+    <string name="icons_text">Apps you have installed show their own icon, the others a letter. The button downloads the missing icons from DuckDuckGo, and a few from the platforms themselves. They see your IP address, but nothing about what you copy. The icons are then kept on this phone. Rule updates fetch new ones; copying a link never does.</string>
     <string name="icons_local">Local mode is on, so icons cannot be downloaded.</string>
     <string name="icons_load">Load icons</string>
     <string name="icons_loading">Loading %1$d / %2$d</string>
     <string name="icons_done">Icons loaded: %1$d</string>
     <string name="icons_failed">Could not load any icons. Check the connection.</string>
+    <string name="icons_auto">Load icons with rule updates</string>
 </resources>

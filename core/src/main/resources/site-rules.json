@@ -40,6 +40,7 @@
     ["YouTube", "(youtu\\.be|(.+\\.)?youtube\\.com)", null, "index|list|t|v|start|end|search_query|q|sp|lc", null],
     ["Reddit", "(.+\\.)?reddit\\.com", "/(r/[^/]+/|user/[^/]+/)?comments/", "context", null],
     ["Reddit", "(.+\\.)?reddit\\.com", null, null, "share_id|ref|ref_source|rdt"],
+    ["Pornhub", "(.+\\.)?pornhub\\.(com|org)", "/view_video\\.php", "viewkey|pkey|t", null],
     ["Pinterest", "(.+\\.)?pinterest\\.[a-z.]+", "/pin/", "", null],
     ["LinkedIn", "(.+\\.)?linkedin\\.com", "/(posts|in|feed)/", "", null],
     ["Spotify", "open\\.spotify\\.com", null, "t", null],

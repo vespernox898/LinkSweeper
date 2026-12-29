@@ -187,7 +187,7 @@
         <item>你复制的文字只在这台手机上检查，不会上传。</item>
         <item>清理记录只保存清理后的链接和去掉的参数名，不保存参数内容、原链接和其他文字。</item>
         <item>复制监听通过 Shizuku 以 shell 权限运行，只把含有链接或口令的文字交给 App。</item>
-        <item>只有五种情况会联网：你点了更新或添加规则源；你点了展开短链接；你点了加载许愿排行；你点了加载平台图标；你开了自动更新并且到了时间。打开本地模式后，五种都不会发生。</item>
+        <item>只有五种情况会联网：你点了更新或添加规则源；你点了展开短链接；你点了加载许愿排行；你点了加载平台图标；你开了自动更新并且到了时间。更新规则时会顺带取平台图标，每次都按整份公开列表取，与你复制的链接无关，可以关掉。打开本地模式后，五种都不会发生。</item>
         <item>展开短链接时，平台会看到你的 IP 和访问时间。</item>
         <item>统计只在本机计数。系统备份对这个 App 是关闭的；只有你自己保存备份时，才会产生备份文件。</item>
         <item>每个参数的含义是按名称判断的，不一定完全准确。</item>
@@ -561,10 +561,11 @@
     <string name="share_keep">只保留 %1$s</string>
     <string name="share_remove">去掉 %1$s</string>
     <string name="share_all">去掉全部参数，网页可能打不开</string>
-    <string name="icons_text">已安装的 App 显示自己的图标，其他显示首字。点按钮会从 DuckDuckGo 下载缺少的图标，少数从平台官网下载。对方会看到你的 IP，但不知道你复制过什么。图标下载后存在手机里。</string>
+    <string name="icons_text">已安装的 App 显示自己的图标，其他显示首字。点按钮会从 DuckDuckGo 下载缺少的图标，少数从平台官网下载。对方会看到你的 IP，但不知道你复制过什么。图标下载后存在手机里，更新规则时会补上新的。复制链接时不会去取图标。</string>
     <string name="icons_local">本地模式已打开，不能下载图标。</string>
     <string name="icons_load">加载图标</string>
     <string name="icons_loading">正在加载 %1$d / %2$d</string>
     <string name="icons_done">已加载 %1$d 个图标</string>
     <string name="icons_failed">没有取到图标，请检查网络</string>
+    <string name="icons_auto">更新规则时顺带更新图标</string>
 </resources>

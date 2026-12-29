@@ -122,6 +122,8 @@ final class Store {
     void autoUpdate(String v) { put("auto", v); }
     int autoMinute() { return p.getInt("autoMinute", 8 * 60); }
     void autoMinute(int v) { p.edit().putInt("autoMinute", v).apply(); }
+    boolean iconsWithRules() { return p.getBoolean("iconsWithRules", true); }
+    void iconsWithRules(boolean v) { put("iconsWithRules", v); }
     boolean autoNotify() { return p.getBoolean("autoNotify", true); }
     void autoNotify(boolean v) { put("autoNotify", v); }
     long autoNext() { return p.getLong("autoNext", 0); }

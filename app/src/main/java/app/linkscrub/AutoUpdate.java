@@ -71,7 +71,10 @@ final class AutoUpdate {
                 arm(app, s);
                 if (s.autoNotify()) tell(app, failed);
                 app.main.post(() -> app.onStatus.run());
-                jobFinished(params, false);
+                new Thread(() -> { // the shared worker also checks copied links, so it must not wait for downloads
+                    if (failed.isEmpty()) Icons.refresh(app, s);
+                    jobFinished(params, false);
+                }, "icons").start();
             });
             return true;
         }

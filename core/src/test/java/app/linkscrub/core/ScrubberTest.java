@@ -115,6 +115,11 @@ public class ScrubberTest {
         assertEquals("\u770B\u8FD9\u4E2Ahttps://x.com/a/status/1\u3002\u5F88\u597D https://b23.tv/xx (https://youtu.be/a).", r.rewrittenText());
     }
 
+    @Test public void adultSitesAreCleanedLikeAnyOther() {
+        cleaned("https://www.pornhub.com/view_video.php?viewkey=abc123&t=30&utm_source=x&ref=y", "https://www.pornhub.com/view_video.php?viewkey=abc123&t=30");
+        assertEquals("Pornhub", s.scan("https://cn.pornhub.com/view_video.php?viewkey=abc123").links().get(0).platform());
+    }
+
     @Test public void linksWithoutScheme() {
         ScanResult r = s.scan("see v.douyin.com/AbC/ now");
         assertEquals(LinkResult.Status.SHORT_LINK, r.links().get(0).status());

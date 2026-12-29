@@ -51,7 +51,8 @@ public final class Coverage {
         return rules.platformOf(site);
     }
 
-    private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Kuaishou", "www.kuaishou.com"),
+    private static final Map<String, String> DOMAINS = Map.ofEntries(Map.entry("Douyin", "www.douyin.com"), Map.entry("Pornhub", "www.pornhub.com"),
+            Map.entry("Kuaishou", "www.kuaishou.com"),
             Map.entry("Bilibili", "www.bilibili.com"), Map.entry("Xiaohongshu", "www.xiaohongshu.com"), Map.entry("Zhihu", "www.zhihu.com"),
             Map.entry("JD", "www.jd.com"), Map.entry("NetEase Music", "music.163.com"), Map.entry("Douban", "www.douban.com"),
             Map.entry("SMZDM", "www.smzdm.com"), Map.entry("Instagram", "www.instagram.com"), Map.entry("Threads", "www.threads.com"),

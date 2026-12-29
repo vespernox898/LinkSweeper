@@ -257,6 +257,8 @@ final class Pile extends Drawable implements SensorEventListener {
         cut.addRoundRect(0, 0, n, n, r, r, Path.Direction.CW);
         Ui ui = new Ui(context, t);
         Drawable icon = key.equals(OWN) ? context.getApplicationInfo().loadIcon(context.getPackageManager()) : ui.appIcon(key);
+        Bitmap site = icon == null ? Icons.get(context, key) : null;
+        if (site != null) icon = new android.graphics.drawable.BitmapDrawable(context.getResources(), site);
         p.setColor(icon == null ? t.platformColors()[App.get.store.colour(key)] : t.dark ? 0xFF3A3F4A : 0xFFFFFFFF);
         c.drawPath(cut, p);
         c.save();

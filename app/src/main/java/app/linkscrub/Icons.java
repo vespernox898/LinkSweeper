@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import app.linkscrub.core.Coverage;
 import app.linkscrub.core.Hash;
+import app.linkscrub.core.Rules;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.file.Files;
@@ -48,6 +49,24 @@ final class Icons {
         return out;
     }
 
+    private static final long MONTH = 30L * 24 * 3600 * 1000;
+
+    /** Part of a rule update: asks for icons that are new or a month old. Never called when something is copied. */
+    static void refresh(Context c, Store store) {
+        if (!store.iconsWithRules() || store.localMode()) return;
+        try {
+            long old = System.currentTimeMillis() - MONTH;
+            List<Coverage.Site> due = wanted(Coverage.of(Rules.load(store.officialRules(), store.extraRules(), "")));
+            due.removeIf(s -> file(c, s.name()).lastModified() > old || none(c, s.name()).lastModified() > old);
+            if (due.isEmpty() || load(c, store, due, n -> { }) == 0) return; // probably no connection, so try again next time
+            for (Coverage.Site s : due) if (get(c, s.name()) == null) none(c, s.name()).createNewFile();
+        } catch (InterruptedException e) { Thread.currentThread().interrupt();
+        } catch (Exception ignored) { /* the letters stay */ }
+    }
+
+    /** Marks a site that had no icon, so it is not asked for at every update. */
+    private static File none(Context c, String name) { return new File(file(c, name).getPath() + ".none"); }
+
     /** Blocks until all are done or a minute has passed; returns how many icons arrived. */
     static int load(Context c, Store store, List<Coverage.Site> sites, IntConsumer progress) throws InterruptedException {
         AtomicInteger done = new AtomicInteger(), got = new AtomicInteger();
@@ -82,6 +101,7 @@ final class Icons {
             Files.createDirectories(to.getParentFile().toPath());
             try (FileOutputStream out = new FileOutputStream(part)) { if (!b.compress(Bitmap.CompressFormat.PNG, 100, out)) return false; }
             Files.move(part.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            none(c, name).delete();
             READY.put(name, b);
             return true;
         } catch (Exception e) { return false; } // the letter stays

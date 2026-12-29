@@ -1203,6 +1203,7 @@ public final class Screens extends Activity {
                 toast(run.failed().isEmpty() ? R.string.update_ok : R.string.update_failed);
                 if (!isDestroyed()) render();
             });
+            if (run.failed().isEmpty()) new Thread(() -> Icons.refresh(app, store), "icons").start();
         });
     }
 
@@ -1375,6 +1376,7 @@ public final class Screens extends Activity {
         load.setEnabled(false);
         load.setAlpha(.5f);
         pics.addView(load, ui.margins(-1, -2, 0, 8, 0, 0));
+        ui.toggle(pics, getString(R.string.icons_auto), store.iconsWithRules(), store::iconsWithRules);
         LinearLayout lists = ui.column();
         page.addView(lists);
         Runnable screen = stack.peek();

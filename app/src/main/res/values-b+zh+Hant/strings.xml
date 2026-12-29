@@ -187,7 +187,7 @@
         <item>你複製的文字只在這台手機上檢查，不會上傳。</item>
         <item>清理記錄只儲存清理後的連結和去掉的參數名，不儲存參數內容、原連結和其他文字。</item>
         <item>複製監聽透過 Shizuku 以 shell 許可權執行，只把含有連結或口令的文字交給 App。</item>
-        <item>只有五種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你點了載入平台圖示；你開了自動更新並且到了時間。開啟本地模式後，五種都不會發生。</item>
+        <item>只有五種情況會連網：你點了更新或新增規則源；你點了展開短連結；你點了載入許願排行；你點了載入平台圖示；你開了自動更新並且到了時間。更新規則時會順帶取平台圖示，每次都按整份公開列表取，與你複製的連結無關，可以關掉。開啟本地模式後，五種都不會發生。</item>
         <item>展開短連結時，平台會看到你的 IP 和訪問時間。</item>
         <item>統計只在本機計數。系統備份對這個 App 是關閉的；只有你自己儲存備份時，才會產生備份檔案。</item>
         <item>每個參數的含義是按名稱判斷的，不一定完全準確。</item>
@@ -561,10 +561,11 @@
     <string name="share_keep">只保留 %1$s</string>
     <string name="share_remove">去掉 %1$s</string>
     <string name="share_all">去掉全部參數，網頁可能打不開</string>
-    <string name="icons_text">已安裝的 App 顯示自己的圖示，其他顯示首字。點按鈕會從 DuckDuckGo 下載缺少的圖示，少數從平台官網下載。對方會看到你的 IP，但不知道你複製過什麼。圖示下載後存在手機裡。</string>
+    <string name="icons_text">已安裝的 App 顯示自己的圖示，其他顯示首字。點按鈕會從 DuckDuckGo 下載缺少的圖示，少數從平台官網下載。對方會看到你的 IP，但不知道你複製過什麼。圖示下載後存在手機裡，更新規則時會補上新的。複製連結時不會去取圖示。</string>
     <string name="icons_local">本地模式已開啟，不能下載圖示。</string>
     <string name="icons_load">載入圖示</string>
     <string name="icons_loading">正在載入 %1$d / %2$d</string>
     <string name="icons_done">已載入 %1$d 個圖示</string>
     <string name="icons_failed">沒有取到圖示，請檢查網路</string>
+    <string name="icons_auto">更新規則時順帶更新圖示</string>
 </resources>
