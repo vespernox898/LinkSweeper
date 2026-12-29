@@ -252,12 +252,17 @@ final class Ui {
     static final class Bar extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final int[] values, colors;
+        private final int empty;
         private final float gap, radius;
-        Bar(Context c, int[] values, int[] colors, float gap, float radius) { super(c); this.values = values; this.colors = colors; this.gap = gap; this.radius = radius; }
+        Bar(Context c, int[] values, int[] colors, int empty, float gap, float radius) { super(c); this.empty = empty; this.values = values; this.colors = colors; this.gap = gap; this.radius = radius; }
         @Override protected void onDraw(Canvas canvas) {
             int sum = 0, n = 0;
             for (int v : values) { sum += v; if (v > 0) n++; }
-            if (sum == 0) return;
+            if (sum == 0) {
+                paint.setColor(empty);
+                canvas.drawRoundRect(0, 0, getWidth(), getHeight(), radius, radius, paint);
+                return;
+            }
             float room = getWidth() - gap * (n - 1), x = 0;
             for (int i = 0; i < values.length; i++) {
                 if (values[i] == 0) continue;

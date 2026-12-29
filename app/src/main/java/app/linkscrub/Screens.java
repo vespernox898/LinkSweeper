@@ -282,15 +282,23 @@ public final class Screens extends Activity {
             if (live && store.checkedAt() > 0) s += getString(R.string.list_sep) + getString(R.string.last_check, when(store.checkedAt()));
             l.addView(ui.text(s, 14, live ? t.live : t.muted), Ui.weight(1));
             m.addView(l);
+            if (store.showStats()) ui.row(m, getString(R.string.stats_today), String.format(Locale.getDefault(), "%,d", store.today()), () -> show(1));
         }
         setup();
-        if (store.showStats()) today();
 
         List<Store.Entry> history = store.history();
         if (!history.isEmpty()) {
             LinearLayout h = addCard(true);
-            for (Store.Entry e : history.subList(0, Math.min(3, history.size()))) entry(h, e, null);
+            for (Store.Entry e : history.subList(0, Math.min(5, history.size()))) entry(h, e, null);
             ui.row(h, getString(R.string.history), getString(R.string.see_all), () -> show(2));
+        } else if (store.active() && store.keepHistory()) {
+            LinearLayout h = addCard(true);
+            LinearLayout words = ui.column();
+            words.setPadding(0, t.dp(16), 0, t.dp(4));
+            words.addView(ui.bold(getString(R.string.recent), 16));
+            h.addView(words);
+            para(h, getString(R.string.recent_empty), t.muted);
+            ui.row(h, getString(R.string.place_try), "", app.popup::demo);
         }
 
         LinearLayout l = addCard(true);
@@ -340,9 +348,9 @@ public final class Screens extends Activity {
         big.setIncludeFontPadding(false);
         c.addView(big);
         c.addView(ui.text(p.items() == 0 ? getString(store.total() == 0 ? R.string.stats_empty : R.string.stats_none) : getString(R.string.stats_links, p.links()), 13.5f, t.muted));
-        if (p.items() == 0) return;
-        c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, 162, 0, 14, 0, 0));
+        c.addView(new Ui.Columns(this, t, p.bars(), labels(p.bars().length)), ui.margins(-1, p.items() == 0 ? 56 : 162, 0, 14, 0, 0));
         groups(addCard(false), p.groups());
+        if (p.platforms().isEmpty()) return;
         LinearLayout l = addCard(true);
         for (Map.Entry<String, Integer> e : p.platforms().subList(0, Math.min(8, p.platforms().size()))) ui.row(l, ui.platformName(e.getKey()), String.valueOf(e.getValue()), null);
     }
@@ -362,19 +370,9 @@ public final class Screens extends Activity {
         return out;
     }
 
-    private LinearLayout today() {
-        LinearLayout c = addCard(false);
-        c.addView(ui.text(getString(R.string.stats_today), 13, t.muted));
-        TextView big = ui.bold(String.format(Locale.getDefault(), "%,d", store.today()), 46);
-        big.setIncludeFontPadding(false);
-        c.addView(big);
-        c.addView(ui.text(store.total() == 0 ? getString(R.string.stats_empty) : getString(R.string.stats_total, store.total(), store.links()), 13.5f, t.muted));
-        return c;
-    }
-
     private void groups(LinearLayout c, int[] values) {
         int[] names = {R.string.group_identity, R.string.group_source, R.string.group_affiliate, R.string.group_other}, colors = t.groupColors();
-        c.addView(new Ui.Bar(this, values, colors, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 2, 0, 8));
+        c.addView(new Ui.Bar(this, values, colors, t.line, t.dp(3), t.dp(4)), ui.margins(-1, 12, 0, 2, 0, 8));
         for (int k = 0; k < 4; k++) {
             LinearLayout l = ui.line();
             View dot = new View(this);

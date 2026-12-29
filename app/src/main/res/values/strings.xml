@@ -33,7 +33,6 @@
     <string name="allow_overlay">Allow display over apps</string>
     <string name="stats_today">Tracking items removed today</string>
     <string name="stats_empty">Copy a link with tracking and the count starts here</string>
-    <string name="stats_total">%1$,d in total from %2$,d links</string>
     <string name="group_identity">Sharer and device IDs</string>
     <string name="group_source">Source tracking</string>
     <string name="group_affiliate">Affiliate</string>
@@ -338,4 +337,6 @@
         <item>Pure</item>
         <item>Vivid</item>
     </string-array>
+    <string name="recent">Recent</string>
+    <string name="recent_empty">Links you clean appear here. Tap one to copy it again.</string>
 </resources>

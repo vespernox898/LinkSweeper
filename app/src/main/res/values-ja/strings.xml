@@ -33,7 +33,6 @@
     <string name="allow_overlay">上に重ねて表示を許可</string>
     <string name="stats_today">今日取り除いた追跡項目</string>
     <string name="stats_empty">追跡付きのリンクをコピーすると、ここで数え始めます</string>
-    <string name="stats_total">合計 %1$,d 件、リンク %2$,d 本</string>
     <string name="group_identity">共有者と端末のID</string>
     <string name="group_source">流入元の計測</string>
     <string name="group_affiliate">アフィリエイト</string>
@@ -308,4 +307,6 @@
         <item>ピュア</item>
         <item>カラフル</item>
     </string-array>
+    <string name="recent">最近の削除</string>
+    <string name="recent_empty">きれいにしたリンクがここに並びます。タップするともう一度コピーできます。</string>
 </resources>

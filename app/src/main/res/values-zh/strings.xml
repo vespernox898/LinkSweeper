@@ -32,7 +32,6 @@
     <string name="allow_overlay">允许悬浮显示</string>
     <string name="stats_today">今天去掉的追踪项</string>
     <string name="stats_empty">复制一条带追踪的链接，就会从这里开始计数</string>
-    <string name="stats_total">累计 %1$,d 项，清理了 %2$,d 条链接</string>
     <string name="group_identity">分享者和设备标识</string>
     <string name="group_source">来源统计</string>
     <string name="group_affiliate">推广返利</string>
@@ -307,4 +306,6 @@
         <item>纯净</item>
         <item>炫彩</item>
     </string-array>
+    <string name="recent">最近清理</string>
+    <string name="recent_empty">清理过的链接会出现在这里，点一下就能再复制。</string>
 </resources>

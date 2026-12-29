@@ -32,7 +32,6 @@
     <string name="allow_overlay">允許懸浮顯示</string>
     <string name="stats_today">今天去掉的追蹤項</string>
     <string name="stats_empty">複製一條帶追蹤的連結，就會從這裡開始計數</string>
-    <string name="stats_total">累計 %1$,d 項，清理了 %2$,d 條連結</string>
     <string name="group_identity">分享者和裝置標識</string>
     <string name="group_source">來源統計</string>
     <string name="group_affiliate">推廣返利</string>
@@ -307,4 +306,6 @@
         <item>純淨</item>
         <item>炫彩</item>
     </string-array>
+    <string name="recent">最近清理</string>
+    <string name="recent_empty">清理過的連結會出現在這裡，點一下就能再複製。</string>
 </resources>
