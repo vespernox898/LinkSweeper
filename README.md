@@ -83,6 +83,7 @@ Platform rules are in `core/src/main/resources/site-rules.json`. General rules c
 ## Limits
 
 - Hints about risky links come from the address alone. No hint does not mean a link is safe.
+- After each copy, Android may say that something was pasted to “Shell”. That is LinkScrub checking for links through Shizuku. The notice can be turned off in the system privacy controls, but only for all apps at once.
 - Some passphrases contain no link. The app says so and leaves them alone.
 - A few parameters are needed to open the page. They are kept, and the card says so.
 - A site can change its link format before the rules catch up.

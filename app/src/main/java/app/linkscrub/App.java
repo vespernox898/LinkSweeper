@@ -23,7 +23,11 @@ public final class App extends Application {
 
     static App get;
     final Handler main = new Handler(Looper.getMainLooper());
+    /** Checks copied text, so nothing slow may run here. */
     final ExecutorService work = Executors.newSingleThreadExecutor();
+    /** Everything that waits for the network. */
+    final ExecutorService net = Executors.newSingleThreadExecutor();
+    private final java.util.concurrent.atomic.AtomicInteger rulesVersion = new java.util.concurrent.atomic.AtomicInteger();
     Store store;
     Popup popup;
     Runnable onStatus = () -> { };
@@ -44,14 +48,18 @@ public final class App extends Application {
         KeepAliveJob.schedule(this);
     }
 
-    /** Built on first use and after every rule change. Call from {@link #work}. */
-    Scrubber scrubber() throws Exception {
+    /** Built on first use and after every rule change. Not for the main thread. */
+    synchronized Scrubber scrubber() throws Exception {
         Scrubber s = scrubber;
-        if (s == null) scrubber = s = new Scrubber(Rules.load(store.officialRules(), store.extraRules(), store.customRules(), store.sharedRules()));
+        if (s != null) return s;
+        int version = rulesVersion.get();
+        s = new Scrubber(Rules.load(store.officialRules(), store.extraRules(), store.customRules(), store.sharedRules()));
+        scrubber = s;
+        if (version != rulesVersion.get()) scrubber = null; // the rules changed while they were being read
         return s;
     }
 
-    void rulesChanged() { scrubber = null; }
+    void rulesChanged() { rulesVersion.incrementAndGet(); scrubber = null; }
 
     static boolean shizukuRunning() { return Shizuku.pingBinder() && !Shizuku.isPreV11(); }
 
@@ -127,13 +135,15 @@ public final class App extends Application {
     }
 
     /**
-     * A bad rule from an added source can keep the matcher busy for good, and Java cannot interrupt it.
-     * After several seconds the added sources are switched off and the process restarts on the next copy.
+     * A bad rule from a download can keep the matcher busy for good, and Java cannot interrupt it. After several
+     * seconds the added sources are switched off, or without any the rules that came with the app are used again,
+     * and the process restarts on the next copy.
      */
     private void watch(java.util.concurrent.atomic.AtomicBoolean finished, int left) {
-        if (finished.get() || store.extraRules().isEmpty()) return;
+        boolean added = !store.extraRules().isEmpty();
+        if (finished.get() || !added && store.officialRules() == null) return;
         if (left > 0) { main.postDelayed(() -> watch(finished, left - 1), 1000); return; }
-        store.disableSources();
+        if (added) store.disableSources(); else store.dropOfficialRules();
         Process.killProcess(Process.myPid());
     }
 

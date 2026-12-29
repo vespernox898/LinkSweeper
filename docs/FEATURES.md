@@ -114,6 +114,8 @@ LinkScrub reads the clipboard in the background, which is a lot to ask. On first
 
 Background apps get stopped for many reasons, and the usual result is that nothing happens and nobody knows why. One page lists what LinkScrub needs, such as Shizuku and permission to show the card, and what may get in the way: background limits, battery optimisation, and how often it was stopped by force in the last seven days. Each line says what it means in practice. The page only looks. Buttons lead to the system settings, where you decide.
 
+The page also explains the notice Android may show after each copy, saying that something was pasted to “Shell”: that is LinkScrub checking for links through Shizuku.
+
 ## Wish list
 
 The app shows which features people want most, ranked by votes. The ranking is loaded from GitHub only when you tap the button. Votes and new wishes are made in the browser with your own GitHub account, so the app never asks you to sign in.

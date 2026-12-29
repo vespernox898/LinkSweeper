@@ -241,6 +241,16 @@ final class Ui {
             Map.entry("AliExpress", new String[]{"com.alibaba.aliexpresshd"}), Map.entry("Douban", new String[]{"com.douban.frodo"}),
             Map.entry("SMZDM", new String[]{"com.smzdm.client.android"}));
 
+    /** What a cleaned link lost besides parameters has no name of its own. */
+    String itemName(String n) {
+        return switch (n) {
+            case "short link" -> c.getString(R.string.item_short);
+            case "redirect" -> c.getString(R.string.item_redirect);
+            case "path" -> c.getString(R.string.item_path);
+            default -> n;
+        };
+    }
+
     String platformName(String key) {
         String[] keys = c.getResources().getStringArray(R.array.platform_keys), names = c.getResources().getStringArray(R.array.platform_names);
         for (int i = 0; i < keys.length; i++) if (keys[i].equals(key)) return names[i];

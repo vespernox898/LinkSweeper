@@ -608,4 +608,10 @@
         <item>使い始めてから</item>
     </string-array>
     <plurals name="rank_from"><item quantity="other">リンク %d 件</item></plurals>
+    <string name="shell_title">コピーのたびに出るシステムの通知</string>
+    <string name="shell_text">アプリがクリップボードを読み取ると、Android が知らせます。LinkScrub は Shizuku を通して読み取るため、コピーのあとに「Shell」に貼り付けたという通知が出ることがあります。これはこのアプリがリンクを調べているもので、内容は端末の外に出ません。\n\n通知はシステムのプライバシー設定でオフにできます。ただし、すべてのアプリの通知が消え、ほかのアプリが読み取ったときもわからなくなります。オンのままにすることをおすすめします。</string>
+    <string name="item_short">短縮リンク</string>
+    <string name="item_redirect">転送用アドレス</string>
+    <string name="item_path">アドレスの一部</string>
+    <string name="shell_open">システムのプライバシー設定を開く</string>
 </resources>

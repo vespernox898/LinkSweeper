@@ -431,7 +431,7 @@ final class Popup implements ComponentCallbacks {
         LinearLayout l = ui.line();
         l.setPadding(t.dp(13), t.dp(8), t.dp(13), t.dp(8));
         boolean diff = t.style.equals(Theme.CODE);
-        TextView name = ui.mono((diff ? "- " : "") + r.name(), 12.5f);
+        TextView name = ui.mono((diff ? "- " : "") + ui.itemName(r.name()), 12.5f);
         if (diff) name.setTextColor(t.strong);
         name.setSingleLine();
         name.setEllipsize(TextUtils.TruncateAt.END);
@@ -532,7 +532,7 @@ final class Popup implements ComponentCallbacks {
         error = null;
         render();
         ScanResult from = result;
-        app.work.execute(() -> {
+        app.net.execute(() -> {
             List<LinkResult> out = new ArrayList<>();
             String failed = null;
             for (LinkResult l : from.links()) {

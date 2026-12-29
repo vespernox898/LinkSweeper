@@ -136,6 +136,9 @@ final class Store {
 
     // Rules
     String officialRules() { return read("official.json"); }
+    /** Back to the copy that came with the app. */
+    @android.annotation.SuppressLint("ApplySharedPref")
+    void dropOfficialRules() { new File(dir, "official.json").delete(); p.edit().remove("officialTime").commit(); }
     long officialTime() { return p.getLong("officialTime", 0); }
     void officialRules(String json) throws Exception { write("official.json", json); p.edit().putLong("officialTime", System.currentTimeMillis()).apply(); }
 

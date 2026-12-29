@@ -607,4 +607,10 @@
         <item>開始使用以來</item>
     </string-array>
     <plurals name="rank_from"><item quantity="other">%d 條連結</item></plurals>
+    <string name="shell_title">每次複製後的系統提示</string>
+    <string name="shell_text">有 App 讀取剪貼簿時，Android 會提示你。LinkScrub 透過 Shizuku 讀取剪貼簿，所以複製之後，系統可能會提示內容已貼到「Shell」。這是本 App 在檢查連結，內容不會離開手機。\n\n可以在系統的隱私權控制項裡關閉「顯示剪貼簿存取通知」。但它對所有 App 一起生效，關閉後，其他 App 讀取剪貼簿時你也不會知道。建議保留。</string>
+    <string name="item_short">短連結</string>
+    <string name="item_redirect">跳轉網址</string>
+    <string name="item_path">網址中的一段</string>
+    <string name="shell_open">打開系統的隱私權設定</string>
 </resources>

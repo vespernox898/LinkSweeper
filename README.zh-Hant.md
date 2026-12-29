@@ -21,7 +21,7 @@
 
 28 個平台有專用規則，包括 YouTube、X、Instagram、Threads、Facebook、TikTok、小紅書、淘寶等。另有 150 多個網站由 [ClearURLs](https://github.com/ClearURLs/Rules) 規則涵蓋，見[完整列表](docs/PLATFORMS.md)。
 
-**做不到的事：** 任何規則都不能保證找出所有追蹤參數，少數連結去掉參數後可能無法打開。
+**做不到的事：** 任何規則都不能保證找出所有追蹤參數，少數連結去掉參數後可能無法打開。每次複製後，Android 可能會提示內容已貼到「Shell」，這是 LinkScrub 透過 Shizuku 檢查連結；可以在系統的隱私權控制項裡關閉這類通知，但會對所有 App 生效。
 
 ## 使用條件
 

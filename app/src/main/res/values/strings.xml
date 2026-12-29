@@ -645,4 +645,10 @@
         <item>Since I started</item>
     </string-array>
     <plurals name="rank_from"><item quantity="one">%d link</item><item quantity="other">%d links</item></plurals>
+    <string name="shell_title">The notice after each copy</string>
+    <string name="shell_text">Android tells you when an app reads the clipboard. LinkScrub reads it through Shizuku, so after a copy the system may say that something was pasted to “Shell”. That is this app checking for links, and nothing leaves your phone.\n\nThe notice can be turned off under the system privacy controls (“Show clipboard access” on stock Android). That hides it for every app, so you would no longer see when another app reads your clipboard. We suggest leaving it on.</string>
+    <string name="item_short">Short link</string>
+    <string name="item_redirect">Redirect</string>
+    <string name="item_path">Part of the address</string>
+    <string name="shell_open">Open the system privacy settings</string>
 </resources>

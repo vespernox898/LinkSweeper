@@ -94,14 +94,22 @@ public final class Screens extends Activity {
     private void show(int i) {
         tab = i;
         stack.clear();
+        places.clear();
         go(tabs[i]);
     }
 
-    private void go(Runnable screen) { stack.push(screen); render(); }
+    /** How far each page below the current one was scrolled, so going back leads to the same place. */
+    private final Map<Runnable, Integer> places = new java.util.IdentityHashMap<>();
+
+    private void go(Runnable screen) {
+        if (!stack.isEmpty() && page != null && page.getParent() instanceof ScrollView s) places.put(stack.peek(), s.getScrollY());
+        stack.push(screen);
+        render();
+    }
 
     private void render() {
         if (isDestroyed()) return;
-        int y = page != null && page.getParent() instanceof ScrollView old && old.getTag() == stack.peek() ? old.getScrollY() : 0;
+        int y = page != null && page.getParent() instanceof ScrollView old && old.getTag() == stack.peek() ? old.getScrollY() : places.getOrDefault(stack.peek(), 0);
         t = Theme.of(this, store);
         ui = new Ui(this, t);
         page = ui.column();
@@ -870,6 +878,11 @@ public final class Screens extends Activity {
         String stopped = b.stops == 0 ? getString(R.string.back_stops_ok) : getString(R.string.back_stops_on, b.stops, when(b.lastStop)) + (b.brevent ? "\n" + getString(R.string.back_brevent) : "");
         check(more, R.string.back_stops, b.stops == 0, false, stopped, 0, null);
 
+        LinearLayout notice = addCard(false);
+        notice.addView(ui.bold(getString(R.string.shell_title), 16));
+        para(notice, getString(R.string.shell_text), t.muted);
+        notice.addView(ui.smallButton(getString(R.string.shell_open), () -> startActivity(new Intent(Settings.ACTION_PRIVACY_SETTINGS))), ui.margins(-1, -2, 0, 4, 0, 6));
+
         LinearLayout know = addCard(false);
         know.addView(ui.bold(getString(R.string.back_know), 16));
         for (String s : getResources().getStringArray(R.array.back_notes)) para(know, s, t.fg);
@@ -1075,7 +1088,7 @@ public final class Screens extends Activity {
         if (wishing) return;
         wishing = true;
         render();
-        app.work.execute(() -> {
+        app.net.execute(() -> {
             List<Net.Wish> got = null;
             try { got = Net.wishes(store); } catch (Exception e) { android.util.Log.w("LinkScrub", "wishes: " + e.getClass().getSimpleName()); }
             List<Net.Wish> list = got;
@@ -1261,7 +1274,7 @@ public final class Screens extends Activity {
     private void updateNow() {
         updating = true;
         render();
-        app.work.execute(() -> {
+        app.net.execute(() -> {
             UpdateLog.Run run = Net.updateRules(store, false);
             app.rulesChanged();
             app.main.post(() -> {
@@ -1269,7 +1282,7 @@ public final class Screens extends Activity {
                 toast(run.failed().isEmpty() ? R.string.update_ok : R.string.update_failed);
                 if (!isDestroyed()) render();
             });
-            if (run.failed().isEmpty()) new Thread(() -> Icons.refresh(app, store), "icons").start();
+            if (run.failed().isEmpty()) Icons.refresh(app, store);
         });
     }
 
@@ -1538,7 +1551,7 @@ public final class Screens extends Activity {
                     if (!items.isEmpty()) changes.add(new Object[]{run.time(), items});
                 }
             } catch (Exception e) { return; }
-            for (Store.Entry e : store.history()) if (s.name().equals(e.platform())) for (String n : e.removed().split(", ")) if (!n.isEmpty()) seen.merge(n, 1, Integer::sum);
+            for (Store.Entry e : store.history()) if (s.name().equals(e.platform())) for (String n : e.removed().split(", ")) if (!n.isEmpty()) seen.merge(ui.itemName(n), 1, Integer::sum);
             Coverage.Detail detail = d;
             int all = general;
             app.main.post(() -> {
@@ -1675,7 +1688,7 @@ public final class Screens extends Activity {
         if (!url.startsWith("https://")) { toast(R.string.source_https); return; }
         for (Store.Source s : store.sources()) if (s.url().equals(url)) { toast(R.string.source_exists); return; }
         toast(R.string.net_updating);
-        app.work.execute(() -> {
+        app.net.execute(() -> {
             try {
                 Store.Source s = Net.fetchSource(url, store);
                 List<Store.Source> l = store.sources();

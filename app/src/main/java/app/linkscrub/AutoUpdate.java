@@ -64,17 +64,15 @@ final class AutoUpdate {
             App app = App.get;
             Store s = app.store;
             if (s.localMode() || !s.consented() || s.autoUpdate().equals("off")) return false;
-            app.work.execute(() -> {
+            app.net.execute(() -> {
                 List<String> failed = Net.updateRules(s, true).failed();
                 app.rulesChanged();
                 s.autoNext(next(s, true));
                 arm(app, s);
                 if (s.autoNotify()) tell(app, failed);
                 app.main.post(() -> app.onStatus.run());
-                new Thread(() -> { // the shared worker also checks copied links, so it must not wait for downloads
-                    if (failed.isEmpty()) Icons.refresh(app, s);
-                    jobFinished(params, false);
-                }, "icons").start();
+                if (failed.isEmpty()) Icons.refresh(app, s);
+                jobFinished(params, false);
             });
             return true;
         }

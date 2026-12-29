@@ -607,4 +607,10 @@
         <item>开始使用以来</item>
     </string-array>
     <plurals name="rank_from"><item quantity="other">%d 条链接</item></plurals>
+    <string name="shell_title">每次复制后的系统提示</string>
+    <string name="shell_text">有 App 读取剪贴板时，安卓会提示你。LinkScrub 通过 Shizuku 读取剪贴板，所以复制之后，系统可能会提示内容已粘贴到「Shell」。这是本 App 在检查链接，内容不会离开手机。\n\n可以在系统的隐私控制项里关闭剪贴板访问通知。但它对所有 App 一起生效，关闭后，其他 App 读取剪贴板时你也不会知道。建议保留。</string>
+    <string name="item_short">短链接</string>
+    <string name="item_redirect">跳转地址</string>
+    <string name="item_path">网址中的一段</string>
+    <string name="shell_open">打开系统的隐私设置</string>
 </resources>
