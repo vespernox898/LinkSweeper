@@ -57,6 +57,8 @@ Scan with the camera or pick a picture. You see the content before anything open
 
 A clean link can also be turned into a QR code, from the card or the history, for someone else to scan. The code is made on the device and holds only the link. It can be saved, or shared without adding a picture to the gallery. Links with a warning do not offer it on the card.
 
+<img src="images/qr.png" width="640" alt="A clean link turned into a QR code">
+
 ## Clipboard care
 
 Many apps look at the clipboard when they open. LinkSweeper can clear the links you copied from it after one or five minutes, or at once. The timer checks first that the content is still its own, so something you copied later is not lost.

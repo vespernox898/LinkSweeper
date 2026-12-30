@@ -37,6 +37,10 @@ Después  https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 <img src="docs/images/glass-follow.gif" width="75%" alt="Una gota arrastrada por la barra de cristal líquido">
 
+**Novedad en 0.2.0:** convierte un enlace limpio en un código QR, desde la tarjeta o el historial, para que otra persona lo escanee. Se crea en tu teléfono y puedes guardarlo o compartirlo.
+
+<img src="docs/images/qr.png" width="75%" alt="Un enlace limpio convertido en código QR">
+
 ## Qué hace
 
 - **Funciona mientras copias.** No hace falta abrir el menú de compartir ni pegar el enlace en otra aplicación: copias como siempre y la tarjeta aparece sola.

@@ -35,6 +35,10 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 <img src="docs/images/glass-follow.gif" width="75%" alt="Dragging the drop on the liquid glass bar">
 
+**New in 0.2.0:** Turn a clean link into a QR code, from the card or the history, for someone else to scan. It is made on your phone, and you can save or share it.
+
+<img src="docs/images/qr.png" width="75%" alt="A clean link turned into a QR code">
+
 ## What it does
 
 - **Works while you copy.** Many link cleaners are used from the share menu, or need the link pasted in and copied out again. With LinkSweeper you copy as usual and the card appears by itself.
@@ -52,7 +56,7 @@ After   https://www.youtube.com/watch?v=aaaaaaaaaaa
 ## Also inside
 
 - Look up a short link once, only when you ask.
-- Read QR codes, and get a warning for imitated sites and IP loggers, all on the device.
+- Read QR codes, turn a clean link into one, and get a warning for imitated sites and IP loggers, all on the device.
 - Write your own rules, share them, and add rules from others after seeing what each one does.
 - Your last clean links, one tap away in the quick settings.
 - Ten looks, from liquid glass to a cleaner who hangs from the camera hole on a rope, plus [characters you draw yourself](docs/characters.md).
@@ -68,7 +72,7 @@ The short version ends here. For the rest, open [What LinkSweeper does, and why 
 | [Platforms](docs/FEATURES.md#platforms) | 32 platforms with own rules, more than 150 other sites, and every parameter each rule removes |
 | [Short links](docs/FEATURES.md#short-links) | Why they need one request, and what the platform sees |
 | [Risky links](docs/FEATURES.md#risky-links) | Imitated sites, IP loggers and disguised addresses |
-| [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them. Clean links can be turned into one (from 0.2.0) |
+| [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them. Clean links can be turned into one |
 | [Clipboard care](docs/FEATURES.md#clipboard-care) | Clear the clipboard after a while |
 | [Pick words](docs/FEATURES.md#pick-words) | Take single words out of a long text |
 | [Statistics and history](docs/FEATURES.md#statistics-and-history) | Charts, a history you can search, a ranking of platforms, and a picture to share |

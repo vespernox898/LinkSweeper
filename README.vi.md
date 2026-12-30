@@ -39,6 +39,10 @@ Sau    https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 <img src="docs/images/glass-follow.gif" width="75%" alt="Kéo giọt nước trên thanh kính lỏng">
 
+**Mới trong 0.2.0:** biến liên kết sạch thành mã QR, từ thẻ hoặc lịch sử, để người khác quét. Mã được tạo trên điện thoại của bạn và có thể lưu hoặc chia sẻ.
+
+<img src="docs/images/qr.png" width="75%" alt="Liên kết sạch dưới dạng mã QR">
+
 ## Tính năng
 
 - **Hoạt động ngay khi bạn sao chép.** Không cần mở menu chia sẻ hay dán liên kết vào ứng dụng khác.

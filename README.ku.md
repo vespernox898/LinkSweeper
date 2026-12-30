@@ -39,6 +39,10 @@ Paşê   https://www.youtube.com/watch?v=aaaaaaaaaaa
 
 <img src="docs/images/glass-follow.gif" width="75%" alt="Darikê camî">
 
+**Nû di 0.2.0 de:** girêdana paqij bike koda QR, ji kartê an ji dîrokê, da ku kesek din wê bişopîne. Kod li ser telefona te tê çêkirin û tu dikarî wê tomar bikî an parve bikî.
+
+<img src="docs/images/qr.png" width="75%" alt="Girêdana paqij wek koda QR">
+
 ## Taybetmendî
 
 - **Di dema kopîkirinê de dixebite.** Wekî her car kopî bikin, kart bi xwe xuya dibe.
