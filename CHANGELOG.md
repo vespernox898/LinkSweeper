@@ -2,7 +2,13 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.1.0] - Unreleased
+## [0.2.0] - Unreleased
+
+### Added
+
+- A clean link as a QR code, from the card or the history. It is made on the device and can be shown, saved or shared. Making one leaves the clipboard alone, sharing adds nothing to the gallery, and links with a warning do not offer it.
+
+## [0.1.0] - 2026-12-29
 
 ### Added
 

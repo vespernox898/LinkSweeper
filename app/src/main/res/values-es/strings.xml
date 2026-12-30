@@ -695,4 +695,11 @@
     <string name="root_waiting">Esperando a tu gestor de root…</string>
     <string name="root_refused">Se ha denegado root o no está disponible. Permite LinkSweeper en tu gestor de root e inténtalo de nuevo, o vuelve a Shizuku.</string>
     <string name="root_again">Intentar de nuevo</string>
+    <string name="qr_make">Código QR</string>
+    <string name="qr_title">Enlace limpio en código QR</string>
+    <string name="qr_text">Se crea en este dispositivo y solo contiene el enlace de arriba.</string>
+    <string name="qr_long">Este enlace es demasiado largo para un código QR.</string>
+    <string-array name="changes_0_2_0">
+        <item>Convierte un enlace limpio en un código QR, desde la tarjeta o el historial, para mostrarlo, guardarlo o compartirlo. Se crea en este dispositivo.</item>
+    </string-array>
 </resources>

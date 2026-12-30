@@ -694,4 +694,11 @@
     <string name="root_waiting">正在等待 root 管理器…</string>
     <string name="root_refused">没有拿到 root 权限。请在 root 管理器里允许链接清道夫后再试，或者改回 Shizuku。</string>
     <string name="root_again">再试一次</string>
+    <string name="qr_make">二维码</string>
+    <string name="qr_title">干净链接的二维码</string>
+    <string name="qr_text">在本机生成，里面只有上面这条链接。</string>
+    <string name="qr_long">这条链接太长，做不成二维码。</string>
+    <string-array name="changes_0_2_0">
+        <item>可以把干净链接变成二维码，直接给人扫，也能保存或分享。卡片和历史记录里都有入口，在本机生成。</item>
+    </string-array>
 </resources>

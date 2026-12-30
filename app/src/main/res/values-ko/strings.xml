@@ -679,4 +679,11 @@
     <string name="root_waiting">root 관리자를 기다리는 중…</string>
     <string name="root_refused">root가 거부되었거나 사용할 수 없습니다. root 관리자에서 LinkSweeper을 허용한 뒤 다시 시도하거나 Shizuku로 돌아가세요.</string>
     <string name="root_again">다시 시도</string>
+    <string name="qr_make">QR 코드</string>
+    <string name="qr_title">깨끗한 링크의 QR 코드</string>
+    <string name="qr_text">이 기기에서 만들었으며 위의 링크만 들어 있습니다.</string>
+    <string name="qr_long">링크가 너무 길어 QR 코드로 만들 수 없습니다.</string>
+    <string-array name="changes_0_2_0">
+        <item>깨끗한 링크를 QR 코드로 만들어 보여 주거나 저장하거나 공유할 수 있습니다. 카드와 기록에서 사용할 수 있으며 이 기기에서 만듭니다.</item>
+    </string-array>
 </resources>

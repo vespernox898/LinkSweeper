@@ -694,4 +694,11 @@
     <string name="root_waiting">正在等待 root 管理器…</string>
     <string name="root_refused">沒有取得 root 權限。請在 root 管理器裡允許連結清道夫後再試，或者改回 Shizuku。</string>
     <string name="root_again">再試一次</string>
+    <string name="qr_make">QR 碼</string>
+    <string name="qr_title">乾淨連結的 QR 碼</string>
+    <string name="qr_text">在本機產生，裡面只有上面這條連結。</string>
+    <string name="qr_long">這條連結太長，做不成 QR 碼。</string>
+    <string-array name="changes_0_2_0">
+        <item>可以把乾淨連結變成 QR 碼，直接給人掃，也能儲存或分享。卡片和歷史記錄裡都有入口，在本機產生。</item>
+    </string-array>
 </resources>

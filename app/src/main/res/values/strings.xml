@@ -737,4 +737,11 @@
     <string name="root_waiting">Waiting for your root manager…</string>
     <string name="root_refused">Root was refused or is not available. Allow LinkSweeper in your root manager and try again, or go back to Shizuku.</string>
     <string name="root_again">Try again</string>
+    <string name="qr_make">QR code</string>
+    <string name="qr_title">Clean link as a QR code</string>
+    <string name="qr_text">Made on this device. It holds only the link above.</string>
+    <string name="qr_long">This link is too long for a QR code.</string>
+    <string-array name="changes_0_2_0">
+        <item>Turn a clean link into a QR code, from the card or the history, to show, save or share. It is made on this device.</item>
+    </string-array>
 </resources>

@@ -32,6 +32,8 @@
         android:usesCleartextTraffic="false">
         <activity android:name=".Screens" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ScanActivity" android:exported="false" />
+        <activity android:name=".QrActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/SheetTheme" />
+        <provider android:name=".QrActivity$Pictures" android:authorities="${applicationId}.qr" android:exported="false" android:grantUriPermissions="true" />
         <!-- One launcher entry per icon; exactly one is enabled. Keep the first name, home screens remember it. -->
         <activity-alias android:name=".MainActivity" android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher" android:targetActivity=".Screens">
             <intent-filter>

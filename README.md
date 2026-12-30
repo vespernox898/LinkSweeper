@@ -68,7 +68,7 @@ The short version ends here. For the rest, open [What LinkSweeper does, and why 
 | [Platforms](docs/FEATURES.md#platforms) | 32 platforms with own rules, more than 150 other sites, and every parameter each rule removes |
 | [Short links](docs/FEATURES.md#short-links) | Why they need one request, and what the platform sees |
 | [Risky links](docs/FEATURES.md#risky-links) | Imitated sites, IP loggers and disguised addresses |
-| [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them |
+| [QR codes](docs/FEATURES.md#qr-codes) | Read from the camera or a picture, checked before you open them. Clean links can be turned into one (from 0.2.0) |
 | [Clipboard care](docs/FEATURES.md#clipboard-care) | Clear the clipboard after a while |
 | [Pick words](docs/FEATURES.md#pick-words) | Take single words out of a long text |
 | [Statistics and history](docs/FEATURES.md#statistics-and-history) | Charts, a history you can search, a ranking of platforms, and a picture to share |

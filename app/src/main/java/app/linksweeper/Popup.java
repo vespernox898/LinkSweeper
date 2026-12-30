@@ -415,7 +415,7 @@ final class Popup implements ComponentCallbacks {
             Ui.CappedScroll scroll = new Ui.CappedScroll(app, t.dp(190));
             scroll.addView(list);
             box.addView(scroll, ui.margins(-1, -2, 0, 14, 0, 11));
-            box.addView(linkBox(ui, t, app.getString(ui.say(R.string.pop_after)), cleaned, true));
+            box.addView(linkBox(ui, t, app.getString(ui.say(R.string.pop_after)), cleaned, true, !risk));
             if (partial) box.addView(note(ui, t, app.getString(R.string.pop_partial)));
             if (!linkOnly().equals(result.rewrittenText())) {
                 box.addView(ui.segments(new String[]{app.getString(R.string.only_link), app.getString(R.string.whole_text)},
@@ -423,7 +423,7 @@ final class Popup implements ComponentCallbacks {
             }
         }
         if (!shorts.isEmpty()) {
-            if (cleaned.isEmpty()) box.addView(linkBox(ui, t, app.getString(R.string.pop_seen), shorts, false), ui.margins(-1, -2, 0, 14, 0, 11));
+            if (cleaned.isEmpty()) box.addView(linkBox(ui, t, app.getString(R.string.pop_seen), shorts, false, false), ui.margins(-1, -2, 0, 14, 0, 11));
             boolean off = app.store.localMode();
             box.addView(note(ui, t, error != null ? error : app.getString(off ? R.string.pop_short_offline : R.string.pop_short_text, platformOf(ui, shorts))));
         }
@@ -531,10 +531,27 @@ final class Popup implements ComponentCallbacks {
         };
     }
 
-    private View linkBox(Ui ui, Theme t, String label, List<LinkResult> links, boolean clean) {
+    private View linkBox(Ui ui, Theme t, String label, List<LinkResult> links, boolean clean, boolean code) {
         LinearLayout l = ui.inset();
         l.setPadding(t.dp(13), t.dp(9), t.dp(13), t.dp(9));
-        l.addView(ui.text(label, 12, t.muted));
+        if (code) {
+            LinearLayout head = ui.line();
+            head.addView(ui.text(label, 12, t.muted), Ui.weight(1));
+            TextView b = ui.text(app.getString(R.string.qr_make), 12.5f, t.strong);
+            android.graphics.drawable.Drawable icon = app.getDrawable(R.drawable.ic_qr).mutate();
+            icon.setTint(t.strong);
+            icon.setBounds(0, 0, t.dp(16), t.dp(16));
+            b.setCompoundDrawablesRelative(icon, null, null, null);
+            b.setCompoundDrawablePadding(t.dp(6));
+            b.setGravity(Gravity.CENTER_VERTICAL);
+            b.setMinHeight(t.dp(36));
+            b.setPadding(t.dp(10), 0, t.dp(4), 0);
+            b.setBackground(ui.press(null));
+            b.setOnClickListener(x -> { Haptics.press(); qr(links); });
+            head.addView(b);
+            l.setPadding(t.dp(13), t.dp(2), t.dp(9), t.dp(9));
+            l.addView(head);
+        } else l.addView(ui.text(label, 12, t.muted));
         for (LinkResult r : links) {
             boolean diff = clean && t.style.equals(Theme.CODE);
             TextView v = ui.mono((diff ? "+ " : "") + (clean ? r.cleaned() : r.original()).replaceFirst("^https?://(www\\.)?", ""), 12.5f);
@@ -572,6 +589,16 @@ final class Popup implements ComponentCallbacks {
             app.store.record(result.links());
         }
         finish(new Ui(app, Theme.of(app, app.store)).say(R.string.copied));
+    }
+
+    /** The clipboard stays as it is. */
+    private void qr(List<LinkResult> links) {
+        List<String> clean = new ArrayList<>();
+        for (LinkResult l : links) clean.add(l.cleaned());
+        // Before the card goes: only its window lets the app open a screen from the background
+        QrActivity.open(app, clean);
+        if (!demo) { app.store.record(result.links()); app.onStatus.run(); }
+        dismiss();
     }
 
     /** Says that it is done and closes by itself. */

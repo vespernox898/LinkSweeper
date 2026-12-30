@@ -648,6 +648,7 @@ public final class Screens extends Activity {
         LinearLayout.LayoutParams p = Ui.weight(1);
         p.setMargins(log ? 0 : t.dp(12), 0, t.dp(6), 0);
         l.addView(mid, p);
+        l.addView(iconButton(R.drawable.ic_qr, getString(R.string.qr_make), () -> QrActivity.open(this, List.of(e.url()))));
         l.addView(delete == null ? ui.icon(R.drawable.ic_copy, t.muted, 19) : iconButton(R.drawable.ic_close, getString(R.string.delete), delete));
         l.setBackground(ui.press(null));
         l.setOnClickListener(v -> { Haptics.press(); Popup.write(app, e.url()); toast(ui.say(R.string.copied)); });
@@ -1348,6 +1349,9 @@ public final class Screens extends Activity {
     private void changelog() {
         title(getString(R.string.changelog));
         LinearLayout c = addCard(false);
+        c.addView(ui.bold("0.2.0", 17));
+        for (String s : getResources().getStringArray(R.array.changes_0_2_0)) para(c, s, t.fg);
+        c = addCard(false);
         c.addView(ui.bold("0.1.0", 17));
         c.addView(ui.text(getString(R.string.first_version), 13, t.muted));
         for (String s : getResources().getStringArray(R.array.changes_0_1_0)) para(c, s, t.fg);

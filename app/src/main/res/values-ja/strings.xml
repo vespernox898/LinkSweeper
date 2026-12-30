@@ -695,4 +695,11 @@
     <string name="root_waiting">root 管理アプリの応答を待っています…</string>
     <string name="root_refused">root が拒否されたか、利用できません。root 管理アプリで LinkSweeper を許可してもう一度試すか、Shizuku に戻してください。</string>
     <string name="root_again">もう一度試す</string>
+    <string name="qr_make">QR コード</string>
+    <string name="qr_title">きれいなリンクの QR コード</string>
+    <string name="qr_text">この端末で作成しました。上のリンクだけが入っています。</string>
+    <string name="qr_long">リンクが長すぎて QR コードにできません。</string>
+    <string-array name="changes_0_2_0">
+        <item>きれいなリンクを QR コードにして、見せる、保存する、共有することができます。カードと履歴から使え、この端末で作成します。</item>
+    </string-array>
 </resources>
